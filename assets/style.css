@@ -474,3 +474,15 @@ main ul,main ol{max-width:76ch;padding-left:1.35em}
 .byte-grid.frame-preview .byte{border-color:var(--accent-ring)}
 .duo-row.field-link{border-left-color:var(--amber);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--amber) 70%,transparent)}
 .frame-row.field-link{border-color:var(--amber);box-shadow:0 0 0 2px color-mix(in srgb,var(--amber) 55%,transparent)}
+
+/* Workbench hover smoothness: paint-only feedback, zero layout/hit-area
+   movement. The old translateY lift moved the byte box under the cursor
+   (enter/leave oscillation at the edge = flicker) and bold-on-select
+   changed row text width; both are gone. Short transitions keep the
+   highlight tracking the cursor without a laggy crossfade. */
+.byte,.byte:hover,.byte.preview,.byte.sel,.byte.field-preview{transform:none}
+.byte{transition:background .07s ease,box-shadow .07s ease,border-color .07s ease}
+.byte:hover{box-shadow:0 2px 8px var(--accent-ring)}
+.duo-row,.frame-row{transition:background .07s ease,color .07s ease,border-color .07s ease,box-shadow .07s ease}
+.duo-row.sel,.frame-row.sel{font-weight:inherit}
+@media(prefers-reduced-motion:reduce){.byte,.duo-row,.frame-row{transition:none}}

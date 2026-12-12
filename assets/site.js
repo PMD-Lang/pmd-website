@@ -162,6 +162,22 @@
     if(p.scrollTo)p.scrollTo({top:Math.max(0,top),behavior:reduceMotion?"auto":"smooth"});
     else p.scrollTop=Math.max(0,top);
   }
+  /* Coalesce hover renders into one paint per animation frame: moving
+     row-to-row or byte-to-byte fires leave+enter back to back, and
+     painting the intermediate "restored" state is the visible flicker.
+     Only the final hover state of the frame is ever drawn. */
+  var rafId=0, pendingScroll=false;
+  function scheduleRender(scroll){
+    if(scroll)pendingScroll=true;
+    if(rafId)return;
+    if(!window.requestAnimationFrame){var s0=pendingScroll;pendingScroll=false;render(s0);return;}
+    rafId=window.requestAnimationFrame(function(){
+      rafId=0;var s=pendingScroll;pendingScroll=false;render(s);
+    });
+  }
+  function setText(el,t){if(el&&el.textContent!==t)el.textContent=t;}
+  function setPressed(el,on){var v=on?"true":"false";
+    if(el.getAttribute("aria-pressed")!==v)el.setAttribute("aria-pressed",v);}
   function render(scroll){
     /* Hovering a row below previews that frame in the byte grid + decoder;
        hovering a byte highlights the shown frame's assembly/tracer lines
@@ -177,20 +193,20 @@
       r.classList.toggle("sel",on);
       r.classList.toggle("preview",line===previewFrame&&previewFrame!==cur);
       r.classList.toggle("field-link",line===shown&&activeByte>=0);
-      r.setAttribute("aria-pressed",on?"true":"false");
+      setPressed(r,on);
       if(on&&scroll)centerInPanel(r);
     });
     if(byteGrid)byteGrid.classList.toggle("frame-preview",previewFrame>=0&&previewFrame!==cur);
     byteBoxes.forEach(function(box,b){
       var val=box.querySelector("[data-byte]");
-      if(val)val.textContent=f.bytes[b].toString(16).padStart(2,"0");
+      setText(val,f.bytes[b].toString(16).padStart(2,"0"));
       box.classList.toggle("sel",b===curByte);
       box.classList.toggle("preview",b===previewByte&&b!==curByte);
       box.classList.toggle("field-preview",!!range&&b>=range[0]&&b<=range[1]&&b!==activeByte);
-      box.setAttribute("aria-pressed",b===curByte?"true":"false");
+      setPressed(box,b===curByte);
     });
-    if(name) name.textContent="#"+shown+" "+f.op;
-    if(hex) hex.textContent=f.hex;
+    setText(name,"#"+shown+" "+f.op);
+    setText(hex,f.hex);
     if(detail){
       var t="#"+shown+" "+f.op+" ("+f.hex+") · lane "+lane(f.lane)+" · flags "+f.flags+"\n"+
         "src A = "+f.a+" · src B = "+f.b+" · immediate = "+f.imm+"\n"+
@@ -198,18 +214,22 @@
       var showByte=previewByte>=0?previewByte:curByte;
       if(showByte>=0)t+="\nB"+showByte+" · "+fieldOf(showByte)+" = 0x"+
         f.bytes[showByte].toString(16).padStart(2,"0")+" ("+f.bytes[showByte]+") → "+fieldVal(f,showByte);
-      detail.textContent=t;
+      setText(detail,t);
     }
   }
-  function select(i,scroll){ if(frames[i]){cur=i;previewFrame=-1;render(scroll);} }
+  function select(i,scroll){ if(frames[i]){cur=i;previewFrame=-1;scheduleRender(scroll);} }
   /* Focus without letting the browser scroll the page to the element. */
   function focusNoScroll(el){ if(!el||!el.focus)return;
     try{el.focus({preventScroll:true});}catch(e){el.focus();} }
   /* Hover/focus on a frame/assembly/tracer row previews that frame in
      every panel: its bytes in the grid, its decode, its synced lines. */
   function preview(i,on){
-    previewFrame=on?i:-1;
-    render(false);
+    /* Leaving a row only clears the preview if it is still that row's,
+       so an enter on the next row can never be undone by a late leave. */
+    var next=on?i:(previewFrame===i?-1:previewFrame);
+    if(next===previewFrame)return;
+    previewFrame=next;
+    scheduleRender(false);
   }
   rows.forEach(function(r){
     if(!r.hasAttribute("tabindex"))r.setAttribute("tabindex","0");
@@ -239,13 +259,18 @@
     box.setAttribute("tabindex","0");
     box.setAttribute("role","button");
     box.setAttribute("aria-label","B"+b+" "+(field?field.textContent:fieldOf(b)));
-    function pick(){curByte=(curByte===b?-1:b);previewByte=-1;render(false);}
+    function pick(){curByte=(curByte===b?-1:b);previewByte=-1;scheduleRender(false);}
+    function bytePreview(on){
+      var next=on?b:(previewByte===b?-1:previewByte);
+      if(next===previewByte)return;
+      previewByte=next;scheduleRender(false);
+    }
     /* Hover/focus previews the decode instantly; leaving restores the
        committed selection; only click/Enter commits. No page scroll. */
-    box.addEventListener("mouseenter",function(){previewByte=b;render(false);});
-    box.addEventListener("mouseleave",function(){previewByte=-1;render(false);});
-    box.addEventListener("focus",function(){previewByte=b;render(false);});
-    box.addEventListener("blur",function(){previewByte=-1;render(false);});
+    box.addEventListener("mouseenter",function(){bytePreview(true);});
+    box.addEventListener("mouseleave",function(){bytePreview(false);});
+    box.addEventListener("focus",function(){bytePreview(true);});
+    box.addEventListener("blur",function(){bytePreview(false);});
     box.addEventListener("mousedown",function(e){e.preventDefault();});
     box.addEventListener("click",function(e){e.preventDefault();pick();});
     box.addEventListener("keydown",function(e){
@@ -253,7 +278,7 @@
       else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
         e.preventDefault();
         var n=b+(e.key==="ArrowRight"?1:-1);
-        if(byteBoxes[n]){curByte=n;render(false);focusNoScroll(byteBoxes[n]);}
+        if(byteBoxes[n]){curByte=n;scheduleRender(false);focusNoScroll(byteBoxes[n]);}
       }
     });
   });
