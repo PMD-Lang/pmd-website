@@ -44,8 +44,8 @@
 <meta property="og:url" content="https://pmdlang.com/zh/stdlib/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212f">
-<script src="/assets/site.js?v=20261212c" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212g">
+<script src="/assets/site.js?v=20261212d" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -76,7 +76,7 @@
 <h2>尚不具备</h2>
 <p>内置集合中没有正则、日期时间/时区、加密或 HTTP 客户端；HTTP 服务是 <code>cap net</code> 之后的宿主运行时（见 Web 页），TLS 在反向代理终止。路线图列出计划——本页不宣称超出当前 112 条操作码所提供的内容。</p>
 <p><a href="/zh/isa/">ISA 参考卡 — 112 条操作码</a></p>
-</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS 后端、SQLite、WebSocket 与 TLS：</strong> <code>pmd build --target windows-x86_64</code> 生成 PE32+ 控制台可执行文件（kernel32 导入：VirtualAlloc、GetStdHandle、WriteFile、ExitProcess），<code>--target macos-arm64</code> 生成 Mach-O arm64 可执行文件（libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>，ad-hoc 代码签名）。两者在 1.0.7 中仅覆盖 59 个内联核心 opcode；宿主操作 opcode（字符串、JSON、文件 I/O、FFI、SQLite、<code>print_str</code>/<code>print_f</code>）会被按名称拒绝，因此这还不是完整的 Windows/macOS 对等支持——Linux x86_64/AArch64 仍是完整的 116 opcode 目标。四个新的 SQLite opcode（<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>，0xd3–0xd6，capability <code>db</code>）在解释器和 Linux 原生二进制中通过 dlopen 使用系统 <code>libsqlite3</code>；查询结果为对象组成的 JSON 数组（上限 100,000 行）。Pmd Web 新增 RFC 6455 WebSocket echo 端点 <code>/ws</code>（文本/二进制回显、ping→pong、关闭握手；不是可编程 pub/sub 总线），并通过系统 OpenSSL 提供内置 TLS 终止（<code>pmd serve --tls-cert PEM --tls-key PEM</code>；缺少 libssl 是启动错误，绝不静默回退明文）。GitHub Actions 现在运行 macOS/Windows/Ubuntu（x86_64 + ARM64）矩阵，原生执行 PE/Mach-O/ELF 输出。<code>.pd</code> 二进制格式版本 1.2 不变；ISA 增至 116 个 opcode，MCP 仍为 16 个工具。</p></section></main>
+<section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS 后端、SQLite、WebSocket 与 TLS：</strong> <code>pmd build --target windows-x86_64</code> 生成 PE32+ 控制台可执行文件（kernel32 导入：VirtualAlloc、GetStdHandle、WriteFile、ExitProcess），<code>--target macos-arm64</code> 生成 Mach-O arm64 可执行文件（libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>，ad-hoc 代码签名）。两者在 1.0.7 中仅覆盖 59 个内联核心 opcode；宿主操作 opcode（字符串、JSON、文件 I/O、FFI、SQLite、<code>print_str</code>/<code>print_f</code>）会被按名称拒绝，因此这还不是完整的 Windows/macOS 对等支持——Linux x86_64/AArch64 仍是完整的 116 opcode 目标。四个新的 SQLite opcode（<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>，0xd3–0xd6，capability <code>db</code>）在解释器和 Linux 原生二进制中通过 dlopen 使用系统 <code>libsqlite3</code>；查询结果为对象组成的 JSON 数组（上限 100,000 行）。Pmd Web 新增 RFC 6455 WebSocket echo 端点 <code>/ws</code>（文本/二进制回显、ping→pong、关闭握手；不是可编程 pub/sub 总线），并通过系统 OpenSSL 提供内置 TLS 终止（<code>pmd serve --tls-cert PEM --tls-key PEM</code>；缺少 libssl 是启动错误，绝不静默回退明文）。GitHub Actions 现在运行 macOS/Windows/Ubuntu（x86_64 + ARM64）矩阵，原生执行 PE/Mach-O/ELF 输出。<code>.pd</code> 二进制格式版本 1.2 不变；ISA 增至 116 个 opcode，MCP 仍为 16 个工具。</p></section></div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
 <div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.2</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li><li><a href="/zh/web/">Web</a></li><li><a href="/zh/cloud/">Cloud</a></li></ul></div>

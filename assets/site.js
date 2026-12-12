@@ -121,3 +121,6 @@
   /* Footer year */
   var y=doc.getElementById("year");if(y){y.textContent=new Date().getFullYear();}
 })();
+
+/* Duo panels: sync selected line between assembly and tracer */
+(function(){var rows=document.querySelectorAll(".duo-row");rows.forEach(function(r){r.addEventListener("click",function(){var n=r.getAttribute("data-line");rows.forEach(function(x){x.classList.toggle("sel",x.getAttribute("data-line")===n);});});});})();

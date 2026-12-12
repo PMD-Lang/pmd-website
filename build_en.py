@@ -89,8 +89,8 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <meta property="og:url" content="{SITE}{url}">
 <meta property="og:image" content="{SITE}/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212f">
-<script src="/assets/site.js?v=20261212c" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212g">
+<script src="/assets/site.js?v=20261212d" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
