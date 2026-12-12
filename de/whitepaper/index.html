@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper — Erste Prinzipien einer Binärsprache für KI-Agenten — Pmd (.pd)</title>
+<meta name="description" content="Zusammenfassung des Pmd-Whitepapers v0.1: erste Prinzipien, Ergebnisse und Zitierung.">
+<link rel="canonical" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/whitepaper/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/whitepaper/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/whitepaper/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/whitepaper/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/whitepaper/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/whitepaper/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/whitepaper/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/whitepaper/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/whitepaper/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/whitepaper/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/whitepaper/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Whitepaper — Erste Prinzipien einer Binärsprache für KI-Agenten — Pmd (.pd)">
+<meta property="og:description" content="Zusammenfassung des Pmd-Whitepapers v0.1: erste Prinzipien, Ergebnisse und Zitierung.">
+<meta property="og:url" content="https://pmdlang.com/whitepaper/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/de/"><img src="/assets/logo.svg" alt="Pmd-Logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menü">☰</button>
+<nav aria-label="Hauptnavigation"><a href="/de/">Startseite</a>
+<a href="/de/spec/">Spezifikation</a>
+<a href="/de/isa/">ISA</a>
+<a href="/de/cli/">CLI</a>
+<a href="/de/mcp/">MCP</a>
+<a href="/de/stdlib/">Standardbibliothek</a>
+<a href="/de/install/">Installieren</a>
+<a href="/de/web/">Web</a>
+<a href="/de/cloud/">Cloud</a>
+<a href="/de/benchmark/">Benchmark</a>
+<a href="/de/roadmap/">Roadmap</a>
+<a href="/de/changelog/">Änderungsprotokoll</a>
+<a href="/de/whitepaper/" class="active">Whitepaper</a>
+<a href="/de/about/">Über uns</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-de.json" type="search" placeholder="Suchen…" aria-label="Suche"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache">Deutsch <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/whitepaper/">English</a><a href="/vi/whitepaper/">Tiếng Việt</a><a href="/zh/whitepaper/">中文</a><a href="/ja/whitepaper/">日本語</a><a href="/ko/whitepaper/">한국어</a><a href="/ru/whitepaper/">Русский</a><a href="/de/whitepaper/" class="active" aria-current="true">Deutsch</a><a href="/fr/whitepaper/">Français</a><a href="/es/whitepaper/">Español</a><a href="/pt/whitepaper/">Português</a><a href="/it/whitepaper/">Italiano</a><a href="/nl/whitepaper/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Whitepaper — erste Prinzipien einer Binärsprache für KI-Agenten</h1>
+<p><span class="badge">v0.1</span> <span class="badge">Archiv öffnen</span></p>
+<div class="notice"><b>Über dieses Paper:</b> Das Pmd-Whitepaper v0.1 legt die ersten Prinzipien hinter der Sprache dar. Der vollständige Text steht in <code>docs/WHITEPAPER_PMD_V0_1.md</code> im Pmd-Repository.</div>
+<h2>Zusammenfassung</h2>
+<p>KI-Agenten denken in Zahlen; CPUs führen Binary aus. Doch jede Mainstream-Sprache zwingt KI, ihre Absicht in menschlichen Text zu serialisieren, und lässt den Compiler dann Sekunden dafür bezahlen, sie zurück in einen Graphen zu parsen, den Ablaufplan zu raten und die Speichersicherheit zu beweisen. Dieses Paper schlägt das Gegenteil vor: einen flachen Satz binärer Instruktionen, bei dem jeder feste 16-Byte-Frame bereits die Operation, den Hardware-Ablaufplan und den Sicherheitsnachweis trägt — sodass die Verifizierung ein einziger linearer Durchlauf ist und die Kompilierung eine direkte Stencil-zu-nativ-Übersetzung.</p>
+<h2>Erste Prinzipien</h2>
+<ol>
+<li><strong>Binary ist das native Interface.</strong> Ein Agent, der weiß, was zu berechnen ist, sollte maschinenprüfbare Struktur emittieren, keine Prosa, die neu geparst werden muss.</li>
+<li><strong>Der Ablaufplan ist Daten, keine Inferenz.</strong> Ein Ablaufplan-Byte pro Instruktion (SIMD vs Multi-Core vs GPU) beendet das Ratespiel des Optimierers.</li>
+<li><strong>Sicherheit ist ein Ticket, kein Solver.</strong> Versionierte Speicher-Tickets machen Ownership zu einer lokalen O(1)-Prüfung statt eines globalen Constraint-Problems.</li>
+<li><strong>Vertrauen ist prüfbar.</strong> Jedes Binary dekompiliert verlustfrei zu lesbarem Text und tracert jeden Wert; Menschen behalten die Kontrolle, ohne Binary zu tippen.</li>
+</ol>
+<h2>Ergebnisse (Referenzmessungen)</h2>
+<p>Bei der 80-MB-Filter–Quadrat–Summe-Arbeitslast erreicht das Design 51,53 GB/s (4,72× gegenüber handgeschriebenem Single-Core-C) durch Mutation eines einzigen Ablaufplan-Bytes; die Verifizierung kostet ~5,8 ns pro Instruktion; die eigenständige ELF64-Kompilierung dauert ~6,4 µs. Dies sind Referenzwerte, für dieses Release noch nicht unabhängig erneut gemessen — siehe <a href="/de/benchmark/">Benchmarks</a>.</p>
+<h2>Zitierung</h2>
+<pre><code>@misc{pmd_whitepaper_v01,
+  title        = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
+  note         = {Pmd whitepaper v0.1},
+  year         = {2026},
+  url          = {https://pmdlang.com/whitepaper/}
+}</code></pre>
+<h2>Über dieses Paper</h2>
+<p>Das Whitepaper ist der Designbericht für Pmd: warum ein binärer Instruktionssatz, warum der Ablaufplan Daten ist, warum Sicherheit ein Ticket ist und was die gemessenen Ergebnisse sind. Es ist ein lebendiges Dokument — Korrekturen und Neumessungen gehen an <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Eine 128-Bit-Binärprogrammiersprache für KI-Agenten.</p><p><a href="/de/about/">Über Pmd</a> · <a href="/de/install/">Installieren</a></p></div>
+<div><h4>Dokumentation</h4><ul><li><a href="/de/spec/">Binärspezifikation v1.0</a></li><li><a href="/de/isa/">ISA-Referenzkarte</a></li><li><a href="/de/cli/">CLI-Referenz</a></li><li><a href="/de/mcp/">MCP-Server</a></li><li><a href="/de/stdlib/">Standardbibliothek</a></li></ul></div>
+<div><h4>Projekt</h4><ul><li><a href="/de/roadmap/">Roadmap</a></li><li><a href="/de/changelog/">Änderungsprotokoll</a></li><li><a href="/de/benchmark/">Benchmarks</a></li><li><a href="/de/whitepaper/">Whitepaper</a></li><li><a href="/de/about/">Lizenz und Attribution</a></li></ul></div>
+<div><h4>Kontakt</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Quellcode</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(wird erstellt)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark-Zahlen auf dieser Website sind Referenzmessungen, für dieses Release noch nicht unabhängig erneut gemessen. Kontakt: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

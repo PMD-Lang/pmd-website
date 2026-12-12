@@ -1,0 +1,86 @@
+[
+ {
+  "t": "Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents",
+  "d": "Pmd (.pd) is a 128-bit binary programming language for AI agents: fixed 16-byte instructions carrying algorithm, CPU schedule and memory-safety proof.",
+  "u": "/",
+  "k": "pmd binary language ai agents 128-bit opcode verifier"
+ },
+ {
+  "t": "Pmd Binary Specification v1.0 (Frozen)",
+  "d": "Normative summary of the frozen .pd v1.0 binary format: PmdHeader, NodeFrame layout, ProofEntry kinds, sections 5a/5b/5c, verification and compatibility contract.",
+  "u": "/spec/",
+  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+ },
+ {
+  "t": "ISA Reference Card — 105 Frozen Opcodes",
+  "d": "Complete 105-opcode frozen v1.0 ISA reference card for Pmd (.pd): data, arithmetic, control flow, regions, syscalls, sockets, channels, FFI.",
+  "u": "/isa/",
+  "k": "isa opcode reference card 105"
+ },
+ {
+  "t": "CLI Reference — pmd",
+  "d": "Complete reference for the pmd command line: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "u": "/cli/",
+  "k": "cli pmd new check build run trace"
+ },
+ {
+  "t": "MCP Server — pmd-mcp",
+  "d": "pmd-mcp: a stdio JSON-RPC 2.0 MCP server with 11 tools and 14 embedded resources for AI agents.",
+  "u": "/mcp/",
+  "k": "mcp server pmd-mcp tools json-rpc"
+ },
+ {
+  "t": "Standard Library — 11 Modules",
+  "d": "The Pmd standard library: 11 zero-new-opcode modules (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "u": "/stdlib/",
+  "k": "stdlib vec string hashmap http sqlite tls"
+ },
+ {
+  "t": "Install Pmd",
+  "d": "Install Pmd 0.1.0 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
+  "u": "/install/",
+  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
+ },
+ {
+  "t": "Pmd Web — Build and deploy websites with Pmd",
+  "d": "Pmd Web: pmd new --web scaffolding, pmd serve/dev, static files, /health, JSON API, VPS deployment with systemd or Nginx, and honest limits.",
+  "u": "/web/",
+  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
+ },
+ {
+  "t": "Pmd Cloud — Deploy Pmd on AWS",
+  "d": "Deploy Pmd on AWS: Lambda custom runtime (pmd new --lambda), Docker on ECS Fargate or App Runner, EC2 Graviton with Nginx, Terraform templates, /health and /metrics.",
+  "u": "/cloud/",
+  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap"
+ },
+ {
+  "t": "Benchmarks",
+  "d": "Pmd benchmarks: reference measurements (filter-square-sum 51.53 GB/s, HTTP KV server, Pmd-50 96% pass@1) — not yet independently re-run for this release.",
+  "u": "/benchmark/",
+  "k": "benchmark performance GB/s Pmd-50"
+ },
+ {
+  "t": "Roadmap",
+  "d": "Pmd roadmap: features shipped in 0.1.0, and Pmd phases 1–5 (publish, packaging, stdlib, tooling, proof).",
+  "u": "/roadmap/",
+  "k": "roadmap milestones phases"
+ },
+ {
+  "t": "Changelog",
+  "d": "Pmd changelog: 0.1.0 first public release.",
+  "u": "/changelog/",
+  "k": "changelog release history"
+ },
+ {
+  "t": "Whitepaper — First Principles of a Binary Language for AI Agents",
+  "d": "Summary of the Pmd whitepaper v0.1: first principles, results and citation. The original Zenodo DOI belongs to the original publication.",
+  "u": "/whitepaper/",
+  "k": "whitepaper first principles citation"
+ },
+ {
+  "t": "About Pmd",
+  "d": "About Pmd (.pd): Pmd Language, MIT OR Apache-2.0. License and contact: thuong@pmdlang.com.",
+  "u": "/about/",
+  "k": "about license contact"
+ }
+]

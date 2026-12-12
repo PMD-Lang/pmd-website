@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Белая книга — Первые принципы бинарного языка для ИИ-агентов — Pmd (.pd)</title>
+<meta name="description" content="Аннотация белой книги Pmd v0.1: первые принципы, результаты и цитирование.">
+<link rel="canonical" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/whitepaper/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/whitepaper/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/whitepaper/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/whitepaper/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/whitepaper/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/whitepaper/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/whitepaper/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/whitepaper/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/whitepaper/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/whitepaper/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/whitepaper/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Белая книга — Первые принципы бинарного языка для ИИ-агентов — Pmd (.pd)">
+<meta property="og:description" content="Аннотация белой книги Pmd v0.1: первые принципы, результаты и цитирование.">
+<meta property="og:url" content="https://pmdlang.com/whitepaper/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ru/"><img src="/assets/logo.svg" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Меню">☰</button>
+<nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
+<a href="/ru/spec/">Спецификация</a>
+<a href="/ru/isa/">ISA</a>
+<a href="/ru/cli/">CLI</a>
+<a href="/ru/mcp/">MCP</a>
+<a href="/ru/stdlib/">Стандартная библиотека</a>
+<a href="/ru/install/">Установка</a>
+<a href="/ru/web/">Web</a>
+<a href="/ru/cloud/">Cloud</a>
+<a href="/ru/benchmark/">Бенчмарк</a>
+<a href="/ru/roadmap/">Дорожная карта</a>
+<a href="/ru/changelog/">Журнал изменений</a>
+<a href="/ru/whitepaper/" class="active">Белая книга</a>
+<a href="/ru/about/">О проекте</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ru.json" type="search" placeholder="Поиск…" aria-label="Поиск"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">Русский <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/whitepaper/">English</a><a href="/vi/whitepaper/">Tiếng Việt</a><a href="/zh/whitepaper/">中文</a><a href="/ja/whitepaper/">日本語</a><a href="/ko/whitepaper/">한국어</a><a href="/ru/whitepaper/" class="active" aria-current="true">Русский</a><a href="/de/whitepaper/">Deutsch</a><a href="/fr/whitepaper/">Français</a><a href="/es/whitepaper/">Español</a><a href="/pt/whitepaper/">Português</a><a href="/it/whitepaper/">Italiano</a><a href="/nl/whitepaper/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Белая книга — первые принципы бинарного языка для ИИ-агентов</h1>
+<p><span class="badge">v0.1</span> <span class="badge">Открыть архив</span></p>
+<div class="notice"><b>Об этой статье:</b> белая книга Pmd v0.1 излагает первые принципы, лежащие в основе языка. Полный текст — в <code>docs/WHITEPAPER_PMD_V0_1.md</code> в репозитории Pmd.</div>
+<h2>Аннотация</h2>
+<p>ИИ-агенты мыслят числами, а процессоры выполняют бинарный код. Но каждый мейнстримный язык заставляет ИИ сериализовать намерение в человеческий текст, а затем платит компилятору секундами за обратный разбор в граф, угадывание расписания и доказательство безопасности памяти. Эта статья предлагает противоположное: плоский набор бинарных инструкций, где каждый фиксированный 16-байтовый кадр уже несёт операцию, аппаратное расписание и свидетельство безопасности, — поэтому верификация занимает один линейный проход, а компиляция становится прямым переводом шаблона в нативный код.</p>
+<h2>Первые принципы</h2>
+<ol>
+<li><strong>Бинарный код — это нативный интерфейс.</strong> Агент, знающий, что вычислять, должен испускать структуру, проверяемую машиной, а не прозу, которую нужно переразбирать.</li>
+<li><strong>Расписание — это данные, а не вывод.</strong> Один байт расписания на инструкцию (SIMD против многоядерности против GPU) убирает угадайку оптимизатора.</li>
+<li><strong>Безопасность — это тикет, а не решатель.</strong> Версионированные тикеты памяти делают владение локальной проверкой O(1) вместо глобальной задачи ограничений.</li>
+<li><strong>Доверие проверяемо.</strong> Любой бинарник декомпилируется без потерь в читаемый текст и трассирует каждое значение; люди сохраняют контроль, не набирая бинарный код.</li>
+</ol>
+<h2>Результаты (эталонные измерения)</h2>
+<p>На рабочей нагрузке 80 МБ filter–square–sum дизайн достигает 51,53 ГБ/с (4,72× против рукописного одноядерного C) за счёт изменения одного байта расписания; верификация стоит ~5,8 нс на инструкцию; автономная компиляция ELF64 занимает ~6,4 мкс. Это эталонные цифры, ещё не повторенные независимо для этого релиза — см. <a href="/ru/benchmark/">Бенчмарки</a>.</p>
+<h2>Цитирование</h2>
+<pre><code>@misc{pmd_whitepaper_v01,
+  title        = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
+  note         = {Pmd whitepaper v0.1},
+  year         = {2026},
+  url          = {https://pmdlang.com/whitepaper/}
+}</code></pre>
+<h2>Об этой статье</h2>
+<p>Белая книга — это проектный документ Pmd: почему бинарный набор инструкций, почему расписание — это данные, почему безопасность — это тикет и каковы измеренные результаты. Это живой документ — исправления и повторные замеры отправляйте по адресу <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>128-битный бинарный язык программирования для ИИ-агентов.</p><p><a href="/ru/about/">О Pmd</a> · <a href="/ru/install/">Установка</a></p></div>
+<div><h4>Документация</h4><ul><li><a href="/ru/spec/">Бинарная спецификация v1.0</a></li><li><a href="/ru/isa/">справочная карта ISA</a></li><li><a href="/ru/cli/">Справочник CLI</a></li><li><a href="/ru/mcp/">MCP-сервер</a></li><li><a href="/ru/stdlib/">Стандартная библиотека</a></li></ul></div>
+<div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
+<div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(будет создан)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

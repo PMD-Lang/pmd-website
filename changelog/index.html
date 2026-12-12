@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — Pmd (.pd)</title>
+<meta name="description" content="Pmd changelog: 0.1.0 first public release.">
+<link rel="canonical" href="https://pmdlang.com/changelog/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/changelog/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/changelog/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/changelog/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/changelog/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/changelog/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/changelog/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/changelog/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/changelog/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/changelog/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/changelog/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/changelog/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Changelog — Pmd (.pd)">
+<meta property="og:description" content="Pmd changelog: 0.1.0 first public release.">
+<meta property="og:url" content="https://pmdlang.com/changelog/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/"><img src="/assets/logo.svg" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Main"><a href="/">Home</a>
+<a href="/spec/">Spec</a>
+<a href="/isa/">ISA</a>
+<a href="/cli/">CLI</a>
+<a href="/mcp/">MCP</a>
+<a href="/stdlib/">Stdlib</a>
+<a href="/install/">Install</a>
+<a href="/web/">Web</a>
+<a href="/cloud/">Cloud</a>
+<a href="/benchmark/">Benchmark</a>
+<a href="/roadmap/">Roadmap</a>
+<a href="/changelog/" class="active">Changelog</a>
+<a href="/whitepaper/">Whitepaper</a>
+<a href="/about/">About</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-en.json" type="search" placeholder="Search…" aria-label="Search"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">English <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/changelog/" class="active" aria-current="true">English</a><a href="/vi/changelog/">Tiếng Việt</a><a href="/zh/changelog/">中文</a><a href="/ja/changelog/">日本語</a><a href="/ko/changelog/">한국어</a><a href="/ru/changelog/">Русский</a><a href="/de/changelog/">Deutsch</a><a href="/fr/changelog/">Français</a><a href="/es/changelog/">Español</a><a href="/pt/changelog/">Português</a><a href="/it/changelog/">Italiano</a><a href="/nl/changelog/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Changelog</h1>
+<p>All notable changes to the Pmd binary format, verifier, execution engine and native AOT compilers. Pmd 0.1.0 is the first public release.</p>
+<h2>[0.1.0] — 2026-12-11 — First public release</h2>
+<ul>
+<li><strong>Frozen v1.0 binary format</strong>: 105 opcodes (0x01–0x92), 14 ProofRuleKinds, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> files, sections 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
+<li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd-mcp</code> server (11 tools, 14 resources), <code>pmd-bench</code> (benchmarks + fuzzing).</li>
+<li><strong>Language</strong>: structured control flow, functions and recursion, typed locals, growable regions with ownership typestate, verified module linking, capability-gated OS I/O, channels and 1:1 worker tasks, C-ABI FFI and shared libraries.</li>
+<li><strong>Backends</strong>: four zero-LLVM native AOT targets — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — with 105/105 opcode parity.</li>
+<li><strong>Stdlib</strong>: 11 zero-new-opcode modules (<code>vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls</code>).</li>
+<li><strong>Verification</strong>: single-pass O(N) verifier, <code>PMD-E001..PMD-E093</code> structured diagnostics, Kani bounded model-checking proofs, deterministic adversarial/differential fuzzing, 64-program cross-architecture conformance suite.</li>
+<li><strong>Benchmarks</strong>: Pmd-50 reference result pass@1 = 96% (48/50), pass@2 = 98% (49/50); HTTP KV server reference 1.73×–2.84× vs Go <code>net/http</code>.</li>
+<li><strong>Quality</strong>: <code>cargo build</code> passes; <code>pmd new/check/run</code> smoke test passes (output 77999800, Tier 0 == native ELF64). Full test suite: 159 lib tests, 142 passing after fixes; the remaining network tests need a machine where UDP loopback works.</li>
+</ul>
+<h2>What comes next</h2>
+<p>See the <a href="/roadmap/">roadmap</a>: publish the repository and first release tarballs (0.1.x), then packaging (0.2.0), stdlib (0.3.0), targets &amp; tooling (0.4.0) and proof (1.0.0).</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
+<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.0</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(to be created)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark figures on this site are reference measurements, not yet independently re-run for this release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

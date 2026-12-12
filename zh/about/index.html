@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 Pmd — Pmd (.pd)</title>
+<meta name="description" content="关于 Pmd（.pd）：Pmd Language，MIT OR Apache-2.0。许可证与联系方式：thuong@pmdlang.com。">
+<link rel="canonical" href="https://pmdlang.com/about/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/about/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/about/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/about/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/about/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/about/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/about/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/about/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/about/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/about/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/about/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/about/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/about/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/about/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="关于 Pmd — Pmd (.pd)">
+<meta property="og:description" content="关于 Pmd（.pd）：Pmd Language，MIT OR Apache-2.0。许可证与联系方式：thuong@pmdlang.com。">
+<meta property="og:url" content="https://pmdlang.com/zh/about/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/zh/"><img src="/assets/logo.svg" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="菜单">☰</button>
+<nav aria-label="主内容"><a href="/zh/">首页</a>
+<a href="/zh/spec/">规范</a>
+<a href="/zh/isa/">ISA</a>
+<a href="/zh/cli/">CLI</a>
+<a href="/zh/mcp/">MCP</a>
+<a href="/zh/stdlib/">Stdlib</a>
+<a href="/zh/install/">安装</a>
+<a href="/zh/web/">Web</a>
+<a href="/zh/cloud/">Cloud</a>
+<a href="/zh/benchmark/">基准测试</a>
+<a href="/zh/roadmap/">路线图</a>
+<a href="/zh/changelog/">更新日志</a>
+<a href="/zh/whitepaper/">白皮书</a>
+<a href="/zh/about/" class="active">关于</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/about/">English</a><a href="/vi/about/">Tiếng Việt</a><a href="/zh/about/" class="active" aria-current="true">中文</a><a href="/ja/about/">日本語</a><a href="/ko/about/">한국어</a><a href="/ru/about/">Русский</a><a href="/de/about/">Deutsch</a><a href="/fr/about/">Français</a><a href="/es/about/">Español</a><a href="/pt/about/">Português</a><a href="/it/about/">Italiano</a><a href="/nl/about/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>关于 Pmd</h1>
+<p>Pmd（.pd）是面向 AI 智能体的 128 位二进制编程语言：智能体无需敲出人类文本，而是直接发出已携带算法、CPU 调度方案与内存安全证明的固定 16 字节指令。它旨在取代 Rust 与 Go，成为 AI 生成的系统软件的语言——诚实地说，0.1.0 版本只是这条路的起点，而非终点。</p>
+<h2>历史</h2>
+<div class="callout"><p><strong>Pmd 0.1.0 是首个公开版本</strong> （2026-12-11），属于 Pmd Language。它随附已冻结的 v1.0 二进制格式、105 条操作码 ISA、O(N) 验证器、四个零 LLVM 原生后端、11 个标准库模块与 MCP 服务器——这是 AI 生成的系统软件的完整基础，打包、WASI、更厚的标准库与编辑器工具仍在路上（见 <a href="/zh/roadmap/">路线图</a>).</p></div>
+<h2>Pmd 是什么（以及不是什么）</h2>
+<ul>
+<li><strong>是：</strong> 二进制优先的 ISA，具备已冻结的 v1.0 格式、O(N) 验证器、四个零 LLVM 原生后端、11 个标准库模块与面向智能体的 MCP 服务器。</li>
+<li><strong>不是：</strong> 尚不是可用于生产的 Rust/Go 替代品，也不是声称参考基准已独立复测。</li>
+<li><strong>将成为：</strong> 通用语言，具备包管理器、WASI、更厚的标准库与编辑器工具——见 <a href="/zh/roadmap/">路线图</a>.</li>
+</ul>
+<h2>许可证</h2>
+<p>Pmd 采用双重许可 <strong>MIT OR Apache-2.0</strong>。你可以在任一许可下使用、修改与分发它，前提是 <code>NOTICE</code> 仓库中的署名在副本与衍生作品中得以保留。</p>
+<h2>联系方式</h2>
+<ul>
+<li>邮箱： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>
+<li>源代码（待创建）： <a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
+<li>网站： <a href="https://pmdlang.com/">pmdlang.com</a></li>
+</ul>
+<h2>商标</h2>
+<p>“Pmd”与 Pmd 标志是 Pmd Language 的标识。</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li></ul></div>
+<div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
+<div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（待创建）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>표준 라이브러리 — 11개 모듈 — Pmd (.pd)</title>
+<meta name="description" content="Pmd 표준 라이브러리: 새로운 옵코드 없이 11개 모듈(vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).">
+<link rel="canonical" href="https://pmdlang.com/stdlib/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/stdlib/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/stdlib/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/stdlib/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/stdlib/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/stdlib/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/stdlib/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/stdlib/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/stdlib/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/stdlib/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/stdlib/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/stdlib/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/stdlib/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/stdlib/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="표준 라이브러리 — 11개 모듈 — Pmd (.pd)">
+<meta property="og:description" content="Pmd 표준 라이브러리: 새로운 옵코드 없이 11개 모듈(vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).">
+<meta property="og:url" content="https://pmdlang.com/stdlib/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">콘텐츠로 건너뛰기</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ko/"><img src="/assets/logo.svg" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
+<nav aria-label="메인"><a href="/ko/">홈</a>
+<a href="/ko/spec/">사양</a>
+<a href="/ko/isa/">ISA</a>
+<a href="/ko/cli/">CLI</a>
+<a href="/ko/mcp/">MCP</a>
+<a href="/ko/stdlib/" class="active">표준 라이브러리</a>
+<a href="/ko/install/">설치</a>
+<a href="/ko/web/">Web</a>
+<a href="/ko/cloud/">Cloud</a>
+<a href="/ko/benchmark/">벤치마크</a>
+<a href="/ko/roadmap/">로드맵</a>
+<a href="/ko/changelog/">변경 로그</a>
+<a href="/ko/whitepaper/">백서</a>
+<a href="/ko/about/">소개</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ko.json" type="search" placeholder="검색…" aria-label="검색"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="언어">한국어 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/stdlib/">English</a><a href="/vi/stdlib/">Tiếng Việt</a><a href="/zh/stdlib/">中文</a><a href="/ja/stdlib/">日本語</a><a href="/ko/stdlib/" class="active" aria-current="true">한국어</a><a href="/ru/stdlib/">Русский</a><a href="/de/stdlib/">Deutsch</a><a href="/fr/stdlib/">Français</a><a href="/es/stdlib/">Español</a><a href="/pt/stdlib/">Português</a><a href="/it/stdlib/">Italiano</a><a href="/nl/stdlib/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>표준 라이브러리 — 11개 모듈, 새로운 옵코드 없음</h1>
+<p>모든 표준 라이브러리 모듈은 순수 <code>.pds</code> 에 내장되어 있으며 <code>pmd-mcp</code>, 에이전트가 체크아웃 없이 콜드 스타트로 사용할 수 있습니다. 짧은 이름은 <code>pmd_link_modules</code>' <code>stdlib</code> 배열(<code>["vec"]</code>, <code>["slab", "json_tape"]</code>), 또는 다음을 통해 원본 소스를 그대로 검사할 수 있습니다: <code>pmd://stdlib/&lt;name&gt;</code>.</p>
+<table>
+<tr><th>모듈</th><th>권한</th><th>제공 기능</th></tr>
+<tr><td><code>vec</code></td><td>CAP_NONE</td><td>리전 위의 확장 가능 타입 벡터: push, pop, get/set, length, 순회 헬퍼.</td></tr>
+<tr><td><code>string</code></td><td>CAP_NONE</td><td>바이트 리전에서의 UTF-8 문자열 처리: length, compare, search, slice, append.</td></tr>
+<tr><td><code>hashmap</code></td><td>CAP_NONE</td><td>결정적 순회와 경계 있는 프로브를 가진 개방 주소 해시 맵.</td></tr>
+<tr><td><code>io</code></td><td>STDIO</td><td>명시적 오류 코드와 함께 stdin/stdout을 다루는 라인 및 버퍼 I/O 헬퍼.</td></tr>
+<tr><td><code>http</code></td><td>NET</td><td>HTTP/1.1 서버 기본 요소: 요청 파싱, 라우팅, 응답 작성.</td></tr>
+<tr><td><code>sqlite</code></td><td>FFI</td><td>C-ABI FFI를 통한 SQLite3: open, prepare, bind, step, column 읽기, finalize, close.</td></tr>
+<tr><td><code>slab</code></td><td>CAP_NONE</td><td>세대별 64비트 <code>GenHandle</code> 레코드 할당자(O(1) free-list, ABA 안전, 오래된 핸들에 트랩 71).</td></tr>
+<tr><td><code>json_tape</code></td><td>CAP_NONE</td><td>RFC 8259 JSON 인덱서: 평탄한 64비트 구조 테이프, O(1) 서브트리 건너뛰기, UTF-16 서로게이트 언이스케이프.</td></tr>
+<tr><td><code>http_client</code></td><td>CAP_NONE</td><td>인젝션 안전 HTTP/1.1 요청 및 WebSocket 업그레이드 직렬화기, 스트리밍 청크 응답 파서(RFC 9112 스머글링 거부).</td></tr>
+<tr><td><code>ws_frame</code></td><td>CAP_NONE</td><td>RFC 6455 WebSocket 프레이밍: 7/16/64비트 길이, 32비트 XOR 마스킹.</td></tr>
+<tr><td><code>tls</code></td><td>FFI | DIVERGE</td><td>OpenSSL 3 Memory-BIO TLS 1.2/1.3 래퍼(libssl + libcrypto), Linux, macOS, Windows 간 교차 매핑.</td></tr>
+</table>
+<h2>예: 표준 라이브러리와 링크</h2>
+<pre><code>// via MCP
+pmd_link_modules({ modules: [myApp], stdlib: ["vec", "string"], entry: "app::main" })
+
+// via CLI
+pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::main</code></pre>
+<p>오늘날 일급 표준 라이브러리로 아직 없는 것: regex, datetime/timezone, random, crypto(SHA-256은 현재 FFI/OpenSSL로만 가능), 더 풍부한 파일시스템/프로세스/env API, 로깅과 메트릭. 참조: <a href="/ko/roadmap/">로드맵</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어.</p><p><a href="/ko/about/">Pmd 소개</a> · <a href="/ko/install/">설치</a></p></div>
+<div><h4>문서</h4><ul><li><a href="/ko/spec/">바이너리 사양 v1.0</a></li><li><a href="/ko/isa/">ISA 레퍼런스 카드</a></li><li><a href="/ko/cli/">CLI 레퍼런스</a></li><li><a href="/ko/mcp/">MCP 서버</a></li><li><a href="/ko/stdlib/">표준 라이브러리</a></li></ul></div>
+<div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
+<div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(생성 예정)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

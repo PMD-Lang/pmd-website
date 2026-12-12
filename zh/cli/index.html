@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI 参考 — pmd — Pmd (.pd)</title>
+<meta name="description" content="pmd 命令行的完整参考：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。">
+<link rel="canonical" href="https://pmdlang.com/cli/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/cli/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cli/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/cli/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/cli/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/cli/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/cli/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/cli/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/cli/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/cli/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/cli/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/cli/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/cli/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/cli/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="CLI 参考 — pmd — Pmd (.pd)">
+<meta property="og:description" content="pmd 命令行的完整参考：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。">
+<meta property="og:url" content="https://pmdlang.com/zh/cli/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/zh/"><img src="/assets/logo.svg" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="菜单">☰</button>
+<nav aria-label="主内容"><a href="/zh/">首页</a>
+<a href="/zh/spec/">规范</a>
+<a href="/zh/isa/">ISA</a>
+<a href="/zh/cli/" class="active">CLI</a>
+<a href="/zh/mcp/">MCP</a>
+<a href="/zh/stdlib/">Stdlib</a>
+<a href="/zh/install/">安装</a>
+<a href="/zh/web/">Web</a>
+<a href="/zh/cloud/">Cloud</a>
+<a href="/zh/benchmark/">基准测试</a>
+<a href="/zh/roadmap/">路线图</a>
+<a href="/zh/changelog/">更新日志</a>
+<a href="/zh/whitepaper/">白皮书</a>
+<a href="/zh/about/">关于</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/" class="active" aria-current="true">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>CLI 参考 — <code>pmd</code></h1>
+<p>独立的 <code>pmd</code> 工具链安装后无需 Cargo 或 rustc。每条命令执行前都会先验证；失败会以结构化 <code>PMD-E001..PMD-E093</code> 诊断报告（添加 <code>--json</code> ，在支持的地方）。</p>
+<div class="toc"><strong>命令</strong><ul>
+<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#version">pmd version</a></li>
+</ul></div>
+<pre><code>pmd &lt;COMMAND&gt; [ARGS]
+
+new &lt;dir&gt;             Create a new pure Pmd project (pmd.toml, src/main.pds, data/arena_0.bin)
+check [--module] [--json] [file]
+                      Run the single-pass O(N) static verifier (defaults to src/main.pds)
+link [--json] &lt;mods...&gt; -o &lt;out.pd&gt; [--entry &lt;name&gt;] [--cap &lt;hex&gt;]
+                      Verify and link modular .pd/.pds files into one verified .pd executable
+build [--target x86_64|aarch64|aarch64-macos|x86_64-windows] [file]
+                      Pack .pds -&gt; build/*.pd and compile a standalone native binary
+run [--tier0 | --diff-ro] [file] [-- &lt;args...&gt;]
+                      Verify and execute (.pd/.pds); dual Tier 0 == AOT for pure compute
+autotune [file]       Autotune the hardware ScheduleHint (AutoL1Tile, SimdStream, MultiCore)
+trace [file]          Execute in white-box trace mode (per-node min/max/sum/NaN/samples)
+inspect &lt;file&gt;      Disassemble a .pd or .pds file into a 128-bit NodeFrame table
+decompile &lt;file.pd&gt; Decompile a binary .pd graph into lossless .pds symbolic text
+report-issue [OPTS]   Draft, deduplicate, sanitize, confirmation-gate GitHub issue reports
+version               Print the Pmd toolchain version</code></pre>
+
+<h2 id="new">pmd new</h2>
+<pre><code>$ pmd new my-ai-pipeline &amp;&amp; cd my-ai-pipeline
+[PMD NEW] Created pure Pmd (.pd) project `my-ai-pipeline`
+  ├── pmd.toml          (Pmd project manifest)
+  ├── src/main.pds      (7-node 128-bit symbolic SSA-DAG program)
+  └── data/arena_0.bin  (32768 bytes = 4,096 x f64 columnar arena)</code></pre>
+<p><code>pmd.toml</code> 声明 name、version、entry（<code>src/main.pds</code>）、二进制与原生输出以及 arena 文件。尚无 <code>[dependencies]</code> 节——模块通过显式文件路径链接（见 <a href="#link">pmd link</a> 与 <a href="/zh/roadmap/">路线图</a>).</p>
+
+<h2 id="check">pmd check</h2>
+<pre><code>$ pmd check
+[PMD CHECK OK] src/main.pds | Nodes=7 | FusionGroups=1 | OutputShape=Scalar | ZeroBoundsChecks=true | Cost(steps=20482, depth=1, stack_units=0, stack_bytes=0, region_bytes=32768)</code></pre>
+<p>运行单次遍历 O(N) 验证器：拓扑、AffineToken 所有权、区域类型状态、边界证明与能力门控。使用 <code>--module</code> 处理可链接的库模块，使用 <code>--json</code> 获得结构化 <code>PMD-E*</code> 诊断。 <code>pmd check --shared</code> 验证一个 C-ABI 共享库模块。</p>
+
+<h2 id="link">pmd link</h2>
+<pre><code>$ pmd link stdlib/vec.pds lib.pds -o build/lib.pd --entry app::main
+$ pmd link --shared stdlib/vec.pds lib.pds -o build/lib.pd   # Section 5d PDFX shared library</code></pre>
+<p>验证每个输入模块，强制零能力提升，检查精确的 FuncSig / 区域 / 通道一致性，重定位槽与证明，剥离 Section 5b，并重新验证已链接的可执行文件。模块按库在前、入口在后的顺序排列。证明表超过 1000 个证明时自动分窗。</p>
+
+<h2 id="build">pmd build</h2>
+<pre><code>$ pmd build
+[PMD BUILD OK] src/main.pds -&gt; build/main.pd (192 B) + build/main (884 B ELF64 x86_64, SIMD=true, AVX2=true)
+$ pmd build --target aarch64-macos
+$ pmd build --shared --header build/lib.h -o build/libdemo.so build/lib.pd</code></pre>
+<p>目标： <code>x86_64</code> (Linux ELF64), <code>aarch64</code> (Linux ELF64), <code>aarch64-macos</code> (Mach-O 64), <code>x86_64-windows</code> （PE32+）。零 LLVM，零外部链接器。 <code>--shared</code> 生成位置无关的 C-ABI 共享库（<code>.so</code> / <code>.dylib</code> / <code>.dll</code>），带有陷阱隔离的 <code>pmd_abi_result_t</code> 着陆垫； <code>--header</code> 生成匹配的 C 头文件。</p>
+
+<h2 id="run">pmd run</h2>
+<pre><code>$ pmd run
+[PMD RUN OK] Output=77999800.000000 (Tier0 Oracle=77999800.000000, Native ELF64=77999800.000000 in 342.1 us)
+$ pmd run --tier0 app.pd -- --input data.bin
+$ pmd run --diff-ro app.pd</code></pre>
+<p>纯计算程序以 Tier 0 == AOT 双轨运行并比较结果；操作系统 I/O 程序以单个原生 AOT 二进制文件运行。位于 <code>--</code> 之后的参数会作为 <code>SysArgv</code>.</p>
+
+<h2 id="autotune">pmd autotune</h2>
+<pre><code>$ pmd autotune
+[PMD AUTOTUNE] best=MultiCore (0x12) reward=51.53 GB/s — tuned schedule written back to src/main.pds</code></pre>
+<p>扫描 AutoL1Tile（0x10）、SimdStream（0x11）与 MultiCore（0x12），保留最快的硬件调度——正是 <a href="/zh/">首页上演示的单字节变更</a>.</p>
+
+<h2 id="trace">pmd trace</h2>
+<pre><code>$ pmd trace
+NODE  OPCODE        KIND       LEN     MIN        MAX        SUM/TRUES    NAN  SAMPLE[0..4]
+#0    ArenaInput    ColumnF64  4096    0.5000     249.5000   504608.0000  0    [0.500, 1.500, 2.500, 3.500]
+#3    Mul           ColumnF64  4096    0.2500     62250.2500 83627904.0  0    [0.250, 2.250, 6.250, 12.250]
+#5    ReduceSum     Scalar     1       77999800.0 77999800.0 77999800.0 0    [77999800.000]</code></pre>
+
+<h2 id="inspect">pmd inspect · pmd decompile</h2>
+<pre><code>$ pmd inspect build/main.pd     # 128-bit NodeFrame table
+$ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
+<p>检查一切，绝不盲目信任：任何 <code>.pd</code> 二进制文件随时都可以反汇编并反编译回可读文本。</p>
+
+<h2 id="report">pmd report-issue</h2>
+<p>起草 GitHub issue，包含机密脱敏、去重（指纹 <code>pmd-fp:&lt;16-hex&gt;</code>）与确认令牌。默认仅预览；提交需要 <code>--submit --confirm-token &lt;tok&gt; --yes</code>。工具链缺陷报往 Pmd 仓库；应用缺陷报往当前项目。</p>
+
+<h2 id="version">pmd version</h2>
+<pre><code>$ pmd --version
+pmd 0.1.0 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+<p>配套二进制文件： <code>pmd-mcp</code> （MCP 服务器——见 <a href="/zh/mcp/">MCP</a>）与 <code>pmd-bench</code> （基准测试与模糊测试，包括 <code>--fuzz</code>).</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li></ul></div>
+<div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
+<div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（待创建）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

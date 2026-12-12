@@ -1,0 +1,86 @@
+[
+ {
+  "t": "Pmd (.pd) — Eine 128-Bit-Binärprogrammiersprache für KI-Agenten",
+  "d": "Pmd (.pd) ist eine 128-Bit-Binärprogrammiersprache für KI-Agenten: feste 16-Byte-Instruktionen, die Algorithmus, CPU-Ablaufplan und Speichersicherheitsbeweis tragen.",
+  "u": "/de/",
+  "k": "pmd binary language ai agents 128-bit opcode verifier"
+ },
+ {
+  "t": "Pmd-Binärspezifikation v1.0 (eingefroren)",
+  "d": "Normative Zusammenfassung des eingefrorenen .pd-Binärformats v1.0: PmdHeader, NodeFrame-Layout, ProofEntry-Arten, Abschnitte 5a/5b/5c, Verifizierung und Kompatibilitätsvertrag.",
+  "u": "/de/spec/",
+  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+ },
+ {
+  "t": "ISA-Referenzkarte — 105 eingefrorene Opcodes",
+  "d": "Vollständige Referenzkarte der eingefrorenen v1.0-ISA mit 105 Opcodes für Pmd (.pd): Daten, Arithmetik, Kontrollfluss, Regionen, Syscalls, Sockets, Channels, FFI.",
+  "u": "/de/isa/",
+  "k": "isa opcode reference card 105"
+ },
+ {
+  "t": "CLI-Referenz — pmd",
+  "d": "Vollständige Referenz für die pmd-Kommandozeile: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "u": "/de/cli/",
+  "k": "cli pmd new check build run trace"
+ },
+ {
+  "t": "MCP-Server — pmd-mcp",
+  "d": "pmd-mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 11 Tools und 14 eingebetteten Ressourcen für KI-Agenten.",
+  "u": "/de/mcp/",
+  "k": "mcp server pmd-mcp tools json-rpc"
+ },
+ {
+  "t": "Standardbibliothek — 11 Module",
+  "d": "Die Pmd-Standardbibliothek: 11 Module ohne neue Opcodes (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "u": "/de/stdlib/",
+  "k": "stdlib vec string hashmap http sqlite tls"
+ },
+ {
+  "t": "Pmd installieren",
+  "d": "Installieren Sie Pmd 0.1.0 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.",
+  "u": "/de/install/",
+  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
+ },
+ {
+  "t": "Pmd Web — Websites mit Pmd bauen und deployen",
+  "d": "Pmd Web: Projekterzeugung mit pmd new --web, pmd serve/dev, statische Dateien, /health, JSON-API, VPS-Deployment mit systemd oder Nginx und ehrliche Grenzen.",
+  "u": "/de/web/",
+  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
+ },
+ {
+  "t": "Pmd Cloud — Pmd auf AWS deployen",
+  "d": "Pmd auf AWS deployen: Lambda Custom Runtime (pmd new --lambda), Docker auf ECS Fargate oder App Runner, EC2 Graviton mit Nginx, Terraform-Templates, /health und /metrics.",
+  "u": "/de/cloud/",
+  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap"
+ },
+ {
+  "t": "Benchmarks",
+  "d": "Pmd-Benchmarks: Referenzmessungen (Filter–Quadrat–Summe 51,53 GB/s, HTTP-KV-Server, Pmd-50 96 % pass@1) — für dieses Release noch nicht unabhängig erneut gemessen.",
+  "u": "/de/benchmark/",
+  "k": "benchmark performance GB/s Pmd-50"
+ },
+ {
+  "t": "Roadmap",
+  "d": "Pmd-Roadmap: Funktionen in 0.1.0 und Pmd-Phasen 1–5 (Veröffentlichung, Packaging, Standardbibliothek, Tooling, Beweis).",
+  "u": "/de/roadmap/",
+  "k": "roadmap milestones phases"
+ },
+ {
+  "t": "Änderungsprotokoll",
+  "d": "Pmd-Änderungsprotokoll: 0.1.0, erste öffentliche Version.",
+  "u": "/de/changelog/",
+  "k": "changelog release history"
+ },
+ {
+  "t": "Whitepaper — Erste Prinzipien einer Binärsprache für KI-Agenten",
+  "d": "Zusammenfassung des Pmd-Whitepapers v0.1: erste Prinzipien, Ergebnisse und Zitierung.",
+  "u": "/de/whitepaper/",
+  "k": "whitepaper first principles citation"
+ },
+ {
+  "t": "Über Pmd",
+  "d": "Über Pmd (.pd): Pmd Language, MIT oder Apache-2.0. Lizenz und Kontakt: thuong@pmdlang.com.",
+  "u": "/de/about/",
+  "k": "about license contact"
+ }
+]

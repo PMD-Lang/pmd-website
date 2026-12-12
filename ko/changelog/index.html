@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>변경 로그 — Pmd (.pd)</title>
+<meta name="description" content="Pmd 변경 로그: 0.1.0 첫 공개 릴리스.">
+<link rel="canonical" href="https://pmdlang.com/changelog/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/changelog/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/changelog/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/changelog/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/changelog/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/changelog/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/changelog/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/changelog/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/changelog/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/changelog/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/changelog/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/changelog/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="변경 로그 — Pmd (.pd)">
+<meta property="og:description" content="Pmd 변경 로그: 0.1.0 첫 공개 릴리스.">
+<meta property="og:url" content="https://pmdlang.com/changelog/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">콘텐츠로 건너뛰기</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ko/"><img src="/assets/logo.svg" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
+<nav aria-label="메인"><a href="/ko/">홈</a>
+<a href="/ko/spec/">사양</a>
+<a href="/ko/isa/">ISA</a>
+<a href="/ko/cli/">CLI</a>
+<a href="/ko/mcp/">MCP</a>
+<a href="/ko/stdlib/">표준 라이브러리</a>
+<a href="/ko/install/">설치</a>
+<a href="/ko/web/">Web</a>
+<a href="/ko/cloud/">Cloud</a>
+<a href="/ko/benchmark/">벤치마크</a>
+<a href="/ko/roadmap/">로드맵</a>
+<a href="/ko/changelog/" class="active">변경 로그</a>
+<a href="/ko/whitepaper/">백서</a>
+<a href="/ko/about/">소개</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ko.json" type="search" placeholder="검색…" aria-label="검색"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="언어">한국어 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/changelog/">English</a><a href="/vi/changelog/">Tiếng Việt</a><a href="/zh/changelog/">中文</a><a href="/ja/changelog/">日本語</a><a href="/ko/changelog/" class="active" aria-current="true">한국어</a><a href="/ru/changelog/">Русский</a><a href="/de/changelog/">Deutsch</a><a href="/fr/changelog/">Français</a><a href="/es/changelog/">Español</a><a href="/pt/changelog/">Português</a><a href="/it/changelog/">Italiano</a><a href="/nl/changelog/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>변경 로그</h1>
+<p>Pmd 바이너리 형식, 검증기, 실행 엔진, 네이티브 AOT 컴파일러의 모든 주요 변경 사항. Pmd 0.1.0은 첫 공개 릴리스입니다.</p>
+<h2>[0.1.0] — 2026-12-11 — 첫 공개 릴리스</h2>
+<ul>
+<li><strong>동결된 v1.0 바이너리 형식</strong>: 105개 옵코드(0x01–0x92), 14개 ProofRuleKind, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> 파일, 섹션 5a–5d(<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
+<li><strong>툴체인</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd-mcp</code> 서버(11개 도구, 14개 리소스), <code>pmd-bench</code> (벤치마크 + 퍼징).</li>
+<li><strong>언어</strong>: 구조적 제어 흐름, 함수와 재귀, 타입 로컬, 소유권 타입 상태를 가진 확장 가능 리전, 검증된 모듈 링크, 권한 제어 OS I/O, 채널과 1:1 워커 태스크, C-ABI FFI와 공유 라이브러리.</li>
+<li><strong>백엔드</strong>: LLVM 없는 네이티브 AOT 타깃 4개 — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — 105/105 옵코드 동등성.</li>
+<li><strong>표준 라이브러리</strong>: 새로운 옵코드 없이 11개 모듈(<code>vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls</code>).</li>
+<li><strong>검증</strong>: 단일 패스 O(N) 검증기, <code>PMD-E001..PMD-E093</code> 구조적 진단, Kani 경계 모델 검사 증명, 결정적 적대적/차등 퍼징, 64개 프로그램 교차 아키텍처 적합성 스위트.</li>
+<li><strong>벤치마크</strong>: Pmd-50 참조 결과 pass@1 = 96%(48/50), pass@2 = 98%(49/50); HTTP KV 서버 참조 Go 대비 1.73×–2.84× <code>net/http</code>.</li>
+<li><strong>품질</strong>: <code>cargo build</code> 통과합니다. <code>pmd new/check/run</code> 스모크 테스트 통과(출력 77999800, Tier 0 == 네이티브 ELF64). 전체 테스트 스위트: 159개 lib 테스트, 수정 후 142개 통과. 나머지 네트워크 테스트는 UDP 루프백이 동작하는 머신이 필요합니다.</li>
+</ul>
+<h2>다음 단계</h2>
+<p>참조: <a href="/ko/roadmap/">로드맵</a>: 저장소와 첫 릴리스 타볼(0.1.x)을 공개한 뒤 패키징(0.2.0), 표준 라이브러리(0.3.0), 타깃 및 툴링(0.4.0), 증명(1.0.0)을 진행합니다.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어.</p><p><a href="/ko/about/">Pmd 소개</a> · <a href="/ko/install/">설치</a></p></div>
+<div><h4>문서</h4><ul><li><a href="/ko/spec/">바이너리 사양 v1.0</a></li><li><a href="/ko/isa/">ISA 레퍼런스 카드</a></li><li><a href="/ko/cli/">CLI 레퍼런스</a></li><li><a href="/ko/mcp/">MCP 서버</a></li><li><a href="/ko/stdlib/">표준 라이브러리</a></li></ul></div>
+<div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
+<div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(생성 예정)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

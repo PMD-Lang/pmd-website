@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmdについて — Pmd (.pd)</title>
+<meta name="description" content="Pmd（.pd）について：Pmd Language、MIT OR Apache-2.0。ライセンスと連絡先：thuong@pmdlang.com。">
+<link rel="canonical" href="https://pmdlang.com/about/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/about/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/about/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/about/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/about/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/about/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/about/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/about/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/about/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/about/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/about/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/about/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/about/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/about/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmdについて — Pmd (.pd)">
+<meta property="og:description" content="Pmd（.pd）について：Pmd Language、MIT OR Apache-2.0。ライセンスと連絡先：thuong@pmdlang.com。">
+<meta property="og:url" content="https://pmdlang.com/ja/about/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ja/"><img src="/assets/logo.svg" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
+<nav aria-label="メイン"><a href="/ja/">ホーム</a>
+<a href="/ja/spec/">仕様</a>
+<a href="/ja/isa/">ISA</a>
+<a href="/ja/cli/">CLI</a>
+<a href="/ja/mcp/">MCP</a>
+<a href="/ja/stdlib/">Stdlib</a>
+<a href="/ja/install/">インストール</a>
+<a href="/ja/web/">Web</a>
+<a href="/ja/cloud/">Cloud</a>
+<a href="/ja/benchmark/">ベンチマーク</a>
+<a href="/ja/roadmap/">ロードマップ</a>
+<a href="/ja/changelog/">変更履歴</a>
+<a href="/ja/whitepaper/">ホワイトペーパー</a>
+<a href="/ja/about/" class="active">概要</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ja.json" type="search" placeholder="検索…" aria-label="検索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/about/">English</a><a href="/vi/about/">Tiếng Việt</a><a href="/zh/about/">中文</a><a href="/ja/about/" class="active" aria-current="true">日本語</a><a href="/ko/about/">한국어</a><a href="/ru/about/">Русский</a><a href="/de/about/">Deutsch</a><a href="/fr/about/">Français</a><a href="/es/about/">Español</a><a href="/pt/about/">Português</a><a href="/it/about/">Italiano</a><a href="/nl/about/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Pmdについて</h1>
+<p>Pmd（.pd）は AI エージェントのための 128 ビット・バイナリ・プログラミング言語である。人間のテキストを打つ代わりに、エージェントはアルゴリズム、CPU スケジュール、メモリ安全性の証明をすでに内包した固定 16 バイト命令を出す。AI 生成のシステムソフトウェアにおいて Rust と Go を置き換えるために設計された——正直に言えば、バージョン 0.1.0 はその道の始まりであり、ゴールではない。</p>
+<h2>歴史</h2>
+<div class="callout"><p><strong>Pmd 0.1.0 は初の公開リリースである</strong> （2026-12-11）、Pmd Language のものである。凍結済み v1.0 バイナリ形式、105 オペコード ISA、O(N) 検証器、LLVM 不要のネイティブバックエンド 4 種、11 の stdlib モジュール、MCP サーバーを備える——AI 生成のシステムソフトウェアのための完全な基盤であり、パッケージング、WASI、より厚い stdlib、エディタツールはこれからである（参照： <a href="/ja/roadmap/">ロードマップ</a>).</p></div>
+<h2>Pmd とは何か（何でないか）</h2>
+<ul>
+<li><strong>である：</strong> バイナリファーストの ISA。凍結済み v1.0 形式、O(N) 検証器、LLVM 不要のネイティブバックエンド 4 種、11 の stdlib モジュール、エージェント向け MCP サーバーを備える。</li>
+<li><strong>ではない：</strong> まだ本番対応の Rust/Go 代替品ではなく、参考ベンチマークが独立に再測定されたという主張でもない。</li>
+<li><strong>なる：</strong> パッケージマネージャ、WASI、より厚い stdlib、エディタツールを備えた汎用言語——参照： <a href="/ja/roadmap/">ロードマップ</a>.</li>
+</ul>
+<h2>ライセンス</h2>
+<p>Pmd はデュアルライセンスである <strong>MIT OR Apache-2.0</strong>。いずれかのライセンスの下で使用、改変、配布できる。ただし、 <code>NOTICE</code> リポジトリ内の帰属表示がコピーと派生物に保持されることが条件である。</p>
+<h2>連絡先</h2>
+<ul>
+<li>メール： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>
+<li>ソース（作成予定）： <a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
+<li>ウェブサイト： <a href="https://pmdlang.com/">pmdlang.com</a></li>
+</ul>
+<h2>商標</h2>
+<p>「Pmd」と Pmd マークは Pmd Language の識別子である。</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
+<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.0</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li></ul></div>
+<div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
+<div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（作成予定）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

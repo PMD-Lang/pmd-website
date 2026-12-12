@@ -1,0 +1,86 @@
+[
+ {
+  "t": "Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов",
+  "d": "Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов: фиксированные 16-байтовые инструкции, несущие алгоритм, расписание CPU и доказательство безопасности памяти.",
+  "u": "/ru/",
+  "k": "pmd binary language ai agents 128-bit opcode verifier"
+ },
+ {
+  "t": "Бинарная спецификация Pmd v1.0 (заморожена)",
+  "d": "Нормативное резюме замороженного бинарного формата .pd v1.0: PmdHeader, раскладка NodeFrame, виды ProofEntry, секции 5a/5b/5c, верификация и контракт совместимости.",
+  "u": "/ru/spec/",
+  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+ },
+ {
+  "t": "Справочная карта ISA — 105 замороженных опкодов",
+  "d": "Полная справочная карта замороженной ISA v1.0 из 105 опкодов для Pmd (.pd): данные, арифметика, поток управления, регионы, системные вызовы, сокеты, каналы, FFI.",
+  "u": "/ru/isa/",
+  "k": "isa opcode reference card 105"
+ },
+ {
+  "t": "Справочник CLI — pmd",
+  "d": "Полный справочник командной строки pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "u": "/ru/cli/",
+  "k": "cli pmd new check build run trace"
+ },
+ {
+  "t": "MCP-сервер — pmd-mcp",
+  "d": "pmd-mcp: stdio JSON-RPC 2.0 MCP-сервер с 11 инструментами и 14 встроенными ресурсами для ИИ-агентов.",
+  "u": "/ru/mcp/",
+  "k": "mcp server pmd-mcp tools json-rpc"
+ },
+ {
+  "t": "Стандартная библиотека — 11 модулей",
+  "d": "Стандартная библиотека Pmd: 11 модулей без новых опкодов (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "u": "/ru/stdlib/",
+  "k": "stdlib vec string hashmap http sqlite tls"
+ },
+ {
+  "t": "Установить Pmd",
+  "d": "Установите Pmd 0.1.0 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.",
+  "u": "/ru/install/",
+  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
+ },
+ {
+  "t": "Pmd Web — создание и развёртывание сайтов на Pmd",
+  "d": "Pmd Web: генерация проекта pmd new --web, pmd serve/dev, статические файлы, /health, JSON API, развёртывание на VPS через systemd или Nginx и честные ограничения.",
+  "u": "/ru/web/",
+  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
+ },
+ {
+  "t": "Pmd Cloud — развёртывание Pmd на AWS",
+  "d": "Развёртывание Pmd на AWS: Lambda custom runtime (pmd new --lambda), Docker на ECS Fargate или App Runner, EC2 Graviton с Nginx, шаблоны Terraform, /health и /metrics.",
+  "u": "/ru/cloud/",
+  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap"
+ },
+ {
+  "t": "Бенчмарки",
+  "d": "Бенчмарки Pmd: эталонные измерения (filter-square-sum 51,53 ГБ/с, HTTP KV-сервер, Pmd-50 96% pass@1) — ещё не повторены независимо для этого релиза.",
+  "u": "/ru/benchmark/",
+  "k": "benchmark performance GB/s Pmd-50"
+ },
+ {
+  "t": "Дорожная карта",
+  "d": "Дорожная карта Pmd: функции в 0.1.0 и этапы Pmd 1–5 (публикация, упаковка, стандартная библиотека, инструменты, доказательство).",
+  "u": "/ru/roadmap/",
+  "k": "roadmap milestones phases"
+ },
+ {
+  "t": "Журнал изменений",
+  "d": "Журнал изменений Pmd: 0.1.0, первый публичный релиз.",
+  "u": "/ru/changelog/",
+  "k": "changelog release history"
+ },
+ {
+  "t": "Белая книга — Первые принципы бинарного языка для ИИ-агентов",
+  "d": "Аннотация белой книги Pmd v0.1: первые принципы, результаты и цитирование.",
+  "u": "/ru/whitepaper/",
+  "k": "whitepaper first principles citation"
+ },
+ {
+  "t": "О Pmd",
+  "d": "О Pmd (.pd): Pmd Language, MIT или Apache-2.0. Лицензия и контакты: thuong@pmdlang.com.",
+  "u": "/ru/about/",
+  "k": "about license contact"
+ }
+]

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISA-Referenzkarte — 105 eingefrorene Opcodes — Pmd (.pd)</title>
+<meta name="description" content="Vollständige Referenzkarte der eingefrorenen v1.0-ISA mit 105 Opcodes für Pmd (.pd): Daten, Arithmetik, Kontrollfluss, Regionen, Syscalls, Sockets, Channels, FFI.">
+<link rel="canonical" href="https://pmdlang.com/isa/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/isa/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/isa/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/isa/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/isa/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/isa/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/isa/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/isa/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/isa/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/isa/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/isa/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/isa/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/isa/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/isa/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="ISA-Referenzkarte — 105 eingefrorene Opcodes — Pmd (.pd)">
+<meta property="og:description" content="Vollständige Referenzkarte der eingefrorenen v1.0-ISA mit 105 Opcodes für Pmd (.pd): Daten, Arithmetik, Kontrollfluss, Regionen, Syscalls, Sockets, Channels, FFI.">
+<meta property="og:url" content="https://pmdlang.com/isa/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/de/"><img src="/assets/logo.svg" alt="Pmd-Logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menü">☰</button>
+<nav aria-label="Hauptnavigation"><a href="/de/">Startseite</a>
+<a href="/de/spec/">Spezifikation</a>
+<a href="/de/isa/" class="active">ISA</a>
+<a href="/de/cli/">CLI</a>
+<a href="/de/mcp/">MCP</a>
+<a href="/de/stdlib/">Standardbibliothek</a>
+<a href="/de/install/">Installieren</a>
+<a href="/de/web/">Web</a>
+<a href="/de/cloud/">Cloud</a>
+<a href="/de/benchmark/">Benchmark</a>
+<a href="/de/roadmap/">Roadmap</a>
+<a href="/de/changelog/">Änderungsprotokoll</a>
+<a href="/de/whitepaper/">Whitepaper</a>
+<a href="/de/about/">Über uns</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-de.json" type="search" placeholder="Suchen…" aria-label="Suche"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache">Deutsch <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/isa/">English</a><a href="/vi/isa/">Tiếng Việt</a><a href="/zh/isa/">中文</a><a href="/ja/isa/">日本語</a><a href="/ko/isa/">한국어</a><a href="/ru/isa/">Русский</a><a href="/de/isa/" class="active" aria-current="true">Deutsch</a><a href="/fr/isa/">Français</a><a href="/es/isa/">Español</a><a href="/pt/isa/">Português</a><a href="/it/isa/">Italiano</a><a href="/nl/isa/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>ISA-Referenzkarte — 105 eingefrorene Opcodes</h1>
+<p><span class="badge green">EINGEFROREN v1.0</span> <span class="badge">0x01–0x92</span> <span class="badge">14 ProofRuleKinds</span></p>
+<p>Jedes Pmd-Programm ist ein flacher Single-Pass-Forward-SSA-Graph aus festen 16-Byte- <code>NodeFrame</code> Instruktionen. Jeder Operand muss auf einen strikt früheren Knoten zeigen (oder einen funktionsrelativen Knoten innerhalb <code>Func</code>..<code>End</code>). Nutzen Sie die Tabelle unten als maßgebliche Kurzreferenz; der normative Text ist die <a href="/de/spec/">v1.0-Spezifikation</a>.</p>
+<div class="toc"><strong>Opcode-Gruppen</strong><ul>
+<li><a href="#g-data">Daten, Konstanten und Locals — 0x01–0x09 (9)</a></li>
+<li><a href="#g-arith">Arithmetik, Mathematik, Reduktionen und Bitoperationen — 0x10–0x2F, 0x38–0x39 (34)</a></li>
+<li><a href="#g-io">Hardware-I/O und Vertrag — 0x30, 0x40 (2)</a></li>
+<li><a href="#g-control">Kontrollfluss, Funktionen und Dispatch — 0x50–0x5C (13)</a></li>
+<li><a href="#g-region">Regionen, Typzustand und spaltenbasierte Brücke — 0x60–0x6B (12)</a></li>
+<li><a href="#g-syscall">OS-Argumente, Dateisystem, Uhr und Exit — 0x70–0x78 (9)</a></li>
+<li><a href="#g-net">Sockets und epoll — 0x79–0x84 (12)</a></li>
+<li><a href="#g-chan">Channels, eventfd und Worker-Tasks — 0x85–0x90 (12)</a></li>
+<li><a href="#g-ffi">C-ABI-FFI — 0x91–0x92 (2)</a></li>
+</ul></div>
+<p><label>Opcodes filtern: <input id="isa-filter" type="search" placeholder="z. B. RegionLoad, 0x63, epoll…" style="background:#111827;border:1px solid #1e293b;color:#f8fafc;border-radius:8px;padding:7px 10px;width:280px"></label></p>
+<h2 id="g-data">Daten, Konstanten und Locals — 0x01–0x09 (9)</h2><table class="opcodes"><tr><th>Opcode</th><th>Name</th><th>Beschreibung</th></tr><tr><td><code>0x01</code></td><td><code>ArenaInput</code></td><td>Lädt einen spaltenbasierten f64-Slice aus einer Arena.</td></tr><tr><td><code>0x02</code></td><td><code>ConstF64</code></td><td>64-Bit-IEEE-754-Gleitkommakonstante.</td></tr><tr><td><code>0x03</code></td><td><code>ArenaSlice</code></td><td>Zero-Copy-Sub-Slice, zertifiziert durch SliceBounds-Beweis.</td></tr><tr><td><code>0x04</code></td><td><code>ArenaMutate</code></td><td>Lineare In-Place-Mutation; verbraucht AffineToken, erhöht Version um +1.</td></tr><tr><td><code>0x05</code></td><td><code>ConstI64</code></td><td>64-Bit-Zweierkomplement-Ganzzahlkonstante.</td></tr><tr><td><code>0x06</code></td><td><code>LocalGet</code></td><td>Liest einen definitiv initialisierten skalaren lokalen Slot.</td></tr><tr><td><code>0x07</code></td><td><code>LocalSet</code></td><td>Schreibt einen skalaren Wert in einen lokalen Slot.</td></tr><tr><td><code>0x08</code></td><td><code>ConstDataLen</code></td><td>Bytelänge eines const_data-Segments.</td></tr><tr><td><code>0x09</code></td><td><code>ConstDataLoad</code></td><td>Lädt u8 oder Little-Endian-i64 aus einem const_data-Segment.</td></tr></table>
+<h2 id="g-arith">Arithmetik, Mathematik, Reduktionen und Bitoperationen — 0x10–0x2F, 0x38–0x39 (34)</h2><table class="opcodes"><tr><th>Opcode</th><th>Name</th><th>Beschreibung</th></tr><tr><td><code>0x10</code></td><td><code>Add</code></td><td>Elementweise / skalare Addition.</td></tr><tr><td><code>0x11</code></td><td><code>Sub</code></td><td>Elementweise / skalare Subtraktion.</td></tr><tr><td><code>0x12</code></td><td><code>Mul</code></td><td>Elementweise / skalare Multiplikation.</td></tr><tr><td><code>0x13</code></td><td><code>Div</code></td><td>F64-Division oder geprüfte skalare I64/U8-Division (Trap 72).</td></tr><tr><td><code>0x14</code></td><td><code>CmpGt</code></td><td>Branchless Größer-als-Prädikat.</td></tr><tr><td><code>0x15</code></td><td><code>SelectZero</code></td><td>Branchless Select: mask ? value : 0.</td></tr><tr><td><code>0x16</code></td><td><code>Min</code></td><td>Branchless elementweises Minimum.</td></tr><tr><td><code>0x17</code></td><td><code>Max</code></td><td>Branchless elementweises Maximum.</td></tr><tr><td><code>0x18</code></td><td><code>CmpLt</code></td><td>Branchless Kleiner-als-Prädikat.</td></tr><tr><td><code>0x19</code></td><td><code>CmpEq</code></td><td>Branchless Gleichheitsprädikat.</td></tr><tr><td><code>0x1A</code></td><td><code>Abs</code></td><td>IEEE-754-Absolutwert.</td></tr><tr><td><code>0x1B</code></td><td><code>Sqrt</code></td><td>IEEE-754-Quadratwurzel.</td></tr><tr><td><code>0x1C</code></td><td><code>Floor</code></td><td>Rundung gegen −Unendlich.</td></tr><tr><td><code>0x1D</code></td><td><code>Ceil</code></td><td>Rundung gegen +Unendlich.</td></tr><tr><td><code>0x1E</code></td><td><code>Ln</code></td><td>Elementweiser natürlicher Logarithmus.</td></tr><tr><td><code>0x1F</code></td><td><code>Exp</code></td><td>Elementweise natürliche Exponentialfunktion.</td></tr><tr><td><code>0x20</code></td><td><code>FilterCompact</code></td><td>Stream-Kompaktierung, die Elemente behält, bei denen die Maske wahr ist.</td></tr><tr><td><code>0x21</code></td><td><code>ReduceSum</code></td><td>Horizontale Summe; kanonisches linksgepaartes 8-Lane-Fold, überall bit-identisch.</td></tr><tr><td><code>0x22</code></td><td><code>ReduceMax</code></td><td>Horizontale Maximum-Reduktion.</td></tr><tr><td><code>0x23</code></td><td><code>Gather</code></td><td>Indirekter indizierter Gather, zertifiziert durch GatherIndexInBounds.</td></tr><tr><td><code>0x24</code></td><td><code>ReduceMin</code></td><td>Horizontale Minimum-Reduktion.</td></tr><tr><td><code>0x25</code></td><td><code>MaskAnd</code></td><td>Boolesche Masken-Konjunktion.</td></tr><tr><td><code>0x26</code></td><td><code>MaskOr</code></td><td>Boolesche Masken-Disjunktion.</td></tr><tr><td><code>0x27</code></td><td><code>Fma</code></td><td>Einfach gerundetes Fused-Multiply-Add x*y+z.</td></tr><tr><td><code>0x28</code></td><td><code>MaskNot</code></td><td>Skalare Boolesche-Masken-Negation.</td></tr><tr><td><code>0x29</code></td><td><code>Cast</code></td><td>Expliziter skalarer Cast; fehlerhaftes Float-zu-Int löst einen Trap aus (Exit 73).</td></tr><tr><td><code>0x2A</code></td><td><code>BitAnd</code></td><td>Skalares bitweises I64/U8-UND.</td></tr><tr><td><code>0x2B</code></td><td><code>BitOr</code></td><td>Skalares bitweises I64/U8-ODER.</td></tr><tr><td><code>0x2C</code></td><td><code>BitXor</code></td><td>Skalares bitweises I64/U8-XOR.</td></tr><tr><td><code>0x2D</code></td><td><code>Shl</code></td><td>Skalarer Shift nach links.</td></tr><tr><td><code>0x2E</code></td><td><code>ShrU</code></td><td>Skalarer logischer Shift nach rechts.</td></tr><tr><td><code>0x2F</code></td><td><code>Rem</code></td><td>Geprüfter skalarer Rest (Trap 72).</td></tr><tr><td><code>0x38</code></td><td><code>ShrS</code></td><td>Skalarer arithmetischer I64-Shift nach rechts.</td></tr><tr><td><code>0x39</code></td><td><code>CmpLtU</code></td><td>Skalarer vorzeichenloser I64-Kleiner-als-Vergleich.</td></tr></table>
+<h2 id="g-io">Hardware-I/O und Vertrag — 0x30, 0x40 (2)</h2><table class="opcodes"><tr><th>Opcode</th><th>Name</th><th>Beschreibung</th></tr><tr><td><code>0x30</code></td><td><code>RingEnqueue</code></td><td>Stellt Ausgaben in den Hardware-Ringpuffer (cap NET_RING).</td></tr><tr><td><code>0x40</code></td><td><code>AssertContract</code></td><td>Behauptet endliche, nicht-NaN skalare Ausgabe (Trap 70).</td></tr></table>
+<h2 id="g-control">Kontrollfluss, Funktionen und Dispatch — 0x50–0x5C (13)</h2><table class="opcodes"><tr><th>Opcode</th><th>Name</th><th>Beschreibung</th></tr><tr><td><code>0x50</code></td><td><code>Block</code></td><td>Strukturierter Vorwärts-Exit-Block-Header.</td></tr><tr><td><code>0x51</code></td><td><code>Loop</code></td><td>Strukturierter Rückwärtssprung-Loop-Header (braucht LoopBound, außer bei DIVERGE).</td></tr><tr><td><code>0x52</code></td><td><code>If</code></td><td>Strukturierter Bedingungs-Header.</td></tr><tr><td><code>0x53</code></td><td><code>Else</code></td><td>Alternativer Zweig-Trenner des umschließenden If.</td></tr><tr><td><code>0x54</code></td><td><code>End</code></td><td>Terminator von Func, Block, Loop oder If.</td></tr><tr><td><code>0x55</code></td><td><code>Br</code></td><td>Unbedingte relative strukturierte Verzweigung.</td></tr><tr><td><code>0x56</code></td><td><code>BrIf</code></td><td>Bedingte relative strukturierte Verzweigung.</td></tr><tr><td><code>0x57</code></td><td><code>Func</code></td><td>Funktions-Scope-Header.</td></tr><tr><td><code>0x58</code></td><td><code>Return</code></td><td>Rückkehr aus der umschließenden Funktion.</td></tr><tr><td><code>0x59</code></td><td><code>Call</code></td><td>Direkter Funktionsaufruf.</td></tr><tr><td><code>0x5A</code></td><td><code>CallArg</code></td><td>Zusätzliche Argumente vor Call / CallIndirect / TaskSpawn / FfiCall.</td></tr><tr><td><code>0x5B</code></td><td><code>BrTable</code></td><td>Dichter mehrwegiger strukturierter Switch.</td></tr><tr><td><code>0x5C</code></td><td><code>CallIndirect</code></td><td>Typisierter indirekter Aufruf via CallTable (Trap 76 bei Bereichsüberschreitung).</td></tr></table>
+<h2 id="g-region">Regionen, Typzustand und spaltenbasierte Brücke — 0x60–0x6B (12)</h2><table class="opcodes"><tr><th>Opcode</th><th>Name</th><th>Beschreibung</th></tr><tr><td><code>0x60</code></td><td><code>RegionNew</code></td><td>Setzt einen Region-Slot auf N genullte Elemente zurück.</td></tr><tr><td><code>0x61</code></td><td><code>RegionGrow</code></td><td>Hängt genullte Elemente an; gibt die neue Länge zurück.</td></tr><tr><td><code>0x62</code></td><td><code>RegionLen</code></td><td>Aktuelle Elementanzahl einer Region.</td></tr><tr><td><code>0x63</code></td><td><code>RegionLoad</code></td><td>Grenzgeprüftes Element-Lesen.</td></tr><tr><td><code>0x64</code></td><td><code>RegionStore</code></td><td>Grenzgeprüftes Element-Schreiben (erfordert Owned).</td></tr><tr><td><code>0x65</code></td><td><code>RegionFree</code></td><td>Gibt ein Region-Mapping frei; die Länge wird 0.</td></tr><tr><td><code>0x66</code></td><td><code>RegionLease</code></td><td>Beginnt eine kostenlose Lese-Lease (Owned -&gt; Leased).</td></tr><tr><td><code>0x67</code></td><td><code>RegionEndLease</code></td><td>Beendet eine Lese-Lease (Leased -&gt; Owned).</td></tr><tr><td><code>0x68</code></td><td><code>RegionMove</code></td><td>Linearer Deskriptor-Move zwischen Slots.</td></tr><tr><td><code>0x69</code></td><td><code>RegionDrop</code></td><td>Markiert eine Owned-Plain-Region als Moved.</td></tr><tr><td><code>0x6A</code></td><td><code>RegionColumn</code></td><td>Zero-Copy-SIMD-Spaltenansicht über eine F64/BoolMask-Region.</td></tr><tr><td><code>0x6B</code></td><td><code>RegionColumnStore</code></td><td>In-Place-SIMD-Speicherung in eine F64/BoolMask-Region.</td></tr></table>
+<h2 id="g-syscall">OS-Argumente, Dateisystem, Uhr und Exit — 0x70–0x78 (9)</h2><table class="opcodes"><tr><th>Opcode</th><th>Name</th><th>Beschreibung</th></tr><tr><td><code>0x70</code></td><td><code>SysArgc</code></td><td>Gast-Argumentanzahl (cap STDIO).</td></tr><tr><td><code>0x71</code></td><td><code>SysArgv</code></td><td>Kopiert ein CLI-Argument in eine Owned-U8-Region.</td></tr><tr><td><code>0x72</code></td><td><code>SysOpenAt</code></td><td>Öffnet eine Datei/ein Verzeichnis relativ zu dirfd.</td></tr><tr><td><code>0x73</code></td><td><code>SysRead</code></td><td>Liest Bytes aus stdin, einem Datei-VFD oder einem Socket-VFD.</td></tr><tr><td><code>0x74</code></td><td><code>SysWrite</code></td><td>Schreibt Bytes nach stdout/stderr, in einen Datei-VFD oder einen Socket-VFD.</td></tr><tr><td><code>0x75</code></td><td><code>SysClose</code></td><td>Schließt einen offenen virtuellen FD (&gt;= 3).</td></tr><tr><td><code>0x76</code></td><td><code>SysStat</code></td><td>Stat eine Datei in 8 kanonische i64-Felder.</td></tr><tr><td><code>0x77</code></td><td><code>SysClockGettime</code></td><td>OS-Uhr in Nanosekunden (cap CLOCK).</td></tr><tr><td><code>0x78</code></td><td><code>SysExit</code></td><td>Beendet sofort; Exit-Code auf 0..=63 begrenzt.</td></tr></table>
+<h2 id="g-net">Sockets und epoll — 0x79–0x84 (12)</h2><table class="opcodes"><tr><th>Opcode</th><th>Name</th><th>Beschreibung</th></tr><tr><td><code>0x79</code></td><td><code>SysSocket</code></td><td>Erstellt einen IPv4/IPv6-TCP/UDP-Socket (cap NET).</td></tr><tr><td><code>0x7A</code></td><td><code>SysSetsockopt</code></td><td>SO_REUSEADDR, TCP_NODELAY, SO_REUSEPORT.</td></tr><tr><td><code>0x7B</code></td><td><code>SysBind</code></td><td>Bindet einen Socket an sockaddr_in / sockaddr_in6.</td></tr><tr><td><code>0x7C</code></td><td><code>SysListen</code></td><td>Markiert einen gebundenen TCP-Socket als lauschend.</td></tr><tr><td><code>0x7D</code></td><td><code>SysAccept</code></td><td>Nimmt eine TCP-Verbindung an.</td></tr><tr><td><code>0x7E</code></td><td><code>SysConnect</code></td><td>Verbindet einen Socket (propagiert -EINPROGRESS bei nicht-blockierendem Modus).</td></tr><tr><td><code>0x7F</code></td><td><code>SysGetsockname</code></td><td>Fragt die lokale gebundene Socket-Adresse ab.</td></tr><tr><td><code>0x80</code></td><td><code>SysSendTo</code></td><td>Sendet Bytes über einen Socket, mit optionaler Peer-Adresse.</td></tr><tr><td><code>0x81</code></td><td><code>SysRecvFrom</code></td><td>Empfängt Bytes in eine Owned-U8-Region.</td></tr><tr><td><code>0x82</code></td><td><code>SysEpollCreate</code></td><td>Erstellt einen virtuellen epoll-FD.</td></tr><tr><td><code>0x83</code></td><td><code>SysEpollCtl</code></td><td>Fügt eine epoll-Überwachung hinzu, löscht oder ändert sie.</td></tr><tr><td><code>0x84</code></td><td><code>SysEpollWait</code></td><td>Wartet auf bereite Events, entpackt als [events, token]-Paare.</td></tr></table>
+<h2 id="g-chan">Channels, eventfd und Worker-Tasks — 0x85–0x90 (12)</h2><table class="opcodes"><tr><th>Opcode</th><th>Name</th><th>Beschreibung</th></tr><tr><td><code>0x85</code></td><td><code>ChanSend</code></td><td>Blockierendes Channel-Senden (cap TASK | DIVERGE).</td></tr><tr><td><code>0x86</code></td><td><code>ChanTrySend</code></td><td>Nicht-blockierendes Channel-Senden.</td></tr><tr><td><code>0x87</code></td><td><code>ChanRecv</code></td><td>Blockierendes Channel-Empfangen.</td></tr><tr><td><code>0x88</code></td><td><code>ChanTryRecv</code></td><td>Nicht-blockierendes Channel-Empfangen.</td></tr><tr><td><code>0x89</code></td><td><code>ChanRecvVal</code></td><td>Liest die zuletzt empfangene skalare i64-Nutzlast.</td></tr><tr><td><code>0x8A</code></td><td><code>ChanClose</code></td><td>Schließt einen Channel idempotent; weckt Wartende.</td></tr><tr><td><code>0x8B</code></td><td><code>SysEventfd</code></td><td>Erstellt einen virtuellen Linux-eventfd-FD (cap NET).</td></tr><tr><td><code>0x8C</code></td><td><code>ChanBindEventfd</code></td><td>Bindet ein eventfd an einen Channel für epoll-Wakeup.</td></tr><tr><td><code>0x8D</code></td><td><code>TaskSpawn</code></td><td>Spawnt einen Share-Nothing-1:1-OS-Worker-Thread.</td></tr><tr><td><code>0x8E</code></td><td><code>TaskJoin</code></td><td>Joint einen Worker; gibt seinen Stack frei und liefert sein Ergebnis zurück.</td></tr><tr><td><code>0x8F</code></td><td><code>TaskSelf</code></td><td>Aktuelles Thread-Handle (0 im Main, &gt;0 in Workern).</td></tr><tr><td><code>0x90</code></td><td><code>SysCpuCount</code></td><td>Verfügbare Hardware-CPU-Anzahl (&gt;= 1).</td></tr></table>
+<h2 id="g-ffi">C-ABI-FFI — 0x91–0x92 (2)</h2><table class="opcodes"><tr><th>Opcode</th><th>Name</th><th>Beschreibung</th></tr><tr><td><code>0x91</code></td><td><code>FfiBuf</code></td><td>Baut einen nicht-escapenden Region-Slice-Deskriptor für FFI (cap FFI).</td></tr><tr><td><code>0x92</code></td><td><code>FfiCall</code></td><td>Ruft eine Fremdfunktion aus Abschnitt 5c auf (bis zu 6 Argumente).</td></tr></table>
+<h2>Knotensyntax</h2>
+<pre><code>node $&lt;name&gt; = &lt;Opcode&gt; &lt;lane&gt; [fg=0] [pol=l1|simd|multicore|gpu] [proof=0] [tok=pure|read(a,v)|consume(a,v)] &lt;operands&gt;
+output $&lt;label&gt;</code></pre>
+<ul>
+<li><strong>Typ-Lanes</strong>: <code>f64x1</code>, <code>f64x4</code>, <code>f64x8</code>, <code>i64x1</code>, <code>u8x1</code>, <code>maskx1</code>, <code>maskx4</code>, <code>maskx8</code>.</li>
+<li><strong>Ablaufplan-Hinweise</strong>: <code>fg=0..63</code> (Fusionsgruppe), <code>pol=l1</code> (AutoL1Tile), <code>pol=simd</code> (SimdStream), <code>pol=multicore</code> (MultiCore), <code>pol=gpu</code> (GpuDispatch).</li>
+<li><strong>Lineare Tokens</strong>: <code>tok=pure</code>, <code>tok=read(arena, ver)</code>, <code>tok=consume(arena, ver)</code> — die Version beginnt bei 1; eine Mutation verbraucht sie und erhöht sie auf ver + 1.</li>
+<li><strong>Header-Direktiven</strong>: <code>cap</code>, <code>arena</code>, <code>export</code>/<code>import</code>, <code>data seg</code>, <code>br_table</code>, <code>call_table</code>, <code>chan</code>, <code>ffi</code>, <code>const</code>, <code>record</code>. <code>output $label</code> muss zuletzt stehen.</li>
+</ul>
+<h2>Ausgearbeitete Beispiele</h2>
+<p>Drei minimale Programme, die die Hauptstufen abdecken. Fügen Sie sie ein in <code>.pds</code> Dateien und führen Sie aus <code>pmd check</code> / <code>pmd run</code>.</p>
+<pre><code># Tier A — columnar SIMD: sum x &gt; 5.0
+cap 0x0
+arena 0 len=8 lane=f64x8
+node $x = ArenaInput f64x8 fg=1 pol=simd tok=read(0,1) a=0 b=0
+node $c = ConstF64 f64x1 fg=1 pol=simd const=5.0
+node $m = CmpGt maskx8 fg=1 pol=simd a=$x b=$c
+node $s = SelectZero f64x8 fg=1 pol=simd a=$m b=$x
+node $r = ReduceSum f64x1 fg=1 pol=simd a=$s b=0
+node $o = AssertContract f64x1 fg=1 pol=simd a=$r b=0
+output $o</code></pre>
+<pre><code># Tier B — structured core: sum bytes in u8:input
+cap 0x0
+proof 1 rule=loop_bound target=0 lo=0 hi=1024 witness=0
+proof 2 rule=region_decl target=0 lo=0 hi=1024 witness=u8:input
+node $z = ConstI64 i64x1 const_i64=0
+node $one = ConstI64 i64x1 const_i64=1
+node $n = RegionLen i64x1 a=0 b=0
+node $s0 = LocalSet i64x1 a=0 b=$z
+node $s1 = LocalSet i64x1 a=1 b=$z
+node $blk = Block i64x1 a=0 b=0
+node $lp = Loop i64x1 proof=1 a=0 b=0
+node $i = LocalGet i64x1 a=0 b=0
+node $lt = CmpLt maskx1 a=$i b=$n
+node $done = MaskNot maskx1 a=$lt b=0
+node $exit = BrIf i64x1 a=$done b=1
+node $b = RegionLoad u8x1 a=0 b=$i
+node $bi = Cast i64x1 a=$b b=0
+node $acc = LocalGet i64x1 a=1 b=0
+node $acc2 = Add i64x1 a=$acc b=$bi
+node $sa = LocalSet i64x1 a=1 b=$acc2
+node $i2 = Add i64x1 a=$i b=$one
+node $si = LocalSet i64x1 a=0 b=$i2
+node $cont = Br i64x1 a=0 b=0
+node $e1 = End i64x1 a=0 b=0
+node $e2 = End i64x1 a=0 b=0
+node $res = LocalGet i64x1 a=1 b=0
+output $res</code></pre>
+<pre><code># Tier D — CLI args &amp; exit (cap STDIO)
+cap STDIO
+proof 1 rule=region_decl target=0 lo=0 hi=64 witness=u8:plain
+node $n64 = ConstI64 i64x1 const_i64=64
+node $z = ConstI64 i64x1 const_i64=0
+node $fd1 = ConstI64 i64x1 const_i64=1
+node $rn = RegionNew u8x1 a=0 b=$n64
+node $len = SysArgv i64x1 a=$z b=0 c=$z d=$n64
+node $w = SysWrite i64x1 a=$fd1 b=0 c=$z d=$len
+node $ex = SysExit i64x1 a=$z b=0
+output $z</code></pre>
+<script>
+(function(){var f=document.getElementById("isa-filter");if(!f)return;
+f.addEventListener("input",function(){var q=f.value.trim().toLowerCase();
+document.querySelectorAll("table.opcodes tbody tr").forEach(function(r){
+r.style.display=(!q||r.textContent.toLowerCase().indexOf(q)>=0)?"":"none";});});})();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Eine 128-Bit-Binärprogrammiersprache für KI-Agenten.</p><p><a href="/de/about/">Über Pmd</a> · <a href="/de/install/">Installieren</a></p></div>
+<div><h4>Dokumentation</h4><ul><li><a href="/de/spec/">Binärspezifikation v1.0</a></li><li><a href="/de/isa/">ISA-Referenzkarte</a></li><li><a href="/de/cli/">CLI-Referenz</a></li><li><a href="/de/mcp/">MCP-Server</a></li><li><a href="/de/stdlib/">Standardbibliothek</a></li></ul></div>
+<div><h4>Projekt</h4><ul><li><a href="/de/roadmap/">Roadmap</a></li><li><a href="/de/changelog/">Änderungsprotokoll</a></li><li><a href="/de/benchmark/">Benchmarks</a></li><li><a href="/de/whitepaper/">Whitepaper</a></li><li><a href="/de/about/">Lizenz und Attribution</a></li></ul></div>
+<div><h4>Kontakt</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Quellcode</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(wird erstellt)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark-Zahlen auf dieser Website sind Referenzmessungen, für dieses Release noch nicht unabhängig erneut gemessen. Kontakt: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

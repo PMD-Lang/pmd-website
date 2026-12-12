@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd Cloud — AWS에 Pmd 배포 (.pd)</title>
+<meta name="description" content="AWS에 Pmd 배포: Lambda 커스텀 런타임(pmd new --lambda), ECS Fargate 또는 App Runner의 Docker, Nginx와 EC2 Graviton, Terraform 템플릿, /health와 /metrics.">
+<link rel="canonical" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cloud/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/cloud/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/cloud/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/cloud/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/cloud/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/cloud/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/cloud/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/cloud/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/cloud/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/cloud/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/cloud/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/cloud/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd Cloud — AWS에 Pmd 배포 (.pd)">
+<meta property="og:description" content="AWS에 Pmd 배포: Lambda 커스텀 런타임(pmd new --lambda), ECS Fargate 또는 App Runner의 Docker, Nginx와 EC2 Graviton, Terraform 템플릿, /health와 /metrics.">
+<meta property="og:url" content="https://pmdlang.com/cloud/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">콘텐츠로 건너뛰기</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ko/"><img src="/assets/logo.svg" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
+<nav aria-label="메인"><a href="/ko/">홈</a>
+<a href="/ko/spec/">사양</a>
+<a href="/ko/isa/">ISA</a>
+<a href="/ko/cli/">CLI</a>
+<a href="/ko/mcp/">MCP</a>
+<a href="/ko/stdlib/">표준 라이브러리</a>
+<a href="/ko/install/">설치</a>
+<a href="/ko/web/">Web</a>
+<a href="/ko/cloud/" class="active">Cloud</a>
+<a href="/ko/benchmark/">벤치마크</a>
+<a href="/ko/roadmap/">로드맵</a>
+<a href="/ko/changelog/">변경 로그</a>
+<a href="/ko/whitepaper/">백서</a>
+<a href="/ko/about/">소개</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ko.json" type="search" placeholder="검색…" aria-label="검색"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="언어">한국어 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cloud/">English</a><a href="/vi/cloud/">Tiếng Việt</a><a href="/zh/cloud/">中文</a><a href="/ja/cloud/">日本語</a><a href="/ko/cloud/" class="active" aria-current="true">한국어</a><a href="/ru/cloud/">Русский</a><a href="/de/cloud/">Deutsch</a><a href="/fr/cloud/">Français</a><a href="/es/cloud/">Español</a><a href="/pt/cloud/">Português</a><a href="/it/cloud/">Italiano</a><a href="/nl/cloud/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Pmd Cloud</h1>
+<p><span class="badge green">Pmd 0.1.0 새 기능</span></p>
+<p>Pmd 프로그램은 외부 런타임이 필요 없는 독립 네이티브 바이너리이므로 AWS에 자연스럽게 맞습니다. 같은 바이너리가 Lambda 커스텀 런타임, ECS Fargate나 App Runner의 컨테이너, 또는 EC2 인스턴스(Graviton (ARM64) 포함)에서 직접 실행됩니다.</p>
+<div class="notice"><b>상태:</b> Lambda 스캐폴드, 컨테이너 구성, <code>deploy/aws/</code> 템플릿은 이 릴리스 라인의 새 기능이며, 프로젝트가 아직 실제 AWS 계정에서 엔드투엔드로 실행해 보지 않았습니다. 먼저 샌드박스 계정에서 테스트하고, 실제 트래픽 전에 IAM 역할과 보안 그룹을 검토하세요.</div>
+<h2>1. Lambda 커스텀 런타임</h2>
+<p><code>pmd new --lambda</code>는 커스텀 런타임(<code>provided.al2023</code>)으로 실행되는 함수를 생성합니다. 생성된 <code>bootstrap</code>가 Lambda Runtime API를 폴링하며 이벤트를 하나씩 처리합니다. 함수 패키지에 언어 런타임이 들어가지 않습니다. HTTP를 위해 API Gateway나 Lambda 함수 URL을 앞에 두고, <code>--architectures</code>(Graviton은 <code>arm64</code>, 또는 <code>x86_64</code>)를 빌드한 바이너리에 맞추세요.</p>
+<pre><code>pmd new --lambda my-function
+cd my-function
+# build the bootstrap executable (see the generated README)
+zip function.zip bootstrap
+aws lambda create-function \
+  --function-name pmd-hello \
+  --runtime provided.al2023 \
+  --architectures arm64 \
+  --role arn:aws:iam::&lt;account-id&gt;:role/&lt;lambda-role&gt; \
+  --handler bootstrap \
+  --zip-file fileb://function.zip</code></pre>
+<h2>2. 컨테이너: ECS Fargate와 App Runner</h2>
+<p>저장소의 <code>Dockerfile</code>은 8080 포트 Pmd 웹 서버가 들어 있는 작은 이미지를 빌드합니다. Amazon ECR에 푸시한 뒤 ECS Fargate(앞에 Application Load Balancer, 대상 그룹 헬스 체크 <code>/health</code>, Graviton은 ARM64 태스크 플랫폼)나 운영이 가장 적은 App Runner(그곳에서는 <code>x86_64</code> 이미지)에서 실행하세요. TLS는 로드 밸런서나 App Runner에서 종료됩니다. Pmd 자체는 TLS를 종료하지 않습니다.</p>
+<pre><code>docker build -t pmd-web .
+docker run --rm -p 8080:8080 pmd-web
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/metrics
+docker tag pmd-web:latest &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest
+docker push &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest</code></pre>
+<h2>3. Nginx와 EC2 Graviton</h2>
+<p>Ubuntu를 실행하는 Graviton 인스턴스(예: <code>t4g</code> 패밀리)에서 <code>aarch64</code>용 Pmd를 설치하고, <code>pmd new --web</code>로 사이트를 생성해 systemd로 <code>127.0.0.1:8080</code>에서 실행하며, Nginx가 TLS를 종료하고 프록시하게 하세요. 보안 그룹에서 8080 포트 직접 접근을 막으세요.</p>
+<h2>4. Terraform</h2>
+<p><code>deploy/aws/terraform/</code>의 템플릿은 인프라를 코드로 기술해 배포를 검토하고 반복할 수 있게 합니다. 적용 전에 계획을 읽으세요. <code>apply</code>는 과금 리소스를 만듭니다. 테스트 스택은 끝나면 <code>destroy</code>하세요.</p>
+<pre><code>cd deploy/aws/terraform
+terraform init
+terraform plan
+terraform apply</code></pre>
+<h2>5. Graviton (ARM64), 헬스와 메트릭</h2>
+<p>Pmd의 AOT 컴파일러는 Linux AArch64 ELF64와 x86_64를 모두 대상으로 하므로, 같은 <code>.pds</code> 소스가 Graviton 인스턴스, ARM64 Lambda, ARM64 Fargate 태스크용으로 빌드됩니다. 배포할 아키텍처용으로 빌드하고 테스트하세요. Pmd Web은 <code>GET /health</code>에 로드 밸런서 헬스 체크용 JSON을, <code>GET /metrics</code>에 스크레이프용 텍스트 메트릭을 반환합니다. 로그는 CloudWatch Logs로 보내세요.</p>
+<h2>6. 클라우드 프로그램: AWS Activate와 NVIDIA Inception</h2>
+<p>우리는 AWS Activate와 NVIDIA Inception 신청을 준비하고 있습니다. 위 배포 경로를 실제 클라우드 계정에서 검증하고, AI 코드 생성 도구를 벤치마크하며, 미래의 GPU 스케줄 힌트 설계를 탐색하기 위해서입니다. 이는 계획이지 멤버십이 아닙니다. Pmd는 현재 AWS나 NVIDIA의 멤버나 파트너가 아니며, 두 회사 모두 Pmd를 보증하지 않습니다. GPU 지원 역시 미래 로드맵 항목입니다. Pmd는 현재 GPU나 CUDA를 지원하지 않습니다.</p>
+<h2>솔직한 제한 사항</h2>
+<ul><li>Pmd 웹 서버는 현재 단일 스레드 블로킹 방식입니다. Lambda 동시성, Fargate 태스크, 인스턴스를 늘려 스케일 아웃하세요.</li><li>Pmd 자체에는 TLS, keep-alive, 경로 파라미터가 없습니다. API 라우트는 정확히 일치합니다.</li><li>작게 시작하고, 배포 전에 AWS Budgets 알림을 설정하며, 현재 AWS 가격을 확인하세요. 가격은 리전마다 다릅니다.</li></ul>
+<p>비용과 크레딧 참고 사항을 포함한 전체 단계별 안내는 저장소 문서의 AWS 가이드(<code>docs/i18n/&lt;lang&gt;/aws.md</code>)에 있습니다. 질문은 <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>으로 보내세요.</p>
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어.</p><p><a href="/ko/about/">Pmd 소개</a> · <a href="/ko/install/">설치</a></p></div>
+<div><h4>문서</h4><ul><li><a href="/ko/spec/">바이너리 사양 v1.0</a></li><li><a href="/ko/isa/">ISA 레퍼런스 카드</a></li><li><a href="/ko/cli/">CLI 레퍼런스</a></li><li><a href="/ko/mcp/">MCP 서버</a></li><li><a href="/ko/stdlib/">표준 라이브러리</a></li><li><a href="/ko/web/">Pmd Web</a></li><li><a href="/ko/cloud/">Pmd Cloud</a></li></ul></div>
+<div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
+<div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(생성 예정)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

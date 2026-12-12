@@ -1,0 +1,52 @@
+# Pmd (.pd)
+
+> Pmd (.pd) is a 128-bit binary programming language for AI agents: fixed 16-byte
+> instructions carrying algorithm, CPU schedule and memory-safety proof.
+> Domain: https://pmdlang.com — Contact: thuong@pmdlang.com
+
+## Quickstart
+
+```bash
+# Build from source (release tarballs come with the first public release)
+git clone https://github.com/PMD-Lang/pmd.git && cd pmd
+cargo build --release
+./target/release/pmd new hello_pmd && cd hello_pmd
+./target/release/pmd check
+./target/release/pmd run   # Output=77999800.000000
+```
+
+## Docs
+
+- [Pmd homepage](https://pmdlang.com/)
+- [Binary spec v1.0 (frozen)](https://pmdlang.com/spec/)
+- [ISA reference card — 105 opcodes](https://pmdlang.com/isa/)
+- [CLI reference](https://pmdlang.com/cli/)
+- [MCP server](https://pmdlang.com/mcp/)
+- [Standard library](https://pmdlang.com/stdlib/)
+- [Install](https://pmdlang.com/install/)
+- [Pmd Web — build and deploy websites](https://pmdlang.com/web/)
+- [Pmd Cloud — deploy on AWS (Lambda, Fargate, App Runner, EC2 Graviton)](https://pmdlang.com/cloud/)
+- [Benchmarks (reference measurements)](https://pmdlang.com/benchmark/)
+- [Roadmap](https://pmdlang.com/roadmap/)
+- [Changelog](https://pmdlang.com/changelog/)
+- [Whitepaper](https://pmdlang.com/whitepaper/)
+- [About Pmd](https://pmdlang.com/about/)
+
+## MCP server (pmd-mcp)
+
+- Manifest: https://pmdlang.com/.well-known/mcp.json
+- Transport: stdio JSON-RPC 2.0, command `pmd-mcp`
+- 11 tools: pmd_isa_reference, pmd_assemble_and_verify, pmd_diagnose_and_repair_hint,
+  pmd_link_modules, pmd_decompile_and_inspect, pmd_test_differential,
+  pmd_autotune_schedule, pmd_compile_standalone, pmd_trace, pmd_cas_intrinsics,
+  pmd_report_issue
+- 14 resources: pmd://spec/isa-card, pmd://spec/diagnostics, pmd://stdlib/catalog,
+  pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}
+
+## Key facts
+
+- 105 frozen opcodes (0x01..=0x92), 14 ProofRuleKinds, PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"
+- File extensions: .pd (binary), .pds (symbolic text)
+- CLI: pmd new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version
+- AOT targets (zero LLVM): Linux x86_64 + AArch64 ELF64, macOS AArch64 Mach-O 64, Windows x86_64 PE32+
+- License: MIT OR Apache-2.0.

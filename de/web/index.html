@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd Web — Websites mit Pmd (.pd) bauen und deployen</title>
+<meta name="description" content="Pmd Web in Pmd 0.1.0: pmd new --web erzeugt ein Website-Projekt, pmd serve/dev startet ein Mini-Framework in .pds mit statischen Dateien, /health und JSON-API — plus VPS-Deployment und ehrlichen Grenzen.">
+<link rel="canonical" href="https://pmdlang.com/web/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/web/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/web/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/web/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/web/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/web/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/web/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/web/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/web/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/web/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/web/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/web/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd Web — Websites mit Pmd (.pd) bauen und deployen">
+<meta property="og:description" content="Pmd Web in Pmd 0.1.0: pmd new --web erzeugt ein Website-Projekt, pmd serve/dev startet ein Mini-Framework in .pds mit statischen Dateien, /health und JSON-API — plus VPS-Deployment und ehrlichen Grenzen.">
+<meta property="og:url" content="https://pmdlang.com/web/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/de/"><img src="/assets/logo.svg" alt="Pmd-Logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menü">☰</button>
+<nav aria-label="Hauptnavigation"><a href="/de/">Startseite</a>
+<a href="/de/spec/">Spezifikation</a>
+<a href="/de/isa/">ISA</a>
+<a href="/de/cli/">CLI</a>
+<a href="/de/mcp/">MCP</a>
+<a href="/de/stdlib/">Standardbibliothek</a>
+<a href="/de/install/">Installieren</a>
+<a href="/de/web/" class="active">Web</a>
+<a href="/de/cloud/">Cloud</a>
+<a href="/de/benchmark/">Benchmark</a>
+<a href="/de/roadmap/">Roadmap</a>
+<a href="/de/changelog/">Änderungsprotokoll</a>
+<a href="/de/whitepaper/">Whitepaper</a>
+<a href="/de/about/">Über uns</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-de.json" type="search" placeholder="Suchen…" aria-label="Suche"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache">Deutsch <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/web/">English</a><a href="/vi/web/">Tiếng Việt</a><a href="/zh/web/">中文</a><a href="/ja/web/">日本語</a><a href="/ko/web/">한국어</a><a href="/ru/web/">Русский</a><a href="/de/web/" class="active" aria-current="true">Deutsch</a><a href="/fr/web/">Français</a><a href="/es/web/">Español</a><a href="/pt/web/">Português</a><a href="/it/web/">Italiano</a><a href="/nl/web/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Pmd Web</h1>
+<p><span class="badge green">Neu in Pmd 0.1.0</span></p>
+<p>Pmd Web macht Pmd zu einem praktischen Weg, eine Website zu bauen und auszuliefern: Ein Befehl erzeugt das Projekt, und ein kleines Framework in <code>.pds</code> liefert statische Dateien und eine JSON-API. Kein separater Web-Stack nötig — dieselbe <code>pmd</code>-Binary, die Ihre Programme baut, führt auch den Server aus.</p>
+<div class="notice"><b>Status:</b> Pmd Web ist eine neue Funktion von Pmd 0.1.0 und wurde per curl gegen <code>/</code>, <code>/health</code>, <code>/api/hello</code>, statische Dateien und die 404-Antwort verifiziert. Das <code>.deb</code>-Paket und der Linux-Tarball sind über GitHub Releases einsatzbereit, sobald das Repository öffentlich ist; im offiziellen Ubuntu-apt-Archiv ist Pmd noch nicht enthalten — siehe Seite <a href="/de/install/">Installieren</a>.</div>
+<h2>1. Webprojekt erstellen</h2>
+<pre><code>pmd new --web my_site
+cd my_site
+pmd serve   # http://127.0.0.1:8080/</code></pre>
+<p><code>pmd new --web &lt;dir&gt;</code> erzeugt ein vollständiges Webprojekt:</p>
+<ul>
+<li><code>src/main.pds</code> — das Serverprogramm (das Mini-Framework, symbolischer Pmd-Quelltext)</li>
+<li><code>public/</code> — statische Dateien, unverändert ausgeliefert (HTML, CSS, JS, Bilder)</li>
+<li><code>pmd.toml</code> — Projektkonfiguration</li>
+<li><code>pmd-website.service</code> — eine systemd-Unit, um die Site auf einem Server laufen zu lassen</li>
+<li><code>README</code> — Projektdokumentation in 12 Sprachen</li>
+</ul>
+<h2>2. Starten: pmd serve / pmd dev</h2>
+<p><code>pmd serve</code> und <code>pmd dev</code> bauen das Projekt und starten den Server. Standardmäßig lauscht er auf Port <code>8080</code> und liefert das Verzeichnis <code>public/</code>; beides lässt sich ändern:</p>
+<pre><code>pmd serve                        # port 8080, docroot public/
+pmd dev --port 3000              # http://127.0.0.1:3000/
+pmd dev --port 8080 --docroot public</code></pre>
+<p>Öffnen Sie <code>http://127.0.0.1:8080/</code> im Browser oder prüfen Sie es im Terminal:</p>
+<pre><code>curl -i http://127.0.0.1:8080/
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/api/hello
+# {"message":"Hello from Pmd","framework":"pmd-web"}</code></pre>
+<h2>3. Routing und statische Dateien</h2>
+<p>Das Framework ist bewusst klein. Routen passen exakt, alles Übrige wird aus <code>public/</code> ausgeliefert:</p>
+<table><thead><tr><th>Anfrage</th><th></th><th>Antwort</th></tr></thead><tbody>
+<tr><td><code>GET /</code></td><td><code>200</code></td><td>Verzeichnisindex aus <code>public/</code> (die Startseite der Site)</td></tr>
+<tr><td><code>GET /health</code></td><td><code>200</code></td><td>Health-Check, JSON-Antwort</td></tr>
+<tr><td><code>GET /api/hello</code></td><td><code>200</code></td><td>JSON-API-Beispiel: <code>{"message":"Hello from Pmd","framework":"pmd-web"}</code></td></tr>
+<tr><td><code>GET /&lt;file&gt;</code></td><td><code>200</code></td><td>Statische Datei aus <code>public/</code> mit korrektem <code>Content-Type</code> (html, css, js, svg, png, ico, json, txt, xml)</td></tr>
+<tr><td><code>HEAD /…</code></td><td><code>200</code></td><td>Gleiche Header wie <code>GET</code>, kein Body</td></tr>
+<tr><td><code>POST /…</code></td><td><code>405</code></td><td>Methode nicht erlaubt</td></tr>
+<tr><td><code>GET /unknown</code></td><td><code>404</code></td><td>Nicht gefunden</td></tr>
+<tr><td><code>GET /../…</code></td><td><code>blocked</code></td><td>Path-Traversal außerhalb von <code>public/</code> wird blockiert</td></tr>
+</tbody></table>
+<h2>4. JSON-API</h2>
+<p><code>GET /api/hello</code> zeigt das API-Muster: Eine Route passt exakt und antwortet mit JSON. <code>GET /health</code> liefert eine JSON-Health-Antwort für Load Balancer oder Uptime-Checks. Für einen eigenen Endpunkt fügen Sie in <code>src/main.pds</code> neben den vorhandenen Routen eine weitere exakt passende Route hinzu.</p>
+<h2>5. Auf einem VPS deployen</h2>
+<p>Dasselbe Projekt läuft auf einem Linux-VPS:</p>
+<ol>
+<li>Installieren Sie Pmd aus dem <code>.deb</code>-Paket oder dem Linux-Tarball (GitHub Releases, sobald das Repository öffentlich ist). Im offiziellen Ubuntu-apt-Archiv ist Pmd noch nicht enthalten.</li>
+<li>Kopieren Sie das Projekt auf den Server und bauen Sie das Serverprogramm, oder starten Sie es direkt mit <code>pmd serve</code>.</li>
+<li>Halten Sie es mit systemd über die mitgelieferte Unit <code>pmd-website.service</code> am Laufen, oder stellen Sie Nginx als Reverse Proxy auf <code>127.0.0.1:8080</code> davor.</li>
+<li>Verifizieren Sie per curl: <code>/</code>, <code>/health</code> und <code>/api/hello</code>.</li>
+</ol>
+<pre><code>sudo apt install ./pmd_0.1.0_amd64.deb
+pmd --version   # pmd 0.1.0
+curl -i http://127.0.0.1:8080/health</code></pre>
+<p>Direktes Binden an Port 80 braucht die Capability <code>CAP_NET_BIND_SERVICE</code>; einfacher ist es, Nginx die Ports 80/443 (und TLS) übernehmen und auf Pmd an Port 8080 reverse-proxyn zu lassen.</p>
+<h2>6. Ehrliche Grenzen</h2>
+<p>Pmd Web 0.1.0 ist ein Mini-Framework, keine vollständige Web-Plattform. Kennen Sie diese Grenzen, bevor Sie sich darauf verlassen:</p>
+<ul>
+<li>Single-threaded und blockierend: Anfragen werden nacheinander bearbeitet.</li>
+<li>Kein TLS — terminieren Sie HTTPS an Nginx oder einem anderen Reverse Proxy.</li>
+<li>Keine Keep-alive-Verbindungen und keine Antwortkompression.</li>
+<li>Keine Prozent-Dekodierung von Anfragepfaden.</li>
+<li>Keine Pfadparameter; API-Routen passen exakt (z. B. <code>/api/hello</code>, nicht <code>/api/:name</code>).</li>
+<li>Heute am besten für kleine Sites, Landingpages, Health-/API-Endpunkte und Prototypen geeignet — nicht für hochfrequentierte Produktions-Workloads.</li>
+</ul>
+<h2>Verifiziert</h2>
+<p>Für dieses Release wurden per curl geprüft: <code>GET /</code>, <code>GET /health</code>, <code>GET /api/hello</code>, statische Dateien mit korrektem <code>Content-Type</code> und die 404-Antwort für unbekannte Pfade.</p>
+<p>Fragen zu Pmd Web? Schreiben Sie an <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>. Pmd selbst erhalten Sie über die Seite <a href="/de/install/">Installieren</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Eine 128-Bit-Binärprogrammiersprache für KI-Agenten.</p><p><a href="/de/about/">Über Pmd</a> · <a href="/de/install/">Installieren</a></p></div>
+<div><h4>Dokumentation</h4><ul><li><a href="/de/spec/">Binärspezifikation v1.0</a></li><li><a href="/de/isa/">ISA-Referenzkarte</a></li><li><a href="/de/cli/">CLI-Referenz</a></li><li><a href="/de/mcp/">MCP-Server</a></li><li><a href="/de/stdlib/">Standardbibliothek</a></li><li><a href="/de/web/">Pmd Web</a></li></ul></div>
+<div><h4>Projekt</h4><ul><li><a href="/de/roadmap/">Roadmap</a></li><li><a href="/de/changelog/">Änderungsprotokoll</a></li><li><a href="/de/benchmark/">Benchmarks</a></li><li><a href="/de/whitepaper/">Whitepaper</a></li><li><a href="/de/about/">Lizenz und Attribution</a></li></ul></div>
+<div><h4>Kontakt</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Quellcode</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(wird erstellt)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark-Zahlen auf dieser Website sind Referenzmessungen, für dieses Release noch nicht unabhängig erneut gemessen. Kontakt: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

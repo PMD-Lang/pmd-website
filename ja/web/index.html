@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd Web — Pmd (.pd) でウェブサイトを構築・デプロイ</title>
+<meta name="description" content="Pmd 0.1.0 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。">
+<link rel="canonical" href="https://pmdlang.com/web/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/web/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/web/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/web/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/web/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/web/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/web/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/web/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/web/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/web/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/web/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/web/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd Web — Pmd (.pd) でウェブサイトを構築・デプロイ">
+<meta property="og:description" content="Pmd 0.1.0 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。">
+<meta property="og:url" content="https://pmdlang.com/ja/web/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ja/"><img src="/assets/logo.svg" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
+<nav aria-label="メイン"><a href="/ja/">ホーム</a>
+<a href="/ja/spec/">仕様</a>
+<a href="/ja/isa/">ISA</a>
+<a href="/ja/cli/">CLI</a>
+<a href="/ja/mcp/">MCP</a>
+<a href="/ja/stdlib/">Stdlib</a>
+<a href="/ja/install/">インストール</a>
+<a href="/ja/web/" class="active">Web</a>
+<a href="/ja/cloud/">Cloud</a>
+<a href="/ja/benchmark/">ベンチマーク</a>
+<a href="/ja/roadmap/">ロードマップ</a>
+<a href="/ja/changelog/">変更履歴</a>
+<a href="/ja/whitepaper/">ホワイトペーパー</a>
+<a href="/ja/about/">概要</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ja.json" type="search" placeholder="検索…" aria-label="検索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/web/">English</a><a href="/vi/web/">Tiếng Việt</a><a href="/zh/web/">中文</a><a href="/ja/web/" class="active" aria-current="true">日本語</a><a href="/ko/web/">한국어</a><a href="/ru/web/">Русский</a><a href="/de/web/">Deutsch</a><a href="/fr/web/">Français</a><a href="/es/web/">Español</a><a href="/pt/web/">Português</a><a href="/it/web/">Italiano</a><a href="/nl/web/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Pmd Web</h1>
+<p><span class="badge green">Pmd 0.1.0 の新機能</span></p>
+<p>Pmd Web は、Pmd でウェブサイトを構築・配信する実用的な方法です。コマンド1つでプロジェクトを生成し、<code>.pds</code> で書かれた小さなフレームワークが静的ファイルと JSON API を配信します。別の Web スタックは不要で、プログラムをビルドするのと同じ <code>pmd</code> バイナリがサーバーを実行します。</p>
+<div class="notice"><b>ステータス：</b>Pmd Web は Pmd 0.1.0 の新機能で、<code>/</code>、<code>/health</code>、<code>/api/hello</code>、静的ファイル、404 応答を curl で検証済みです。<code>.deb</code> パッケージと Linux tarball は、リポジトリ公開後に GitHub Releases からそのまま使えます。Pmd はまだ Ubuntu 公式 apt アーカイブにはありません——<a href="/ja/install/">インストール</a>ページを参照してください。</div>
+<h2>1. Web プロジェクトを作成</h2>
+<pre><code>pmd new --web my_site
+cd my_site
+pmd serve   # http://127.0.0.1:8080/</code></pre>
+<p><code>pmd new --web &lt;dir&gt;</code> で完全な Web プロジェクトを生成します：</p>
+<ul>
+<li><code>src/main.pds</code> — サーバープログラム（ミニフレームワーク、シンボリック Pmd ソース）</li>
+<li><code>public/</code> — そのまま配信される静的ファイル（HTML、CSS、JS、画像）</li>
+<li><code>pmd.toml</code> — プロジェクト設定</li>
+<li><code>pmd-website.service</code> — サーバーでサイトを実行する systemd ユニット</li>
+<li><code>README</code> — 12言語のプロジェクトドキュメント</li>
+</ul>
+<h2>2. 実行：pmd serve / pmd dev</h2>
+<p><code>pmd serve</code> と <code>pmd dev</code> はプロジェクトをビルドしてサーバーを起動します。デフォルトではポート <code>8080</code> で待ち受け、<code>public/</code> ディレクトリを配信します。どちらも変更できます：</p>
+<pre><code>pmd serve                        # port 8080, docroot public/
+pmd dev --port 3000              # http://127.0.0.1:3000/
+pmd dev --port 8080 --docroot public</code></pre>
+<p>ブラウザで <code>http://127.0.0.1:8080/</code> を開くか、ターミナルで確認してください：</p>
+<pre><code>curl -i http://127.0.0.1:8080/
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/api/hello
+# {"message":"Hello from Pmd","framework":"pmd-web"}</code></pre>
+<h2>3. ルーティングと静的ファイル</h2>
+<p>フレームワークは意図的に小さく保たれています。ルートは完全一致で、それ以外は <code>public/</code> から配信されます：</p>
+<table><thead><tr><th>リクエスト</th><th></th><th>応答</th></tr></thead><tbody>
+<tr><td><code>GET /</code></td><td><code>200</code></td><td><code>public/</code> のディレクトリインデックス（サイトのホームページ）</td></tr>
+<tr><td><code>GET /health</code></td><td><code>200</code></td><td>ヘルスチェック、JSON 応答</td></tr>
+<tr><td><code>GET /api/hello</code></td><td><code>200</code></td><td>JSON API の例：<code>{"message":"Hello from Pmd","framework":"pmd-web"}</code></td></tr>
+<tr><td><code>GET /&lt;file&gt;</code></td><td><code>200</code></td><td><code>public/</code> の静的ファイルを正しい <code>Content-Type</code> で配信（html、css、js、svg、png、ico、json、txt、xml）</td></tr>
+<tr><td><code>HEAD /…</code></td><td><code>200</code></td><td><code>GET</code> と同じヘッダー、ボディなし</td></tr>
+<tr><td><code>POST /…</code></td><td><code>405</code></td><td>メソッド不許可</td></tr>
+<tr><td><code>GET /unknown</code></td><td><code>404</code></td><td>見つかりません</td></tr>
+<tr><td><code>GET /../…</code></td><td><code>blocked</code></td><td><code>public/</code> の外へのパストラバーサルをブロック</td></tr>
+</tbody></table>
+<h2>4. JSON API</h2>
+<p><code>GET /api/hello</code> が API のパターンを示します：ルートは完全一致し、JSON で応答します。<code>GET /health</code> は JSON のヘルス応答を返し、ロードバランサーや稼働監視から呼び出せます。独自のエンドポイントを追加するには、<code>src/main.pds</code> の既存ルートの隣に完全一致ルートをもう1つ追加してください。</p>
+<h2>5. VPS へデプロイ</h2>
+<p>同じプロジェクトが Linux VPS でも動きます：</p>
+<ol>
+<li><code>.deb</code> パッケージまたは Linux tarball から Pmd をインストールします（リポジトリ公開後、GitHub Releases 経由）。Pmd はまだ Ubuntu 公式 apt アーカイブにはありません。</li>
+<li>プロジェクトをサーバーへコピーしてサーバープログラムをビルドするか、<code>pmd serve</code> で直接実行します。</li>
+<li>同梱の <code>pmd-website.service</code> ユニットで systemd 管理下に置くか、前段に Nginx を置いて <code>127.0.0.1:8080</code> へリバースプロキシします。</li>
+<li>curl で検証します：<code>/</code>、<code>/health</code>、<code>/api/hello</code>。</li>
+</ol>
+<pre><code>sudo apt install ./pmd_0.1.0_amd64.deb
+pmd --version   # pmd 0.1.0
+curl -i http://127.0.0.1:8080/health</code></pre>
+<p>ポート 80 に直接バインドするには <code>CAP_NET_BIND_SERVICE</code> ケーパビリティが必要です。より簡単な構成は、Nginx に 80/443（と TLS）を任せ、8080 の Pmd へリバースプロキシすることです。</p>
+<h2>6. 正直な制限</h2>
+<p>Pmd Web 0.1.0 はミニフレームワークであり、完全な Web プラットフォームではありません。頼る前に次の制限を把握してください：</p>
+<ul>
+<li>シングルスレッドでブロッキング：リクエストは1つずつ処理されます。</li>
+<li>TLS なし——HTTPS は Nginx などのリバースプロキシで終端してください。</li>
+<li>keep-alive 接続なし、応答圧縮なし。</li>
+<li>リクエストパスのパーセントデコードなし。</li>
+<li>パスパラメータなし。API ルートは完全一致です（例：<code>/api/hello</code> であって <code>/api/:name</code> ではありません）。</li>
+<li>現時点では小規模サイト、ランディングページ、ヘルス/API エンドポイント、プロトタイプに最適で、高トラフィックの本番ワークロードには向きません。</li>
+</ul>
+<h2>検証済み</h2>
+<p>このリリースでは次を curl で確認しました：<code>GET /</code>、<code>GET /health</code>、<code>GET /api/hello</code>、正しい <code>Content-Type</code> での静的ファイル配信、未知パスへの 404 応答。</p>
+<p>Pmd Web についての質問は <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a> へ。Pmd 本体の入手は<a href="/ja/install/">インストール</a>ページをご覧ください。</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
+<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.0</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li><li><a href="/ja/web/">Pmd Web</a></li></ul></div>
+<div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
+<div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（作成予定）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

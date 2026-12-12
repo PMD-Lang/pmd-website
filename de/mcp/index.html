@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP-Server — pmd-mcp — Pmd (.pd)</title>
+<meta name="description" content="pmd-mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 11 Tools und 14 eingebetteten Ressourcen für KI-Agenten.">
+<link rel="canonical" href="https://pmdlang.com/mcp/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/mcp/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/mcp/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/mcp/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/mcp/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/mcp/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/mcp/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/mcp/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/mcp/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/mcp/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/mcp/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/mcp/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="MCP-Server — pmd-mcp — Pmd (.pd)">
+<meta property="og:description" content="pmd-mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 11 Tools und 14 eingebetteten Ressourcen für KI-Agenten.">
+<meta property="og:url" content="https://pmdlang.com/mcp/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/de/"><img src="/assets/logo.svg" alt="Pmd-Logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menü">☰</button>
+<nav aria-label="Hauptnavigation"><a href="/de/">Startseite</a>
+<a href="/de/spec/">Spezifikation</a>
+<a href="/de/isa/">ISA</a>
+<a href="/de/cli/">CLI</a>
+<a href="/de/mcp/" class="active">MCP</a>
+<a href="/de/stdlib/">Standardbibliothek</a>
+<a href="/de/install/">Installieren</a>
+<a href="/de/web/">Web</a>
+<a href="/de/cloud/">Cloud</a>
+<a href="/de/benchmark/">Benchmark</a>
+<a href="/de/roadmap/">Roadmap</a>
+<a href="/de/changelog/">Änderungsprotokoll</a>
+<a href="/de/whitepaper/">Whitepaper</a>
+<a href="/de/about/">Über uns</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-de.json" type="search" placeholder="Suchen…" aria-label="Suche"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache">Deutsch <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/mcp/">English</a><a href="/vi/mcp/">Tiếng Việt</a><a href="/zh/mcp/">中文</a><a href="/ja/mcp/">日本語</a><a href="/ko/mcp/">한국어</a><a href="/ru/mcp/">Русский</a><a href="/de/mcp/" class="active" aria-current="true">Deutsch</a><a href="/fr/mcp/">Français</a><a href="/es/mcp/">Español</a><a href="/pt/mcp/">Português</a><a href="/it/mcp/">Italiano</a><a href="/nl/mcp/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>MCP-Server — <code>pmd-mcp</code></h1>
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 Tools</span> <span class="badge">14 Ressourcen</span></p>
+<p><code>pmd-mcp</code> ist ein abhängigkeitsfreier stdio-MCP-Server, der sich direkt in KI-Agenten-Clients einklinkt (Claude Code, Cursor, MCP-kompatible Harnesses). Agenten assemblieren, verifizieren, testen, tunen automatisch und kompilieren <code>.pd</code> Programme, ohne das Gespräch zu verlassen — und jede Operation läuft durch denselben O(N)-Verifizierer wie die CLI. Das Server-Manifest ist veröffentlicht unter <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+<h2>Konfiguration</h2>
+<pre><code>{
+  "mcpServers": {
+    "pmd": {
+      "command": "pmd-mcp",
+      "args": [],
+      "transport": "stdio"
+    }
+  }
+}</code></pre>
+<div class="notice"><b>Hinweis:</b> <code>pmd-mcp</code> hat kein <code>--help</code> Flag — es ist ein stdio-Server und blockiert beim Warten auf stdin. Konfigurieren Sie ihn in einem MCP-Client; starten Sie ihn nicht direkt im Terminal.</div>
+<h2>Die 11 Tools</h2>
+<table>
+<tr><th>Tool</th><th>Was es tut</th></tr>
+<tr><td><code>pmd_isa_reference</code></td><td>Lesen Sie die eingebettete ISA-Karte mit 105 Opcodes, filtern Sie nach Thema oder Opcode-Namen oder inspizieren Sie eines der 11 Standardbibliotheksmodule mit einsetzfertigen Caller-Templates.</td></tr>
+<tr><td><code>pmd_assemble_and_verify</code></td><td>Assembliert <code>.pds</code> Text in ein <code>.pd</code> Binary und führt den O(N)-Verifizierer aus (&lt; 0,1 ms). Modi: executable / module; Text-/JSON-Ausgabe.</td></tr>
+<tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>Liefert eine deterministische JSON-Diagnostik mit einem stabilen <code>PMD-E*</code> Code, erwarteter/ist Kontext, Reparaturhinweis und ein konkretes <code>.pds</code> Beispielfix.</td></tr>
+<tr><td><code>pmd_link_modules</code></td><td>Verifiziert und linkt deterministisch 1–32 <code>.pds</code> Module (Standardbibliothek voranstellbar), mit Null-Eskalations-Capability-Durchsetzung; unterstützt Shared-Library-(<code>PDFX</code>) Linken und <code>.pd</code> Dateiausgabe.</td></tr>
+<tr><td><code>pmd_decompile_and_inspect</code></td><td>Dekodiert, verifiziert und dekompiliert verlustfrei (<code>.pds</code>) oder disassemblieren (NodeFrame-Tabelle) <code>.pd</code> Binary aus Hex, Pfad oder <code>.pds</code> Quelltext.</td></tr>
+<tr><td><code>pmd_test_differential</code></td><td>Beweist Tier 0 == natives AOT (strukturierte Programme) oder Tier-0/1/2-Äquivalenz auf synthetischen Arenen (spaltenbasierte Pipelines). Akzeptiert <code>.pds</code>, <code>.pd</code> Pfad oder Hex.</td></tr>
+<tr><td><code>pmd_autotune_schedule</code></td><td>Sweept AutoL1Tile / SimdStream / MultiCore auf synthetischen Arenen und gibt den getunten zurück <code>.pds</code>.</td></tr>
+<tr><td><code>pmd_compile_standalone</code></td><td>Kompiliert zu einer eigenständigen nativen Executable (Linux ELF64, macOS Mach-O 64, Windows PE32+ .exe) oder einer C-ABI-Shared-Library, optional mit C-Header.</td></tr>
+<tr><td><code>pmd_trace</code></td><td>White-Box-Trace: min, max, sum/trues, NaN/Inf-Anzahl und Samples pro Knoten.</td></tr>
+<tr><td><code>pmd_cas_intrinsics</code></td><td>Liste verifizierter 64-Bit-Content-Addressed-Intrinsics (I64-Sort, Hash-Join, Group-By, U8-SIMD-Scan).</td></tr>
+<tr><td><code>pmd_report_issue</code></td><td>Bestätigungsgesteuerter Issue-Reporter (Standard ist Vorschau; zum Einreichen sind ein passendes Token und explizite Bestätigung nötig).</td></tr>
+</table>
+<h2>Eingebettete Ressourcen (14)</h2>
+<ul>
+<li><code>pmd://spec/isa-card</code> — vollständige 105-Opcode-ISA-Karte.</li>
+<li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> Diagnostik-Anleitung und Reparatur-Loop.</li>
+<li><code>pmd://stdlib/catalog</code> — Zusammenfassung aller 11 Standardbibliotheksmodule.</li>
+<li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — wörtlich <code>.pds</code> Quelltext jedes Moduls.</li>
+</ul>
+<h2>Typischer Agenten-Workflow</h2>
+<pre><code>1. pmd_isa_reference(topic="isa_card")            # learn the format
+2. pmd_assemble_and_verify(pds_source="...")       # verify the draft
+3. pmd_diagnose_and_repair_hint(...)              # fix PMD-E* errors in one turn
+4. pmd_test_differential(...)                     # prove Tier 0 == AOT
+5. pmd_compile_standalone(...)                    # ship a native binary</code></pre>
+<p>Große Standardbibliotheks-Links können Inline-Tool-Output-Puffer überschreiten: Bevorzugen Sie die Zero-Token-Copy- <code>.pd</code> Übergabe — <code>pmd_link_modules(output_pd_path=…)</code>, dann übergeben Sie den/die/das <code>.pd</code> Pfad zum Testen / Kompilieren / Tracen.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Eine 128-Bit-Binärprogrammiersprache für KI-Agenten.</p><p><a href="/de/about/">Über Pmd</a> · <a href="/de/install/">Installieren</a></p></div>
+<div><h4>Dokumentation</h4><ul><li><a href="/de/spec/">Binärspezifikation v1.0</a></li><li><a href="/de/isa/">ISA-Referenzkarte</a></li><li><a href="/de/cli/">CLI-Referenz</a></li><li><a href="/de/mcp/">MCP-Server</a></li><li><a href="/de/stdlib/">Standardbibliothek</a></li></ul></div>
+<div><h4>Projekt</h4><ul><li><a href="/de/roadmap/">Roadmap</a></li><li><a href="/de/changelog/">Änderungsprotokoll</a></li><li><a href="/de/benchmark/">Benchmarks</a></li><li><a href="/de/whitepaper/">Whitepaper</a></li><li><a href="/de/about/">Lizenz und Attribution</a></li></ul></div>
+<div><h4>Kontakt</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Quellcode</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(wird erstellt)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark-Zahlen auf dieser Website sind Referenzmessungen, für dieses Release noch nicht unabhängig erneut gemessen. Kontakt: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

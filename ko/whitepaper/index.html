@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>백서 — AI 에이전트를 위한 바이너리 언어의 제1원칙 — Pmd (.pd)</title>
+<meta name="description" content="Pmd 백서 v0.1 요약: 제1원칙, 결과 및 인용.">
+<link rel="canonical" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/whitepaper/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/whitepaper/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/whitepaper/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/whitepaper/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/whitepaper/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/whitepaper/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/whitepaper/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/whitepaper/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/whitepaper/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/whitepaper/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/whitepaper/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="백서 — AI 에이전트를 위한 바이너리 언어의 제1원칙 — Pmd (.pd)">
+<meta property="og:description" content="Pmd 백서 v0.1 요약: 제1원칙, 결과 및 인용.">
+<meta property="og:url" content="https://pmdlang.com/whitepaper/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">콘텐츠로 건너뛰기</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ko/"><img src="/assets/logo.svg" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
+<nav aria-label="메인"><a href="/ko/">홈</a>
+<a href="/ko/spec/">사양</a>
+<a href="/ko/isa/">ISA</a>
+<a href="/ko/cli/">CLI</a>
+<a href="/ko/mcp/">MCP</a>
+<a href="/ko/stdlib/">표준 라이브러리</a>
+<a href="/ko/install/">설치</a>
+<a href="/ko/web/">Web</a>
+<a href="/ko/cloud/">Cloud</a>
+<a href="/ko/benchmark/">벤치마크</a>
+<a href="/ko/roadmap/">로드맵</a>
+<a href="/ko/changelog/">변경 로그</a>
+<a href="/ko/whitepaper/" class="active">백서</a>
+<a href="/ko/about/">소개</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ko.json" type="search" placeholder="검색…" aria-label="검색"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="언어">한국어 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/whitepaper/">English</a><a href="/vi/whitepaper/">Tiếng Việt</a><a href="/zh/whitepaper/">中文</a><a href="/ja/whitepaper/">日本語</a><a href="/ko/whitepaper/" class="active" aria-current="true">한국어</a><a href="/ru/whitepaper/">Русский</a><a href="/de/whitepaper/">Deutsch</a><a href="/fr/whitepaper/">Français</a><a href="/es/whitepaper/">Español</a><a href="/pt/whitepaper/">Português</a><a href="/it/whitepaper/">Italiano</a><a href="/nl/whitepaper/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>백서 — AI 에이전트를 위한 바이너리 언어의 제1원칙</h1>
+<p><span class="badge">v0.1</span> <span class="badge">아카이브 열기</span></p>
+<div class="notice"><b>이 논문에 대하여:</b> Pmd 백서 v0.1은 이 언어의 바탕이 되는 제1원칙을 밝힙니다. 전체 텍스트는 <code>docs/WHITEPAPER_PMD_V0_1.md</code> Pmd 저장소에 있습니다.</div>
+<h2>개요</h2>
+<p>AI 에이전트는 숫자로 생각하고, CPU는 바이너리를 실행합니다. 그런데 모든 주류 언어는 AI에게 의도를 인간의 텍스트로 직렬화하도록 강요한 뒤, 컴파일러가 이를 다시 그래프로 파싱하고 스케줄을 추측하며 메모리 안전성을 증명하는 데 수 초를 씁니다. 이 논문은 정반대를 제안합니다. 고정된 16바이트 프레임 하나하나가 이미 연산, 하드웨어 스케줄, 안전성 증거를 담고 있는 평탄한 바이너리 명령어 집합입니다. 그래서 검증은 단 한 번의 선형 패스로 끝나고, 컴파일은 스텐실에서 네이티브로의 직접 변환이 됩니다.</p>
+<h2>제1원칙</h2>
+<ol>
+<li><strong>바이너리가 네이티브 인터페이스입니다.</strong> 무엇을 계산할지 아는 에이전트는 다시 파싱해야 하는 산문이 아니라 기계가 검사할 수 있는 구조를 내보내야 합니다.</li>
+<li><strong>스케줄은 데이터이지 추론이 아닙니다.</strong> 명령어당 하나의 스케줄 바이트(SIMD vs 멀티코어 vs GPU)가 옵티마이저의 추측 게임을 없앱니다.</li>
+<li><strong>안전성은 티켓이지 솔버가 아닙니다.</strong> 버전 관리 메모리 티켓은 소유권을 전역 제약 문제가 아닌 로컬 O(1) 검사로 만듭니다.</li>
+<li><strong>신뢰는 감사할 수 있습니다.</strong> 모든 바이너리는 손실 없이 읽을 수 있는 텍스트로 디컴파일되며 모든 값을 추적합니다. 인간은 바이너리를 직접 입력하지 않고도 통제권을 유지합니다.</li>
+</ol>
+<h2>결과(참조 측정값)</h2>
+<p>80MB 필터-제곱-합 워크로드에서 이 설계는 스케줄 바이트 하나를 변경해 51.53 GB/s(손수 작성한 싱글코어 C 대비 4.72×)에 도달합니다. 검증 비용은 명령어당 약 5.8ns, 독립 실행형 ELF64 컴파일은 약 6.4µs입니다. 이는 참조 수치이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 참조: <a href="/ko/benchmark/">벤치마크</a>.</p>
+<h2>인용</h2>
+<pre><code>@misc{pmd_whitepaper_v01,
+  title        = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
+  note         = {Pmd whitepaper v0.1},
+  year         = {2026},
+  url          = {https://pmdlang.com/whitepaper/}
+}</code></pre>
+<h2>이 논문에 대하여</h2>
+<p>백서는 Pmd의 설계 기록입니다. 왜 바이너리 명령어 집합인지, 왜 스케줄이 데이터인지, 왜 안전성이 티켓인지, 측정 결과가 무엇인지 설명합니다. 살아 있는 문서입니다. 수정과 재측정은 다음으로 보내 주세요: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어.</p><p><a href="/ko/about/">Pmd 소개</a> · <a href="/ko/install/">설치</a></p></div>
+<div><h4>문서</h4><ul><li><a href="/ko/spec/">바이너리 사양 v1.0</a></li><li><a href="/ko/isa/">ISA 레퍼런스 카드</a></li><li><a href="/ko/cli/">CLI 레퍼런스</a></li><li><a href="/ko/mcp/">MCP 서버</a></li><li><a href="/ko/stdlib/">표준 라이브러리</a></li></ul></div>
+<div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
+<div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(생성 예정)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基准测试 — Pmd (.pd)</title>
+<meta name="description" content="Pmd 基准：参考测量值（过滤-平方-求和 51.53 GB/s、HTTP KV 服务器、Pmd-50 96% pass@1）——尚未针对本版本独立复测。">
+<link rel="canonical" href="https://pmdlang.com/benchmark/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/benchmark/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/benchmark/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/benchmark/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/benchmark/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/benchmark/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/benchmark/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/benchmark/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/benchmark/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/benchmark/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/benchmark/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/benchmark/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/benchmark/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/benchmark/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="基准测试 — Pmd (.pd)">
+<meta property="og:description" content="Pmd 基准：参考测量值（过滤-平方-求和 51.53 GB/s、HTTP KV 服务器、Pmd-50 96% pass@1）——尚未针对本版本独立复测。">
+<meta property="og:url" content="https://pmdlang.com/zh/benchmark/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/zh/"><img src="/assets/logo.svg" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="菜单">☰</button>
+<nav aria-label="主内容"><a href="/zh/">首页</a>
+<a href="/zh/spec/">规范</a>
+<a href="/zh/isa/">ISA</a>
+<a href="/zh/cli/">CLI</a>
+<a href="/zh/mcp/">MCP</a>
+<a href="/zh/stdlib/">Stdlib</a>
+<a href="/zh/install/">安装</a>
+<a href="/zh/web/">Web</a>
+<a href="/zh/cloud/">Cloud</a>
+<a href="/zh/benchmark/" class="active">基准测试</a>
+<a href="/zh/roadmap/">路线图</a>
+<a href="/zh/changelog/">更新日志</a>
+<a href="/zh/whitepaper/">白皮书</a>
+<a href="/zh/about/">关于</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/benchmark/">English</a><a href="/vi/benchmark/">Tiếng Việt</a><a href="/zh/benchmark/" class="active" aria-current="true">中文</a><a href="/ja/benchmark/">日本語</a><a href="/ko/benchmark/">한국어</a><a href="/ru/benchmark/">Русский</a><a href="/de/benchmark/">Deutsch</a><a href="/fr/benchmark/">Français</a><a href="/es/benchmark/">Español</a><a href="/pt/benchmark/">Português</a><a href="/it/benchmark/">Italiano</a><a href="/nl/benchmark/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>基准测试</h1>
+<div class="notice"><b>诚实说明：</b> 本页的每个数字都是 <strong>参考测量值</strong> ，随 Pmd 0.1.0 一起发布。 <strong>其中没有任何一项已针对本版本独立复测。</strong> 请将这些数字视为参考结果，而非经独立验证的 Pmd 结果。在中立硬件上的复测工作见 <a href="/zh/roadmap/">路线图</a>.</div>
+<h2>过滤–平方–求和：一个字节，4.72 倍</h2>
+<p>工作负载：1000 万个 f64 值（80 MB）——过滤 &gt; 1000.0、平方、求和。只需改动第 2 个字节（<code>schedule_hint</code>）即可：</p>
+<table>
+<tr><th>实现方式</th><th>耗时</th><th>吞吐量</th><th>相对 C</th></tr>
+<tr><td>Imperative AoS + Vec::collect()</td><td>70.66 ms</td><td>1.13 GB/s</td><td>0.10×</td></tr>
+<tr><td>Idiomatic Rust SoA</td><td>19.12 ms</td><td>4.18 GB/s</td><td>0.38×</td></tr>
+<tr><td>手写 C/Rust，8 个累加器</td><td>7.32 ms</td><td>10.92 GB/s</td><td>1.00×</td></tr>
+<tr><td>Pmd Tier 2 fused SIMD (0x11)</td><td>5.91 ms</td><td>13.53 GB/s</td><td>1.24×</td></tr>
+<tr><td>Pmd Tier 2 MultiCore (0x12)</td><td>3.19 ms</td><td>25.04 GB/s</td><td>2.29×</td></tr>
+<tr><td><strong>Pmd Tier 2 MultiCore + ZoneMap</strong></td><td><strong>1.55 ms</strong></td><td><strong>51.53 GB/s</strong></td><td><strong>4.72×</strong></td></tr>
+</table>
+<h2>深流水线：Horner-50</h2>
+<p>50 步多项式、104 个 SSA 节点、80 MB：线性扫描 YMM 寄存器分配器在约 20.4 微秒内编译出 3,872 字节的独立 ELF64 二进制文件，并以 106.58 毫秒执行——与手写 8 累加器 C/Rust（107.96 毫秒）相当，且零 LLVM。</p>
+<h2>HTTP 键值服务器</h2>
+<p>x86_64 与 AArch64 上的独立 ≤ 64 KiB ELF64， &lt; AOT 代码生成 < 1.0 毫秒。参考正面对比： <strong>相对 Go 的请求数/秒为 1.73×–2.84× <code>net/http</code></strong> 与 <strong>相对 Rust 为 1.10×–2.30× <code>axum</code></strong> ，数据来自参考基准。</p>
+<h2>Pmd-50：LLM 合成基准</h2>
+<p>50 个任务（A–E 级：列式 SIMD → 结构化核心 → 所有权 → 操作系统调用 → FFI/任务），每个任务都有参考 <code>.pds</code> 解法与 oracle，位于 <code>bench/pmd50/</code>。参考结果： <strong>pass@1 = 96% (48/50)</strong>，单轮验证器引导 <strong>pass@2 = 98% (49/50)</strong>.</p>
+<h2>一致性</h2>
+<p>64 个程序的跨架构套件（50 个 Pmd-50 任务 + 14 个退出程序：brainfuck、fib、quicksort、sieve、sha256、json_parser、kv_store、wc/grep/cat、csv_agg、http_kv_server、sqlite_service）——每个程序都经由 <code>.pd</code>往返，交叉编译到 x86_64 与 AArch64 Linux，并以原生方式执行、与 Tier 0 一致。验证/代码生成线性扩展（60k 节点时 ≤ 50 纳秒/节点）。</p>
+<h2>如何复现</h2>
+<pre><code>cargo test --release --lib        # conformance + differential suites
+pmd-bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
+pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
+<p>方法、硬件与完整结果表将随复测一起发布。如果你复跑了其中任何一项，请分享数字——发邮件至 <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li></ul></div>
+<div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
+<div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（待创建）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

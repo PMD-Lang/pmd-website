@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd 二进制规范 v1.0（已冻结）— Pmd (.pd)</title>
+<meta name="description" content="已冻结的 .pd v1.0 二进制格式的规范摘要：PmdHeader、NodeFrame 布局、ProofEntry 类型、第 5a/5b/5c 节、验证与兼容性契约。">
+<link rel="canonical" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/spec/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/spec/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/spec/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/spec/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/spec/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/spec/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/spec/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/spec/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/spec/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/spec/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/spec/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/spec/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd 二进制规范 v1.0（已冻结）— Pmd (.pd)">
+<meta property="og:description" content="已冻结的 .pd v1.0 二进制格式的规范摘要：PmdHeader、NodeFrame 布局、ProofEntry 类型、第 5a/5b/5c 节、验证与兼容性契约。">
+<meta property="og:url" content="https://pmdlang.com/zh/spec/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/zh/"><img src="/assets/logo.svg" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="菜单">☰</button>
+<nav aria-label="主内容"><a href="/zh/">首页</a>
+<a href="/zh/spec/" class="active">规范</a>
+<a href="/zh/isa/">ISA</a>
+<a href="/zh/cli/">CLI</a>
+<a href="/zh/mcp/">MCP</a>
+<a href="/zh/stdlib/">Stdlib</a>
+<a href="/zh/install/">安装</a>
+<a href="/zh/web/">Web</a>
+<a href="/zh/cloud/">Cloud</a>
+<a href="/zh/benchmark/">基准测试</a>
+<a href="/zh/roadmap/">路线图</a>
+<a href="/zh/changelog/">更新日志</a>
+<a href="/zh/whitepaper/">白皮书</a>
+<a href="/zh/about/">关于</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/spec/">English</a><a href="/vi/spec/">Tiếng Việt</a><a href="/zh/spec/" class="active" aria-current="true">中文</a><a href="/ja/spec/">日本語</a><a href="/ko/spec/">한국어</a><a href="/ru/spec/">Русский</a><a href="/de/spec/">Deutsch</a><a href="/fr/spec/">Français</a><a href="/es/spec/">Español</a><a href="/pt/spec/">Português</a><a href="/it/spec/">Italiano</a><a href="/nl/spec/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Pmd 二进制规范 v1.0（已冻结）</h1>
+<p><span class="badge green">已冻结</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>这是已冻结的 <code>.pd</code> v1.0 二进制格式（<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>，主版本 1，次版本 0），随 Pmd 0.1.0 一起发布。全文以 <code>docs/pmd_spec_v1.md</code> （冻结前的历史见 <code>docs/pmd_spec_v0.md</code>）。核心等式： <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<div class="toc"><strong>本页内容</strong><ul><li><a href="#layout">容器布局</a></li><li><a href="#header">PmdHeader（64 字节）</a></li><li><a href="#frame">128 位 NodeFrame 布局</a></li><li><a href="#proofs">ProofEntry 类型</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">验证 &amp; 链接</a></li><li><a href="#compat">兼容性契约</a></li></ul></div>
+<h2 id="layout">容器布局</h2>
+<p>一个 <code>.pd</code> 映像由 4 个必选节和 3 个可选尾部节组成：</p>
+<pre><code>+--------------------------------------------------------------+
+| 1. PmdHeader (64 bytes, 64-byte aligned)                    |
++--------------------------------------------------------------+
+| 2. ArenaDescriptor table (arena_count x 16 bytes)            |
++--------------------------------------------------------------+
+| 3. ProofEntry sidecar table (proof_count x 16 bytes)         |
++--------------------------------------------------------------+
+| 4. NodeFrame table (node_count x 16 bytes)                   |
++--------------------------------------------------------------+
+| 5a. const_data (max 8 MiB)                                   |
++--------------------------------------------------------------+
+| 5b. link_meta, PDMK v1 (max 2 MiB)                           |
++--------------------------------------------------------------+
+| 5c. ffi_meta, PDFF v1/v2 (max 2 MiB)                         |
++--------------------------------------------------------------+</code></pre>
+<p><code>len(.pd) = 64 + 16 · (arena_count + proof_count + node_count) + const_data_bytes + link_meta_bytes + ffi_meta_bytes</code></p>
+<h2 id="header">PmdHeader（64 字节，小端序）</h2>
+<table>
+<tr><th>字节</th><th>字段</th><th>描述</th></tr>
+<tr><td>0–8</td><td><code>magic</code></td><td><code>b"PMD\x00\x01\x00\x00\x00"</code> — 前缀 <code>"PMD\x00"</code>，主版本 1，次版本 0。其他值均以 fail-closed 方式失败，退出码为 <code>BadMagic</code>.</td></tr>
+<tr><td>8–16</td><td><code>graph_hash</code></td><td>64 位 FNV-1a 哈希（偏移量 <code>0xcbf29ce484222325</code>，素数 <code>0x0100000001b3</code>）覆盖第 2–4 节，采用域分离折叠（<code>0xD5/0xD6/0xD7</code>）用于非空尾部节。不匹配则以 fail-closed 方式失败，退出码为 <code>HashMismatch</code>.</td></tr>
+<tr><td>16–24</td><td><code>capability_mask</code></td><td>硬件 &amp; 操作系统能力位掩码（见下文）。</td></tr>
+<tr><td>24–28</td><td><code>arena_count</code></td><td>ArenaDescriptor 条目数（≤ 1,000,000）。</td></tr>
+<tr><td>28–32</td><td><code>proof_count</code></td><td>ProofEntry 记录数（≤ 1,000,000）。</td></tr>
+<tr><td>32–36</td><td><code>node_count</code></td><td>128 位 NodeFrame 指令数（≤ 1,000,000）。</td></tr>
+<tr><td>36–40</td><td><code>output_node</code></td><td>主输出节点（或入口 Func）从 0 开始的索引。</td></tr>
+<tr><td>40–44</td><td><code>const_data_bytes</code></td><td>第 5a 节长度（≤ 8 MiB）。</td></tr>
+<tr><td>44–48</td><td><code>link_meta_bytes</code></td><td>第 5b 节长度，PDMK v1（≤ 2 MiB）。</td></tr>
+<tr><td>48–52</td><td><code>ffi_meta_bytes</code></td><td>第 5c 节长度，PDFF v1/v2（≤ 2 MiB）。</td></tr>
+<tr><td>52–64</td><td><code>reserved</code></td><td>必须全为零；任何非零字节都会以 fail-closed 方式失败，退出码为 <code>InvalidReservedHeader</code>.</td></tr>
+</table>
+<h3>能力掩码</h3>
+<table>
+<tr><th>位</th><th>标志</th><th>含义</th></tr>
+<tr><td>0x00</td><td><code>NONE</code></td><td>仅纯计算；可启用静态成本界限。</td></tr>
+<tr><td>0x01</td><td><code>NET_RING</code></td><td>硬件 NIC 环入队。</td></tr>
+<tr><td>0x02</td><td><code>STORAGE_DMA</code></td><td>直接存储 DMA 预留。</td></tr>
+<tr><td>0x04</td><td><code>GPU_DISPATCH</code></td><td>异构 GPU/NPU 分派预留。</td></tr>
+<tr><td>0x08</td><td><code>DIVERGE</code></td><td>无界循环、阻塞通道/任务、调用环。</td></tr>
+<tr><td>0x10</td><td><code>FS_READ</code></td><td>只读文件系统调用。</td></tr>
+<tr><td>0x20</td><td><code>FS_WRITE</code></td><td>可变文件系统调用。</td></tr>
+<tr><td>0x40</td><td><code>NET</code></td><td>TCP/UDP 套接字、epoll、eventfd。</td></tr>
+<tr><td>0x80</td><td><code>CLOCK</code></td><td>操作系统时钟。</td></tr>
+<tr><td>0x100</td><td><code>STDIO</code></td><td>标准流、CLI 参数、干净退出。</td></tr>
+<tr><td>0x200</td><td><code>TASK</code></td><td>有界 MPMC 通道与 1:1 工作任务。</td></tr>
+<tr><td>0x400</td><td><code>FFI</code></td><td>动态 C-ABI 外部函数调用。</td></tr>
+</table>
+<h2 id="frame">128 位 NodeFrame 布局（16 字节）</h2>
+<pre><code>Byte:  0          1            2            3            4..7 (32-bit)
+     +----------+------------+------------+------------+------------------------+
+     | opcode   | type_lane  | schedule   | proof_idx  | token_op (32 bits)     |
+     | (u8)     | (u8)       | _hint (u8) | (u8)       | [mode:2b|id:14b|ver:16]|
+     +----------+------------+------------+------------+------------------------+
+     | in_a (u32)                         | in_b (u32)                          |
+     +------------------------------------+-------------------------------------+</code></pre>
+<ul>
+<li><strong>type_lane</strong>：高 4 位 = ElemType（<code>0x1</code> F64, <code>0x2</code> I64, <code>0x3</code> BoolMask, <code>0x5</code> U8); low 4 bits = SIMD width (<code>0x1</code> scalar, <code>0x4</code> lane4, <code>0x8</code> lane8).</li>
+<li><strong>schedule_hint</strong>：高 4 位 = 融合组（0 表示未融合，1–15）；低 4 位 = 执行策略（0 AutoL1Tile、1 SimdStream、2 MultiCore、3 GpuDma）。</li>
+<li><strong>token_op</strong>：高 2 位 = TokenMode（<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); middle 14 bits = arena_id; low 16 bits = version.</li>
+</ul>
+<p>每个节点操作数必须引用一个先前可见的节点（<code>&lt; i</code>），这保证了单次遍历 O(N) 验证、零回溯。完整的 105 条操作码目录见 <a href="/zh/isa/">ISA 页面</a>.</p>
+<h2 id="proofs">ProofEntry 类型（每种 16 字节）</h2>
+<p>每个 <code>ProofEntry</code> 是 <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> 即 <code>TRIVIAL_BY_SHAPE</code>.</p>
+<table>
+<tr><th>类型</th><th>名称</th><th>证明</th></tr>
+<tr><td>1</td><td>SliceBounds</td><td><code>[lo..hi]</code> 位于某个 arena 内。</td></tr>
+<tr><td>2</td><td>GatherIndexInBounds</td><td>Gather 索引 &lt; 目标长度。</td></tr>
+<tr><td>3</td><td>BlockSig</td><td>块 arena 版本转换 / 带类型结果。</td></tr>
+<tr><td>4</td><td>LoopBound</td><td>反向边最大迭代次数（1–1,000,000）；每个没有 DIVERGE 的 Loop 都必须有。</td></tr>
+<tr><td>5</td><td>FuncSig</td><td>函数签名（元数 0–4）。</td></tr>
+<tr><td>6</td><td>RegionDecl</td><td>有界可增长区域槽 0–63（≤ 256 MiB）。</td></tr>
+<tr><td>7</td><td>RegionIndexInBounds</td><td>消除 RegionLoad/Store 上的运行时边界检查。</td></tr>
+<tr><td>8</td><td>FuncRegionEffect</td><td>帧规则区域足迹与类型状态转换。</td></tr>
+<tr><td>9</td><td>ConstDataSeg</td><td>只读 const_data 段（由 <code>data seg</code>).</td></tr>
+<tr><td>10</td><td>ConstDataInBounds</td><td>证明 ConstDataLoad 索引。</td></tr>
+<tr><td>11</td><td>BrTableSpec</td><td>密集 switch 目标表（自动生成）。</td></tr>
+<tr><td>12</td><td>CallTable</td><td>带类型间接调用表（自动生成）。</td></tr>
+<tr><td>13</td><td>ChanDecl</td><td>有界通道声明（自动生成）。</td></tr>
+<tr><td>14</td><td>FuncProofBase (v1.1)</td><td>按函数划分的证明窗口；支持 &gt; 在已链接模块间支持 1000 个证明。</td></tr>
+</table>
+<h2 id="sections">Sections 5a / 5b / 5c</h2>
+<ul>
+<li><strong>5a const_data (≤ 8 MiB)</strong>：由 ConstDataSeg、BrTableSpec 与 CallTable 证明引用的不可变负载。区间必须严格递增且互不重叠。</li>
+<li><strong>5b link_meta, PDMK v1 (≤ 2 MiB)</strong>：头部 <code>b"PDMK"</code>，版本 1，≤ 4096 个条目，包括 <code>(direction, kind, local_id, name_len, name_ascii)</code>。经验证的链接后会被剥离。</li>
+<li><strong>5c ffi_meta, PDFF v1/v2 (≤ 2 MiB)</strong>：12 字节头部 <code>(b"PDFF", version, lib_count, import_count)</code>，SONAME 表与 FfiImport 条目（元数 0–6）。v2 为每个 import 增加 <code>import_flags</code> （worker_safe）。任何无效的判别值或尾随字节都会以 fail-closed 方式失败。</li>
+<li><strong>Section 5d (v1.1, PDFX v1)</strong>：C-ABI 共享库导出元数据，由 <code>PD_MAGIC_V1_1</code> （minor = 1）控制。见 <a href="/zh/isa/">ISA §6.4</a> 与 <a href="/zh/cli/">pmd build --shared</a>.</li>
+</ul>
+<h2 id="verify">验证 &amp; 链接</h2>
+<p>验证器在单次前向遍历中运行：拓扑 SSA 与作用域封印、经由 ArenaVersionTrie 的多 arena AffineToken 所有权（O(N + A)）、带帧规则组合的区域类型状态，以及能力门控。已验证的链接（<code>pmd link</code>）强制零静默能力提升（<code>(mod.cap &amp; !final_cap) == 0</code>）、精确的 FuncSig/FuncRegionContract 一致、SONAME/import 去重、确定性拓扑排序，并重新验证已链接的可执行文件。每个汇编器、格式、验证器与链接器错误都会映射为结构化的 <code>PMD-E001..PMD-E093</code> JSON 诊断，附修复提示与示例修复。</p>
+<h3>Fail-closed 陷阱退出码</h3>
+<p>用户 <code>SysExit</code> 代码为 0–63。ISA 陷阱互不重叠： <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> out-of-bounds Gather/Region/ConstData/FfiBuf · <strong>72</strong> checked Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> 区域分配上限 · <strong>75</strong> 调用深度/栈溢出 · <strong>76</strong> CallIndirect 越界。</p>
+<h2 id="compat">兼容性契约</h2>
+<p>在所有 v1.x 版本中，魔数、头部、帧布局、第 5a–5c 节、graph_hash 算法、全部 105 条操作码、13 种 ProofRuleKind、能力位与陷阱码都 <strong>永久冻结</strong>。次要版本 v1.y 只能分配此前未分配的操作码、证明类型（≥ 14）、能力位（≥ 0x800）或保留的头部字节——并且必须递增次要版本号。任何不兼容的变更都需要主版本 2。</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li></ul></div>
+<div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
+<div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（待创建）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

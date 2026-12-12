@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binaire Pmd-specificatie v1.0 (bevroren) — Pmd (.pd)</title>
+<meta name="description" content="Normatieve samenvatting van het bevroren binaire .pd v1.0-formaat: PmdHeader, NodeFrame-layout, ProofEntry-soorten, secties 5a/5b/5c, verificatie en compatibiliteitscontract.">
+<link rel="canonical" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/spec/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/spec/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/spec/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/spec/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/spec/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/spec/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/spec/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/spec/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/spec/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/spec/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/spec/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/spec/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Binaire Pmd-specificatie v1.0 (bevroren) — Pmd (.pd)">
+<meta property="og:description" content="Normatieve samenvatting van het bevroren binaire .pd v1.0-formaat: PmdHeader, NodeFrame-layout, ProofEntry-soorten, secties 5a/5b/5c, verificatie en compatibiliteitscontract.">
+<meta property="og:url" content="https://pmdlang.com/spec/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ga naar de inhoud</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/nl/"><img src="/assets/logo.svg" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Hoofd"><a href="/nl/">Home</a>
+<a href="/nl/spec/" class="active">Spec</a>
+<a href="/nl/isa/">ISA</a>
+<a href="/nl/cli/">CLI</a>
+<a href="/nl/mcp/">MCP</a>
+<a href="/nl/stdlib/">Stdlib</a>
+<a href="/nl/install/">Installeren</a>
+<a href="/nl/web/">Web</a>
+<a href="/nl/cloud/">Cloud</a>
+<a href="/nl/benchmark/">Benchmarks</a>
+<a href="/nl/roadmap/">Roadmap</a>
+<a href="/nl/changelog/">Changelog</a>
+<a href="/nl/whitepaper/">Whitepaper</a>
+<a href="/nl/about/">Over</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-nl.json" type="search" placeholder="Zoeken…" aria-label="Zoeken"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal">Nederlands <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/spec/">English</a><a href="/vi/spec/">Tiếng Việt</a><a href="/zh/spec/">中文</a><a href="/ja/spec/">日本語</a><a href="/ko/spec/">한국어</a><a href="/ru/spec/">Русский</a><a href="/de/spec/">Deutsch</a><a href="/fr/spec/">Français</a><a href="/es/spec/">Español</a><a href="/pt/spec/">Português</a><a href="/it/spec/">Italiano</a><a href="/nl/spec/" class="active" aria-current="true">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Binaire Pmd-specificatie v1.0 (bevroren)</h1>
+<p><span class="badge green">BEVROREN</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>Dit is de normatieve samenvatting van het bevroren <code>.pd</code> binaire v1.0-formaat (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), geleverd met Pmd 0.1.0. De volledige tekst staat in de repository als <code>docs/pmd_spec_v1.md</code> (en de pre-freeze-geschiedenis in <code>docs/pmd_spec_v0.md</code>). Kernvergelijking: <strong>artefact (.pd) = algoritme + schema + bewijs</strong>; compiler = lineaire verifier O(N) + gelaagde AOT-engine O(N).</p>
+<div class="toc"><strong>Op deze pagina</strong><ul><li><a href="#layout">Containerlayout</a></li><li><a href="#header">PmdHeader (64 bytes)</a></li><li><a href="#frame">128-bits NodeFrame-layout</a></li><li><a href="#proofs">ProofEntry-soorten</a></li><li><a href="#sections">Secties 5a / 5b / 5c</a></li><li><a href="#verify">Verificatie en linking</a></li><li><a href="#compat">Compatibiliteitscontract</a></li></ul></div>
+<h2 id="layout">Containerlayout</h2>
+<p>Een <code>.pd</code> bestaat uit 4 verplichte secties gevolgd door 3 optionele afsluitende secties:</p>
+<pre><code>+--------------------------------------------------------------+
+| 1. PmdHeader (64 bytes, 64-byte aligned)                    |
++--------------------------------------------------------------+
+| 2. ArenaDescriptor table (arena_count x 16 bytes)            |
++--------------------------------------------------------------+
+| 3. ProofEntry sidecar table (proof_count x 16 bytes)         |
++--------------------------------------------------------------+
+| 4. NodeFrame table (node_count x 16 bytes)                   |
++--------------------------------------------------------------+
+| 5a. const_data (max 8 MiB)                                   |
++--------------------------------------------------------------+
+| 5b. link_meta, PDMK v1 (max 2 MiB)                           |
++--------------------------------------------------------------+
+| 5c. ffi_meta, PDFF v1/v2 (max 2 MiB)                         |
++--------------------------------------------------------------+</code></pre>
+<p><code>len(.pd) = 64 + 16 · (arena_count + proof_count + node_count) + const_data_bytes + link_meta_bytes + ffi_meta_bytes</code></p>
+<h2 id="header">PmdHeader (64 bytes, little-endian)</h2>
+<table>
+<tr><th>Bytes</th><th>Veld</th><th>Beschrijving</th></tr>
+<tr><td>0–8</td><td><code>magic</code></td><td><code>b"PMD\x00\x01\x00\x00\x00"</code> — prefix <code>"PMD\x00"</code>, major 1, minor 0. Alles anders faalt gesloten met <code>BadMagic</code>.</td></tr>
+<tr><td>8–16</td><td><code>graph_hash</code></td><td>64-bits FNV-1a-hash (offset <code>0xcbf29ce484222325</code>, priemgetal <code>0x0100000001b3</code>) over secties 2–4, met domeingescheiden folding (<code>0xD5/0xD6/0xD7</code>) voor niet-lege afsluitende secties. Een mismatch faalt gesloten met <code>HashMismatch</code>.</td></tr>
+<tr><td>16–24</td><td><code>capability_mask</code></td><td>Hardware- en OS-capaciteitsbitmasker (zie hieronder).</td></tr>
+<tr><td>24–28</td><td><code>arena_count</code></td><td>Aantal ArenaDescriptor-vermeldingen (≤ 1.000.000).</td></tr>
+<tr><td>28–32</td><td><code>proof_count</code></td><td>Aantal ProofEntry-records (≤ 1.000.000).</td></tr>
+<tr><td>32–36</td><td><code>node_count</code></td><td>Aantal 128-bits NodeFrame-instructies (≤ 1.000.000).</td></tr>
+<tr><td>36–40</td><td><code>output_node</code></td><td>0-gebaseerde index van de primaire outputnode (of entry-Func).</td></tr>
+<tr><td>40–44</td><td><code>const_data_bytes</code></td><td>Lengte van sectie 5a (≤ 8 MiB).</td></tr>
+<tr><td>44–48</td><td><code>link_meta_bytes</code></td><td>Lengte van sectie 5b, PDMK v1 (≤ 2 MiB).</td></tr>
+<tr><td>48–52</td><td><code>ffi_meta_bytes</code></td><td>Lengte van sectie 5c, PDFF v1/v2 (≤ 2 MiB).</td></tr>
+<tr><td>52–64</td><td><code>reserved</code></td><td>Moeten allemaal nul zijn; elke byte ongelijk aan nul faalt gesloten met <code>InvalidReservedHeader</code>.</td></tr>
+</table>
+<h3>Capaciteitsmasker</h3>
+<table>
+<tr><th>Bit</th><th>Vlag</th><th>Betekenis</th></tr>
+<tr><td>0x00</td><td><code>NONE</code></td><td>Alleen pure berekening; maakt statische kostengrenzen mogelijk.</td></tr>
+<tr><td>0x01</td><td><code>NET_RING</code></td><td>Hardware-NIC-ring-enqueue.</td></tr>
+<tr><td>0x02</td><td><code>STORAGE_DMA</code></td><td>Directe storage-DMA-reservering.</td></tr>
+<tr><td>0x04</td><td><code>GPU_DISPATCH</code></td><td>Heterogene GPU/NPU-dispatch-reservering.</td></tr>
+<tr><td>0x08</td><td><code>DIVERGE</code></td><td>Onbegrensde loops, blokkerende channels/taken, call-cycli.</td></tr>
+<tr><td>0x10</td><td><code>FS_READ</code></td><td>Alleen-lezen filesystem-syscalls.</td></tr>
+<tr><td>0x20</td><td><code>FS_WRITE</code></td><td>Muterende filesystem-syscalls.</td></tr>
+<tr><td>0x40</td><td><code>NET</code></td><td>TCP/UDP-sockets, epoll, eventfd.</td></tr>
+<tr><td>0x80</td><td><code>CLOCK</code></td><td>OS-klok.</td></tr>
+<tr><td>0x100</td><td><code>STDIO</code></td><td>Standaardstreams, CLI-argumenten, schone exit.</td></tr>
+<tr><td>0x200</td><td><code>TASK</code></td><td>Begrensde MPMC-channels en 1:1-worker-taken.</td></tr>
+<tr><td>0x400</td><td><code>FFI</code></td><td>Dynamische C-ABI-aanroepen van externe functies.</td></tr>
+</table>
+<h2 id="frame">128-bits NodeFrame-layout (16 bytes)</h2>
+<pre><code>Byte:  0          1            2            3            4..7 (32-bit)
+     +----------+------------+------------+------------+------------------------+
+     | opcode   | type_lane  | schedule   | proof_idx  | token_op (32 bits)     |
+     | (u8)     | (u8)       | _hint (u8) | (u8)       | [mode:2b|id:14b|ver:16]|
+     +----------+------------+------------+------------+------------------------+
+     | in_a (u32)                         | in_b (u32)                          |
+     +------------------------------------+-------------------------------------+</code></pre>
+<ul>
+<li><strong>type_lane</strong>: hoge 4 bits = ElemType (<code>0x1</code> F64, <code>0x2</code> I64, <code>0x3</code> BoolMask, <code>0x5</code> U8); lage 4 bits = SIMD-breedte (<code>0x1</code> scalair, <code>0x4</code> lane4, <code>0x8</code> lane8).</li>
+<li><strong>schedule_hint</strong>: hoge 4 bits = fusiegroep (0 ongefuseerd, 1–15); lage 4 bits = uitvoeringsbeleid (0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
+<li><strong>token_op</strong>: hoge 2 bits = TokenMode (<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); middelste 14 bits = arena_id; lage 16 bits = versie.</li>
+</ul>
+<p>Elke node-operand moet verwijzen naar een eerdere zichtbare node (<code>&lt; i</code>), wat single-pass O(N)-verificatie zonder backtracking garandeert. Zie de volledige catalogus van 105 opcodes op de <a href="/nl/isa/">ISA-pagina</a>.</p>
+<h2 id="proofs">ProofEntry-soorten (elk 16 bytes)</h2>
+<p>Elke <code>ProofEntry</code> is <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> betekent <code>TRIVIAL_BY_SHAPE</code>.</p>
+<table>
+<tr><th>Soort</th><th>Naam</th><th>Certificeert</th></tr>
+<tr><td>1</td><td>SliceBounds</td><td><code>[lo..hi]</code> ligt binnen een arena.</td></tr>
+<tr><td>2</td><td>GatherIndexInBounds</td><td>Gather-indices &lt; doellengte.</td></tr>
+<tr><td>3</td><td>BlockSig</td><td>Blok-arena-versieovergang / getypeerd resultaat.</td></tr>
+<tr><td>4</td><td>LoopBound</td><td>Max. back-edge-iteraties (1–1.000.000); vereist bij elke Loop zonder DIVERGE.</td></tr>
+<tr><td>5</td><td>FuncSig</td><td>Functiesignatuur (arity 0–4).</td></tr>
+<tr><td>6</td><td>RegionDecl</td><td>Begrensd groeiend regionslot 0–63 (≤ 256 MiB).</td></tr>
+<tr><td>7</td><td>RegionIndexInBounds</td><td>Elideert runtime-grenzencontroles op RegionLoad/Store.</td></tr>
+<tr><td>8</td><td>FuncRegionEffect</td><td>Frame-rule-regionvoetafdruk en typestate-overgang.</td></tr>
+<tr><td>9</td><td>ConstDataSeg</td><td>Alleen-lezen const_data-segment (automatisch geëmitteerd door <code>data seg</code>).</td></tr>
+<tr><td>10</td><td>ConstDataInBounds</td><td>Certificeert de ConstDataLoad-index.</td></tr>
+<tr><td>11</td><td>BrTableSpec</td><td>Dichte switch-doeltabel (automatisch geëmitteerd).</td></tr>
+<tr><td>12</td><td>CallTable</td><td>Getypeerde indirecte call-tabel (automatisch geëmitteerd).</td></tr>
+<tr><td>13</td><td>ChanDecl</td><td>Begrensde channel-declaratie (automatisch geëmitteerd).</td></tr>
+<tr><td>14</td><td>FuncProofBase (v1.1)</td><td>Bewijsvenster per functie; maakt &gt; 1.000 bewijzen over gelinkte modules mogelijk.</td></tr>
+</table>
+<h2 id="sections">Secties 5a / 5b / 5c</h2>
+<ul>
+<li><strong>5a const_data (≤ 8 MiB)</strong>: onveranderlijke payloads waarnaar wordt verwezen door ConstDataSeg-, BrTableSpec- en CallTable-bewijzen. Bereiken moeten strikt oplopend en niet-overlappend zijn.</li>
+<li><strong>5b link_meta, PDMK v1 (≤ 2 MiB)</strong>: header <code>b"PDMK"</code>, versie 1, ≤ 4096 vermeldingen van <code>(direction, kind, local_id, name_len, name_ascii)</code>. Verwijderd na geverifieerde linking.</li>
+<li><strong>5c ffi_meta, PDFF v1/v2 (≤ 2 MiB)</strong>: 12-byte-header <code>(b"PDFF", version, lib_count, import_count)</code>, SONAME-tabel en FfiImport-vermeldingen (arity 0–6). V2 voegt per import toe <code>import_flags</code> (worker_safe). Elke ongeldige discriminant of afsluitende byte faalt gesloten.</li>
+<li><strong>Sectie 5d (v1.1, PDFX v1)</strong>: C-ABI-shared-library-exportmetadata, begrensd door <code>PD_MAGIC_V1_1</code> (minor = 1). Zie <a href="/nl/isa/">ISA §6.4</a> en <a href="/nl/cli/">pmd build --shared</a>.</li>
+</ul>
+<h2 id="verify">Verificatie en linking</h2>
+<p>De verifier draait in één enkele voorwaartse pass: topologische SSA en scope-sealing, multi-arena AffineToken-ownership via een ArenaVersionTrie (O(N + A)), region-typestate met frame-rule-compositie en capaciteitsbegrenzing. Geverifieerde linking (<code>pmd link</code>) dwingt nul stille capaciteitsescalatie af (<code>(mod.cap &amp; !final_cap) == 0</code>), exacte FuncSig/FuncRegionContract-overeenstemming, SONAME/import-deduplicatie, deterministische topologische ordening, en verifieert het gelinkte uitvoerbare bestand opnieuw. Elke assembler-, formaat-, verifier- en linkerfout wordt gemapt op een gestructureerde <code>PMD-E001..PMD-E093</code> JSON-diagnostiek met een reparatiehint en een voorbeeldcorrectie.</p>
+<h3>Fail-closed trap-exitcodes</h3>
+<p>Gebruiker <code>SysExit</code> codes zijn 0–63. ISA-traps zijn disjunct: <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> out-of-bounds Gather/Region/ConstData/FfiBuf · <strong>72</strong> gecontroleerde Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> region-allocatielimiet · <strong>75</strong> call-depth/stack-overflow · <strong>76</strong> CallIndirect out of bounds.</p>
+<h2 id="compat">Compatibiliteitscontract</h2>
+<p>In alle v1.x-releases zijn de magic, header, framelayouts, secties 5a–5c, graph_hash-algoritme, alle 105 opcodes, alle 13 ProofRuleKinds, capaciteitsbits en trapcodes <strong>permanent bevroren</strong>. Minor-v1.y-releases mogen alleen eerder niet-toegewezen opcodes, bewijstypen (≥ 14), capaciteitsbits (≥ 0x800) of gereserveerde headerbytes toewijzen — en moeten de minor-versiebyte verhogen. Elke incompatibele wijziging vereist major-versie 2.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Een binaire programmeertaal van 128 bit voor AI-agents.</p><p><a href="/nl/about/">Over Pmd</a> · <a href="/nl/install/">Installeren</a></p></div>
+<div><h4>Documentatie</h4><ul><li><a href="/nl/spec/">Binaire specificatie v1.0</a></li><li><a href="/nl/isa/">ISA-referentiekaart</a></li><li><a href="/nl/cli/">CLI-referentie</a></li><li><a href="/nl/mcp/">MCP-server</a></li><li><a href="/nl/stdlib/">Standaardbibliotheek</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(nog aan te maken)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

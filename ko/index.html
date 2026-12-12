@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd (.pd) — AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어 — Pmd (.pd)</title>
+<meta name="description" content="Pmd (.pd)는 AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어입니다. 알고리즘, CPU 스케줄, 메모리 안전성 증명을 담은 고정 16바이트 명령어.">
+<link rel="canonical" href="https://pmdlang.com/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd (.pd) — AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어 — Pmd (.pd)">
+<meta property="og:description" content="Pmd (.pd)는 AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어입니다. 알고리즘, CPU 스케줄, 메모리 안전성 증명을 담은 고정 16바이트 명령어.">
+<meta property="og:url" content="https://pmdlang.com/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script type="application/json" id="wb-data">{"0":{"t":"노드 #0 — ArenaInput f64x8","b":"opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)\n아레나 0에서 4,096개 요소 f64 컬럼을 로드합니다. 순수 컬럼형 입력이며, 경계 검사가 필요 없습니다(형태로 증명됨)."},"1":{"t":"노드 #1 — ConstF64 100.0","b":"opcode 0x02 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n64비트 IEEE-754 상수 100.0을 비교를 위해 8개 레ーン으로 브로드캐스트합니다。"},"2":{"t":"노드 #2 — CmpGt maskx8","b":"opcode 0x14 · type_lane maskx8 · schedule simd · proof 0 · tok=pure\n분기 없는 술어: mask[i] = (x[i] > 100.0). 4,096개 레ーン 중 2,400개가 참입니다."},"3":{"t":"노드 #3 — Mul f64x8","b":"opcode 0x12 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\n원소별 제곱: x[i] * x[i], AVX2 YMM 레지스터에 융합. 바이트 2(schedule_hint)를 0x11 SimdStream에서 0x12 MultiCore로 바꾸면 알고리즘을 건드리지 않고 이 노드를 코어 간에 병렬화할 수 있습니다."},"4":{"t":"노드 #4 — SelectZero f64x8","b":"opcode 0x15 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\n분기 없는 선택: mask ? x² : 0.0. 선택된 제곱합 = 77,999,800."},"5":{"t":"노드 #5 — ReduceSum f64x1","b":"opcode 0x21 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n표준 좌측 쌍 8레인 수평 축소 — Tier 0, Tier 1, Tier 2, x86_64 AVX2, AArch64 NEON에서 비트 동일."},"6":{"t":"노드 #6 — AssertContract f64x1","b":"opcode 0x40 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n출력 계약: 결과는 유한하고 NaN이 아니어야 합니다(위반 시 exit 70으로 트랩). 최종 출력: 77,999,800."}}</script>
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">콘텐츠로 건너뛰기</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ko/"><img src="/assets/logo.svg" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
+<nav aria-label="메인"><a href="/ko/" class="active">홈</a>
+<a href="/ko/spec/">사양</a>
+<a href="/ko/isa/">ISA</a>
+<a href="/ko/cli/">CLI</a>
+<a href="/ko/mcp/">MCP</a>
+<a href="/ko/stdlib/">표준 라이브러리</a>
+<a href="/ko/install/">설치</a>
+<a href="/ko/web/">Web</a>
+<a href="/ko/cloud/">Cloud</a>
+<a href="/ko/benchmark/">벤치마크</a>
+<a href="/ko/roadmap/">로드맵</a>
+<a href="/ko/changelog/">변경 로그</a>
+<a href="/ko/whitepaper/">백서</a>
+<a href="/ko/about/">소개</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ko.json" type="search" placeholder="검색…" aria-label="검색"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="언어">한국어 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/">English</a><a href="/vi/">Tiếng Việt</a><a href="/zh/">中文</a><a href="/ja/">日本語</a><a href="/ko/" class="active" aria-current="true">한국어</a><a href="/ru/">Русский</a><a href="/de/">Deutsch</a><a href="/fr/">Français</a><a href="/es/">Español</a><a href="/pt/">Português</a><a href="/it/">Italiano</a><a href="/nl/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<section class="hero">
+<p><span class="badge">Pmd 0.1.0</span> <span class="badge green">첫 공개 릴리스</span> <span class="badge">105개 옵코드 ISA · 동결된 .pd v1.0</span></p>
+<h1>Pmd (.pd) — AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어</h1>
+<p class="tagline">AI는 숫자로 생각하고 CPU는 바이너리를 실행합니다. 그런데 C, Go, Rust는 여전히 AI에게 인간의 텍스트를 입력하게 하고 컴파일러가 그 의미를 추측할 때까지 수 초를 기다리게 합니다. Pmd는 텍스트라는 중간자를 없앱니다. AI는 알고리즘, CPU 스케줄, 메모리 안전성 증명을 이미 담은 고정 16바이트 바이너리 명령어를 내보냅니다.</p>
+<div class="cta"><a class="btn" href="/ko/install/">Pmd 설치</a><a class="btn ghost" href="/ko/spec/">v1.0 사양 읽기</a><a class="btn ghost" href="/ko/isa/">105개 옵코드 ISA</a></div>
+<div class="stats">
+<div class="stat"><b>~5.8ns</b><span>명령어당 검증기 시간(참조 측정값)</span></div>
+<div class="stat"><b>16바이트</b><span>고정 명령어 하나 = 알고리즘 + 스케줄 + 증명</span></div>
+<div class="stat"><b>105</b><span>동결된 옵코드, 0x01–0x92</span></div>
+<div class="stat"><b>4</b><span>LLVM 없는 네이티브 타깃: Linux x86_64 / AArch64, macOS ARM64, Windows x86_64</span></div>
+<div class="stat"><b>11</b><span>표준 라이브러리 모듈, 새로운 옵코드 없음</span></div>
+<div class="stat"><b>11</b><span>AI 에이전트용 MCP 도구</span></div>
+</div>
+</section>
+
+<section class="workbench">
+<h2>실시간 .pd 바이너리 이미지 · 7개 SSA 노드 = 208바이트 → 884바이트 ELF64</h2>
+<p>아래의 16바이트 명령어 프레임을 클릭하면 비트, 검증기 증명, 트레이스를 디코딩할 수 있습니다. 이것은 다음의 정확한 프로그램입니다: <code>pmd new</code>: 다음을 합산합니다 <code>x²</code> 모든 <code>x &gt; 100.0</code> 4,096개 요소 f64 아레나에 대해. 검증된 결과: <strong>77,999,800</strong> — Tier 0와 네이티브 ELF64에서 동일합니다.</p>
+<div class="wb-frames">
+<button class="wb-frame sel" data-node="0" type="button">#0 ArenaInput</button>
+<button class="wb-frame" data-node="1" type="button">#1 ConstF64</button>
+<button class="wb-frame" data-node="2" type="button">#2 CmpGt</button>
+<button class="wb-frame" data-node="3" type="button">#3 Mul</button>
+<button class="wb-frame" data-node="4" type="button">#4 SelectZero</button>
+<button class="wb-frame" data-node="5" type="button">#5 ReduceSum</button>
+<button class="wb-frame" data-node="6" type="button">#6 AssertContract</button>
+</div>
+<div class="wb-detail" id="wb-detail">노드 #0 — ArenaInput f64x8
+opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)
+아레나 0에서 4,096개 요소 f64 컬럼을 로드합니다. 순수 컬럼형 입력이며, 경계 검사가 필요 없습니다(형태로 증명됨).</div>
+<pre><code># src/main.pds — 7-node 128-bit symbolic SSA-DAG program
+cap 0x0
+arena 0 len=4096 lane=f64x8 mut=false align=64 ver=1
+node $n0 = ArenaInput f64x8 fg=1 pol=simd proof=0 tok=read(0,1) a=0 b=0
+node $n1 = ConstF64 f64x1 fg=1 pol=simd proof=0 tok=pure const=100.0
+node $n2 = CmpGt maskx8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n1
+node $n3 = Mul f64x8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n0
+node $n4 = SelectZero f64x8 fg=1 pol=simd proof=0 tok=pure a=$n2 b=$n3
+node $n5 = ReduceSum f64x1 fg=1 pol=simd proof=0 tok=pure a=$n4 b=0
+node $n6 = AssertContract f64x1 fg=1 pol=simd proof=0 tok=pure a=$n5 b=0
+output $n6</code></pre>
+<pre><code>$ pmd new hello_pmd &amp;&amp; cd hello_pmd
+$ pmd check
+[PMD CHECK OK] src/main.pds | Nodes=7 | ZeroBoundsChecks=true
+$ pmd run
+[PMD RUN OK] Output=77999800.000000 (Tier0 Oracle=77999800.000000, Native ELF64=77999800.000000)</code></pre>
+</section>
+
+<section>
+<h2>16바이트 명령어 하나 = 알고리즘 + 스케줄 + 증명</h2>
+<div class="grid">
+<div class="card"><h3>1 · 텍스트 파싱 제로</h3><p>AI는 16바이트 바이너리 블록을 직접 내보내거나, 평탄한 <code>.pds</code> 목록은 마이크로초 단위입니다. 1,000만 개 숫자에 대한 7단계 파이프라인은 <code>.pd</code> 884바이트 독립 실행형 Linux ELF64 실행 파일로 컴파일됩니다. 렉서도, AST도, 구문 오류도 없습니다.</p></div>
+<div class="card"><h3>2 · 버전 관리 메모리 티켓</h3><p>각 아레나는 버전 1부터 시작하는 번호가 있는 티켓을 가진 방입니다. 많은 명령어가 버전 1을 함께 읽을 수 있습니다(<code>ReadLease</code>). 제자리 변경에는 <code>AffineConsume</code>, 공간을 버전 2로 올리며, 오래된 버전 1 티켓은 로드 시점에 O(1)로 거부됩니다. 빌림 검사기 없이 Rust급 안전성을 제공합니다.</p></div>
+<div class="card"><h3>3 · 제로 트러스트 샌드박스</h3><p>경계 증명서(<code>ProofEntry</code>)는 슬라이스와 gather의 로드 시점에 제시됩니다. 64비트 <code>CapabilityMask</code> 파일 헤더에는 하드웨어 권한 스위치가 있습니다: <code>cap 0x0</code> 바이너리는 네트워크나 디스크에 닿지 못하도록 물리적으로 차단됩니다.</p></div>
+<div class="card"><h3>4 · 화이트박스 감사 가능성</h3><p>인간은 통제권을 유지하기 위해 바이너리를 직접 입력하지 않습니다. 데이터 레이아웃, 권한 마스크, 출력 계약을 설정하고, AI가 <code>.pd</code> binary. <code>pmd decompile</code> 읽을 수 있는 텍스트를 제공하며, <code>pmd trace</code> 매 단계마다 정확한 min, max, sum, NaN 개수를 보여줍니다.</p></div>
+</div>
+</section>
+
+<section>
+<h2>1바이트를 바꾸면 하드웨어 스케줄이 바뀝니다. 알고리즘은 그대로입니다</h2>
+<p>80MB 워크로드(10,000,000개 f64 값: filter &gt; 1000.0, square, sum)에서 바이트 2만 바꾸면(<code>schedule_hint</code>)를 바꾸면 같은 알고리즘의 실행 방식이 달라집니다. 아래 수치는 <strong>참조 측정값, 아직 이 릴리스를 위해 독립적으로 재실행되지 않음</strong>.</p>
+<table>
+<tr><th>구현</th><th>시간</th><th>처리량</th></tr>
+<tr><td>명령형 AoS + Vec::collect()</td><td>70.66 ms</td><td>1.13 GB/s</td></tr>
+<tr><td>관용적 Rust SoA(filter/map/sum)</td><td>19.12 ms</td><td>4.18 GB/s</td></tr>
+<tr><td>손수 작성한 C/Rust, 8개 누적기</td><td>7.32 ms</td><td>10.92 GB/s</td></tr>
+<tr><td>Pmd Tier 2 fused SIMD (0x11)</td><td>5.91 ms</td><td>13.53 GB/s</td></tr>
+<tr><td>Pmd Tier 2 MultiCore (0x12)</td><td>3.19 ms</td><td>25.04 GB/s</td></tr>
+<tr><td><strong>Pmd Tier 2 MultiCore + ZoneMap</strong></td><td><strong>1.55 ms</strong></td><td><strong>51.53 GB/s</strong></td></tr>
+</table>
+<p class="muted">ZoneMap 블록 min/max 메타데이터를 사용하면 엔진이 DRAM 읽기 없이 O(1)로 차가운 1,024개 요소 타일을 건너뛸 수 있습니다. 참조 주장: 이 워크로드에서 손수 작성한 싱글코어 C보다 4.72× 빠릅니다.</p>
+</section>
+
+<section>
+<h2>C vs Go vs Rust vs Pmd</h2>
+<table>
+<tr><th>차원</th><th>C</th><th>Go</th><th>Rust</th><th>Pmd (.pd)</th></tr>
+<tr><td>주 저자</td><td>인간 프로그래머</td><td>엔지니어링 팀</td><td>시스템 엔지니어</td><td>AI 에이전트(인간 감사 가능)</td></tr>
+<tr><td>아티팩트</td><td>Text (.c)</td><td>Text (.go)</td><td>Text (.rs)</td><td>평탄한 바이너리 .pd(16바이트 명령어)</td></tr>
+<tr><td>파싱 오버헤드</td><td>높음</td><td>중간</td><td>매우 높음</td><td>0ms(제로카피 바이너리 mmap)</td></tr>
+<tr><td>메모리 안전성</td><td>없음(수동 포인터)</td><td>가비지 컬렉터</td><td>빌림 검사기</td><td>버전 관리 TokenOp(노드당 O(1))</td></tr>
+<tr><td>경계 검사</td><td>Unchecked</td><td>런타임 분기</td><td>런타임 분기(제거되지 않은 경우)</td><td>로드 시점 형태 + ProofEntry</td></tr>
+<tr><td>검증 + 컴파일</td><td>초</td><td>1초 미만에서 수 초까지</td><td>초에서 분까지</td><td>~5.8ns/노드 검증 + ~6.4µs ELF64 AOT(참조 측정값)</td></tr>
+<tr><td>샌드박스</td><td>완전한 OS 프로세스</td><td>완전한 OS 프로세스</td><td>완전한 OS 프로세스</td><td>헤더의 64비트 CapabilityMask</td></tr>
+</table>
+</section>
+
+<section>
+<h2>내장 MCP 서버(<code>pmd-mcp</code>)</h2>
+<p>의존성 없는 stdio JSON-RPC 2.0 서버로, 자율 AI 에이전트에게 11개의 네이티브 도구를 제공합니다. 어셈블 및 검증, 차등 테스트, 자동 튜닝, AOT 컴파일, 트레이싱, 모듈 링크, 복구 힌트가 있는 진단, 디컴파일/검사, CAS 내장 함수, 확인 게이트 이슈 리포터와 14개의 내장 리소스(<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>). 참조: <a href="/ko/mcp/">MCP 페이지</a> 및 <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
+</section>
+
+<section>
+<h2>컬럼형 엔진에서 범용 언어로</h2>
+<p>Pmd 0.1.0은 완전한 기능 집합을 제공합니다. 105개 옵코드 동결 ISA, 구조적 제어 흐름과 함수, 리전 소유권, 검증된 모듈 링크, 권한 제어 OS I/O, 채널과 워커 태스크, C-ABI FFI와 공유 라이브러리, 11개 표준 라이브러리 모듈, LLVM 없는 네이티브 백엔드 4개, MCP 서버입니다. Rust/Go를 믿을 만하게 대체하기 위해 아직 부족한 패키지 관리자, WASI, 더 넓은 함수 arity, 더 두꺼운 표준 라이브러리, LSP/디버거 툴링, 독립적으로 재실행된 벤치마크는 다음에서 공개적으로 추적합니다: <a href="/ko/roadmap/">로드맵</a>.</p>
+<div class="cta"><a class="btn" href="/ko/roadmap/">로드맵 보기</a><a class="btn ghost" href="/ko/about/">Pmd 소개</a></div>
+</section>
+
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>Pmd (.pd)란 무엇이며, 왜 인간의 텍스트 대신 16바이트 바이너리 형식인가?</summary><p>AI는 숫자로 생각하고 CPU는 바이너리를 실행합니다. 그런데 C, Go, Rust는 AI에게 수천 개의 인간 단어를 입력하게 하고 컴파일러가 이를 다시 번역할 때까지 기다리게 합니다. Pmd는 중간자를 없앱니다. AI는 알고리즘, CPU 스케줄, 안전성 티켓을 처음부터 담은 고정 16바이트(128비트) 명령어를 내보냅니다. 텍스트 파싱은 없고(0ms), 독립 실행형 ELF64 컴파일은 마이크로초 단위입니다.</p></details>
+<details><summary>Pmd는 명령어당 약 5.8ns로 어떻게 Rust급 메모리 안전성을 검증할까?</summary><p>각 아레나는 버전 티켓을 가집니다. 공유 읽기는 <code>ReadLease</code>; 제자리 변경에는 <code>AffineConsume</code>으로, 버전을 올립니다. 오래된 티켓을 가진 이후 명령어는 단일 순방향 패스 중에 O(1)로 거부됩니다. 수 초가 걸리는 빌림 검사기 솔버는 없습니다.(참조 측정값.)</p></details>
+<details><summary>인간이 .pd를 손으로 쓰지 않는다면 팀은 Pmd 시스템을 어떻게 디버깅할까?</summary><p>인간은 규칙을 미리 정합니다. 데이터 스키마(<code>ArenaDescriptor</code>), 권한 스위치(<code>CapabilityMask</code>)와 승인 검사(<code>AssertContract</code>) — AI가 검증된 바이너리를 재생성하는 동안. <code>pmd decompile</code> 어떤 <code>.pd</code> 파일을 읽을 수 있는 <code>.pds</code> 텍스트, 그리고 <code>pmd trace</code> 매 단계마다 정확한 min, max, sum, NaN 개수를 출력합니다.</p></details>
+<details><summary>Pmd가 텍스트 언어를 대체하려는 것이라면, 왜 Pmd 툴체인은 Rust로 작성됐을까?</summary><p>모든 새 언어에는 부트스트랩 호스트 언어가 필요합니다. 첫 C 컴파일러는 어셈블리로, 첫 Rust 컴파일러는 OCaml로 작성됐습니다. Pmd 검증기, 엔진, ELF64 컴파일러는 의존성 없는 Rust로 작성됐으며 다음을 따릅니다: <code>#![forbid(unsafe_code)]</code>. 독립 실행형 <code>pmd</code> 바이너리가 설치되면 사용자와 에이전트는 <code>.pd</code> rustc, Cargo, LLVM 없이 프로그램을.</p></details>
+<details><summary>Pmd는 백엔드 및 시스템 소프트웨어에서 Rust와 Go를 대체할 수 있을까?</summary><p>그것이 명시된 목표이며, 0.1.0 기반은 이미 제어 흐름, 소유권, OS I/O, 동시성, FFI, 4개의 네이티브 백엔드를 다룹니다. 솔직한 부족함 — 패키지 관리, WASI, arity &gt; 4, 표준 라이브러리 폭, 에디터 툴링, 독립적으로 재측정된 벤치마크 — 은 다음에 나열돼 있습니다: <a href="/ko/roadmap/">로드맵</a>. Pmd 0.1.0은 아직 동등성을 주장하지 않습니다.</p></details>
+<details><summary>.pd 형식은 Pmd 버전 간에 안정적인가?</summary><p>그렇습니다. v1.0 형식 — 매직, 헤더, 프레임 레이아웃, 105개 옵코드 전체, 권한 비트, 트랩 코드 — 은 모든 v1.x 릴리스에 대해 영구적으로 동결됩니다. 마이너 릴리스는 이전에 할당되지 않은 옵코드, 증명 종류, 권한 비트만 추가할 수 있으며, 마이너 버전 바이트를 올려야 합니다. 호환되지 않는 변경은 메이저 버전 2가 필요합니다.</p></details>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어.</p><p><a href="/ko/about/">Pmd 소개</a> · <a href="/ko/install/">설치</a></p></div>
+<div><h4>문서</h4><ul><li><a href="/ko/spec/">바이너리 사양 v1.0</a></li><li><a href="/ko/isa/">ISA 레퍼런스 카드</a></li><li><a href="/ko/cli/">CLI 레퍼런스</a></li><li><a href="/ko/mcp/">MCP 서버</a></li><li><a href="/ko/stdlib/">표준 라이브러리</a></li></ul></div>
+<div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
+<div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(생성 예정)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

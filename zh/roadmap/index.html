@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路线图 — Pmd (.pd)</title>
+<meta name="description" content="Pmd 路线图：0.1.0 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。">
+<link rel="canonical" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/roadmap/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/roadmap/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/roadmap/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/roadmap/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/roadmap/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/roadmap/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="路线图 — Pmd (.pd)">
+<meta property="og:description" content="Pmd 路线图：0.1.0 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。">
+<meta property="og:url" content="https://pmdlang.com/zh/roadmap/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/zh/"><img src="/assets/logo.svg" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="菜单">☰</button>
+<nav aria-label="主内容"><a href="/zh/">首页</a>
+<a href="/zh/spec/">规范</a>
+<a href="/zh/isa/">ISA</a>
+<a href="/zh/cli/">CLI</a>
+<a href="/zh/mcp/">MCP</a>
+<a href="/zh/stdlib/">Stdlib</a>
+<a href="/zh/install/">安装</a>
+<a href="/zh/web/">Web</a>
+<a href="/zh/cloud/">Cloud</a>
+<a href="/zh/benchmark/">基准测试</a>
+<a href="/zh/roadmap/" class="active">路线图</a>
+<a href="/zh/changelog/">更新日志</a>
+<a href="/zh/whitepaper/">白皮书</a>
+<a href="/zh/about/">关于</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/roadmap/">English</a><a href="/vi/roadmap/">Tiếng Việt</a><a href="/zh/roadmap/" class="active" aria-current="true">中文</a><a href="/ja/roadmap/">日本語</a><a href="/ko/roadmap/">한국어</a><a href="/ru/roadmap/">Русский</a><a href="/de/roadmap/">Deutsch</a><a href="/fr/roadmap/">Français</a><a href="/es/roadmap/">Español</a><a href="/pt/roadmap/">Português</a><a href="/it/roadmap/">Italiano</a><a href="/nl/roadmap/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>路线图</h1>
+<p>Pmd 0.1.0 随附以下完整功能集。接下来的工作是打包、标准库深度、工具与证明。</p>
+<h2>0.1.0 已交付</h2>
+<table>
+<tr><th>领域</th><th>已交付</th></tr>
+<tr><td>核心 ISA</td><td>105 条操作码的冻结 v1.0 ISA、单次遍历 O(N) 验证器、14 种 ProofRuleKind。</td></tr>
+<tr><td>控制流 &amp; 数据</td><td>结构化控制流、函数、带类型局部变量、可增长区域、区域所有权类型状态。</td></tr>
+<tr><td>系统 I/O</td><td>受能力门控的操作系统调用、TCP/UDP 套接字、epoll/kqueue/WSAPoll、通道与工作任务。</td></tr>
+<tr><td>服务</td><td>HTTP KV 服务器、SQLite 服务、C-ABI FFI 与共享库。</td></tr>
+<tr><td>后端</td><td>四个零 LLVM 原生 AOT 目标：Linux ELF64 x86_64 + AArch64、macOS Mach-O 64 ARM64、Windows PE32+ x86_64。</td></tr>
+<tr><td>智能体</td><td>11 模块标准库、11 工具 MCP 服务器、Kani 证明、64 程序一致性套件、Pmd-50 基准。</td></tr>
+</table>
+<h2>Pmd 阶段</h2>
+<table>
+<tr><th>阶段</th><th>版本</th><th>工作</th></tr>
+<tr><td>0——已完成</td><td>0.1.0</td><td>首个公开版本：构建、冒烟测试、本网站。</td></tr>
+<tr><td>1——发布</td><td>0.1.x</td><td>创建 <code>PMD-Lang/pmd</code> 于 GitHub，启用 CI，在普通运行器上完成全部测试套件，发布首个版本包，修复 <code>install.sh</code>.</td></tr>
+<tr><td>2——打包</td><td>0.2.0</td><td><code>pmd.toml</code> dependencies + lockfile + registry index; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
+<tr><td>3——标准库</td><td>0.3.0</td><td>Regex、time、rand、crypto、env/process、更完整的文件系统；决定元数 &gt; 4 的方案（结构体参数 vs 版本化格式升级——绝不静默）。</td></tr>
+<tr><td>4——目标 &amp; 工具</td><td>0.4.0</td><td>WASI 后端、LSP + 格式化器、真正的调试器 <code>pmd trace</code>.</td></tr>
+<tr><td>5——证明</td><td>1.0.0</td><td>在中立硬件上复跑全部基准与 Pmd-50，发布可复现的结果，只有那时才宣称在某一定义的工作负载类别上与 Rust/Go 对等。</td></tr>
+</table>
+<h2>非目标</h2>
+<ul>
+<li><strong>不使用回溯求解器</strong> ——验证保持单次遍历 O(N)。</li>
+<li><strong>没有垃圾回收</strong> ——所有权是线性的，且在编译时确定。</li>
+<li><strong>没有静默回退</strong> ——未知版本、操作码或能力一律 fail-closed。</li>
+<li><strong>不削弱验证器</strong> ——任何安全保证的变更都需要版本化格式升级与回归测试。</li>
+</ul>
+<p>讨论与更正： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li></ul></div>
+<div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
+<div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（待创建）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

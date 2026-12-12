@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd (.pd) — Ngôn ngữ lập trình nhị phân 128-bit cho AI Agent — Pmd (.pd)</title>
+<meta name="description" content="Pmd (.pd) là ngôn ngữ lập trình nhị phân 128-bit cho AI agent: các lệnh cố định 16 byte mang sẵn thuật toán, lịch trình CPU và chứng minh an toàn bộ nhớ.">
+<link rel="canonical" href="https://pmdlang.com/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd (.pd) — Ngôn ngữ lập trình nhị phân 128-bit cho AI Agent — Pmd (.pd)">
+<meta property="og:description" content="Pmd (.pd) là ngôn ngữ lập trình nhị phân 128-bit cho AI agent: các lệnh cố định 16 byte mang sẵn thuật toán, lịch trình CPU và chứng minh an toàn bộ nhớ.">
+<meta property="og:url" content="https://pmdlang.com/vi/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script type="application/json" id="wb-data">{"0":{"t":"Node #0 — ArenaInput f64x8","b":"opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)\nNạp cột f64 gồm 4.096 phần tử từ arena 0. Dữ liệu đầu vào dạng cột thuần túy; không cần kiểm tra biên (đã chứng minh bằng shape)."},"1":{"t":"Node #1 — ConstF64 100.0","b":"opcode 0x02 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\nHằng 64-bit IEEE-754 100.0, broadcast sang 8 lane để so sánh."},"2":{"t":"Node #2 — CmpGt maskx8","b":"opcode 0x14 · type_lane maskx8 · schedule simd · proof 0 · tok=pure\nVị ngữ không rẽ nhánh: mask[i] = (x[i] > 100.0). 2.400 trong 4.096 lane là true."},"3":{"t":"Node #3 — Mul f64x8","b":"opcode 0x12 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\nBình phương từng phần tử: x[i] * x[i], hợp nhất trong thanh ghi AVX2 YMM. Đổi byte 2 (schedule_hint) từ 0x11 SimdStream sang 0x12 MultiCore sẽ song song hóa node này trên nhiều core mà không chạm vào thuật toán."},"4":{"t":"Node #4 — SelectZero f64x8","b":"opcode 0x15 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\nChọn không rẽ nhánh: mask ? x² : 0.0. Tổng các bình phương được chọn = 77.999.800."},"5":{"t":"Node #5 — ReduceSum f64x1","b":"opcode 0x21 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\nRút gọn ngang 8 lane ghép trái chuẩn — bit-identical trên Tier 0, Tier 1, Tier 2, x86_64 AVX2 và AArch64 NEON."},"6":{"t":"Node #6 — AssertContract f64x1","b":"opcode 0x40 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\nHợp đồng đầu ra: kết quả phải hữu hạn và không phải NaN (nếu không sẽ trap với exit 70). Đầu ra cuối cùng: 77.999.800."}}</script>
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/vi/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Chính"><a href="/vi/" class="active">Trang chủ</a>
+<a href="/vi/spec/">Đặc tả</a>
+<a href="/vi/isa/">ISA</a>
+<a href="/vi/cli/">CLI</a>
+<a href="/vi/mcp/">MCP</a>
+<a href="/vi/stdlib/">Stdlib</a>
+<a href="/vi/install/">Cài đặt</a>
+<a href="/vi/web/">Web</a>
+<a href="/vi/cloud/">Cloud</a>
+<a href="/vi/benchmark/">Benchmark</a>
+<a href="/vi/roadmap/">Lộ trình</a>
+<a href="/vi/changelog/">Thay đổi</a>
+<a href="/vi/whitepaper/">Sách trắng</a>
+<a href="/vi/about/">Giới thiệu</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/">English</a><a href="/vi/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/">中文</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a><a href="/ru/">Русский</a><a href="/de/">Deutsch</a><a href="/fr/">Français</a><a href="/es/">Español</a><a href="/pt/">Português</a><a href="/it/">Italiano</a><a href="/nl/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<section class="hero">
+<p><span class="badge">Pmd 0.1.0</span> <span class="badge green">Bản phát hành công khai đầu tiên</span> <span class="badge">ISA 105 opcode · .pd v1.0 đã đóng băng</span></p>
+<h1>Pmd (.pd) — ngôn ngữ lập trình nhị phân 128-bit cho AI agent</h1>
+<p class="tagline">AI tư duy bằng số và CPU chạy mã nhị phân — vậy mà C, Go và Rust vẫn bắt AI gõ văn bản của con người rồi chờ hàng giây để trình biên dịch đoán ý nó. Pmd bỏ qua khâu trung gian văn bản: AI phát ra trực tiếp các lệnh nhị phân 16 byte, vốn đã mang sẵn thuật toán, lịch trình CPU và chứng minh an toàn bộ nhớ.</p>
+<div class="cta"><a class="btn" href="/vi/install/">Cài đặt Pmd</a><a class="btn ghost" href="/vi/spec/">Đọc đặc tả v1.0</a><a class="btn ghost" href="/vi/isa/">ISA 105 opcode</a></div>
+<div class="stats">
+<div class="stat"><b>~5.8 ns</b><span>thời gian xác minh mỗi lệnh (số liệu tham chiếu)</span></div>
+<div class="stat"><b>16 bytes</b><span>một lệnh cố định = thuật toán + lịch trình + chứng minh</span></div>
+<div class="stat"><b>105</b><span>opcode đã đóng băng, 0x01–0x92</span></div>
+<div class="stat"><b>4</b><span>target native không cần LLVM: Linux x86_64 / AArch64, macOS ARM64, Windows x86_64</span></div>
+<div class="stat"><b>11</b><span>module stdlib, không thêm opcode mới</span></div>
+<div class="stat"><b>11</b><span>công cụ MCP cho AI agent</span></div>
+</div>
+</section>
+
+<section class="workbench">
+<h2>Ảnh nhị phân .pd trực tiếp · 7 node SSA = 208 byte → ELF64 884 byte</h2>
+<p>Bấm vào một khung lệnh 16 byte bên dưới để giải mã các bit, chứng minh xác minh và trace của nó. Đây chính là chương trình của <code>pmd new</code>: chương trình tính tổng <code>x²</code> với mọi <code>x &gt; 100.0</code> trên arena f64 gồm 4.096 phần tử. Kết quả đã xác minh: <strong>77,999,800</strong> — giống hệt ở Tier 0 và ở ELF64 native.</p>
+<div class="wb-frames">
+<button class="wb-frame sel" data-node="0" type="button">#0 ArenaInput</button>
+<button class="wb-frame" data-node="1" type="button">#1 ConstF64</button>
+<button class="wb-frame" data-node="2" type="button">#2 CmpGt</button>
+<button class="wb-frame" data-node="3" type="button">#3 Mul</button>
+<button class="wb-frame" data-node="4" type="button">#4 SelectZero</button>
+<button class="wb-frame" data-node="5" type="button">#5 ReduceSum</button>
+<button class="wb-frame" data-node="6" type="button">#6 AssertContract</button>
+</div>
+<div class="wb-detail" id="wb-detail">Node #0 — ArenaInput f64x8
+opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)
+Nạp cột f64 gồm 4.096 phần tử từ arena 0. Dữ liệu đầu vào dạng cột thuần túy; không cần kiểm tra biên (đã chứng minh bằng shape).</div>
+<pre><code># src/main.pds — 7-node 128-bit symbolic SSA-DAG program
+cap 0x0
+arena 0 len=4096 lane=f64x8 mut=false align=64 ver=1
+node $n0 = ArenaInput f64x8 fg=1 pol=simd proof=0 tok=read(0,1) a=0 b=0
+node $n1 = ConstF64 f64x1 fg=1 pol=simd proof=0 tok=pure const=100.0
+node $n2 = CmpGt maskx8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n1
+node $n3 = Mul f64x8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n0
+node $n4 = SelectZero f64x8 fg=1 pol=simd proof=0 tok=pure a=$n2 b=$n3
+node $n5 = ReduceSum f64x1 fg=1 pol=simd proof=0 tok=pure a=$n4 b=0
+node $n6 = AssertContract f64x1 fg=1 pol=simd proof=0 tok=pure a=$n5 b=0
+output $n6</code></pre>
+<pre><code>$ pmd new hello_pmd &amp;&amp; cd hello_pmd
+$ pmd check
+[PMD CHECK OK] src/main.pds | Nodes=7 | ZeroBoundsChecks=true
+$ pmd run
+[PMD RUN OK] Output=77999800.000000 (Tier0 Oracle=77999800.000000, Native ELF64=77999800.000000)</code></pre>
+</section>
+
+<section>
+<h2>Một lệnh 16 byte = thuật toán + lịch trình + chứng minh</h2>
+<div class="grid">
+<div class="card"><h3>1 · Không phân tích văn bản</h3><p>AI phát ra trực tiếp các khối nhị phân 16 byte — hoặc lắp ráp danh sách <code>.pds</code> phẳng trong vài microgiây. Một pipeline 7 bước trên 10 triệu số chỉ chiếm 208 byte ở dạng <code>.pd</code> và biên dịch thành file thực thi Linux ELF64 độc lập 884 byte. Không lexer, không AST, không lỗi cú pháp.</p></div>
+<div class="card"><h3>2 · Vé bộ nhớ có phiên bản</h3><p>Mỗi arena là một căn phòng với tấm vé đánh số bắt đầu từ phiên bản 1. Nhiều lệnh có thể cùng đọc phiên bản 1 (<code>ReadLease</code>). Muốn sửa đổi tại chỗ cần <code>AffineConsume</code>, nâng căn phòng lên phiên bản 2, và mọi vé phiên bản 1 đã cũ đều bị từ chối ngay lúc tải trong O(1) — an toàn ngang Rust mà không cần borrow checker.</p></div>
+<div class="card"><h3>3 · Sandbox zero-trust</h3><p>Chứng chỉ biên (<code>ProofEntry</code>) được xuất trình lúc tải cho slice và gather. Mặt nạ 64 bit <code>CapabilityMask</code> trong header của file là một công tắc quyền ở tầng phần cứng: với <code>cap 0x0</code> file nhị phân bị chặn hoàn toàn ở mức vật lý, không thể chạm tới mạng hay đĩa.</p></div>
+<div class="card"><h3>4 · Kiểm toán white-box</h3><p>Con người không bao giờ gõ mã nhị phân mà vẫn giữ quyền kiểm soát: họ đặt bố cục dữ liệu, mặt nạ capability và hợp đồng đầu ra; AI tái tạo lại file <code>.pd</code> nhị phân. <code>pmd decompile</code> cho ra văn bản đọc được, <code>pmd trace</code> hiển thị chính xác min, max, tổng và số lượng NaN ở từng bước.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Đổi một byte, đổi lịch trình phần cứng — không đổi thuật toán</h2>
+<p>Trên workload 80&nbsp;MB (10.000.000 giá trị f64: lọc &gt; 1000.0, bình phương, cộng tổng), chỉ cần đổi byte 2 (<code>schedule_hint</code>) của node nhân là đổi cách chạy của cùng một thuật toán. Các con số dưới đây là <strong>số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này</strong>.</p>
+<table>
+<tr><th>Cách triển khai</th><th>Thời gian</th><th>Thông lượng</th></tr>
+<tr><td>Imperative AoS + Vec::collect()</td><td>70.66 ms</td><td>1.13 GB/s</td></tr>
+<tr><td>Idiomatic Rust SoA (filter/map/sum)</td><td>19.12 ms</td><td>4.18 GB/s</td></tr>
+<tr><td>C/Rust viết tay, 8 bộ tích lũy</td><td>7.32 ms</td><td>10.92 GB/s</td></tr>
+<tr><td>Pmd Tier 2 fused SIMD (0x11)</td><td>5.91 ms</td><td>13.53 GB/s</td></tr>
+<tr><td>Pmd Tier 2 MultiCore (0x12)</td><td>3.19 ms</td><td>25.04 GB/s</td></tr>
+<tr><td><strong>Pmd Tier 2 MultiCore + ZoneMap</strong></td><td><strong>1.55 ms</strong></td><td><strong>51.53 GB/s</strong></td></tr>
+</table>
+<p class="muted">Metadata min/max theo block của ZoneMap cho phép engine bỏ qua các tile lạnh 1.024 phần tử trong O(1) mà không cần đọc DRAM. Tuyên bố tham chiếu: nhanh hơn 4,72× so với C đơn lõi viết tay trên workload này.</p>
+</section>
+
+<section>
+<h2>C vs Go vs Rust vs Pmd</h2>
+<table>
+<tr><th>Khía cạnh</th><th>C</th><th>Go</th><th>Rust</th><th>Pmd (.pd)</th></tr>
+<tr><td>Tác giả chính</td><td>Lập trình viên</td><td>Đội ngũ kỹ sư</td><td>Kỹ sư hệ thống</td><td>AI agent (con người kiểm toán được)</td></tr>
+<tr><td>Sản phẩm</td><td>Text (.c)</td><td>Text (.go)</td><td>Text (.rs)</td><td>Nhị phân phẳng .pd (lệnh 16 byte)</td></tr>
+<tr><td>Chi phí phân tích</td><td>Cao</td><td>Trung bình</td><td>Rất cao</td><td>0 ms (mmap nhị phân zero-copy)</td></tr>
+<tr><td>An toàn bộ nhớ</td><td>Không có (con trỏ thủ công)</td><td>Garbage collector</td><td>Borrow checker</td><td>Versioned TokenOp (O(1) per node)</td></tr>
+<tr><td>Kiểm tra biên</td><td>Không kiểm tra</td><td>Nhánh runtime</td><td>Nhánh runtime (trừ khi được lược bỏ)</td><td>Load-time shape + ProofEntry</td></tr>
+<tr><td>Xác minh + biên dịch</td><td>Hàng giây</td><td>Dưới một giây tới vài giây</td><td>Vài giây tới vài phút</td><td>~5,8 ns/node để xác minh + ~6,4 µs AOT ELF64 (số liệu tham chiếu)</td></tr>
+<tr><td>Sandbox</td><td>Tiến trình OS đầy đủ</td><td>Tiến trình OS đầy đủ</td><td>Tiến trình OS đầy đủ</td><td>CapabilityMask 64 bit trong header</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Máy chủ MCP tích hợp (<code>pmd-mcp</code>)</h2>
+<p>Máy chủ stdio JSON-RPC 2.0 không phụ thuộc, cung cấp cho AI agent tự chủ 11 công cụ native — lắp ráp và xác minh, kiểm thử vi phân, autotuning, biên dịch AOT, tracing, liên kết module, chẩn đoán kèm gợi ý sửa lỗi, decompile/inspect, intrinsic CAS và báo cáo lỗi có xác nhận — cùng 14 tài nguyên nhúng (<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>) Xem <a href="/vi/mcp/">trang MCP</a> và <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
+</section>
+
+<section>
+<h2>Từ engine dạng cột tới ngôn ngữ đa dụng</h2>
+<p>Pmd 0.1.0 mang đầy đủ tính năng: ISA đóng băng 105 opcode, control flow và hàm có cấu trúc, sở hữu region, liên kết module đã xác minh, I/O hệ điều hành có giới hạn capability, channel và worker task, FFI C-ABI và shared library, 11 module stdlib, bốn backend native không LLVM và máy chủ MCP. Những gì còn thiếu để thay thế Rust/Go một cách thuyết phục — package manager, WASI, arity hàm rộng hơn, stdlib dày hơn, công cụ LSP/debugger và benchmark chạy lại độc lập — được theo dõi công khai trên <a href="/vi/roadmap/">lộ trình</a>.</p>
+<div class="cta"><a class="btn" href="/vi/roadmap/">Xem lộ trình</a><a class="btn ghost" href="/vi/about/">Giới thiệu về Pmd</a></div>
+</section>
+
+<section class="faq">
+<h2>Câu hỏi thường gặp</h2>
+<details><summary>Pmd (.pd) là gì và vì sao dùng định dạng nhị phân 16 byte thay vì văn bản của con người?</summary><p>AI tư duy bằng số và CPU chạy mã nhị phân, vậy mà C, Go và Rust bắt AI gõ hàng nghìn từ của con người rồi chờ trình biên dịch dịch ngược lại. Pmd bỏ qua khâu trung gian: AI phát ra trực tiếp các lệnh cố định 16 byte (128 bit) mang sẵn thuật toán, lịch trình CPU và vé an toàn — không phân tích văn bản (0 ms), biên dịch ELF64 độc lập trong vài microgiây.</p></details>
+<details><summary>Pmd xác minh an toàn bộ nhớ ngang Rust trong ~5,8 ns mỗi lệnh bằng cách nào?</summary><p>Mỗi arena mang một vé phiên bản. Đọc chia sẻ dùng <code>ReadLease</code>; muốn sửa đổi tại chỗ cần <code>AffineConsume</code>, lệnh này nâng phiên bản lên. Một lệnh sau đó cầm vé đã cũ sẽ bị từ chối trong O(1) chỉ sau một lần duyệt xuôi — không cần bộ giải borrow-checker chạy nhiều giây. (Số liệu tham chiếu.)</p></details>
+<details><summary>Nếu con người không viết .pd bằng tay, đội ngũ debug hệ thống Pmd ra sao?</summary><p>Con người đặt luật ngay từ đầu — schema dữ liệu (<code>ArenaDescriptor</code>), công tắc quyền (<code>CapabilityMask</code>) và kiểm tra nghiệm thu (<code>AssertContract</code>) — trong khi AI tái tạo lại file nhị phân đã xác minh. <code>pmd decompile</code> biến mọi file <code>.pd</code> trở lại thành văn bản <code>.pds</code> đọc được, và <code>pmd trace</code> in chính xác min, max, tổng và số lượng NaN ở từng bước.</p></details>
+<details><summary>Vì sao toolchain Pmd viết bằng Rust nếu Pmd sinh ra để thay thế ngôn ngữ văn bản?</summary><p>Mọi ngôn ngữ mới đều cần một ngôn ngữ chủ để bootstrap — trình biên dịch C đầu tiên viết bằng assembly, trình biên dịch Rust đầu tiên viết bằng OCaml. Verifier, engine và trình biên dịch ELF64 của Pmd là Rust không phụ thuộc, đặt dưới <code>#![forbid(unsafe_code)]</code>. Một khi file <code>pmd</code> độc lập đã được cài đặt, người dùng và agent build và chạy chương trình <code>.pd</code> mà không cần rustc, Cargo hay LLVM.</p></details>
+<details><summary>Pmd có thể thay thế Rust và Go cho phần mềm backend và hệ thống không?</summary><p>Đó là mục tiêu đã tuyên bố, và nền tảng 0.1.0 đã bao phủ control flow, ownership, I/O hệ điều hành, concurrency, FFI và bốn backend native. Những khoảng trống thực sự — quản lý package, WASI, arity &gt; 4, độ rộng stdlib, công cụ editor và benchmark đo lại độc lập — được liệt kê trên <a href="/vi/roadmap/">lộ trình</a>. Pmd 0.1.0 chưa tuyên bố ngang hàng.</p></details>
+<details><summary>Định dạng .pd có ổn định qua các phiên bản Pmd không?</summary><p>Có. Định dạng v1.0 — magic, header, bố cục frame, toàn bộ 105 opcode, capability bit và trap code — được đóng băng vĩnh viễn cho mọi bản v1.x. Bản minor chỉ được thêm opcode, proof kind hoặc capability bit chưa từng được gán, và phải tăng byte minor version. Mọi thay đổi không tương thích đều cần major version 2.</p></details>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
+<div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(sắp tạo)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

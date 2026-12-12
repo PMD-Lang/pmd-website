@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd Web — 用 Pmd (.pd) 构建和部署网站</title>
+<meta name="description" content="Pmd 0.1.0 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。">
+<link rel="canonical" href="https://pmdlang.com/web/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/web/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/web/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/web/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/web/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/web/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/web/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/web/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/web/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/web/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/web/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/web/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd Web — 用 Pmd (.pd) 构建和部署网站">
+<meta property="og:description" content="Pmd 0.1.0 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。">
+<meta property="og:url" content="https://pmdlang.com/zh/web/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/zh/"><img src="/assets/logo.svg" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="菜单">☰</button>
+<nav aria-label="主内容"><a href="/zh/">首页</a>
+<a href="/zh/spec/">规范</a>
+<a href="/zh/isa/">ISA</a>
+<a href="/zh/cli/">CLI</a>
+<a href="/zh/mcp/">MCP</a>
+<a href="/zh/stdlib/">Stdlib</a>
+<a href="/zh/install/">安装</a>
+<a href="/zh/web/" class="active">Web</a>
+<a href="/zh/cloud/">Cloud</a>
+<a href="/zh/benchmark/">基准测试</a>
+<a href="/zh/roadmap/">路线图</a>
+<a href="/zh/changelog/">更新日志</a>
+<a href="/zh/whitepaper/">白皮书</a>
+<a href="/zh/about/">关于</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/web/">English</a><a href="/vi/web/">Tiếng Việt</a><a href="/zh/web/" class="active" aria-current="true">中文</a><a href="/ja/web/">日本語</a><a href="/ko/web/">한국어</a><a href="/ru/web/">Русский</a><a href="/de/web/">Deutsch</a><a href="/fr/web/">Français</a><a href="/es/web/">Español</a><a href="/pt/web/">Português</a><a href="/it/web/">Italiano</a><a href="/nl/web/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Pmd Web</h1>
+<p><span class="badge green">Pmd 0.1.0 新功能</span></p>
+<p>Pmd Web 让 Pmd 成为构建和托管网站的实用方式：一条命令生成项目，一个用 <code>.pds</code> 编写的小型框架负责静态文件和 JSON API。无需另装 Web 技术栈——构建你程序的同一个 <code>pmd</code> 二进制文件也运行服务器。</p>
+<div class="notice"><b>状态：</b>Pmd Web 是 Pmd 0.1.0 的新功能，已用 curl 验证 <code>/</code>、<code>/health</code>、<code>/api/hello</code>、静态文件和 404 响应。<code>.deb</code> 包与 Linux tarball 在仓库公开后可通过 GitHub Releases 直接使用；Pmd 尚未进入 Ubuntu 官方 apt 仓库——见<a href="/zh/install/">安装</a>页。</div>
+<h2>1. 创建 Web 项目</h2>
+<pre><code>pmd new --web my_site
+cd my_site
+pmd serve   # http://127.0.0.1:8080/</code></pre>
+<p><code>pmd new --web &lt;dir&gt;</code> 生成完整的 Web 项目：</p>
+<ul>
+<li><code>src/main.pds</code> — 服务器程序（小型框架，符号式 Pmd 源码）</li>
+<li><code>public/</code> — 原样提供的静态文件（HTML、CSS、JS、图片）</li>
+<li><code>pmd.toml</code> — 项目配置</li>
+<li><code>pmd-website.service</code> — 在服务器上运行站点的 systemd 单元</li>
+<li><code>README</code> — 12 种语言的项目文档</li>
+</ul>
+<h2>2. 运行：pmd serve / pmd dev</h2>
+<p><code>pmd serve</code> 与 <code>pmd dev</code> 构建项目并启动服务器。默认监听 <code>8080</code> 端口、提供 <code>public/</code> 目录；两者都可修改：</p>
+<pre><code>pmd serve                        # port 8080, docroot public/
+pmd dev --port 3000              # http://127.0.0.1:3000/
+pmd dev --port 8080 --docroot public</code></pre>
+<p>在浏览器打开 <code>http://127.0.0.1:8080/</code>，或在终端检查：</p>
+<pre><code>curl -i http://127.0.0.1:8080/
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/api/hello
+# {"message":"Hello from Pmd","framework":"pmd-web"}</code></pre>
+<h2>3. 路由与静态文件</h2>
+<p>该框架刻意保持小巧。路由精确匹配，其余内容从 <code>public/</code> 提供：</p>
+<table><thead><tr><th>请求</th><th></th><th>响应</th></tr></thead><tbody>
+<tr><td><code>GET /</code></td><td><code>200</code></td><td>来自 <code>public/</code> 的目录索引（站点首页）</td></tr>
+<tr><td><code>GET /health</code></td><td><code>200</code></td><td>健康检查，JSON 响应</td></tr>
+<tr><td><code>GET /api/hello</code></td><td><code>200</code></td><td>JSON API 示例：<code>{"message":"Hello from Pmd","framework":"pmd-web"}</code></td></tr>
+<tr><td><code>GET /&lt;file&gt;</code></td><td><code>200</code></td><td>来自 <code>public/</code> 的静态文件，带正确的 <code>Content-Type</code>（html、css、js、svg、png、ico、json、txt、xml）</td></tr>
+<tr><td><code>HEAD /…</code></td><td><code>200</code></td><td>与 <code>GET</code> 相同的响应头，无响应体</td></tr>
+<tr><td><code>POST /…</code></td><td><code>405</code></td><td>方法不允许</td></tr>
+<tr><td><code>GET /unknown</code></td><td><code>404</code></td><td>未找到</td></tr>
+<tr><td><code>GET /../…</code></td><td><code>blocked</code></td><td>阻止穿越到 <code>public/</code> 之外的路径</td></tr>
+</tbody></table>
+<h2>4. JSON API</h2>
+<p><code>GET /api/hello</code> 展示了 API 模式：路由精确匹配，以 JSON 回应。<code>GET /health</code> 返回 JSON 健康响应，可供负载均衡器或可用性检查调用。要添加自己的端点，在 <code>src/main.pds</code> 中现有路由旁再加一条精确匹配路由即可。</p>
+<h2>5. 部署到 VPS</h2>
+<p>同一项目可在 Linux VPS 上运行：</p>
+<ol>
+<li>从 <code>.deb</code> 包或 Linux tarball 安装 Pmd（仓库公开后经 GitHub Releases）。Pmd 尚未进入 Ubuntu 官方 apt 仓库。</li>
+<li>把项目复制到服务器并构建服务器程序，或直接用 <code>pmd serve</code> 运行。</li>
+<li>用自带的 <code>pmd-website.service</code> 单元通过 systemd 保持运行，或在前面放 Nginx 反向代理到 <code>127.0.0.1:8080</code>。</li>
+<li>用 curl 验证：<code>/</code>、<code>/health</code> 与 <code>/api/hello</code>。</li>
+</ol>
+<pre><code>sudo apt install ./pmd_0.1.0_amd64.deb
+pmd --version   # pmd 0.1.0
+curl -i http://127.0.0.1:8080/health</code></pre>
+<p>直接绑定 80 端口需要 <code>CAP_NET_BIND_SERVICE</code> 权限；更简单的做法是让 Nginx 占用 80/443 端口（并处理 TLS），再反向代理到 8080 端口的 Pmd。</p>
+<h2>6. 如实说明的限制</h2>
+<p>Pmd Web 0.1.0 是小型框架，不是完整的 Web 平台。依赖它之前请了解这些限制：</p>
+<ul>
+<li>单线程且阻塞：请求逐个处理。</li>
+<li>无 TLS——在 Nginx 或其他反向代理处终止 HTTPS。</li>
+<li>无 keep-alive 连接，无响应压缩。</li>
+<li>不做请求路径的百分号解码。</li>
+<li>无路径参数；API 路由精确匹配（例如 <code>/api/hello</code>，而非 <code>/api/:name</code>）。</li>
+<li>目前最适合小型站点、落地页、健康/API 端点和原型——不适合高流量生产负载。</li>
+</ul>
+<h2>已验证</h2>
+<p>本版本已用 curl 检查：<code>GET /</code>、<code>GET /health</code>、<code>GET /api/hello</code>、带正确 <code>Content-Type</code> 的静态文件服务，以及未知路径的 404 响应。</p>
+<p>对 Pmd Web 有疑问？请发邮件至 <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>。获取 Pmd 本身请见<a href="/zh/install/">安装</a>页。</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li><li><a href="/zh/web/">Pmd Web</a></li></ul></div>
+<div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
+<div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（待创建）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

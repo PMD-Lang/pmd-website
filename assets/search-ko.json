@@ -1,0 +1,86 @@
+[
+ {
+  "t": "Pmd (.pd) — AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어",
+  "d": "Pmd (.pd)는 AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어입니다. 알고리즘, CPU 스케줄, 메모리 안전성 증명을 담은 고정 16바이트 명령어.",
+  "u": "/ko/",
+  "k": "pmd binary language ai agents 128-bit opcode verifier"
+ },
+ {
+  "t": "Pmd 바이너리 사양 v1.0(동결)",
+  "d": "동결된 .pd v1.0 바이너리 형식의 규범 요약: PmdHeader, NodeFrame 레이아웃, ProofEntry 종류, 섹션 5a/5b/5c, 검증 및 호환성 계약.",
+  "u": "/ko/spec/",
+  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+ },
+ {
+  "t": "ISA 레퍼런스 카드 — 105개 동결 옵코드",
+  "d": "Pmd (.pd)용 완전한 105개 옵코드 동결 v1.0 ISA 레퍼런스 카드: 데이터, 산술, 제어 흐름, 리전, 시스템 콜, 소켓, 채널, FFI.",
+  "u": "/ko/isa/",
+  "k": "isa opcode reference card 105"
+ },
+ {
+  "t": "CLI 레퍼런스 — pmd",
+  "d": "pmd 명령줄 완전 레퍼런스: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "u": "/ko/cli/",
+  "k": "cli pmd new check build run trace"
+ },
+ {
+  "t": "MCP 서버 — pmd-mcp",
+  "d": "pmd-mcp: 11개 도구와 14개 내장 리소스를 갖춘 stdio JSON-RPC 2.0 MCP 서버(AI 에이전트용).",
+  "u": "/ko/mcp/",
+  "k": "mcp server pmd-mcp tools json-rpc"
+ },
+ {
+  "t": "표준 라이브러리 — 11개 모듈",
+  "d": "Pmd 표준 라이브러리: 새로운 옵코드 없이 11개 모듈(vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "u": "/ko/stdlib/",
+  "k": "stdlib vec string hashmap http sqlite tls"
+ },
+ {
+  "t": "Pmd 설치",
+  "d": "Ubuntu/Debian에 .deb 패키지, Linux tarball, install.sh 또는 cargo로 Pmd 0.1.0을 설치하세요. 웹 서버 예제와 apt 저장소 로드맵 포함.",
+  "u": "/ko/install/",
+  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
+ },
+ {
+  "t": "Pmd Web — Pmd로 웹사이트 구축 및 배포",
+  "d": "Pmd Web: pmd new --web 스캐폴딩, pmd serve/dev, 정적 파일, /health, JSON API, systemd 또는 Nginx를 이용한 VPS 배포, 솔직한 한계.",
+  "u": "/ko/web/",
+  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
+ },
+ {
+  "t": "Pmd Cloud — AWS에 Pmd 배포",
+  "d": "AWS에 Pmd 배포: Lambda 커스텀 런타임(pmd new --lambda), ECS Fargate 또는 App Runner의 Docker, Nginx와 EC2 Graviton, Terraform 템플릿, /health와 /metrics.",
+  "u": "/ko/cloud/",
+  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap"
+ },
+ {
+  "t": "벤치마크",
+  "d": "Pmd 벤치마크: 참조 측정값(filter-square-sum 51.53 GB/s, HTTP KV 서버, Pmd-50 96% pass@1). 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다.",
+  "u": "/ko/benchmark/",
+  "k": "benchmark performance GB/s Pmd-50"
+ },
+ {
+  "t": "로드맵",
+  "d": "Pmd 로드맵: 0.1.0에 포함된 기능과 Pmd 1–5단계(공개, 패키징, 표준 라이브러리, 툴링, 증명).",
+  "u": "/ko/roadmap/",
+  "k": "roadmap milestones phases"
+ },
+ {
+  "t": "변경 로그",
+  "d": "Pmd 변경 로그: 0.1.0 첫 공개 릴리스.",
+  "u": "/ko/changelog/",
+  "k": "changelog release history"
+ },
+ {
+  "t": "백서 — AI 에이전트를 위한 바이너리 언어의 제1원칙",
+  "d": "Pmd 백서 v0.1 요약: 제1원칙, 결과 및 인용.",
+  "u": "/ko/whitepaper/",
+  "k": "whitepaper first principles citation"
+ },
+ {
+  "t": "Pmd 소개",
+  "d": "Pmd (.pd) 소개: Pmd Language, MIT 또는 Apache-2.0. 라이선스 및 문의: thuong@pmdlang.com.",
+  "u": "/ko/about/",
+  "k": "about license contact"
+ }
+]

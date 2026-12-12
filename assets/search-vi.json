@@ -1,0 +1,86 @@
+[
+ {
+  "t": "Pmd (.pd) — Ngôn ngữ lập trình nhị phân 128-bit cho AI Agent",
+  "d": "Pmd (.pd) là ngôn ngữ lập trình nhị phân 128-bit cho AI agent: các lệnh cố định 16 byte mang sẵn thuật toán, lịch trình CPU và chứng minh an toàn bộ nhớ.",
+  "u": "/vi/",
+  "k": "pmd binary language ai agents 128-bit opcode verifier"
+ },
+ {
+  "t": "Đặc tả nhị phân Pmd v1.0 (Đã đóng băng)",
+  "d": "Tóm tắt chuẩn của định dạng nhị phân .pd v1.0 đã đóng băng: PmdHeader, bố cục NodeFrame, các loại ProofEntry, section 5a/5b/5c, xác minh và hợp đồng tương thích.",
+  "u": "/vi/spec/",
+  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+ },
+ {
+  "t": "Thẻ tham chiếu ISA — 105 opcode đã đóng băng",
+  "d": "Thẻ tham chiếu ISA v1.0 đóng băng đầy đủ 105 opcode cho Pmd (.pd): dữ liệu, số học, control flow, region, syscall, socket, channel, FFI.",
+  "u": "/vi/isa/",
+  "k": "isa opcode reference card 105"
+ },
+ {
+  "t": "Tham chiếu CLI — pmd",
+  "d": "Tham chiếu đầy đủ cho dòng lệnh pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "u": "/vi/cli/",
+  "k": "cli pmd new check build run trace"
+ },
+ {
+  "t": "Máy chủ MCP — pmd-mcp",
+  "d": "pmd-mcp: máy chủ MCP stdio JSON-RPC 2.0 với 11 công cụ và 14 tài nguyên nhúng cho AI agent.",
+  "u": "/vi/mcp/",
+  "k": "mcp server pmd-mcp tools json-rpc"
+ },
+ {
+  "t": "Thư viện chuẩn — 11 module",
+  "d": "Thư viện chuẩn Pmd: 11 module không thêm opcode mới (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "u": "/vi/stdlib/",
+  "k": "stdlib vec string hashmap http sqlite tls"
+ },
+ {
+  "t": "Cài đặt Pmd",
+  "d": "Cài Pmd 0.1.0 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.",
+  "u": "/vi/install/",
+  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
+ },
+ {
+  "t": "Pmd Web — Xây dựng và triển khai website bằng Pmd",
+  "d": "Pmd Web: tạo project bằng pmd new --web, pmd serve/dev, file tĩnh, /health, API JSON, deploy VPS bằng systemd hoặc Nginx, và giới hạn trung thực.",
+  "u": "/vi/web/",
+  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
+ },
+ {
+  "t": "Pmd Cloud — Triển khai Pmd trên AWS",
+  "d": "Triển khai Pmd trên AWS: Lambda custom runtime (pmd new --lambda), Docker trên ECS Fargate hoặc App Runner, EC2 Graviton với Nginx, template Terraform, /health và /metrics.",
+  "u": "/vi/cloud/",
+  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap"
+ },
+ {
+  "t": "Benchmark",
+  "d": "Benchmark Pmd: số liệu tham chiếu (lọc-bình phương-cộng tổng 51,53 GB/s, server HTTP KV, Pmd-50 96% pass@1) — chưa được chạy lại độc lập cho bản phát hành này.",
+  "u": "/vi/benchmark/",
+  "k": "benchmark performance GB/s Pmd-50"
+ },
+ {
+  "t": "Lộ trình",
+  "d": "Lộ trình Pmd: tính năng đã có trong 0.1.0 và các giai đoạn Pmd 1–5 (phát hành, packaging, stdlib, tooling, proof).",
+  "u": "/vi/roadmap/",
+  "k": "roadmap milestones phases"
+ },
+ {
+  "t": "Thay đổi",
+  "d": "Nhật ký thay đổi Pmd: 0.1.0 là bản phát hành công khai đầu tiên.",
+  "u": "/vi/changelog/",
+  "k": "changelog release history"
+ },
+ {
+  "t": "Sách trắng — Nguyên lý đầu tiên của ngôn ngữ nhị phân cho AI Agent",
+  "d": "Tóm tắt whitepaper Pmd v0.1: nguyên lý đầu tiên, kết quả và trích dẫn.",
+  "u": "/vi/whitepaper/",
+  "k": "whitepaper first principles citation"
+ },
+ {
+  "t": "Giới thiệu về Pmd",
+  "d": "Giới thiệu về Pmd (.pd): Pmd Language, MIT OR Apache-2.0. Giấy phép và liên hệ: thuong@pmdlang.com.",
+  "u": "/vi/about/",
+  "k": "about license contact"
+ }
+]

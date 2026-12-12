@@ -1,0 +1,122 @@
+# Pmd (.pd)
+
+> Pmd (.pd) is a 128-bit binary programming language for AI agents: fixed 16-byte
+> instructions carrying algorithm, CPU schedule and memory-safety proof.
+> Domain: https://pmdlang.com — Contact: thuong@pmdlang.com
+
+## Quickstart
+
+```bash
+# Build from source (release tarballs come with the first public release)
+git clone https://github.com/PMD-Lang/pmd.git && cd pmd
+cargo build --release
+./target/release/pmd new hello_pmd && cd hello_pmd
+./target/release/pmd check
+./target/release/pmd run   # Output=77999800.000000
+```
+
+## Docs
+
+- [Pmd homepage](https://pmdlang.com/)
+- [Binary spec v1.0 (frozen)](https://pmdlang.com/spec/)
+- [ISA reference card — 105 opcodes](https://pmdlang.com/isa/)
+- [CLI reference](https://pmdlang.com/cli/)
+- [MCP server](https://pmdlang.com/mcp/)
+- [Standard library](https://pmdlang.com/stdlib/)
+- [Install](https://pmdlang.com/install/)
+- [Pmd Web — build and deploy websites](https://pmdlang.com/web/)
+- [Pmd Cloud — deploy on AWS (Lambda, Fargate, App Runner, EC2 Graviton)](https://pmdlang.com/cloud/)
+- [Benchmarks (reference measurements)](https://pmdlang.com/benchmark/)
+- [Roadmap](https://pmdlang.com/roadmap/)
+- [Changelog](https://pmdlang.com/changelog/)
+- [Whitepaper](https://pmdlang.com/whitepaper/)
+- [About Pmd](https://pmdlang.com/about/)
+
+## MCP server (pmd-mcp)
+
+- Manifest: https://pmdlang.com/.well-known/mcp.json
+- Transport: stdio JSON-RPC 2.0, command `pmd-mcp`
+- 11 tools: pmd_isa_reference, pmd_assemble_and_verify, pmd_diagnose_and_repair_hint,
+  pmd_link_modules, pmd_decompile_and_inspect, pmd_test_differential,
+  pmd_autotune_schedule, pmd_compile_standalone, pmd_trace, pmd_cas_intrinsics,
+  pmd_report_issue
+- 14 resources: pmd://spec/isa-card, pmd://spec/diagnostics, pmd://stdlib/catalog,
+  pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}
+
+## Key facts
+
+- 105 frozen opcodes (0x01..=0x92), 14 ProofRuleKinds, PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"
+- File extensions: .pd (binary), .pds (symbolic text)
+- CLI: pmd new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version
+- AOT targets (zero LLVM): Linux x86_64 + AArch64 ELF64, macOS AArch64 Mach-O 64, Windows x86_64 PE32+
+- License: MIT OR Apache-2.0.
+
+## Binary format v1.0 (frozen)
+
+- Magic: PD_MAGIC = b"PMD\x00\x01\x00\x00\x00" (major 1, minor 0)
+- Layout: PmdHeader 64 B | ArenaDescriptor table (16 B each) | ProofEntry table
+  (16 B each) | NodeFrame table (16 B each) | const_data | link_meta (PDMK v1) |
+  ffi_meta (PDFF v1/v2)
+- NodeFrame (16 B): opcode u8 | type_lane u8 | schedule_hint u8 | proof_idx u8 |
+  token_op u32 [mode:2b|id:14b|ver:16b] | in_a u32 | in_b u32
+- 105 opcodes 0x01..=0x92. 14 ProofRuleKinds. CapabilityMask: NONE 0x00,
+  NET_RING 0x01, STORAGE_DMA 0x02, GPU_DISPATCH 0x04, DIVERGE 0x08, FS_READ 0x10,
+  FS_WRITE 0x20, NET 0x40, CLOCK 0x80, STDIO 0x100, TASK 0x200, FFI 0x400.
+- Trap exits (disjoint from SysExit 0..63): 70 contract/loop, 71 bounds,
+  72 div/rem, 73 cast, 74 region limit, 75 call depth/stack, 76 CallIndirect.
+- Every operand references an earlier node (< i): single-pass O(N) verification.
+
+## Example .pds program (7 nodes, sums x^2 for x > 100.0)
+
+```
+cap 0x0
+arena 0 len=4096 lane=f64x8 mut=false align=64 ver=1
+node $n0 = ArenaInput f64x8 fg=1 pol=simd proof=0 tok=read(0,1) a=0 b=0
+node $n1 = ConstF64 f64x1 fg=1 pol=simd proof=0 tok=pure const=100.0
+node $n2 = CmpGt maskx8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n1
+node $n3 = Mul f64x8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n0
+node $n4 = SelectZero f64x8 fg=1 pol=simd proof=0 tok=pure a=$n2 b=$n3
+node $n5 = ReduceSum f64x1 fg=1 pol=simd proof=0 tok=pure a=$n4 b=0
+node $n6 = AssertContract f64x1 fg=1 pol=simd proof=0 tok=pure a=$n5 b=0
+output $n6
+```
+
+## Pmd Web (new in 0.1.0)
+
+- `pmd new --web <dir>` scaffolds a web project: src/main.pds, public/,
+  pmd.toml, pmd-website.service, README in 12 languages.
+- `pmd serve` / `pmd dev [--port <n>] [--docroot <path>]` builds and runs it;
+  defaults: port 8080, docroot public/.
+- Mini .pds framework: GET / (directory index), static files from public/
+  with correct Content-Type (html/css/js/svg/png/ico/json/txt/xml),
+  GET /health (JSON), GET /api/hello ->
+  {"message":"Hello from Pmd","framework":"pmd-web"}, 404, HEAD, 405,
+  path traversal blocked. Verified with curl.
+- Deploy: install the .deb, build the server, run under systemd or behind an
+  Nginx reverse proxy; port 80 needs CAP_NET_BIND_SERVICE.
+- Limits: single-threaded blocking, no TLS/keep-alive/compression/
+  percent-decoding/path parameters; API routes match exactly.
+- Page: https://pmdlang.com/web/ (12 languages)
+
+## Pmd Cloud — AWS deployment (new in 0.1.0)
+
+- Lambda custom runtime: `pmd new --lambda <dir>` scaffolds a function whose
+  `bootstrap` executable polls the Lambda Runtime API (provided.al2023,
+  arm64/Graviton or x86_64). No language runtime in the function package.
+- Containers: repository Dockerfile (Pmd web server on port 8080) for
+  ECS Fargate (ALB health check /health, ARM64 task platform for Graviton)
+  or App Runner (x86_64 image, port 8080, health check /health).
+- EC2 Graviton (t4g, Ubuntu, aarch64 Pmd) with systemd + Nginx TLS proxy.
+- Terraform templates under deploy/aws/terraform/; templates under deploy/aws/.
+- GET /health (JSON) and GET /metrics (text metrics) for health checks/scraping.
+- Honest status: templates/scaffold are new and not yet run end-to-end against
+  a live AWS account by the project; test in a sandbox account first.
+- Cloud programs: applications to AWS Activate and NVIDIA Inception are
+  being prepared (a plan, not a membership; Pmd is not an AWS/NVIDIA
+  member or partner, and GPU/CUDA support is a future roadmap item).
+- Page: https://pmdlang.com/cloud/ (12 languages); guide: docs/i18n/<lang>/aws.md
+
+## Full pages
+
+All pages at https://pmdlang.com/ (see llms.txt for the list) plus this file.
+Contact: thuong@pmdlang.com — Repository: https://github.com/PMD-Lang/pmd

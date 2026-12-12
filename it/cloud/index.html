@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd Cloud — Distribuire Pmd su AWS (.pd)</title>
+<meta name="description" content="Distribuire Pmd su AWS: runtime personalizzato Lambda (pmd new --lambda), Docker su ECS Fargate o App Runner, EC2 Graviton con Nginx, modelli Terraform, /health e /metrics.">
+<link rel="canonical" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cloud/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/cloud/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/cloud/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/cloud/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/cloud/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/cloud/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/cloud/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/cloud/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/cloud/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/cloud/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/cloud/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/cloud/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd Cloud — Distribuire Pmd su AWS (.pd)">
+<meta property="og:description" content="Distribuire Pmd su AWS: runtime personalizzato Lambda (pmd new --lambda), Docker su ECS Fargate o App Runner, EC2 Graviton con Nginx, modelli Terraform, /health e /metrics.">
+<meta property="og:url" content="https://pmdlang.com/cloud/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Salta al contenuto</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/it/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Principale"><a href="/it/">Home</a>
+<a href="/it/spec/">Spec</a>
+<a href="/it/isa/">ISA</a>
+<a href="/it/cli/">CLI</a>
+<a href="/it/mcp/">MCP</a>
+<a href="/it/stdlib/">Stdlib</a>
+<a href="/it/install/">Installa</a>
+<a href="/it/web/">Web</a>
+<a href="/it/cloud/" class="active">Cloud</a>
+<a href="/it/benchmark/">Benchmark</a>
+<a href="/it/roadmap/">Roadmap</a>
+<a href="/it/changelog/">Changelog</a>
+<a href="/it/whitepaper/">Whitepaper</a>
+<a href="/it/about/">Chi siamo</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-it.json" type="search" placeholder="Cerca…" aria-label="Cerca"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua">Italiano <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cloud/">English</a><a href="/vi/cloud/">Tiếng Việt</a><a href="/zh/cloud/">中文</a><a href="/ja/cloud/">日本語</a><a href="/ko/cloud/">한국어</a><a href="/ru/cloud/">Русский</a><a href="/de/cloud/">Deutsch</a><a href="/fr/cloud/">Français</a><a href="/es/cloud/">Español</a><a href="/pt/cloud/">Português</a><a href="/it/cloud/" class="active" aria-current="true">Italiano</a><a href="/nl/cloud/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Pmd Cloud</h1>
+<p><span class="badge green">Novità in Pmd 0.1.0</span></p>
+<p>Un programma Pmd è un binario nativo autonomo senza runtime esterno, quindi si adatta naturalmente ad AWS: lo stesso binario gira come runtime personalizzato Lambda, in un container su ECS Fargate o App Runner, o direttamente su un'istanza EC2 — incluso Graviton (ARM64).</p>
+<div class="notice"><b>Stato:</b> lo scheletro Lambda, la configurazione container e i modelli <code>deploy/aws/</code> sono nuovi in questa linea di release e il progetto non li ha ancora eseguiti end-to-end su un account AWS reale. Provali prima in un account sandbox e controlla ruoli IAM e gruppi di sicurezza prima del traffico reale.</div>
+<h2>1. Runtime personalizzato Lambda</h2>
+<p><code>pmd new --lambda</code> genera una funzione che gira come runtime personalizzato (<code>provided.al2023</code>): l'eseguibile <code>bootstrap</code> generato interroga l'API Runtime di Lambda ed elabora un evento alla volta. Nessun runtime di linguaggio entra nel pacchetto. Metti davanti un'API Gateway o un URL di funzione Lambda per HTTP e adatta <code>--architectures</code> (<code>arm64</code> per Graviton, o <code>x86_64</code>) al binario compilato.</p>
+<pre><code>pmd new --lambda my-function
+cd my-function
+# build the bootstrap executable (see the generated README)
+zip function.zip bootstrap
+aws lambda create-function \
+  --function-name pmd-hello \
+  --runtime provided.al2023 \
+  --architectures arm64 \
+  --role arn:aws:iam::&lt;account-id&gt;:role/&lt;lambda-role&gt; \
+  --handler bootstrap \
+  --zip-file fileb://function.zip</code></pre>
+<h2>2. Container: ECS Fargate e App Runner</h2>
+<p>Il <code>Dockerfile</code> del repository costruisce una piccola immagine con il server web Pmd sulla porta 8080. Caricala su Amazon ECR ed eseguila su ECS Fargate (Application Load Balancer davanti, health check del gruppo target <code>/health</code>, piattaforma task ARM64 per Graviton) o su App Runner con la minima gestione (immagine <code>x86_64</code> lì). TLS termina al bilanciatore o ad App Runner: Pmd in sé non termina TLS.</p>
+<pre><code>docker build -t pmd-web .
+docker run --rm -p 8080:8080 pmd-web
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/metrics
+docker tag pmd-web:latest &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest
+docker push &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest</code></pre>
+<h2>3. EC2 Graviton con Nginx</h2>
+<p>Su un'istanza Graviton (ad esempio famiglia <code>t4g</code>) con Ubuntu, installa Pmd per <code>aarch64</code>, genera un sito con <code>pmd new --web</code>, eseguilo con systemd su <code>127.0.0.1:8080</code> e lascia che Nginx termini TLS e faccia da proxy. Blocca l'accesso diretto alla porta 8080 nel gruppo di sicurezza.</p>
+<h2>4. Terraform</h2>
+<p>I modelli in <code>deploy/aws/terraform/</code> descrivono l'infrastruttura come codice, così un deployment può essere rivisto e ripetuto. Leggi il piano prima di applicare: <code>apply</code> crea risorse a pagamento. Fai <code>destroy</code> degli stack di test quando hai finito.</p>
+<pre><code>cd deploy/aws/terraform
+terraform init
+terraform plan
+terraform apply</code></pre>
+<h2>5. Graviton (ARM64), health e metriche</h2>
+<p>Il compilatore AOT di Pmd punta a Linux AArch64 ELF64 oltre che a x86_64, quindi lo stesso sorgente <code>.pds</code> si compila per istanze Graviton, Lambda ARM64 e task Fargate ARM64; compila e prova per l'architettura di deployment. Pmd Web risponde a <code>GET /health</code> con JSON per gli health check del bilanciatore e a <code>GET /metrics</code> con metriche testuali da scrape; invia i log a CloudWatch Logs.</p>
+<h2>6. Programmi cloud: AWS Activate e NVIDIA Inception</h2>
+<p>Stiamo preparando le candidature ad AWS Activate e NVIDIA Inception: per convalidare le vie di deployment sopra su account cloud reali, misurare gli strumenti di generazione di codice con IA ed esplorare un futuro design di schedule hint per GPU. È un piano, non un'adesione: Pmd non è attualmente membro o partner di AWS o NVIDIA, e nessuna delle due aziende avalla Pmd. Anche il supporto GPU è un elemento futuro della roadmap: oggi Pmd non supporta GPU né CUDA.</p>
+<h2>Limiti onesti</h2>
+<ul><li>Il server web Pmd oggi è a thread singolo e bloccante: scala con concorrenza Lambda, task Fargate o istanze.</li><li>Nessun TLS, keep-alive o parametro di percorso in Pmd stesso; le rotte API corrispondono esattamente.</li><li>Inizia in piccolo, imposta un avviso AWS Budgets prima del deployment e verifica i prezzi AWS attuali: variano per regione.</li></ul>
+<p>Le istruzioni complete passo passo, incluse note su costi e crediti, sono nella guida AWS della documentazione del repository (<code>docs/i18n/&lt;lang&gt;/aws.md</code>). Domande: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Un linguaggio di programmazione binario a 128 bit per agenti AI.</p><p><a href="/it/about/">Informazioni su Pmd</a> · <a href="/it/install/">Installa</a></p></div>
+<div><h4>Documentazione</h4><ul><li><a href="/it/spec/">Specifica binaria v1.0</a></li><li><a href="/it/isa/">Scheda di riferimento ISA</a></li><li><a href="/it/cli/">Riferimento CLI</a></li><li><a href="/it/mcp/">Server MCP</a></li><li><a href="/it/stdlib/">Libreria standard</a></li><li><a href="/it/web/">Pmd Web</a></li><li><a href="/it/cloud/">Pmd Cloud</a></li></ul></div>
+<div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
+<div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(da creare)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

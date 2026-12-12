@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro — Pmd (.pd)</title>
+<meta name="description" content="Roteiro do Pmd: recursos lançados no 0.1.0 e fases do Pmd 1–5 (publicação, empacotamento, stdlib, ferramentas, prova).">
+<link rel="canonical" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/roadmap/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/roadmap/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/roadmap/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/roadmap/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/roadmap/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/roadmap/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Roadmap — Pmd (.pd)">
+<meta property="og:description" content="Roteiro do Pmd: recursos lançados no 0.1.0 e fases do Pmd 1–5 (publicação, empacotamento, stdlib, ferramentas, prova).">
+<meta property="og:url" content="https://pmdlang.com/roadmap/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/pt/"><img src="/assets/logo.svg" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Principal"><a href="/pt/">Início</a>
+<a href="/pt/spec/">Espec.</a>
+<a href="/pt/isa/">ISA</a>
+<a href="/pt/cli/">CLI</a>
+<a href="/pt/mcp/">MCP</a>
+<a href="/pt/stdlib/">Stdlib</a>
+<a href="/pt/install/">Instalar</a>
+<a href="/pt/web/">Web</a>
+<a href="/pt/cloud/">Cloud</a>
+<a href="/pt/benchmark/">Benchmark</a>
+<a href="/pt/roadmap/" class="active">Roteiro</a>
+<a href="/pt/changelog/">Changelog</a>
+<a href="/pt/whitepaper/">Whitepaper</a>
+<a href="/pt/about/">Sobre</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-pt.json" type="search" placeholder="Pesquisar…" aria-label="Pesquisa"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma">Português <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/roadmap/">English</a><a href="/vi/roadmap/">Tiếng Việt</a><a href="/zh/roadmap/">中文</a><a href="/ja/roadmap/">日本語</a><a href="/ko/roadmap/">한국어</a><a href="/ru/roadmap/">Русский</a><a href="/de/roadmap/">Deutsch</a><a href="/fr/roadmap/">Français</a><a href="/es/roadmap/">Español</a><a href="/pt/roadmap/" class="active" aria-current="true">Português</a><a href="/it/roadmap/">Italiano</a><a href="/nl/roadmap/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Roteiro</h1>
+<p>O Pmd 0.1.0 traz o conjunto completo de recursos abaixo. O trabalho à frente é empacotamento, profundidade da stdlib, ferramentas e prova.</p>
+<h2>Lançado no 0.1.0</h2>
+<table>
+<tr><th>Área</th><th>Entregue</th></tr>
+<tr><td>ISA central</td><td>ISA congelada v1.0 de 105 opcodes, verificador O(N) de uma única passada, 14 ProofRuleKinds.</td></tr>
+<tr><td>Fluxo de controle e dados</td><td>Fluxo de controle estruturado, funções, locais tipados, regiões extensíveis, typestate de propriedade de regiões.</td></tr>
+<tr><td>E/S de sistemas</td><td>Chamadas ao SO com controle de capacidades, sockets TCP/UDP, epoll/kqueue/WSAPoll, canais e tarefas de trabalho.</td></tr>
+<tr><td>Serviços</td><td>Servidor KV HTTP, serviço SQLite, FFI C-ABI e bibliotecas compartilhadas.</td></tr>
+<tr><td>Backends</td><td>Quatro alvos AOT nativos sem LLVM: Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64.</td></tr>
+<tr><td>Agentes</td><td>Stdlib de 11 módulos, servidor MCP de 11 ferramentas, provas Kani, suíte de conformidade de 64 programas, benchmark Pmd-50.</td></tr>
+</table>
+<h2>Fases do Pmd</h2>
+<table>
+<tr><th>Fase</th><th>Versão</th><th>Trabalho</th></tr>
+<tr><td>0 — concluído</td><td>0.1.0</td><td>Primeira publicação: construção, teste de fumaça, este site.</td></tr>
+<tr><td>1 — publicação</td><td>0.1.x</td><td>Criar <code>PMD-Lang/pmd</code> no GitHub, ativar a CI, terminar a suíte completa de testes em um runner normal, publicar o primeiro pacote de versão, corrigir <code>install.sh</code>.</td></tr>
+<tr><td>2 — empacotamento</td><td>0.2.0</td><td><code>pmd.toml</code> dependências + arquivo de bloqueio + índice de registro; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
+<tr><td>3 — stdlib</td><td>0.3.0</td><td>Regex, time, rand, crypto, env/process, FS mais completo; decidir a história da aridade &gt; 4 (args struct vs aumento versionado do formato — nunca silencioso).</td></tr>
+<tr><td>4 — alvos e ferramentas</td><td>0.4.0</td><td>Backend WASI, LSP + formatador, um depurador real sobre <code>pmd trace</code>.</td></tr>
+<tr><td>5 — prova</td><td>1.0.0</td><td>Executar novamente todos os benchmarks + Pmd-50 em hardware neutro, publicar resultados reproduzíveis e só então afirmar paridade com Rust/Go para uma classe de carga definida.</td></tr>
+</table>
+<h2>Não objetivos</h2>
+<ul>
+<li><strong>Sem solucionadores com retrocesso</strong> — a verificação continua em uma única passada O(N).</li>
+<li><strong>Sem coletor de lixo</strong> — a propriedade é linear e em tempo de compilação.</li>
+<li><strong>Sem recuos silenciosos</strong> — versões, opcodes ou capacidades desconhecidos falham em modo fechado.</li>
+<li><strong>Sem enfraquecer o verificador</strong> — qualquer mudança nas garantias de segurança exige um aumento versionado do formato e um teste de regressão.</li>
+</ul>
+<p>Discussão e correções: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Uma linguagem de programação binária de 128 bits para agentes de IA.</p><p><a href="/pt/about/">Sobre o Pmd</a> · <a href="/pt/install/">Instalar</a></p></div>
+<div><h4>Documentação</h4><ul><li><a href="/pt/spec/">Especificação binária v1.0</a></li><li><a href="/pt/isa/">Cartão de referência ISA</a></li><li><a href="/pt/cli/">Referência CLI</a></li><li><a href="/pt/mcp/">Servidor MCP</a></li><li><a href="/pt/stdlib/">Biblioteca padrão</a></li></ul></div>
+<div><h4>Projeto</h4><ul><li><a href="/pt/roadmap/">Roteiro</a></li><li><a href="/pt/changelog/">Changelog</a></li><li><a href="/pt/benchmark/">Benchmarks</a></li><li><a href="/pt/whitepaper/">Whitepaper</a></li><li><a href="/pt/about/">Licença e atribuição</a></li></ul></div>
+<div><h4>Contato</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Código-fonte</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(a ser criado)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

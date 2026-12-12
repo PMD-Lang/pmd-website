@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安装 Pmd — Pmd (.pd)</title>
+<meta name="description" content="在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 0.1.0——附 Web 服务器示例和 apt 仓库路线图。">
+<link rel="canonical" href="https://pmdlang.com/install/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/install/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/install/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/install/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/install/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/install/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/install/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/install/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/install/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/install/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/install/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/install/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/install/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/install/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="安装 Pmd — Pmd (.pd)">
+<meta property="og:description" content="在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 0.1.0——附 Web 服务器示例和 apt 仓库路线图。">
+<meta property="og:url" content="https://pmdlang.com/zh/install/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/zh/"><img src="/assets/logo.svg" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="菜单">☰</button>
+<nav aria-label="主内容"><a href="/zh/">首页</a>
+<a href="/zh/spec/">规范</a>
+<a href="/zh/isa/">ISA</a>
+<a href="/zh/cli/">CLI</a>
+<a href="/zh/mcp/">MCP</a>
+<a href="/zh/stdlib/">Stdlib</a>
+<a href="/zh/install/" class="active">安装</a>
+<a href="/zh/web/">Web</a>
+<a href="/zh/cloud/">Cloud</a>
+<a href="/zh/benchmark/">基准测试</a>
+<a href="/zh/roadmap/">路线图</a>
+<a href="/zh/changelog/">更新日志</a>
+<a href="/zh/whitepaper/">白皮书</a>
+<a href="/zh/about/">关于</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/install/">English</a><a href="/vi/install/">Tiếng Việt</a><a href="/zh/install/" class="active" aria-current="true">中文</a><a href="/ja/install/">日本語</a><a href="/ko/install/">한국어</a><a href="/ru/install/">Русский</a><a href="/de/install/">Deutsch</a><a href="/fr/install/">Français</a><a href="/es/install/">Español</a><a href="/pt/install/">Português</a><a href="/it/install/">Italiano</a><a href="/nl/install/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>安装 Pmd</h1>
+<p><span class="badge amber">0.1.0 已备好 Ubuntu .deb + Linux tarball</span></p>
+<div class="notice"><b>状态——安装前请先阅读：</b> Pmd 0.1.0 的软件包已经构建完成：Debian/Ubuntu 包（<code>pmd_0.1.0_amd64.deb</code>）和 Linux tarball（<code>pmd-0.1.0-linux-x86_64.tar.gz</code>）。公开下载将发布在 <code>github.com/PMD-Lang/pmd</code> 的 GitHub Releases 上；在该仓库和首个版本公开之前，下面的下载和一行安装程序还无法使用。Pmd 目前<strong>还不在</strong> Ubuntu 官方软件源中——见本页底部的 apt 路线图。如果你已经有源码树，今天就可以从源码构建。</div>
+<h2>选项 A — Ubuntu / Debian .deb（推荐用于 VPS）</h2>
+<p>从 GitHub Releases 页面下载 <code>pmd_0.1.0_amd64.deb</code>，复制到你的 Ubuntu 或 Debian 服务器（amd64），然后用 apt 安装，依赖会自动解决：</p>
+<pre><code>sudo apt update
+sudo apt install ./pmd_0.1.0_amd64.deb
+pmd --version   # pmd 0.1.0
+which pmd       # /usr/bin/pmd</code></pre>
+<p>该包会把 <code>pmd</code>、<code>pmd-mcp</code> 和 <code>pmd-bench</code> 安装到 <code>/usr/bin</code>，因此所有用户的 PATH 中都有 <code>pmd</code>。以后要卸载：<code>sudo apt remove pmd</code>。</p>
+<h2>选项 B — Linux tarball（x86_64）</h2>
+<p>如果你不想用系统软件包，可以从 GitHub Releases 下载 <code>pmd-0.1.0-linux-x86_64.tar.gz</code>，解压后把二进制文件放进 PATH：</p>
+<pre><code>tar -xzf pmd-0.1.0-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd /usr/local/bin/pmd
+sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd-mcp /usr/local/bin/pmd-mcp
+sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd-bench /usr/local/bin/pmd-bench
+pmd --version   # pmd 0.1.0</code></pre>
+<h2>选项 C — 一行安装程序 install.sh（首个版本发布后）</h2>
+<p>当仓库和首个 GitHub Release 存在后，这一行命令会下载并安装适合你机器的构建。在此之前它会失败，因为还没有可下载的内容：</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/PMD-Lang/pmd/main/install.sh | sh
+pmd --version</code></pre>
+<h2>选项 D — 用 cargo 从源码构建</h2>
+<p>如果你本地已有源码，今天就能用；<code>git clone</code> 这一步需要仓库公开。</p>
+<pre><code># 1. Install Rust (stable)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# 2. Get the source (once the repository is public)
+git clone https://github.com/PMD-Lang/pmd.git
+cd pmd
+
+# 3. Build and check
+cargo build --release
+./target/release/pmd --version   # pmd 0.1.0
+
+# 4. Optional: install to ~/.cargo/bin
+cargo install --path .</code></pre>
+<h2>系统要求</h2>
+<ul>
+<li><strong>.deb：</strong>amd64（x86_64）上的 Ubuntu 或 Debian。<strong>Tarball：</strong>Linux x86_64。</li>
+<li>从源码构建需要：Rust stable（已用 1.100.1 测试），工具链和 target 目录约需 500 MB 磁盘。</li>
+<li>运行 <code>.pd</code> 程序不需要任何东西——<code>pmd</code> 二进制自包含；guest 程序不需要运行时。</li>
+</ul>
+<h2>首次运行（30 秒）</h2>
+<pre><code>pmd new hello_pmd &amp;&amp; cd hello_pmd
+pmd check
+pmd build
+pmd run        # Output=77999800.000000</code></pre>
+<h2>用 Pmd 构建 Web 服务器</h2>
+<p>源码树在 <code>examples/web_server</code> 中附带一个完整的 HTTP/1.1 Web 服务器示例（单个 <code>main.pds</code> 文件）。<code>pmd build</code> 会把它编译成独立的原生二进制——不需要外部运行时，也没有链接库的步骤：</p>
+<pre><code>cd examples/web_server
+pmd check main.pds
+pmd build main.pds -o web_server
+./web_server   # Pmd web server listening on http://127.0.0.1:8080/</code></pre>
+<p>然后在另一个终端检查两个路由：<code>GET /</code> 返回 HTML 页面，<code>GET /health</code> 返回 JSON <code>{"status":"ok","server":"pmd"}</code>（其他路径返回 404）。想跳过单独的构建步骤快速运行，用 <code>pmd run main.pds</code>。按 Ctrl+C 停止服务器。在 VPS 上托管真实网站也是同样的流程：安装 .deb、构建你的服务器、运行二进制。</p>
+<pre><code>curl -i http://127.0.0.1:8080/
+curl -i http://127.0.0.1:8080/health</code></pre>
+<h2>路线图：让 Pmd 进入 apt</h2>
+<p>先说清楚：今天你还不能从 Ubuntu 官方软件源 <code>apt install pmd</code>，因为 Pmd 还不在里面。这条路分三步：</p>
+<ol>
+<li><strong>现在——直接安装包。</strong>上面的 <code>.deb</code> 和 tarball，通过 GitHub Releases 分发。安装和升级都手动完成。</li>
+<li><strong>下一步——我们自己的 apt 仓库。</strong>在 <code>apt.pmdlang.com</code> 提供带签名的仓库：只需添加一次源和签名密钥，之后 <code>sudo apt install pmd</code> 即可用，更新也会随日常 <code>apt upgrade</code> 一起到达。</li>
+<li><strong>长期——先 Debian，再 Ubuntu。</strong>官方路径是提交 Debian ITP（Intent To Package）并找到 Debian sponsor/维护者；进入 Debian 的包会流入 Ubuntu。这是社区审查流程，需要时间，所以我们不承诺具体日期。</li>
+</ol>
+<p>在第 2 步落地之前，选项 A 的 .deb 是在 Ubuntu VPS 上运行 Pmd 的推荐方式。</p>
+<p>有问题或故障？请发邮件到 <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>，或在仓库公开后提交 issue。</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li></ul></div>
+<div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
+<div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（待创建）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

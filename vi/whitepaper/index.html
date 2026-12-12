@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sách trắng — Nguyên lý đầu tiên của ngôn ngữ nhị phân cho AI Agent — Pmd (.pd)</title>
+<meta name="description" content="Tóm tắt whitepaper Pmd v0.1: nguyên lý đầu tiên, kết quả và trích dẫn.">
+<link rel="canonical" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/whitepaper/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/whitepaper/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/whitepaper/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/whitepaper/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/whitepaper/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/whitepaper/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/whitepaper/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/whitepaper/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/whitepaper/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/whitepaper/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/whitepaper/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Sách trắng — Nguyên lý đầu tiên của ngôn ngữ nhị phân cho AI Agent — Pmd (.pd)">
+<meta property="og:description" content="Tóm tắt whitepaper Pmd v0.1: nguyên lý đầu tiên, kết quả và trích dẫn.">
+<meta property="og:url" content="https://pmdlang.com/vi/whitepaper/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/vi/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
+<a href="/vi/spec/">Đặc tả</a>
+<a href="/vi/isa/">ISA</a>
+<a href="/vi/cli/">CLI</a>
+<a href="/vi/mcp/">MCP</a>
+<a href="/vi/stdlib/">Stdlib</a>
+<a href="/vi/install/">Cài đặt</a>
+<a href="/vi/web/">Web</a>
+<a href="/vi/cloud/">Cloud</a>
+<a href="/vi/benchmark/">Benchmark</a>
+<a href="/vi/roadmap/">Lộ trình</a>
+<a href="/vi/changelog/">Thay đổi</a>
+<a href="/vi/whitepaper/" class="active">Sách trắng</a>
+<a href="/vi/about/">Giới thiệu</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/whitepaper/">English</a><a href="/vi/whitepaper/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/whitepaper/">中文</a><a href="/ja/whitepaper/">日本語</a><a href="/ko/whitepaper/">한국어</a><a href="/ru/whitepaper/">Русский</a><a href="/de/whitepaper/">Deutsch</a><a href="/fr/whitepaper/">Français</a><a href="/es/whitepaper/">Español</a><a href="/pt/whitepaper/">Português</a><a href="/it/whitepaper/">Italiano</a><a href="/nl/whitepaper/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Sách trắng — nguyên lý đầu tiên của ngôn ngữ nhị phân cho AI agent</h1>
+<p><span class="badge">v0.1</span> <span class="badge">Lưu trữ mở</span></p>
+<div class="notice"><b>Về bài báo này:</b> whitepaper Pmd v0.1 trình bày các nguyên lý đầu tiên đằng sau ngôn ngữ. Toàn văn nằm trong <code>docs/WHITEPAPER_PMD_V0_1.md</code> trong repository Pmd.</div>
+<h2>Tóm tắt</h2>
+<p>AI agent tư duy bằng số; CPU thực thi mã nhị phân. Vậy mà mọi ngôn ngữ chính thống đều bắt AI tuần tự hóa ý định của nó thành văn bản của con người, rồi trả cho trình biên dịch hàng giây để phân tích ngược lại thành đồ thị, đoán lịch trình và chứng minh an toàn bộ nhớ. Bài báo này đề xuất điều ngược lại: một tập lệnh nhị phân phẳng, trong đó mỗi frame cố định 16 byte đã mang sẵn phép toán, lịch trình phần cứng và nhân chứng an toàn — vì vậy xác minh chỉ là một lần duyệt tuyến tính duy nhất và biên dịch là phép dịch trực tiếp từ stencil sang native.</p>
+<h2>Nguyên lý đầu tiên</h2>
+<ol>
+<li><strong>Nhị phân là giao diện gốc.</strong> Một agent biết cần tính gì nên phát ra cấu trúc mà máy kiểm tra được, chứ không phải văn xuôi phải phân tích lại.</li>
+<li><strong>Lịch trình là dữ liệu, không phải suy luận.</strong> Một byte lịch trình cho mỗi lệnh (SIMD so với multi-core so với GPU) loại bỏ trò đoán mò của optimizer.</li>
+<li><strong>An toàn là một tấm vé, không phải một bộ giải.</strong> Vé bộ nhớ có phiên bản biến ownership thành một kiểm tra cục bộ O(1) thay vì một bài toán ràng buộc toàn cục.</li>
+<li><strong>Niềm tin có thể kiểm toán được.</strong> Mọi file nhị phân đều decompile không mất mát thành văn bản đọc được và trace mọi giá trị; con người giữ quyền kiểm soát mà không cần gõ mã nhị phân.</li>
+</ol>
+<h2>Kết quả (số liệu tham chiếu)</h2>
+<p>Trên workload lọc–bình phương–cộng tổng 80 MB, thiết kế đạt 51,53 GB/s (4,72× so với C đơn lõi viết tay) chỉ bằng cách đột biến một byte lịch trình; xác minh tốn ~5,8 ns mỗi lệnh; biên dịch ELF64 độc lập mất ~6,4 µs. Đây là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này — xem <a href="/vi/benchmark/">Benchmark</a>.</p>
+<h2>Trích dẫn</h2>
+<pre><code>@misc{pmd_whitepaper_v01,
+  title        = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
+  note         = {Pmd whitepaper v0.1},
+  year         = {2026},
+  url          = {https://pmdlang.com/whitepaper/}
+}</code></pre>
+<h2>Về bài báo này</h2>
+<p>Whitepaper là hồ sơ thiết kế của Pmd: vì sao dùng tập lệnh nhị phân, vì sao lịch trình là dữ liệu, vì sao an toàn là một tấm vé, và kết quả đo được là gì. Đây là một tài liệu sống — đính chính và đo lại gửi về <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
+<div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(sắp tạo)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

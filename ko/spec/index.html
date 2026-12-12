@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd 바이너리 사양 v1.0(동결) — Pmd (.pd)</title>
+<meta name="description" content="동결된 .pd v1.0 바이너리 형식의 규범 요약: PmdHeader, NodeFrame 레이아웃, ProofEntry 종류, 섹션 5a/5b/5c, 검증 및 호환성 계약.">
+<link rel="canonical" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/spec/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/spec/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/spec/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/spec/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/spec/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/spec/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/spec/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/spec/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/spec/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/spec/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/spec/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/spec/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd 바이너리 사양 v1.0(동결) — Pmd (.pd)">
+<meta property="og:description" content="동결된 .pd v1.0 바이너리 형식의 규범 요약: PmdHeader, NodeFrame 레이아웃, ProofEntry 종류, 섹션 5a/5b/5c, 검증 및 호환성 계약.">
+<meta property="og:url" content="https://pmdlang.com/spec/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">콘텐츠로 건너뛰기</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ko/"><img src="/assets/logo.svg" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
+<nav aria-label="메인"><a href="/ko/">홈</a>
+<a href="/ko/spec/" class="active">사양</a>
+<a href="/ko/isa/">ISA</a>
+<a href="/ko/cli/">CLI</a>
+<a href="/ko/mcp/">MCP</a>
+<a href="/ko/stdlib/">표준 라이브러리</a>
+<a href="/ko/install/">설치</a>
+<a href="/ko/web/">Web</a>
+<a href="/ko/cloud/">Cloud</a>
+<a href="/ko/benchmark/">벤치마크</a>
+<a href="/ko/roadmap/">로드맵</a>
+<a href="/ko/changelog/">변경 로그</a>
+<a href="/ko/whitepaper/">백서</a>
+<a href="/ko/about/">소개</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ko.json" type="search" placeholder="검색…" aria-label="검색"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="언어">한국어 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/spec/">English</a><a href="/vi/spec/">Tiếng Việt</a><a href="/zh/spec/">中文</a><a href="/ja/spec/">日本語</a><a href="/ko/spec/" class="active" aria-current="true">한국어</a><a href="/ru/spec/">Русский</a><a href="/de/spec/">Deutsch</a><a href="/fr/spec/">Français</a><a href="/es/spec/">Español</a><a href="/pt/spec/">Português</a><a href="/it/spec/">Italiano</a><a href="/nl/spec/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Pmd 바이너리 사양 v1.0(동결)</h1>
+<p><span class="badge green">동결됨</span> <span class="badge">105개 옵코드 · 0x01–0x92</span> <span class="badge">13개 ProofRuleKind(+ v1.1 FuncProofBase)</span></p>
+<p>이것은 동결된 <code>.pd</code> v1.0 바이너리 형식(<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0)이며 Pmd 0.1.0과 함께 제공됩니다. 전체 텍스트는 저장소의 <code>docs/pmd_spec_v1.md</code> (동결 전 기록은 <code>docs/pmd_spec_v0.md</code>). 핵심 공식: <strong>아티팩트(.pd) = 알고리즘 + 스케줄 + 증명</strong>; 컴파일러 = 선형 검증기 O(N) + 계층형 AOT 엔진 O(N).</p>
+<div class="toc"><strong>이 페이지</strong><ul><li><a href="#layout">컨테이너 레이아웃</a></li><li><a href="#header">PmdHeader(64바이트)</a></li><li><a href="#frame">128비트 NodeFrame 레이아웃</a></li><li><a href="#proofs">ProofEntry 종류</a></li><li><a href="#sections">섹션 5a / 5b / 5c</a></li><li><a href="#verify">검증 및 링크</a></li><li><a href="#compat">호환성 계약</a></li></ul></div>
+<h2 id="layout">컨테이너 레이아웃</h2>
+<p>A <code>.pd</code> 이미지는 4개의 필수 섹션 뒤에 3개의 선택적 후행 섹션이 옵니다:</p>
+<pre><code>+--------------------------------------------------------------+
+| 1. PmdHeader (64 bytes, 64-byte aligned)                    |
++--------------------------------------------------------------+
+| 2. ArenaDescriptor table (arena_count x 16 bytes)            |
++--------------------------------------------------------------+
+| 3. ProofEntry sidecar table (proof_count x 16 bytes)         |
++--------------------------------------------------------------+
+| 4. NodeFrame table (node_count x 16 bytes)                   |
++--------------------------------------------------------------+
+| 5a. const_data (max 8 MiB)                                   |
++--------------------------------------------------------------+
+| 5b. link_meta, PDMK v1 (max 2 MiB)                           |
++--------------------------------------------------------------+
+| 5c. ffi_meta, PDFF v1/v2 (max 2 MiB)                         |
++--------------------------------------------------------------+</code></pre>
+<p><code>len(.pd) = 64 + 16 · (arena_count + proof_count + node_count) + const_data_bytes + link_meta_bytes + ffi_meta_bytes</code></p>
+<h2 id="header">PmdHeader(64바이트, 리틀엔디안)</h2>
+<table>
+<tr><th>바이트</th><th>필드</th><th>설명</th></tr>
+<tr><td>0–8</td><td><code>magic</code></td><td><code>b"PMD\x00\x01\x00\x00\x00"</code> — 접두사 <code>"PMD\x00"</code>, major 1, minor 0입니다. 그 외의 값은 안전하게 실패하며 <code>BadMagic</code>.</td></tr>
+<tr><td>8–16</td><td><code>graph_hash</code></td><td>64비트 FNV-1a 해시(오프셋 <code>0xcbf29ce484222325</code>, 소수 <code>0x0100000001b3</code>)는 섹션 2–4에 대해 도메인 분리 폴딩을 적용합니다(<code>0xD5/0xD6/0xD7</code>)는 비어 있지 않은 후행 섹션에 적용됩니다. 불일치 시 안전하게 실패하며 <code>HashMismatch</code>.</td></tr>
+<tr><td>16–24</td><td><code>capability_mask</code></td><td>하드웨어 및 OS 권한 비트마스크(아래 참조).</td></tr>
+<tr><td>24–28</td><td><code>arena_count</code></td><td>ArenaDescriptor 항목 수(≤ 1,000,000).</td></tr>
+<tr><td>28–32</td><td><code>proof_count</code></td><td>ProofEntry 레코드 수(≤ 1,000,000).</td></tr>
+<tr><td>32–36</td><td><code>node_count</code></td><td>128비트 NodeFrame 명령어 수(≤ 1,000,000).</td></tr>
+<tr><td>36–40</td><td><code>output_node</code></td><td>기본 출력 노드(또는 진입 Func)의 0부터 시작하는 인덱스.</td></tr>
+<tr><td>40–44</td><td><code>const_data_bytes</code></td><td>섹션 5a 길이(≤ 8 MiB).</td></tr>
+<tr><td>44–48</td><td><code>link_meta_bytes</code></td><td>섹션 5b 길이, PDMK v1(≤ 2 MiB).</td></tr>
+<tr><td>48–52</td><td><code>ffi_meta_bytes</code></td><td>섹션 5c 길이, PDFF v1/v2(≤ 2 MiB).</td></tr>
+<tr><td>52–64</td><td><code>reserved</code></td><td>모두 0이어야 합니다. 0이 아닌 바이트가 있으면 안전하게 실패하며 <code>InvalidReservedHeader</code>.</td></tr>
+</table>
+<h3>권한 마스크</h3>
+<table>
+<tr><th>비트</th><th>플래그</th><th>의미</th></tr>
+<tr><td>0x00</td><td><code>NONE</code></td><td>순수 계산만 가능. 정적 비용 경계를 가능하게 합니다.</td></tr>
+<tr><td>0x01</td><td><code>NET_RING</code></td><td>하드웨어 NIC 링 큐 삽입.</td></tr>
+<tr><td>0x02</td><td><code>STORAGE_DMA</code></td><td>직접 스토리지 DMA 예약.</td></tr>
+<tr><td>0x04</td><td><code>GPU_DISPATCH</code></td><td>이종 GPU/NPU 디스패치 예약.</td></tr>
+<tr><td>0x08</td><td><code>DIVERGE</code></td><td>무한 루프, 블로킹 채널/태스크, 호출 사이클.</td></tr>
+<tr><td>0x10</td><td><code>FS_READ</code></td><td>읽기 전용 파일시스템 시스템 콜.</td></tr>
+<tr><td>0x20</td><td><code>FS_WRITE</code></td><td>변경하는 파일시스템 시스템 콜.</td></tr>
+<tr><td>0x40</td><td><code>NET</code></td><td>TCP/UDP 소켓, epoll, eventfd.</td></tr>
+<tr><td>0x80</td><td><code>CLOCK</code></td><td>OS 클럭.</td></tr>
+<tr><td>0x100</td><td><code>STDIO</code></td><td>표준 스트림, CLI 인수, 깔끔한 종료.</td></tr>
+<tr><td>0x200</td><td><code>TASK</code></td><td>경계 있는 MPMC 채널과 1:1 워커 태스크.</td></tr>
+<tr><td>0x400</td><td><code>FFI</code></td><td>동적 C-ABI 외부 함수 호출.</td></tr>
+</table>
+<h2 id="frame">128비트 NodeFrame 레이아웃(16바이트)</h2>
+<pre><code>Byte:  0          1            2            3            4..7 (32-bit)
+     +----------+------------+------------+------------+------------------------+
+     | opcode   | type_lane  | schedule   | proof_idx  | token_op (32 bits)     |
+     | (u8)     | (u8)       | _hint (u8) | (u8)       | [mode:2b|id:14b|ver:16]|
+     +----------+------------+------------+------------+------------------------+
+     | in_a (u32)                         | in_b (u32)                          |
+     +------------------------------------+-------------------------------------+</code></pre>
+<ul>
+<li><strong>type_lane</strong>: 상위 4비트 = ElemType(<code>0x1</code> F64, <code>0x2</code> I64, <code>0x3</code> BoolMask, <code>0x5</code> U8); 하위 4비트 = SIMD 너비(<code>0x1</code> 스칼라, <code>0x4</code> lane4, <code>0x8</code> lane8).</li>
+<li><strong>schedule_hint</strong>: 상위 4비트 = 퓨전 그룹(0 미융합, 1–15), 하위 4비트 = 실행 정책(0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
+<li><strong>token_op</strong>: 상위 2비트 = TokenMode(<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); 중간 14비트 = arena_id, 하위 16비트 = version.</li>
+</ul>
+<p>모든 노드 피연산자는 이전에 보이는 노드를 참조해야 합니다(<code>&lt; i</code>)로, 백트래킹 없이 단일 패스 O(N) 검증을 보장합니다. 전체 105개 옵코드 목록은 <a href="/ko/isa/">ISA 페이지</a>.</p>
+<h2 id="proofs">ProofEntry 종류(각 16바이트)</h2>
+<p>각 <code>ProofEntry</code> is <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> 의미합니다 <code>TRIVIAL_BY_SHAPE</code>.</p>
+<table>
+<tr><th>종류</th><th>이름</th><th>보증 내용</th></tr>
+<tr><td>1</td><td>SliceBounds</td><td><code>[lo..hi]</code> 아레나 안에 있습니다.</td></tr>
+<tr><td>2</td><td>GatherIndexInBounds</td><td>Gather 인덱스 &lt; 대상 길이.</td></tr>
+<tr><td>3</td><td>BlockSig</td><td>아레나 버전 전환 / 타입 결과를 차단합니다.</td></tr>
+<tr><td>4</td><td>LoopBound</td><td>최대 백엣지 반복 횟수(1–1,000,000). DIVERGE가 없는 모든 Loop에 필요합니다.</td></tr>
+<tr><td>5</td><td>FuncSig</td><td>함수 시그니처(arity 0–4).</td></tr>
+<tr><td>6</td><td>RegionDecl</td><td>0–63번의 경계 있는 확장 가능 리전 슬롯(≤ 256 MiB).</td></tr>
+<tr><td>7</td><td>RegionIndexInBounds</td><td>RegionLoad/Store의 런타임 경계 검사를 생략합니다.</td></tr>
+<tr><td>8</td><td>FuncRegionEffect</td><td>프레임 규칙 리전 풋프린트 및 타입 상태 전이.</td></tr>
+<tr><td>9</td><td>ConstDataSeg</td><td>읽기 전용 const_data 세그먼트(다음에 의해 자동 생성: <code>data seg</code>).</td></tr>
+<tr><td>10</td><td>ConstDataInBounds</td><td>ConstDataLoad 인덱스를 보증합니다.</td></tr>
+<tr><td>11</td><td>BrTableSpec</td><td>조밀한 스위치 대상 테이블(자동 생성).</td></tr>
+<tr><td>12</td><td>CallTable</td><td>타입 간접 호출 테이블(자동 생성).</td></tr>
+<tr><td>13</td><td>ChanDecl</td><td>경계 있는 채널 선언(자동 생성).</td></tr>
+<tr><td>14</td><td>FuncProofBase(v1.1)</td><td>함수별 증명 윈도우. 링크된 모듈 전체에서 1,000개 이상의 증명을 가능하게 합니다.</td></tr>
+</table>
+<h2 id="sections">섹션 5a / 5b / 5c</h2>
+<ul>
+<li><strong>5a const_data(≤ 8 MiB)</strong>: ConstDataSeg, BrTableSpec, CallTable 증명이 참조하는 불변 페이로드입니다. 범위는 엄격히 오름차순이어야 하며 겹치지 않아야 합니다.</li>
+<li><strong>5b link_meta, PDMK v1(≤ 2 MiB)</strong>: 헤더 <code>b"PDMK"</code>, 버전 1, 최대 4096개 항목: <code>(direction, kind, local_id, name_len, name_ascii)</code>. 검증된 링크 후 제거됩니다.</li>
+<li><strong>5c ffi_meta, PDFF v1/v2(≤ 2 MiB)</strong>: 12바이트 헤더 <code>(b"PDFF", version, lib_count, import_count)</code>, SONAME 테이블 및 FfiImport 항목(arity 0–6)입니다. v2에서는 import별로 <code>import_flags</code> (worker_safe). 잘못된 판별자나 후행 바이트가 있으면 안전하게 실패합니다.</li>
+<li><strong>섹션 5d(v1.1, PDFX v1)</strong>: C-ABI 공유 라이브러리 내보내기 메타데이터, 다음으로 게이트됨: <code>PD_MAGIC_V1_1</code> (minor = 1). 참조: <a href="/ko/isa/">ISA §6.4</a> 및 <a href="/ko/cli/">pmd build --shared</a>.</li>
+</ul>
+<h2 id="verify">검증 및 링크</h2>
+<p>검증기는 단일 순방향 패스로 실행됩니다. 위상 SSA와 범위 봉인, ArenaVersionTrie를 통한 다중 아레나 AffineToken 소유권(O(N + A)), 프레임 규칙 합성을 통한 리전 타입 상태, 권한 게이팅을 수행합니다. 검증된 링크(<code>pmd link</code>)는 조용한 권한 상승을 원천 차단합니다(<code>(mod.cap &amp; !final_cap) == 0</code>), 정확한 FuncSig/FuncRegionContract 일치, SONAME/import 중복 제거, 결정적 위상 순서 지정, 링크된 실행 파일 재검증을 수행합니다. 모든 어셈블러, 형식, 검증기, 링커 오류는 구조화된 <code>PMD-E001..PMD-E093</code> 복구 힌트와 수정 예시가 있는 JSON 진단.</p>
+<h3>안전 실패 트랩 종료 코드</h3>
+<p>사용자 <code>SysExit</code> 코드는 0–63입니다. ISA 트랩은 서로 겹치지 않습니다: <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> 범위 외 Gather/Region/ConstData/FfiBuf · <strong>72</strong> 검사된 Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> 리전 할당 한도 · <strong>75</strong> 호출 깊이/스택 오버플로 · <strong>76</strong> CallIndirect 범위 초과.</p>
+<h2 id="compat">호환성 계약</h2>
+<p>모든 v1.x 릴리스에서 매직, 헤더, 프레임 레이아웃, 섹션 5a–5c, graph_hash 알고리즘, 105개 옵코드 전체, 13개 ProofRuleKind 전체, 권한 비트, 트랩 코드는 <strong>영구적으로 동결됨</strong>. 마이너 v1.y 릴리스는 이전에 할당되지 않은 옵코드, 증명 종류(≥ 14), 권한 비트(≥ 0x800), 예약된 헤더 바이트만 할당할 수 있으며, 마이너 버전 바이트를 올려야 합니다. 호환되지 않는 변경은 메이저 버전 2가 필요합니다.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어.</p><p><a href="/ko/about/">Pmd 소개</a> · <a href="/ko/install/">설치</a></p></div>
+<div><h4>문서</h4><ul><li><a href="/ko/spec/">바이너리 사양 v1.0</a></li><li><a href="/ko/isa/">ISA 레퍼런스 카드</a></li><li><a href="/ko/cli/">CLI 레퍼런스</a></li><li><a href="/ko/mcp/">MCP 서버</a></li><li><a href="/ko/stdlib/">표준 라이브러리</a></li></ul></div>
+<div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
+<div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(생성 예정)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

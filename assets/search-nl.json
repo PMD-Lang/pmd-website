@@ -1,0 +1,86 @@
+[
+ {
+  "t": "Pmd (.pd) — Een binaire programmeertaal van 128 bit voor AI-agents",
+  "d": "Pmd (.pd) is een binaire programmeertaal van 128 bit voor AI-agents: vaste instructies van 16 byte die algoritme, CPU-schema en bewijs van geheugenveiligheid dragen.",
+  "u": "/nl/",
+  "k": "pmd binary language ai agents 128-bit opcode verifier"
+ },
+ {
+  "t": "Binaire Pmd-specificatie v1.0 (bevroren)",
+  "d": "Normatieve samenvatting van het bevroren binaire .pd v1.0-formaat: PmdHeader, NodeFrame-layout, ProofEntry-soorten, secties 5a/5b/5c, verificatie en compatibiliteitscontract.",
+  "u": "/nl/spec/",
+  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+ },
+ {
+  "t": "ISA-referentiekaart — 105 bevroren opcodes",
+  "d": "Complete ISA-referentiekaart met 105 bevroren v1.0-opcodes voor Pmd (.pd): data, rekenkunde, control flow, regions, syscalls, sockets, channels, FFI.",
+  "u": "/nl/isa/",
+  "k": "isa opcode reference card 105"
+ },
+ {
+  "t": "CLI-referentie — pmd",
+  "d": "Complete referentie voor de pmd-commandline: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "u": "/nl/cli/",
+  "k": "cli pmd new check build run trace"
+ },
+ {
+  "t": "MCP-server — pmd-mcp",
+  "d": "pmd-mcp: een stdio JSON-RPC 2.0 MCP-server met 11 tools en 14 ingebedde resources voor AI-agents.",
+  "u": "/nl/mcp/",
+  "k": "mcp server pmd-mcp tools json-rpc"
+ },
+ {
+  "t": "Standaardbibliotheek — 11 modules",
+  "d": "De Pmd-standaardbibliotheek: 11 zero-new-opcode-modules (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "u": "/nl/stdlib/",
+  "k": "stdlib vec string hashmap http sqlite tls"
+ },
+ {
+  "t": "Installeer Pmd",
+  "d": "Installeer Pmd 0.1.0 op Ubuntu/Debian met het .deb-pakket, de Linux-tarball, install.sh of cargo — plus een webservervoorbeeld en de roadmap voor de apt-repository.",
+  "u": "/nl/install/",
+  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
+ },
+ {
+  "t": "Pmd Web — Websites bouwen en deployen met Pmd",
+  "d": "Pmd Web: projectgeneratie met pmd new --web, pmd serve/dev, statische bestanden, /health, JSON-API, VPS-deployment met systemd of Nginx en eerlijke grenzen.",
+  "u": "/nl/web/",
+  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
+ },
+ {
+  "t": "Pmd Cloud — Pmd deployen op AWS",
+  "d": "Pmd deployen op AWS: Lambda custom runtime (pmd new --lambda), Docker op ECS Fargate of App Runner, EC2 Graviton met Nginx, Terraform-templates, /health en /metrics.",
+  "u": "/nl/cloud/",
+  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap"
+ },
+ {
+  "t": "Benchmarks",
+  "d": "Pmd-benchmarks: referentiemetingen (filter-square-sum 51,53 GB/s, HTTP KV-server, Pmd-50 96% pass@1) — nog niet onafhankelijk opnieuw uitgevoerd voor deze release.",
+  "u": "/nl/benchmark/",
+  "k": "benchmark performance GB/s Pmd-50"
+ },
+ {
+  "t": "Roadmap",
+  "d": "Pmd-roadmap: functies geleverd in 0.1.0, en Pmd-fasen 1–5 (publiceren, packaging, stdlib, tooling, bewijs).",
+  "u": "/nl/roadmap/",
+  "k": "roadmap milestones phases"
+ },
+ {
+  "t": "Changelog",
+  "d": "Pmd-changelog: 0.1.0 eerste openbare release.",
+  "u": "/nl/changelog/",
+  "k": "changelog release history"
+ },
+ {
+  "t": "Whitepaper — Eerste principes van een binaire taal voor AI-agents",
+  "d": "Samenvatting van het Pmd-whitepaper v0.1: eerste principes, resultaten en citaat.",
+  "u": "/nl/whitepaper/",
+  "k": "whitepaper first principles citation"
+ },
+ {
+  "t": "Over Pmd",
+  "d": "Over Pmd (.pd): Pmd Language, MIT OR Apache-2.0. Licentie en contact: thuong@pmdlang.com.",
+  "u": "/nl/about/",
+  "k": "about license contact"
+ }
+]

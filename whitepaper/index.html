@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper — First Principles of a Binary Language for AI Agents — Pmd (.pd)</title>
+<meta name="description" content="Summary of the Pmd whitepaper v0.1: first principles, results and citation. The original Zenodo DOI belongs to the original publication.">
+<link rel="canonical" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/whitepaper/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/whitepaper/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/whitepaper/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/whitepaper/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/whitepaper/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/whitepaper/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/whitepaper/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/whitepaper/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/whitepaper/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/whitepaper/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/whitepaper/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Whitepaper — First Principles of a Binary Language for AI Agents — Pmd (.pd)">
+<meta property="og:description" content="Summary of the Pmd whitepaper v0.1: first principles, results and citation. The original Zenodo DOI belongs to the original publication.">
+<meta property="og:url" content="https://pmdlang.com/whitepaper/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/"><img src="/assets/logo.svg" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Main"><a href="/">Home</a>
+<a href="/spec/">Spec</a>
+<a href="/isa/">ISA</a>
+<a href="/cli/">CLI</a>
+<a href="/mcp/">MCP</a>
+<a href="/stdlib/">Stdlib</a>
+<a href="/install/">Install</a>
+<a href="/web/">Web</a>
+<a href="/cloud/">Cloud</a>
+<a href="/benchmark/">Benchmark</a>
+<a href="/roadmap/">Roadmap</a>
+<a href="/changelog/">Changelog</a>
+<a href="/whitepaper/" class="active">Whitepaper</a>
+<a href="/about/">About</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-en.json" type="search" placeholder="Search…" aria-label="Search"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">English <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/whitepaper/" class="active" aria-current="true">English</a><a href="/vi/whitepaper/">Tiếng Việt</a><a href="/zh/whitepaper/">中文</a><a href="/ja/whitepaper/">日本語</a><a href="/ko/whitepaper/">한국어</a><a href="/ru/whitepaper/">Русский</a><a href="/de/whitepaper/">Deutsch</a><a href="/fr/whitepaper/">Français</a><a href="/es/whitepaper/">Español</a><a href="/pt/whitepaper/">Português</a><a href="/it/whitepaper/">Italiano</a><a href="/nl/whitepaper/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Whitepaper — first principles of a binary language for AI agents</h1>
+<p><span class="badge">v0.1</span> <span class="badge">Open Archive</span></p>
+<div class="notice"><b>About this paper:</b> the Pmd whitepaper v0.1 states the first principles behind the language. The full text is <code>docs/WHITEPAPER_PMD_V0_1.md</code> in the Pmd repository.</div>
+<h2>Abstract</h2>
+<p>AI agents think in numbers; CPUs execute binary. Yet every mainstream language forces AI to serialise its intent into human text, then pays a compiler seconds to parse it back into a graph, guess the schedule and prove memory safety. This paper proposes the opposite: a flat binary instruction set where each fixed 16-byte frame already carries the operation, the hardware schedule and the safety witness — so verification is a single linear pass and compilation is a direct stencil-to-native translation.</p>
+<h2>First principles</h2>
+<ol>
+<li><strong>Binary is the native interface.</strong> An agent that knows what to compute should emit machine-checkable structure, not prose that must be re-parsed.</li>
+<li><strong>Schedule is data, not inference.</strong> One schedule byte per instruction (SIMD vs multi-core vs GPU) removes the optimiser's guessing game.</li>
+<li><strong>Safety is a ticket, not a solver.</strong> Versioned memory tickets make ownership a local O(1) check instead of a global constraint problem.</li>
+<li><strong>Trust is auditable.</strong> Any binary decompiles losslessly to readable text and traces every value; humans keep control without typing binary.</li>
+</ol>
+<h2>Results (reference measurements)</h2>
+<p>On the 80 MB filter–square–sum workload the design reaches 51.53 GB/s (4.72× vs hand-written single-core C) by mutating one schedule byte; verification costs ~5.8 ns per instruction; standalone ELF64 compilation takes ~6.4 µs. These are reference figures, not yet independently re-run for this release — see <a href="/benchmark/">Benchmarks</a>.</p>
+<h2>Citation</h2>
+<pre><code>@misc{pmd_whitepaper_v01,
+  title        = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
+  note         = {Pmd whitepaper v0.1},
+  year         = {2026},
+  url          = {https://pmdlang.com/whitepaper/}
+}</code></pre>
+<h2>About this paper</h2>
+<p>The whitepaper is the design record for Pmd: why a binary instruction set, why the schedule is data, why safety is a ticket, and what the measured results are. It is a living document — corrections and re-measurements go to <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
+<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.0</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(to be created)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark figures on this site are reference measurements, not yet independently re-run for this release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бинарная спецификация Pmd v1.0 (заморожена) — Pmd (.pd)</title>
+<meta name="description" content="Нормативное резюме замороженного бинарного формата .pd v1.0: PmdHeader, раскладка NodeFrame, виды ProofEntry, секции 5a/5b/5c, верификация и контракт совместимости.">
+<link rel="canonical" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/spec/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/spec/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/spec/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/spec/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/spec/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/spec/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/spec/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/spec/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/spec/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/spec/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/spec/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/spec/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Бинарная спецификация Pmd v1.0 (заморожена) — Pmd (.pd)">
+<meta property="og:description" content="Нормативное резюме замороженного бинарного формата .pd v1.0: PmdHeader, раскладка NodeFrame, виды ProofEntry, секции 5a/5b/5c, верификация и контракт совместимости.">
+<meta property="og:url" content="https://pmdlang.com/spec/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ru/"><img src="/assets/logo.svg" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Меню">☰</button>
+<nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
+<a href="/ru/spec/" class="active">Спецификация</a>
+<a href="/ru/isa/">ISA</a>
+<a href="/ru/cli/">CLI</a>
+<a href="/ru/mcp/">MCP</a>
+<a href="/ru/stdlib/">Стандартная библиотека</a>
+<a href="/ru/install/">Установка</a>
+<a href="/ru/web/">Web</a>
+<a href="/ru/cloud/">Cloud</a>
+<a href="/ru/benchmark/">Бенчмарк</a>
+<a href="/ru/roadmap/">Дорожная карта</a>
+<a href="/ru/changelog/">Журнал изменений</a>
+<a href="/ru/whitepaper/">Белая книга</a>
+<a href="/ru/about/">О проекте</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ru.json" type="search" placeholder="Поиск…" aria-label="Поиск"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">Русский <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/spec/">English</a><a href="/vi/spec/">Tiếng Việt</a><a href="/zh/spec/">中文</a><a href="/ja/spec/">日本語</a><a href="/ko/spec/">한국어</a><a href="/ru/spec/" class="active" aria-current="true">Русский</a><a href="/de/spec/">Deutsch</a><a href="/fr/spec/">Français</a><a href="/es/spec/">Español</a><a href="/pt/spec/">Português</a><a href="/it/spec/">Italiano</a><a href="/nl/spec/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>бинарная спецификация Pmd v1.0 (заморожена)</h1>
+<p><span class="badge green">ЗАМОРОЖЕН</span> <span class="badge">105 опкодов · 0x01–0x92</span> <span class="badge">13 ProofRuleKind (+ v1.1 FuncProofBase)</span></p>
+<p>Это нормативное резюме замороженного бинарного формата <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), поставляется с Pmd 0.1.0. Полный текст находится в репозитории: <code>docs/pmd_spec_v1.md</code> (а история до заморозки — в <code>docs/pmd_spec_v0.md</code>). Основное уравнение: <strong>артефакт (.pd) = алгоритм + расписание + доказательство</strong>; компилятор = линейный верификатор O(N) + многоуровневый AOT-движок O(N).</p>
+<div class="toc"><strong>На этой странице</strong><ul><li><a href="#layout">Раскладка контейнера</a></li><li><a href="#header">PmdHeader (64 байта)</a></li><li><a href="#frame">128-битная раскладка NodeFrame</a></li><li><a href="#proofs">Виды ProofEntry</a></li><li><a href="#sections">Секции 5a / 5b / 5c</a></li><li><a href="#verify">Верификация и линковка</a></li><li><a href="#compat">Контракт совместимости</a></li></ul></div>
+<h2 id="layout">Раскладка контейнера</h2>
+<p>A <code>.pd</code> образ — это 4 обязательные секции и 3 опциональные завершающие секции:</p>
+<pre><code>+--------------------------------------------------------------+
+| 1. PmdHeader (64 bytes, 64-byte aligned)                    |
++--------------------------------------------------------------+
+| 2. ArenaDescriptor table (arena_count x 16 bytes)            |
++--------------------------------------------------------------+
+| 3. ProofEntry sidecar table (proof_count x 16 bytes)         |
++--------------------------------------------------------------+
+| 4. NodeFrame table (node_count x 16 bytes)                   |
++--------------------------------------------------------------+
+| 5a. const_data (max 8 MiB)                                   |
++--------------------------------------------------------------+
+| 5b. link_meta, PDMK v1 (max 2 MiB)                           |
++--------------------------------------------------------------+
+| 5c. ffi_meta, PDFF v1/v2 (max 2 MiB)                         |
++--------------------------------------------------------------+</code></pre>
+<p><code>len(.pd) = 64 + 16 · (arena_count + proof_count + node_count) + const_data_bytes + link_meta_bytes + ffi_meta_bytes</code></p>
+<h2 id="header">PmdHeader (64 байта, little-endian)</h2>
+<table>
+<tr><th>Байты</th><th>Поле</th><th>Описание</th></tr>
+<tr><td>0–8</td><td><code>magic</code></td><td><code>b"PMD\x00\x01\x00\x00\x00"</code> — префикс <code>"PMD\x00"</code>, major 1, minor 0. Всё остальное приводит к безопасному отказу с <code>BadMagic</code>.</td></tr>
+<tr><td>8–16</td><td><code>graph_hash</code></td><td>64-битный хеш FNV-1a (смещение <code>0xcbf29ce484222325</code>, простое число <code>0x0100000001b3</code>) по секциям 2–4 с доменно-разделённым свёртыванием (<code>0xD5/0xD6/0xD7</code>) для непустых завершающих секций. Несовпадение приводит к безопасному отказу с <code>HashMismatch</code>.</td></tr>
+<tr><td>16–24</td><td><code>capability_mask</code></td><td>Битовая маска возможностей оборудования и ОС (см. ниже).</td></tr>
+<tr><td>24–28</td><td><code>arena_count</code></td><td>Число записей ArenaDescriptor (≤ 1 000 000).</td></tr>
+<tr><td>28–32</td><td><code>proof_count</code></td><td>Число записей ProofEntry (≤ 1 000 000).</td></tr>
+<tr><td>32–36</td><td><code>node_count</code></td><td>Число 128-битных инструкций NodeFrame (≤ 1 000 000).</td></tr>
+<tr><td>36–40</td><td><code>output_node</code></td><td>Индекс основного выходного узла (или входной Func) с нуля.</td></tr>
+<tr><td>40–44</td><td><code>const_data_bytes</code></td><td>Длина секции 5a (≤ 8 МиБ).</td></tr>
+<tr><td>44–48</td><td><code>link_meta_bytes</code></td><td>Длина секции 5b, PDMK v1 (≤ 2 МиБ).</td></tr>
+<tr><td>48–52</td><td><code>ffi_meta_bytes</code></td><td>Длина секции 5c, PDFF v1/v2 (≤ 2 МиБ).</td></tr>
+<tr><td>52–64</td><td><code>reserved</code></td><td>Должны быть все нули; любой ненулевой байт приводит к безопасному отказу с <code>InvalidReservedHeader</code>.</td></tr>
+</table>
+<h3>Маска возможностей</h3>
+<table>
+<tr><th>Бит</th><th>Флаг</th><th>Значение</th></tr>
+<tr><td>0x00</td><td><code>NONE</code></td><td>Только чистые вычисления; позволяет статические границы стоимости.</td></tr>
+<tr><td>0x01</td><td><code>NET_RING</code></td><td>Помещение в аппаратное кольцо NIC.</td></tr>
+<tr><td>0x02</td><td><code>STORAGE_DMA</code></td><td>Резервирование прямого DMA хранилища.</td></tr>
+<tr><td>0x04</td><td><code>GPU_DISPATCH</code></td><td>Резервирование гетерогенной диспетчеризации GPU/NPU.</td></tr>
+<tr><td>0x08</td><td><code>DIVERGE</code></td><td>Неограниченные циклы, блокирующие каналы/задачи, циклы вызовов.</td></tr>
+<tr><td>0x10</td><td><code>FS_READ</code></td><td>Системные вызовы файловой системы только для чтения.</td></tr>
+<tr><td>0x20</td><td><code>FS_WRITE</code></td><td>Мутирующие системные вызовы файловой системы.</td></tr>
+<tr><td>0x40</td><td><code>NET</code></td><td>Сокеты TCP/UDP, epoll, eventfd.</td></tr>
+<tr><td>0x80</td><td><code>CLOCK</code></td><td>Часы ОС.</td></tr>
+<tr><td>0x100</td><td><code>STDIO</code></td><td>Стандартные потоки, аргументы CLI, чистый выход.</td></tr>
+<tr><td>0x200</td><td><code>TASK</code></td><td>Ограниченные MPMC-каналы и рабочие задачи 1:1.</td></tr>
+<tr><td>0x400</td><td><code>FFI</code></td><td>Динамические вызовы внешних функций C-ABI.</td></tr>
+</table>
+<h2 id="frame">128-битная раскладка NodeFrame (16 байт)</h2>
+<pre><code>Byte:  0          1            2            3            4..7 (32-bit)
+     +----------+------------+------------+------------+------------------------+
+     | opcode   | type_lane  | schedule   | proof_idx  | token_op (32 bits)     |
+     | (u8)     | (u8)       | _hint (u8) | (u8)       | [mode:2b|id:14b|ver:16]|
+     +----------+------------+------------+------------+------------------------+
+     | in_a (u32)                         | in_b (u32)                          |
+     +------------------------------------+-------------------------------------+</code></pre>
+<ul>
+<li><strong>type_lane</strong>: старшие 4 бита = ElemType (<code>0x1</code> F64, <code>0x2</code> I64, <code>0x3</code> BoolMask, <code>0x5</code> U8); младшие 4 бита = ширина SIMD (<code>0x1</code> скалярный, <code>0x4</code> lane4, <code>0x8</code> lane8).</li>
+<li><strong>schedule_hint</strong>: старшие 4 бита = группа слияния (0 — без слияния, 1–15); младшие 4 бита = политика выполнения (0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
+<li><strong>token_op</strong>: старшие 2 бита = TokenMode (<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); средние 14 бит = arena_id; младшие 16 бит = version.</li>
+</ul>
+<p>Каждый операнд узла должен ссылаться на более ранний видимый узел (<code>&lt; i</code>) и гарантирует однопроходную верификацию O(N) без возвратов. Полный каталог из 105 опкодов — на странице <a href="/ru/isa/">Страница ISA</a>.</p>
+<h2 id="proofs">Виды ProofEntry (по 16 байт)</h2>
+<p>Каждая <code>ProofEntry</code> is <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> означает <code>TRIVIAL_BY_SHAPE</code>.</p>
+<table>
+<tr><th>Тип</th><th>Имя</th><th>Подтверждает</th></tr>
+<tr><td>1</td><td>SliceBounds</td><td><code>[lo..hi]</code> лежит внутри арены.</td></tr>
+<tr><td>2</td><td>GatherIndexInBounds</td><td>Индексы gather &lt; длины цели.</td></tr>
+<tr><td>3</td><td>BlockSig</td><td>Блокирует переход версии арены / типизированный результат.</td></tr>
+<tr><td>4</td><td>LoopBound</td><td>Макс. итераций обратного ребра (1–1 000 000); требуется для каждого Loop без DIVERGE.</td></tr>
+<tr><td>5</td><td>FuncSig</td><td>Сигнатура функции (арность 0–4).</td></tr>
+<tr><td>6</td><td>RegionDecl</td><td>Ограниченный расширяемый слот региона 0–63 (≤ 256 МиБ).</td></tr>
+<tr><td>7</td><td>RegionIndexInBounds</td><td>Устраняет проверки границ во время выполнения для RegionLoad/Store.</td></tr>
+<tr><td>8</td><td>FuncRegionEffect</td><td>След региона по правилу кадра и переход состояния типа.</td></tr>
+<tr><td>9</td><td>ConstDataSeg</td><td>Сегмент const_data только для чтения (генерируется автоматически <code>data seg</code>).</td></tr>
+<tr><td>10</td><td>ConstDataInBounds</td><td>Подтверждает индекс ConstDataLoad.</td></tr>
+<tr><td>11</td><td>BrTableSpec</td><td>Плотная таблица целей switch (генерируется автоматически).</td></tr>
+<tr><td>12</td><td>CallTable</td><td>Типизированная таблица косвенных вызовов (генерируется автоматически).</td></tr>
+<tr><td>13</td><td>ChanDecl</td><td>Объявление ограниченного канала (генерируется автоматически).</td></tr>
+<tr><td>14</td><td>FuncProofBase (v1.1)</td><td>Окно доказательств на функцию; позволяет &gt; 1000 доказательств в слинкованных модулях.</td></tr>
+</table>
+<h2 id="sections">Секции 5a / 5b / 5c</h2>
+<ul>
+<li><strong>5a const_data (≤ 8 МиБ)</strong>: неизменяемые данные, на которые ссылаются доказательства ConstDataSeg, BrTableSpec и CallTable. Диапазоны должны строго возрастать и не пересекаться.</li>
+<li><strong>5b link_meta, PDMK v1 (≤ 2 МиБ)</strong>: заголовок <code>b"PDMK"</code>, версия 1, до 4096 записей: <code>(direction, kind, local_id, name_len, name_ascii)</code>. Удаляется после проверенной линковки.</li>
+<li><strong>5c ffi_meta, PDFF v1/v2 (≤ 2 МиБ)</strong>: 12-байтовый заголовок <code>(b"PDFF", version, lib_count, import_count)</code>, таблица SONAME и записи FfiImport (арность 0–6). В v2 добавляются отдельные для каждого импорта <code>import_flags</code> (worker_safe). Любой неверный дискриминант или завершающий байт приводит к безопасному отказу.</li>
+<li><strong>Секция 5d (v1.1, PDFX v1)</strong>: метаданные экспорта разделяемой библиотеки C-ABI, контролируемые <code>PD_MAGIC_V1_1</code> (minor = 1). См. <a href="/ru/isa/">ISA §6.4</a> и <a href="/ru/cli/">pmd build --shared</a>.</li>
+</ul>
+<h2 id="verify">Верификация и линковка</h2>
+<p>Верификатор работает за один прямой проход: топологический SSA и запечатывание областей, владение AffineToken в нескольких аренах через ArenaVersionTrie (O(N + A)), состояние типа регионов с композицией правил кадра и контроль возможностей. Проверенная линковка (<code>pmd link</code>) исключает любое скрытое повышение возможностей (<code>(mod.cap &amp; !final_cap) == 0</code>), точное согласие FuncSig/FuncRegionContract, дедупликацию SONAME/import, детерминированный топологический порядок и повторную верификацию слинкованного исполняемого файла. Каждая ошибка ассемблера, формата, верификатора и линкера отображается в структурированную <code>PMD-E001..PMD-E093</code> JSON-диагностика с подсказкой по исправлению и примером исправления.</p>
+<h3>Коды выхода трапов с безопасным отказом</h3>
+<p>Пользовательские <code>SysExit</code> коды — 0–63. Трапы ISA не пересекаются: <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> вне границ Gather/Region/ConstData/FfiBuf · <strong>72</strong> проверенные Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> лимит аллокации регионов · <strong>75</strong> глубина вызовов/переполнение стека · <strong>76</strong> CallIndirect вне границ.</p>
+<h2 id="compat">Контракт совместимости</h2>
+<p>Во всех релизах v1.x магическое число, заголовок, раскладки кадров, секции 5a–5c, алгоритм graph_hash, все 105 опкодов, все 13 ProofRuleKind, биты возможностей и коды трапов <strong>навсегда заморожен</strong>. Минорные релизы v1.y могут назначать только ранее не назначенные опкоды, виды доказательств (≥ 14), биты возможностей (≥ 0x800) или зарезервированные байты заголовка — и должны увеличивать байт минорной версии. Любое несовместимое изменение требует мажорной версии 2.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>128-битный бинарный язык программирования для ИИ-агентов.</p><p><a href="/ru/about/">О Pmd</a> · <a href="/ru/install/">Установка</a></p></div>
+<div><h4>Документация</h4><ul><li><a href="/ru/spec/">Бинарная спецификация v1.0</a></li><li><a href="/ru/isa/">справочная карта ISA</a></li><li><a href="/ru/cli/">Справочник CLI</a></li><li><a href="/ru/mcp/">MCP-сервер</a></li><li><a href="/ru/stdlib/">Стандартная библиотека</a></li></ul></div>
+<div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
+<div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(будет создан)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

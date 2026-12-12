@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmdバイナリ仕様 v1.0（凍結済み）— Pmd (.pd)</title>
+<meta name="description" content="凍結済み .pd v1.0 バイナリ形式の規範サマリー：PmdHeader、NodeFrame レイアウト、ProofEntry の種類、セクション 5a/5b/5c、検証と互換性契約。">
+<link rel="canonical" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/spec/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/spec/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/spec/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/spec/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/spec/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/spec/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/spec/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/spec/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/spec/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/spec/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/spec/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/spec/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmdバイナリ仕様 v1.0（凍結済み）— Pmd (.pd)">
+<meta property="og:description" content="凍結済み .pd v1.0 バイナリ形式の規範サマリー：PmdHeader、NodeFrame レイアウト、ProofEntry の種類、セクション 5a/5b/5c、検証と互換性契約。">
+<meta property="og:url" content="https://pmdlang.com/ja/spec/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ja/"><img src="/assets/logo.svg" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
+<nav aria-label="メイン"><a href="/ja/">ホーム</a>
+<a href="/ja/spec/" class="active">仕様</a>
+<a href="/ja/isa/">ISA</a>
+<a href="/ja/cli/">CLI</a>
+<a href="/ja/mcp/">MCP</a>
+<a href="/ja/stdlib/">Stdlib</a>
+<a href="/ja/install/">インストール</a>
+<a href="/ja/web/">Web</a>
+<a href="/ja/cloud/">Cloud</a>
+<a href="/ja/benchmark/">ベンチマーク</a>
+<a href="/ja/roadmap/">ロードマップ</a>
+<a href="/ja/changelog/">変更履歴</a>
+<a href="/ja/whitepaper/">ホワイトペーパー</a>
+<a href="/ja/about/">概要</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ja.json" type="search" placeholder="検索…" aria-label="検索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/spec/">English</a><a href="/vi/spec/">Tiếng Việt</a><a href="/zh/spec/">中文</a><a href="/ja/spec/" class="active" aria-current="true">日本語</a><a href="/ko/spec/">한국어</a><a href="/ru/spec/">Русский</a><a href="/de/spec/">Deutsch</a><a href="/fr/spec/">Français</a><a href="/es/spec/">Español</a><a href="/pt/spec/">Português</a><a href="/it/spec/">Italiano</a><a href="/nl/spec/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Pmdバイナリ仕様 v1.0（凍結済み）</h1>
+<p><span class="badge green">凍結済み</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>これは凍結された <code>.pd</code> v1.0 バイナリ形式（<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>、メジャー1、マイナー0）、Pmd 0.1.0 とともに提供される。全文はリポジトリに <code>docs/pmd_spec_v1.md</code> （凍結前の履歴は <code>docs/pmd_spec_v0.md</code>）。核心となる等式： <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<div class="toc"><strong>このページ</strong><ul><li><a href="#layout">コンテナレイアウト</a></li><li><a href="#header">PmdHeader（64バイト）</a></li><li><a href="#frame">128ビット NodeFrameレイアウト</a></li><li><a href="#proofs">ProofEntryの種類</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">検証 &amp; リンク</a></li><li><a href="#compat">互換性契約</a></li></ul></div>
+<h2 id="layout">コンテナレイアウト</h2>
+<p>1つの <code>.pd</code> イメージは4つの必須セクションと3つの任意の末尾セクションからなる：</p>
+<pre><code>+--------------------------------------------------------------+
+| 1. PmdHeader (64 bytes, 64-byte aligned)                    |
++--------------------------------------------------------------+
+| 2. ArenaDescriptor table (arena_count x 16 bytes)            |
++--------------------------------------------------------------+
+| 3. ProofEntry sidecar table (proof_count x 16 bytes)         |
++--------------------------------------------------------------+
+| 4. NodeFrame table (node_count x 16 bytes)                   |
++--------------------------------------------------------------+
+| 5a. const_data (max 8 MiB)                                   |
++--------------------------------------------------------------+
+| 5b. link_meta, PDMK v1 (max 2 MiB)                           |
++--------------------------------------------------------------+
+| 5c. ffi_meta, PDFF v1/v2 (max 2 MiB)                         |
++--------------------------------------------------------------+</code></pre>
+<p><code>len(.pd) = 64 + 16 · (arena_count + proof_count + node_count) + const_data_bytes + link_meta_bytes + ffi_meta_bytes</code></p>
+<h2 id="header">PmdHeader（64バイト、リトルエンディアン）</h2>
+<table>
+<tr><th>バイト</th><th>フィールド</th><th>説明</th></tr>
+<tr><td>0–8</td><td><code>magic</code></td><td><code>b"PMD\x00\x01\x00\x00\x00"</code> — プレフィックス <code>"PMD\x00"</code>、メジャー1、マイナー0。それ以外はすべて fail-closed となり、 <code>BadMagic</code>.</td></tr>
+<tr><td>8–16</td><td><code>graph_hash</code></td><td>64ビット FNV-1a ハッシュ（オフセット <code>0xcbf29ce484222325</code>、素数 <code>0x0100000001b3</code>）はセクション2〜4に対するもので、ドメイン分離フォールディング（<code>0xD5/0xD6/0xD7</code>）は空でない末尾セクション用。不一致の場合は fail-closed となり、 <code>HashMismatch</code>.</td></tr>
+<tr><td>16–24</td><td><code>capability_mask</code></td><td>ハードウェア &amp; OSケーパビリティ・ビットマスク（下記参照）。</td></tr>
+<tr><td>24–28</td><td><code>arena_count</code></td><td>ArenaDescriptor エントリ数（≤ 1,000,000）。</td></tr>
+<tr><td>28–32</td><td><code>proof_count</code></td><td>ProofEntry レコード数（≤ 1,000,000）。</td></tr>
+<tr><td>32–36</td><td><code>node_count</code></td><td>128ビット NodeFrame 命令数（≤ 1,000,000）。</td></tr>
+<tr><td>36–40</td><td><code>output_node</code></td><td>主出力ノード（またはエントリ Func）の 0 始まりインデックス。</td></tr>
+<tr><td>40–44</td><td><code>const_data_bytes</code></td><td>セクション 5a の長さ（≤ 8 MiB）。</td></tr>
+<tr><td>44–48</td><td><code>link_meta_bytes</code></td><td>セクション 5b の長さ、PDMK v1（≤ 2 MiB）。</td></tr>
+<tr><td>48–52</td><td><code>ffi_meta_bytes</code></td><td>セクション 5c の長さ、PDFF v1/v2（≤ 2 MiB）。</td></tr>
+<tr><td>52–64</td><td><code>reserved</code></td><td>すべてゼロでなければならない。非ゼロのバイトがあると fail-closed となり、 <code>InvalidReservedHeader</code>.</td></tr>
+</table>
+<h3>ケーパビリティマスク</h3>
+<table>
+<tr><th>ビット</th><th>フラグ</th><th>意味</th></tr>
+<tr><td>0x00</td><td><code>NONE</code></td><td>純粋な計算のみ。静的コスト上限が有効になる。</td></tr>
+<tr><td>0x01</td><td><code>NET_RING</code></td><td>ハードウェア NIC リングへのエンキュー。</td></tr>
+<tr><td>0x02</td><td><code>STORAGE_DMA</code></td><td>直接ストレージ DMA の予約。</td></tr>
+<tr><td>0x04</td><td><code>GPU_DISPATCH</code></td><td>ヘテロジニアス GPU/NPU ディスパッチの予約。</td></tr>
+<tr><td>0x08</td><td><code>DIVERGE</code></td><td>無制限ループ、ブロッキングチャネル/タスク、呼び出しサイクル。</td></tr>
+<tr><td>0x10</td><td><code>FS_READ</code></td><td>読み取り専用ファイルシステム syscall。</td></tr>
+<tr><td>0x20</td><td><code>FS_WRITE</code></td><td>変更を伴うファイルシステム syscall。</td></tr>
+<tr><td>0x40</td><td><code>NET</code></td><td>TCP/UDP ソケット、epoll、eventfd。</td></tr>
+<tr><td>0x80</td><td><code>CLOCK</code></td><td>OS クロック。</td></tr>
+<tr><td>0x100</td><td><code>STDIO</code></td><td>標準ストリーム、CLI 引数、クリーンな終了。</td></tr>
+<tr><td>0x200</td><td><code>TASK</code></td><td>有界 MPMC チャネルと 1:1 ワーカータスク。</td></tr>
+<tr><td>0x400</td><td><code>FFI</code></td><td>動的 C-ABI 外部関数呼び出し。</td></tr>
+</table>
+<h2 id="frame">128ビット NodeFrameレイアウト（16バイト）</h2>
+<pre><code>Byte:  0          1            2            3            4..7 (32-bit)
+     +----------+------------+------------+------------+------------------------+
+     | opcode   | type_lane  | schedule   | proof_idx  | token_op (32 bits)     |
+     | (u8)     | (u8)       | _hint (u8) | (u8)       | [mode:2b|id:14b|ver:16]|
+     +----------+------------+------------+------------+------------------------+
+     | in_a (u32)                         | in_b (u32)                          |
+     +------------------------------------+-------------------------------------+</code></pre>
+<ul>
+<li><strong>type_lane</strong>：上位4ビット = ElemType（<code>0x1</code> F64, <code>0x2</code> I64, <code>0x3</code> BoolMask, <code>0x5</code> U8); low 4 bits = SIMD width (<code>0x1</code> scalar, <code>0x4</code> lane4, <code>0x8</code> lane8).</li>
+<li><strong>schedule_hint</strong>：上位4ビット = 融合グループ（0は未融合、1〜15）、下位4ビット = 実行ポリシー（0 AutoL1Tile、1 SimdStream、2 MultiCore、3 GpuDma）。</li>
+<li><strong>token_op</strong>：上位2ビット = TokenMode（<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); middle 14 bits = arena_id; low 16 bits = version.</li>
+</ul>
+<p>すべてのノードオペランドは、すでに出現した可視ノードを参照しなければならない（<code>&lt; i</code>）。これにより、バックトラックなしの単一パス O(N) 検証が保証される。105 オペコードの全カタログは <a href="/ja/isa/">ISA ページ</a>.</p>
+<h2 id="proofs">ProofEntry の種類（各16バイト）</h2>
+<p>各 <code>ProofEntry</code> は <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> ＝ <code>TRIVIAL_BY_SHAPE</code>.</p>
+<table>
+<tr><th>種別</th><th>名前</th><th>証明内容</th></tr>
+<tr><td>1</td><td>SliceBounds</td><td><code>[lo..hi]</code> arena 内にあること。</td></tr>
+<tr><td>2</td><td>GatherIndexInBounds</td><td>Gather インデックス &lt; 対象の長さ。</td></tr>
+<tr><td>3</td><td>BlockSig</td><td>ブロックの arena バージョン遷移 / 型付き結果。</td></tr>
+<tr><td>4</td><td>LoopBound</td><td>バックエッジの最大反復回数（1〜1,000,000）。DIVERGE のないすべての Loop に必須。</td></tr>
+<tr><td>5</td><td>FuncSig</td><td>関数シグネチャ（アリティ 0〜4）。</td></tr>
+<tr><td>6</td><td>RegionDecl</td><td>有界の拡張可能リージョンスロット 0〜63（≤ 256 MiB）。</td></tr>
+<tr><td>7</td><td>RegionIndexInBounds</td><td>RegionLoad/Store のランタイム境界チェックを除去する。</td></tr>
+<tr><td>8</td><td>FuncRegionEffect</td><td>フレーム規則によるリージョンのフットプリントと型状態遷移。</td></tr>
+<tr><td>9</td><td>ConstDataSeg</td><td>読み取り専用 const_data セグメント（ <code>data seg</code>).</td></tr>
+<tr><td>10</td><td>ConstDataInBounds</td><td>ConstDataLoad インデックスを証明する。</td></tr>
+<tr><td>11</td><td>BrTableSpec</td><td>密な switch ターゲットテーブル（自動生成）。</td></tr>
+<tr><td>12</td><td>CallTable</td><td>型付き間接呼び出しテーブル（自動生成）。</td></tr>
+<tr><td>13</td><td>ChanDecl</td><td>有界チャネル宣言（自動生成）。</td></tr>
+<tr><td>14</td><td>FuncProofBase (v1.1)</td><td>関数ごとの証明ウィンドウ。有効化するのは &gt; リンク済みモジュール間で 1,000 件の証明。</td></tr>
+</table>
+<h2 id="sections">Sections 5a / 5b / 5c</h2>
+<ul>
+<li><strong>5a const_data (≤ 8 MiB)</strong>：ConstDataSeg、BrTableSpec、CallTable の証明から参照される不変ペイロード。範囲は厳密に昇順で、重なりがあってはならない。</li>
+<li><strong>5b link_meta, PDMK v1 (≤ 2 MiB)</strong>：ヘッダ <code>b"PDMK"</code>、バージョン1、≤ 4096 エントリ： <code>(direction, kind, local_id, name_len, name_ascii)</code>。検証済みリンク後に除去される。</li>
+<li><strong>5c ffi_meta, PDFF v1/v2 (≤ 2 MiB)</strong>：12バイトヘッダ <code>(b"PDFF", version, lib_count, import_count)</code>、SONAME テーブルと FfiImport エントリ（アリティ 0〜6）。v2 では import ごとに <code>import_flags</code> （worker_safe）。無効な判別値や末尾バイトがあると fail-closed になる。</li>
+<li><strong>Section 5d (v1.1, PDFX v1)</strong>：C-ABI 共有ライブラリのエクスポートメタデータ。 <code>PD_MAGIC_V1_1</code> （minor = 1）で制御される。参照： <a href="/ja/isa/">ISA §6.4</a> と <a href="/ja/cli/">pmd build --shared</a>.</li>
+</ul>
+<h2 id="verify">検証 &amp; リンク</h2>
+<p>検証器は1回のフォワードパスで動作する。トポロジカル SSA とスコープ封印、ArenaVersionTrie によるマルチアリーナ AffineToken 所有権（O(N + A)）、フレーム規則合成によるリージョン型状態、ケーパビリティゲーティングである。検証済みリンク（<code>pmd link</code>）は無言のケーパビリティ昇格ゼロを強制し（<code>(mod.cap &amp; !final_cap) == 0</code>）、FuncSig/FuncRegionContract の完全な一致、SONAME/import の重複除去、決定的なトポロジカル順序を強制し、リンク済み実行ファイルを再検証する。アセンブラ、フォーマット、検証器、リンカのすべてのエラーは構造化された <code>PMD-E001..PMD-E093</code> JSON 診断にマッピングされ、修復ヒントと修正例が付く。</p>
+<h3>Fail-closed トラップ終了コード</h3>
+<p>ユーザー <code>SysExit</code> コードは 0〜63。ISA トラップは重ならない： <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> out-of-bounds Gather/Region/ConstData/FfiBuf · <strong>72</strong> checked Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> リージョン割り当て上限 · <strong>75</strong> 呼び出し深度/スタックオーバーフロー · <strong>76</strong> CallIndirect の範囲外。</p>
+<h2 id="compat">互換性契約</h2>
+<p>すべての v1.x リリースにおいて、マジック、ヘッダ、フレームレイアウト、セクション 5a〜5c、graph_hash アルゴリズム、全 105 オペコード、13 の ProofRuleKind、ケーパビリティビット、トラップコードは <strong>永久に凍結されている</strong>。マイナーリリース v1.y で追加できるのは、未割り当てのオペコード、証明種別（≥ 14）、ケーパビリティビット（≥ 0x800）、予約済みヘッダバイトのみで、マイナーバージョンのバイトを上げる必要がある。互換性のない変更にはメジャーバージョン 2 が必要である。</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
+<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.0</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li></ul></div>
+<div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
+<div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（作成予定）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

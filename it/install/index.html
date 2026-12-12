@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installa Pmd — Pmd (.pd)</title>
+<meta name="description" content="Installa Pmd 0.1.0 su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.">
+<link rel="canonical" href="https://pmdlang.com/install/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/install/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/install/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/install/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/install/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/install/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/install/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/install/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/install/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/install/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/install/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/install/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/install/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/install/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Installa Pmd — Pmd (.pd)">
+<meta property="og:description" content="Installa Pmd 0.1.0 su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.">
+<meta property="og:url" content="https://pmdlang.com/install/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Salta al contenuto</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/it/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Principale"><a href="/it/">Home</a>
+<a href="/it/spec/">Spec</a>
+<a href="/it/isa/">ISA</a>
+<a href="/it/cli/">CLI</a>
+<a href="/it/mcp/">MCP</a>
+<a href="/it/stdlib/">Stdlib</a>
+<a href="/it/install/" class="active">Installa</a>
+<a href="/it/web/">Web</a>
+<a href="/it/cloud/">Cloud</a>
+<a href="/it/benchmark/">Benchmark</a>
+<a href="/it/roadmap/">Roadmap</a>
+<a href="/it/changelog/">Changelog</a>
+<a href="/it/whitepaper/">Whitepaper</a>
+<a href="/it/about/">Chi siamo</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-it.json" type="search" placeholder="Cerca…" aria-label="Cerca"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua">Italiano <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/install/">English</a><a href="/vi/install/">Tiếng Việt</a><a href="/zh/install/">中文</a><a href="/ja/install/">日本語</a><a href="/ko/install/">한국어</a><a href="/ru/install/">Русский</a><a href="/de/install/">Deutsch</a><a href="/fr/install/">Français</a><a href="/es/install/">Español</a><a href="/pt/install/">Português</a><a href="/it/install/" class="active" aria-current="true">Italiano</a><a href="/nl/install/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Installa Pmd</h1>
+<p><span class="badge amber">.deb per Ubuntu + tarball Linux pronti per 0.1.0</span></p>
+<div class="notice"><b>Stato — leggere prima di installare:</b> I pacchetti Pmd 0.1.0 sono compilati: un pacchetto Debian/Ubuntu (<code>pmd_0.1.0_amd64.deb</code>) e un tarball Linux (<code>pmd-0.1.0-linux-x86_64.tar.gz</code>). I download pubblici saranno pubblicati su GitHub Releases a <code>github.com/PMD-Lang/pmd</code>; finché quel repository e la prima release non saranno pubblici, il download e l'installer one-line qui sotto non funzioneranno ancora. Pmd <strong>non è ancora</strong> nell'archivio ufficiale di Ubuntu — vedi la roadmap apt in fondo a questa pagina. La build da sorgente funziona oggi se hai già l'albero dei sorgenti.</div>
+<h2>Opzione A — .deb per Ubuntu / Debian (consigliata per un VPS)</h2>
+<p>Scarica <code>pmd_0.1.0_amd64.deb</code> dalla pagina GitHub Releases, copialo sul tuo server Ubuntu o Debian (amd64) e installalo con apt, così le dipendenze vengono risolte automaticamente:</p>
+<pre><code>sudo apt update
+sudo apt install ./pmd_0.1.0_amd64.deb
+pmd --version   # pmd 0.1.0
+which pmd       # /usr/bin/pmd</code></pre>
+<p>Il pacchetto installa <code>pmd</code>, <code>pmd-mcp</code> e <code>pmd-bench</code> in <code>/usr/bin</code>, quindi <code>pmd</code> è nel PATH di ogni utente. Per rimuoverlo in seguito: <code>sudo apt remove pmd</code>.</p>
+<h2>Opzione B — tarball Linux (x86_64)</h2>
+<p>Se preferisci non usare un pacchetto di sistema, scarica <code>pmd-0.1.0-linux-x86_64.tar.gz</code> da GitHub Releases, estrailo e metti i binari nel tuo PATH:</p>
+<pre><code>tar -xzf pmd-0.1.0-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd /usr/local/bin/pmd
+sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd-mcp /usr/local/bin/pmd-mcp
+sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd-bench /usr/local/bin/pmd-bench
+pmd --version   # pmd 0.1.0</code></pre>
+<h2>Opzione C — installer one-line install.sh (dopo la prima release)</h2>
+<p>Quando il repository e la prima GitHub Release esisteranno, questa riga scaricherà e installerà la build adatta alla tua macchina. Fino ad allora fallirà, perché non c'è ancora nulla da scaricare:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/PMD-Lang/pmd/main/install.sh | sh
+pmd --version</code></pre>
+<h2>Opzione D — build da sorgente con cargo</h2>
+<p>Funziona oggi con una copia locale dei sorgenti; il passo <code>git clone</code> richiede il repository pubblico.</p>
+<pre><code># 1. Install Rust (stable)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# 2. Get the source (once the repository is public)
+git clone https://github.com/PMD-Lang/pmd.git
+cd pmd
+
+# 3. Build and check
+cargo build --release
+./target/release/pmd --version   # pmd 0.1.0
+
+# 4. Optional: install to ~/.cargo/bin
+cargo install --path .</code></pre>
+<h2>Requisiti</h2>
+<ul>
+<li><strong>.deb:</strong> Ubuntu o Debian su amd64 (x86_64). <strong>Tarball:</strong> Linux x86_64.</li>
+<li>Per la build da sorgente: Rust stable (testato con 1.100.1), ~500 MB di disco per toolchain e directory target.</li>
+<li>Per eseguire programmi <code>.pd</code>: niente — il binario <code>pmd</code> è autonomo; i programmi guest non hanno bisogno di runtime.</li>
+</ul>
+<h2>Prima esecuzione (30 secondi)</h2>
+<pre><code>pmd new hello_pmd &amp;&amp; cd hello_pmd
+pmd check
+pmd build
+pmd run        # Output=77999800.000000</code></pre>
+<h2>Compila un server web con Pmd</h2>
+<p>L'albero dei sorgenti contiene un esempio completo di server web HTTP/1.1 in <code>examples/web_server</code> (un singolo file <code>main.pds</code>). <code>pmd build</code> lo compila in un binario nativo indipendente — nessun runtime esterno, nessuno step di linking delle librerie:</p>
+<pre><code>cd examples/web_server
+pmd check main.pds
+pmd build main.pds -o web_server
+./web_server   # Pmd web server listening on http://127.0.0.1:8080/</code></pre>
+<p>Poi, in un altro terminale, verifica le due rotte: <code>GET /</code> restituisce una pagina HTML e <code>GET /health</code> restituisce il JSON <code>{"status":"ok","server":"pmd"}</code> (gli altri percorsi restituiscono 404). Per un'esecuzione rapida senza uno step di build separato, usa <code>pmd run main.pds</code>. Premi Ctrl+C per fermare il server. È la stessa configurazione per servire un sito vero da un VPS: installa il .deb, compila il tuo server ed esegui il binario.</p>
+<pre><code>curl -i http://127.0.0.1:8080/
+curl -i http://127.0.0.1:8080/health</code></pre>
+<h2>Roadmap: portare Pmd in apt</h2>
+<p>Sia chiaro: oggi non puoi fare <code>apt install pmd</code> dall'archivio ufficiale di Ubuntu, perché Pmd non c'è ancora. Il percorso ha tre passi:</p>
+<ol>
+<li><strong>Ora — pacchetti diretti.</strong> Il <code>.deb</code> e il tarball qui sopra, distribuiti tramite GitHub Releases. Installi e aggiorni manualmente.</li>
+<li><strong>Poi — il nostro repository apt.</strong> Un repository firmato su <code>apt.pmdlang.com</code>: aggiungi sorgente e chiave di firma una volta, poi <code>sudo apt install pmd</code> funziona e gli aggiornamenti arrivano con il normale <code>apt upgrade</code>.</li>
+<li><strong>Lungo termine — Debian, poi Ubuntu.</strong> La via ufficiale è un ITP Debian (Intent To Package) con uno sponsor/maintainer Debian; i pacchetti che entrano in Debian fluiscono in Ubuntu. È un processo di revisione della comunità e richiede tempo, quindi non promettiamo una data.</li>
+</ol>
+<p>Finché il passo 2 non arriva, il .deb dell'Opzione A è il modo consigliato per eseguire Pmd su un VPS Ubuntu.</p>
+<p>Domande o problemi? Scrivi a <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a> o apri una issue nel repository quando sarà pubblico.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Un linguaggio di programmazione binario a 128 bit per agenti AI.</p><p><a href="/it/about/">Informazioni su Pmd</a> · <a href="/it/install/">Installa</a></p></div>
+<div><h4>Documentazione</h4><ul><li><a href="/it/spec/">Specifica binaria v1.0</a></li><li><a href="/it/isa/">Scheda di riferimento ISA</a></li><li><a href="/it/cli/">Riferimento CLI</a></li><li><a href="/it/mcp/">Server MCP</a></li><li><a href="/it/stdlib/">Libreria standard</a></li></ul></div>
+<div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
+<div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(da creare)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

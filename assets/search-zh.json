@@ -1,0 +1,86 @@
+[
+ {
+  "t": "Pmd (.pd) — 面向 AI 智能体的 128 位二进制编程语言",
+  "d": "Pmd（.pd）是面向 AI 智能体的 128 位二进制编程语言：固定的 16 字节指令携带算法、CPU 调度方案与内存安全证明。",
+  "u": "/zh/",
+  "k": "pmd binary language ai agents 128-bit opcode verifier"
+ },
+ {
+  "t": "Pmd 二进制规范 v1.0（已冻结）",
+  "d": "已冻结的 .pd v1.0 二进制格式的规范摘要：PmdHeader、NodeFrame 布局、ProofEntry 类型、第 5a/5b/5c 节、验证与兼容性契约。",
+  "u": "/zh/spec/",
+  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+ },
+ {
+  "t": "ISA 参考卡 — 105 条已冻结操作码",
+  "d": "Pmd（.pd）完整的 105 条操作码冻结 v1.0 ISA 参考卡：数据、算术、控制流、区域、系统调用、套接字、通道、FFI。",
+  "u": "/zh/isa/",
+  "k": "isa opcode reference card 105"
+ },
+ {
+  "t": "CLI 参考 — pmd",
+  "d": "pmd 命令行的完整参考：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。",
+  "u": "/zh/cli/",
+  "k": "cli pmd new check build run trace"
+ },
+ {
+  "t": "MCP 服务器 — pmd-mcp",
+  "d": "pmd-mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 11 个工具与 14 个内嵌资源。",
+  "u": "/zh/mcp/",
+  "k": "mcp server pmd-mcp tools json-rpc"
+ },
+ {
+  "t": "标准库 — 11 个模块",
+  "d": "Pmd 标准库：11 个零新增操作码模块（vec、string、hashmap、io、http、sqlite、slab、json_tape、http_client、ws_frame、tls）。",
+  "u": "/zh/stdlib/",
+  "k": "stdlib vec string hashmap http sqlite tls"
+ },
+ {
+  "t": "安装 Pmd",
+  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 0.1.0——附 Web 服务器示例和 apt 仓库路线图。",
+  "u": "/zh/install/",
+  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
+ },
+ {
+  "t": "Pmd Web — 用 Pmd 构建和部署网站",
+  "d": "Pmd Web：pmd new --web 生成项目、pmd serve/dev、静态文件、/health、JSON API、用 systemd 或 Nginx 部署 VPS，以及如实说明的限制。",
+  "u": "/zh/web/",
+  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
+ },
+ {
+  "t": "Pmd Cloud — 在 AWS 上部署 Pmd",
+  "d": "在 AWS 上部署 Pmd：Lambda 自定义运行时（pmd new --lambda）、ECS Fargate 或 App Runner 上的 Docker、带 Nginx 的 EC2 Graviton、Terraform 模板、/health 与 /metrics。",
+  "u": "/zh/cloud/",
+  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap"
+ },
+ {
+  "t": "基准测试",
+  "d": "Pmd 基准：参考测量值（过滤-平方-求和 51.53 GB/s、HTTP KV 服务器、Pmd-50 96% pass@1）——尚未针对本版本独立复测。",
+  "u": "/zh/benchmark/",
+  "k": "benchmark performance GB/s Pmd-50"
+ },
+ {
+  "t": "路线图",
+  "d": "Pmd 路线图：0.1.0 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。",
+  "u": "/zh/roadmap/",
+  "k": "roadmap milestones phases"
+ },
+ {
+  "t": "更新日志",
+  "d": "Pmd 更新日志：0.1.0 首个公开版本。",
+  "u": "/zh/changelog/",
+  "k": "changelog release history"
+ },
+ {
+  "t": "白皮书——面向 AI 智能体的二进制语言的第一性原理",
+  "d": "Pmd 白皮书 v0.1 摘要：第一性原理、结果与引用。",
+  "u": "/zh/whitepaper/",
+  "k": "whitepaper first principles citation"
+ },
+ {
+  "t": "关于 Pmd",
+  "d": "关于 Pmd（.pd）：Pmd Language，MIT OR Apache-2.0。许可证与联系方式：thuong@pmdlang.com。",
+  "u": "/zh/about/",
+  "k": "about license contact"
+ }
+]

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов — Pmd (.pd)</title>
+<meta name="description" content="Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов: фиксированные 16-байтовые инструкции, несущие алгоритм, расписание CPU и доказательство безопасности памяти.">
+<link rel="canonical" href="https://pmdlang.com/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов — Pmd (.pd)">
+<meta property="og:description" content="Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов: фиксированные 16-байтовые инструкции, несущие алгоритм, расписание CPU и доказательство безопасности памяти.">
+<meta property="og:url" content="https://pmdlang.com/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script type="application/json" id="wb-data">{"0":{"t":"Узел #0 — ArenaInput f64x8","b":"opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)\nЗагружает столбец f64 из 4096 элементов из арены 0. Чистый колоночный ввод; проверка границ не нужна (доказано формой)."},"1":{"t":"Узел #1 — ConstF64 100.0","b":"opcode 0x02 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n64-битная константа IEEE-754 100.0, рассылается в 8 дорожек для сравнения."},"2":{"t":"Узел #2 — CmpGt maskx8","b":"opcode 0x14 · type_lane maskx8 · schedule simd · proof 0 · tok=pure\nПредикат без ветвления: mask[i] = (x[i] > 100.0). Из 4 096 дорожек истинны 2 400."},"3":{"t":"Узел #3 — Mul f64x8","b":"opcode 0x12 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\nПоэлементный квадрат: x[i] * x[i], слит в регистры AVX2 YMM. Смена байта 2 (schedule_hint) с 0x11 SimdStream на 0x12 MultiCore распараллеливает этот узел по ядрам, не трогая алгоритм."},"4":{"t":"Узел #4 — SelectZero f64x8","b":"opcode 0x15 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\nВыбор без ветвления: mask ? x² : 0.0. Сумма выбранных квадратов = 77 999 800."},"5":{"t":"Узел #5 — ReduceSum f64x1","b":"opcode 0x21 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\nКаноническая лево-парная 8-дорожечная горизонтальная редукция — побитово идентична на Tier 0, Tier 1, Tier 2, x86_64 AVX2 и AArch64 NEON."},"6":{"t":"Узел #6 — AssertContract f64x1","b":"opcode 0x40 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\nКонтракт вывода: результат должен быть конечным и не NaN (иначе ловушка с кодом выхода 70). Итоговый вывод: 77 999 800."}}</script>
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ru/"><img src="/assets/logo.svg" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Меню">☰</button>
+<nav aria-label="Основная навигация"><a href="/ru/" class="active">Главная</a>
+<a href="/ru/spec/">Спецификация</a>
+<a href="/ru/isa/">ISA</a>
+<a href="/ru/cli/">CLI</a>
+<a href="/ru/mcp/">MCP</a>
+<a href="/ru/stdlib/">Стандартная библиотека</a>
+<a href="/ru/install/">Установка</a>
+<a href="/ru/web/">Web</a>
+<a href="/ru/cloud/">Cloud</a>
+<a href="/ru/benchmark/">Бенчмарк</a>
+<a href="/ru/roadmap/">Дорожная карта</a>
+<a href="/ru/changelog/">Журнал изменений</a>
+<a href="/ru/whitepaper/">Белая книга</a>
+<a href="/ru/about/">О проекте</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ru.json" type="search" placeholder="Поиск…" aria-label="Поиск"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">Русский <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/">English</a><a href="/vi/">Tiếng Việt</a><a href="/zh/">中文</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a><a href="/ru/" class="active" aria-current="true">Русский</a><a href="/de/">Deutsch</a><a href="/fr/">Français</a><a href="/es/">Español</a><a href="/pt/">Português</a><a href="/it/">Italiano</a><a href="/nl/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<section class="hero">
+<p><span class="badge">Pmd 0.1.0</span> <span class="badge green">Первый публичный релиз</span> <span class="badge">ISA из 105 опкодов · замороженный .pd v1.0</span></p>
+<h1>Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов</h1>
+<p class="tagline">ИИ мыслит числами, а процессоры выполняют бинарный код, — но C, Go и Rust по-прежнему заставляют ИИ печатать человеческий текст и ждать секунды, пока компилятор угадает, что имелось в виду. Pmd убирает текстового посредника: ИИ испускает фиксированные 16-байтовые бинарные инструкции, которые уже несут алгоритм, расписание CPU и доказательство безопасности памяти.</p>
+<div class="cta"><a class="btn" href="/ru/install/">Установить Pmd</a><a class="btn ghost" href="/ru/spec/">Читать спецификацию v1.0</a><a class="btn ghost" href="/ru/isa/">ISA из 105 опкодов</a></div>
+<div class="stats">
+<div class="stat"><b>~5,8 нс</b><span>время верификатора на инструкцию (эталонное измерение)</span></div>
+<div class="stat"><b>16 байт</b><span>одна фиксированная инструкция = алгоритм + расписание + доказательство</span></div>
+<div class="stat"><b>105</b><span>замороженные опкоды, 0x01–0x92</span></div>
+<div class="stat"><b>4</b><span>нативные цели без LLVM: Linux x86_64 / AArch64, macOS ARM64, Windows x86_64</span></div>
+<div class="stat"><b>11</b><span>модули стандартной библиотеки, ноль новых опкодов</span></div>
+<div class="stat"><b>11</b><span>MCP-инструменты для ИИ-агентов</span></div>
+</div>
+</section>
+
+<section class="workbench">
+<h2>Живой бинарный образ .pd · 7 SSA-узлов = 208 байт → 884-байтовый ELF64</h2>
+<p>Нажмите на любой 16-байтовый кадр инструкции ниже, чтобы декодировать его биты, доказательство верификатора и трассировку. Это точная программа из <code>pmd new</code>: суммирует <code>x²</code> для всех <code>x &gt; 100.0</code> на арене f64 из 4096 элементов. Проверенный результат: <strong>77,999,800</strong> — идентично в Tier 0 и в нативном ELF64.</p>
+<div class="wb-frames">
+<button class="wb-frame sel" data-node="0" type="button">#0 ArenaInput</button>
+<button class="wb-frame" data-node="1" type="button">#1 ConstF64</button>
+<button class="wb-frame" data-node="2" type="button">#2 CmpGt</button>
+<button class="wb-frame" data-node="3" type="button">#3 Mul</button>
+<button class="wb-frame" data-node="4" type="button">#4 SelectZero</button>
+<button class="wb-frame" data-node="5" type="button">#5 ReduceSum</button>
+<button class="wb-frame" data-node="6" type="button">#6 AssertContract</button>
+</div>
+<div class="wb-detail" id="wb-detail">Узел #0 — ArenaInput f64x8
+opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)
+Загружает столбец f64 из 4096 элементов из арены 0. Чистый колоночный ввод; проверка границ не нужна (доказано формой).</div>
+<pre><code># src/main.pds — 7-node 128-bit symbolic SSA-DAG program
+cap 0x0
+arena 0 len=4096 lane=f64x8 mut=false align=64 ver=1
+node $n0 = ArenaInput f64x8 fg=1 pol=simd proof=0 tok=read(0,1) a=0 b=0
+node $n1 = ConstF64 f64x1 fg=1 pol=simd proof=0 tok=pure const=100.0
+node $n2 = CmpGt maskx8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n1
+node $n3 = Mul f64x8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n0
+node $n4 = SelectZero f64x8 fg=1 pol=simd proof=0 tok=pure a=$n2 b=$n3
+node $n5 = ReduceSum f64x1 fg=1 pol=simd proof=0 tok=pure a=$n4 b=0
+node $n6 = AssertContract f64x1 fg=1 pol=simd proof=0 tok=pure a=$n5 b=0
+output $n6</code></pre>
+<pre><code>$ pmd new hello_pmd &amp;&amp; cd hello_pmd
+$ pmd check
+[PMD CHECK OK] src/main.pds | Nodes=7 | ZeroBoundsChecks=true
+$ pmd run
+[PMD RUN OK] Output=77999800.000000 (Tier0 Oracle=77999800.000000, Native ELF64=77999800.000000)</code></pre>
+</section>
+
+<section>
+<h2>Одна 16-байтовая инструкция = алгоритм + расписание + доказательство</h2>
+<div class="grid">
+<div class="card"><h3>1 · Ноль текстового разбора</h3><p>ИИ напрямую испускает 16-байтовые бинарные блоки — или собирает плоский <code>.pds</code> листинги — за микросекунды. 7-шаговый конвейер на 10 миллионах чисел — это 208 байт в виде <code>.pd</code> и компилируется в автономный 884-байтовый исполняемый файл Linux ELF64. Без лексера, без AST, без синтаксических ошибок.</p></div>
+<div class="card"><h3>2 · Версионированные тикеты памяти</h3><p>Каждая арена — это комната с пронумерованным тикетом, начинающимся с версии 1. Многие инструкции могут вместе читать версию 1 (<code>ReadLease</code>). Мутация на месте требует <code>AffineConsume</code>, комната переходит на версию 2, а любой устаревший тикет версии 1 отклоняется при загрузке за O(1) — безопасность уровня Rust без проверки заимствований.</p></div>
+<div class="card"><h3>3 · Песочница с нулевым доверием</h3><p>Сертификаты границ (<code>ProofEntry</code>) предъявляются при загрузке для срезов и gather. 64-битная <code>CapabilityMask</code> в заголовке файла находится аппаратный переключатель разрешений: при <code>cap 0x0</code> бинарник физически заблокирован от доступа к сети или диску.</p></div>
+<div class="card"><h3>4 · Аудит по белому ящику</h3><p>Люди никогда не набирают бинарный код, чтобы сохранять контроль: они задают раскладку данных, маску возможностей и контракт вывода, а ИИ перегенерирует <code>.pd</code> binary. <code>pmd decompile</code> даёт читаемый текст, <code>pmd trace</code> показывает точные min, max, sum и счётчики NaN на каждом шаге.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Измени один байт — и поменяется аппаратное расписание, а не алгоритм</h2>
+<p>На рабочей нагрузке 80 МБ (10 000 000 значений f64: filter &gt; 1000.0, square, sum) изменение только байта 2 (<code>schedule_hint</code>) меняет то, как выполняется тот же алгоритм. Цифры ниже — это <strong>эталонные измерения, ещё не повторенные независимо для этого релиза</strong>.</p>
+<table>
+<tr><th>Реализация</th><th>Время</th><th>Пропускная способность</th></tr>
+<tr><td>Императивный AoS + Vec::collect()</td><td>70.66 ms</td><td>1.13 GB/s</td></tr>
+<tr><td>Идиоматичный Rust SoA (filter/map/sum)</td><td>19.12 ms</td><td>4.18 GB/s</td></tr>
+<tr><td>Рукописный C/Rust, 8 аккумуляторов</td><td>7.32 ms</td><td>10.92 GB/s</td></tr>
+<tr><td>Pmd Tier 2 fused SIMD (0x11)</td><td>5.91 ms</td><td>13.53 GB/s</td></tr>
+<tr><td>Pmd Tier 2 MultiCore (0x12)</td><td>3.19 ms</td><td>25.04 GB/s</td></tr>
+<tr><td><strong>Pmd Tier 2 MultiCore + ZoneMap</strong></td><td><strong>1.55 ms</strong></td><td><strong>51.53 GB/s</strong></td></tr>
+</table>
+<p class="muted">Метаданные min/max блоков ZoneMap позволяют движку пропускать холодные тайлы из 1024 элементов за O(1) без чтений DRAM. Эталонное утверждение: в 4,72 раза быстрее рукописного одноядерного C на этой нагрузке.</p>
+</section>
+
+<section>
+<h2>C против Go против Rust против Pmd</h2>
+<table>
+<tr><th>Параметр</th><th>C</th><th>Go</th><th>Rust</th><th>Pmd (.pd)</th></tr>
+<tr><td>Основной автор</td><td>Человек-программист</td><td>Инженерные команды</td><td>Системные инженеры</td><td>ИИ-агенты (с аудитом человеком)</td></tr>
+<tr><td>Артефакт</td><td>Text (.c)</td><td>Text (.go)</td><td>Text (.rs)</td><td>Плоский бинарный .pd (16-байтовые инструкции)</td></tr>
+<tr><td>Накладные расходы на разбор</td><td>Высокий</td><td>Средний</td><td>Очень высокий</td><td>0 мс (mmap бинарника без копирования)</td></tr>
+<tr><td>Безопасность памяти</td><td>Нет (ручные указатели)</td><td>сборщик мусора</td><td>проверка заимствований</td><td>Версионированный TokenOp (O(1) на узел)</td></tr>
+<tr><td>Проверки границ</td><td>Unchecked</td><td>Ветвление во время выполнения</td><td>Ветвление во время выполнения (если не устранено)</td><td>Форма при загрузке + ProofEntry</td></tr>
+<tr><td>Верификация + компиляция</td><td>Секунды</td><td>От долей секунды до секунд</td><td>От секунд до минут</td><td>~5,8 нс/узел верификация + ~6,4 мкс ELF64 AOT (эталонное измерение)</td></tr>
+<tr><td>Песочница</td><td>Полный процесс ОС</td><td>Полный процесс ОС</td><td>Полный процесс ОС</td><td>64-битная CapabilityMask в заголовке</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Встроенный MCP-сервер (<code>pmd-mcp</code>)</h2>
+<p>Сервер stdio JSON-RPC 2.0 без зависимостей, дающий автономным ИИ-агентам 11 нативных инструментов: сборка и верификация, дифференциальное тестирование, автонастройка, AOT-компиляция, трассировка, линковка модулей, диагностика с подсказками по исправлению, декомпиляция/инспекция, CAS-интринсики и репортёр issue с подтверждением — плюс 14 встроенных ресурсов (<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>). См. <a href="/ru/mcp/">страницу MCP</a> и <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
+</section>
+
+<section>
+<h2>От колоночного движка к языку общего назначения</h2>
+<p>Pmd 0.1.0 поставляется с полным набором функций: замороженная ISA из 105 опкодов, структурированный поток управления и функции, владение регионами, проверенная линковка модулей, ввод-вывод ОС с контролем возможностей, каналы и рабочие задачи, C-ABI FFI и разделяемые библиотеки, 11 модулей стандартной библиотеки, четыре нативных бэкенда без LLVM и MCP-сервер. Чего ещё не хватает для убедительной замены Rust/Go — менеджер пакетов, WASI, большая арность функций, более полная стандартная библиотека, инструменты LSP/отладчика и независимо повторенные бенчмарки — открыто отслеживается на странице <a href="/ru/roadmap/">дорожная карта</a>.</p>
+<div class="cta"><a class="btn" href="/ru/roadmap/">Смотреть дорожную карту</a><a class="btn ghost" href="/ru/about/">О Pmd</a></div>
+</section>
+
+<section class="faq">
+<h2>Часто задаваемые вопросы</h2>
+<details><summary>Что такое Pmd (.pd) и почему 16-байтовый бинарный формат вместо человеческого текста?</summary><p>ИИ мыслит числами, а процессоры выполняют бинарный код, но C, Go и Rust заставляют ИИ печатать тысячи человеческих слов и ждать, пока компилятор переведёт их обратно. Pmd убирает посредника: ИИ испускает фиксированные 16-байтовые (128-битные) инструкции, заранее несущие алгоритм, расписание CPU и тикет безопасности, — без текстового разбора (0 мс) и с автономной компиляцией ELF64 за микросекунды.</p></details>
+<details><summary>Как Pmd проверяет безопасность памяти уровня Rust примерно за 5,8 нс на инструкцию?</summary><p>Каждая арена имеет тикет версии. Совместное чтение использует <code>ReadLease</code>; мутация на месте требует <code>AffineConsume</code>, что повышает версию. Более поздняя инструкция с устаревшим тикетом отклоняется за O(1) за один прямой проход — без многосекундного решателя проверки заимствований. (Эталонное измерение.)</p></details>
+<details><summary>Если люди не пишут .pd вручную, как команды отлаживают системы Pmd?</summary><p>Люди задают правила заранее — схемы данных (<code>ArenaDescriptor</code>), переключатели разрешений (<code>CapabilityMask</code>) и проверки приёмки (<code>AssertContract</code>) — пока ИИ перегенерирует проверенный бинарник. <code>pmd decompile</code> любой <code>.pd</code> файл обратно в читаемый <code>.pds</code> текст, и <code>pmd trace</code> печатает точные min, max, sum и счётчики NaN на каждом шаге.</p></details>
+<details><summary>Почему тулчейн Pmd написан на Rust, если Pmd должен заменить текстовые языки?</summary><p>Каждому новому языку нужен язык-хост для бутстрапа: первый компилятор C был написан на ассемблере, первый компилятор Rust — на OCaml. Верификатор, движок и компилятор ELF64 Pmd — это Rust без зависимостей с <code>#![forbid(unsafe_code)]</code>. После установки автономного <code>pmd</code> бинарник установлен, пользователи и агенты собирают и запускают <code>.pd</code> программы без rustc, Cargo или LLVM.</p></details>
+<details><summary>Может ли Pmd заменить Rust и Go для бэкенда и системного ПО?</summary><p>Такова заявленная цель, а база 0.1.0 уже покрывает поток управления, владение, ввод-вывод ОС, конкурентность, FFI и четыре нативных бэкенда. Честные пробелы — управление пакетами, WASI, арность &gt; 4, широта стандартной библиотеки, инструменты редактора и независимо перемеренные бенчмарки — перечислены на странице <a href="/ru/roadmap/">дорожная карта</a>. Pmd 0.1.0 пока не заявляет о паритете.</p></details>
+<details><summary>Стабилен ли формат .pd между версиями Pmd?</summary><p>Да. Формат v1.0 — магическое число, заголовок, раскладки кадров, все 105 опкодов, биты возможностей и коды трапов — навсегда заморожен для каждого релиза v1.x. Минорные релизы могут только добавлять ранее не назначенные опкоды, виды доказательств или биты возможностей и должны увеличивать байт минорной версии. Любое несовместимое изменение требует мажорной версии 2.</p></details>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>128-битный бинарный язык программирования для ИИ-агентов.</p><p><a href="/ru/about/">О Pmd</a> · <a href="/ru/install/">Установка</a></p></div>
+<div><h4>Документация</h4><ul><li><a href="/ru/spec/">Бинарная спецификация v1.0</a></li><li><a href="/ru/isa/">справочная карта ISA</a></li><li><a href="/ru/cli/">Справочник CLI</a></li><li><a href="/ru/mcp/">MCP-сервер</a></li><li><a href="/ru/stdlib/">Стандартная библиотека</a></li></ul></div>
+<div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
+<div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(будет создан)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

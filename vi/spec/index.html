@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặc tả nhị phân Pmd v1.0 (Đã đóng băng) — Pmd (.pd)</title>
+<meta name="description" content="Tóm tắt chuẩn của định dạng nhị phân .pd v1.0 đã đóng băng: PmdHeader, bố cục NodeFrame, các loại ProofEntry, section 5a/5b/5c, xác minh và hợp đồng tương thích.">
+<link rel="canonical" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/spec/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/spec/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/spec/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/spec/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/spec/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/spec/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/spec/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/spec/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/spec/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/spec/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/spec/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/spec/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/spec/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Đặc tả nhị phân Pmd v1.0 (Đã đóng băng) — Pmd (.pd)">
+<meta property="og:description" content="Tóm tắt chuẩn của định dạng nhị phân .pd v1.0 đã đóng băng: PmdHeader, bố cục NodeFrame, các loại ProofEntry, section 5a/5b/5c, xác minh và hợp đồng tương thích.">
+<meta property="og:url" content="https://pmdlang.com/vi/spec/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/vi/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
+<a href="/vi/spec/" class="active">Đặc tả</a>
+<a href="/vi/isa/">ISA</a>
+<a href="/vi/cli/">CLI</a>
+<a href="/vi/mcp/">MCP</a>
+<a href="/vi/stdlib/">Stdlib</a>
+<a href="/vi/install/">Cài đặt</a>
+<a href="/vi/web/">Web</a>
+<a href="/vi/cloud/">Cloud</a>
+<a href="/vi/benchmark/">Benchmark</a>
+<a href="/vi/roadmap/">Lộ trình</a>
+<a href="/vi/changelog/">Thay đổi</a>
+<a href="/vi/whitepaper/">Sách trắng</a>
+<a href="/vi/about/">Giới thiệu</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/spec/">English</a><a href="/vi/spec/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/spec/">中文</a><a href="/ja/spec/">日本語</a><a href="/ko/spec/">한국어</a><a href="/ru/spec/">Русский</a><a href="/de/spec/">Deutsch</a><a href="/fr/spec/">Français</a><a href="/es/spec/">Español</a><a href="/pt/spec/">Português</a><a href="/it/spec/">Italiano</a><a href="/nl/spec/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Đặc tả nhị phân Pmd v1.0 (đã đóng băng)</h1>
+<p><span class="badge green">ĐÃ ĐÓNG BĂNG</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>Đây là bản tóm tắt chuẩn của định dạng <code>.pd</code> nhị phân v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), phát hành cùng Pmd 0.1.0. Toàn văn nằm trong repository dưới dạng <code>docs/pmd_spec_v1.md</code> (và lịch sử trước khi đóng băng trong <code>docs/pmd_spec_v0.md</code>). Phương trình cốt lõi: <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<div class="toc"><strong>Trên trang này</strong><ul><li><a href="#layout">Bố cục container</a></li><li><a href="#header">PmdHeader (64 byte)</a></li><li><a href="#frame">Bố cục NodeFrame 128-bit</a></li><li><a href="#proofs">Các loại ProofEntry</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">Xác minh &amp; liên kết</a></li><li><a href="#compat">Hợp đồng tương thích</a></li></ul></div>
+<h2 id="layout">Bố cục container</h2>
+<p>Một <code>.pd</code> image gồm 4 section bắt buộc và 3 trailing section tùy chọn:</p>
+<pre><code>+--------------------------------------------------------------+
+| 1. PmdHeader (64 bytes, 64-byte aligned)                    |
++--------------------------------------------------------------+
+| 2. ArenaDescriptor table (arena_count x 16 bytes)            |
++--------------------------------------------------------------+
+| 3. ProofEntry sidecar table (proof_count x 16 bytes)         |
++--------------------------------------------------------------+
+| 4. NodeFrame table (node_count x 16 bytes)                   |
++--------------------------------------------------------------+
+| 5a. const_data (max 8 MiB)                                   |
++--------------------------------------------------------------+
+| 5b. link_meta, PDMK v1 (max 2 MiB)                           |
++--------------------------------------------------------------+
+| 5c. ffi_meta, PDFF v1/v2 (max 2 MiB)                         |
++--------------------------------------------------------------+</code></pre>
+<p><code>len(.pd) = 64 + 16 · (arena_count + proof_count + node_count) + const_data_bytes + link_meta_bytes + ffi_meta_bytes</code></p>
+<h2 id="header">PmdHeader (64 byte, little-endian)</h2>
+<table>
+<tr><th>Byte</th><th>Trường</th><th>Mô tả</th></tr>
+<tr><td>0–8</td><td><code>magic</code></td><td><code>b"PMD\x00\x01\x00\x00\x00"</code> — tiền tố <code>"PMD\x00"</code>, major 1, minor 0. Mọi giá trị khác đều fail-closed với <code>BadMagic</code>.</td></tr>
+<tr><td>8–16</td><td><code>graph_hash</code></td><td>Hash FNV-1a 64 bit (offset <code>0xcbf29ce484222325</code>, số nguyên tố <code>0x0100000001b3</code>) trên các section 2–4, với domain-separated folding (<code>0xD5/0xD6/0xD7</code>) cho các trailing section không rỗng. Không khớp sẽ fail-closed với <code>HashMismatch</code>.</td></tr>
+<tr><td>16–24</td><td><code>capability_mask</code></td><td>Phần cứng &amp; mặt nạ bit capability của OS (xem bên dưới).</td></tr>
+<tr><td>24–28</td><td><code>arena_count</code></td><td>Số lượng entry ArenaDescriptor (≤ 1.000.000).</td></tr>
+<tr><td>28–32</td><td><code>proof_count</code></td><td>Số lượng bản ghi ProofEntry (≤ 1.000.000).</td></tr>
+<tr><td>32–36</td><td><code>node_count</code></td><td>Số lệnh NodeFrame 128-bit (≤ 1.000.000).</td></tr>
+<tr><td>36–40</td><td><code>output_node</code></td><td>Chỉ số 0-based của node đầu ra chính (hoặc Func entry).</td></tr>
+<tr><td>40–44</td><td><code>const_data_bytes</code></td><td>Độ dài section 5a (≤ 8 MiB).</td></tr>
+<tr><td>44–48</td><td><code>link_meta_bytes</code></td><td>Độ dài section 5b, PDMK v1 (≤ 2 MiB).</td></tr>
+<tr><td>48–52</td><td><code>ffi_meta_bytes</code></td><td>Độ dài section 5c, PDFF v1/v2 (≤ 2 MiB).</td></tr>
+<tr><td>52–64</td><td><code>reserved</code></td><td>Phải toàn số 0; byte khác 0 sẽ fail-closed với <code>InvalidReservedHeader</code>.</td></tr>
+</table>
+<h3>Mặt nạ capability</h3>
+<table>
+<tr><th>Bit</th><th>Cờ</th><th>Ý nghĩa</th></tr>
+<tr><td>0x00</td><td><code>NONE</code></td><td>Chỉ tính toán thuần túy; cho phép giới hạn chi phí tĩnh.</td></tr>
+<tr><td>0x01</td><td><code>NET_RING</code></td><td>Enqueue vào ring NIC phần cứng.</td></tr>
+<tr><td>0x02</td><td><code>STORAGE_DMA</code></td><td>Đặt trước DMA lưu trữ trực tiếp.</td></tr>
+<tr><td>0x04</td><td><code>GPU_DISPATCH</code></td><td>Đặt trước dispatch GPU/NPU dị thể.</td></tr>
+<tr><td>0x08</td><td><code>DIVERGE</code></td><td>Vòng lặp không giới hạn, channel/task blocking, chu trình gọi.</td></tr>
+<tr><td>0x10</td><td><code>FS_READ</code></td><td>Syscall filesystem chỉ đọc.</td></tr>
+<tr><td>0x20</td><td><code>FS_WRITE</code></td><td>Syscall filesystem có sửa đổi.</td></tr>
+<tr><td>0x40</td><td><code>NET</code></td><td>Socket TCP/UDP, epoll, eventfd.</td></tr>
+<tr><td>0x80</td><td><code>CLOCK</code></td><td>Đồng hồ OS.</td></tr>
+<tr><td>0x100</td><td><code>STDIO</code></td><td>Stream chuẩn, đối số CLI, thoát sạch.</td></tr>
+<tr><td>0x200</td><td><code>TASK</code></td><td>Channel MPMC có giới hạn và worker task 1:1.</td></tr>
+<tr><td>0x400</td><td><code>FFI</code></td><td>Lời gọi hàm ngoại C-ABI động.</td></tr>
+</table>
+<h2 id="frame">Bố cục NodeFrame 128-bit (16 byte)</h2>
+<pre><code>Byte:  0          1            2            3            4..7 (32-bit)
+     +----------+------------+------------+------------+------------------------+
+     | opcode   | type_lane  | schedule   | proof_idx  | token_op (32 bits)     |
+     | (u8)     | (u8)       | _hint (u8) | (u8)       | [mode:2b|id:14b|ver:16]|
+     +----------+------------+------------+------------+------------------------+
+     | in_a (u32)                         | in_b (u32)                          |
+     +------------------------------------+-------------------------------------+</code></pre>
+<ul>
+<li><strong>type_lane</strong>: 4 bit cao = ElemType (<code>0x1</code> F64, <code>0x2</code> I64, <code>0x3</code> BoolMask, <code>0x5</code> U8); low 4 bits = SIMD width (<code>0x1</code> scalar, <code>0x4</code> lane4, <code>0x8</code> lane8).</li>
+<li><strong>schedule_hint</strong>: 4 bit cao = fusion group (0 chưa fuse, 1–15); 4 bit thấp = exec policy (0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
+<li><strong>token_op</strong>: 2 bit cao = TokenMode (<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); middle 14 bits = arena_id; low 16 bits = version.</li>
+</ul>
+<p>Mọi toán hạng của node phải tham chiếu tới một node đã xuất hiện trước đó (<code>&lt; i</code>), đảm bảo xác minh một lần duyệt O(N) mà không cần backtracking. Xem toàn bộ danh mục 105 opcode trên <a href="/vi/isa/">trang ISA</a>.</p>
+<h2 id="proofs">Các loại ProofEntry (mỗi loại 16 byte)</h2>
+<p>Mỗi <code>ProofEntry</code> là <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> nghĩa là <code>TRIVIAL_BY_SHAPE</code>.</p>
+<table>
+<tr><th>Loại</th><th>Tên</th><th>Chứng nhận</th></tr>
+<tr><td>1</td><td>SliceBounds</td><td><code>[lo..hi]</code> nằm trong một arena.</td></tr>
+<tr><td>2</td><td>GatherIndexInBounds</td><td>Các chỉ số Gather &lt; độ dài đích.</td></tr>
+<tr><td>3</td><td>BlockSig</td><td>Chuyển đổi phiên bản arena của block / kết quả có kiểu.</td></tr>
+<tr><td>4</td><td>LoopBound</td><td>Số lần lặp back-edge tối đa (1–1.000.000); bắt buộc trên mọi Loop không có DIVERGE.</td></tr>
+<tr><td>5</td><td>FuncSig</td><td>Chữ ký hàm (arity 0–4).</td></tr>
+<tr><td>6</td><td>RegionDecl</td><td>Slot region có thể mở rộng, có giới hạn 0–63 (≤ 256 MiB).</td></tr>
+<tr><td>7</td><td>RegionIndexInBounds</td><td>Lược bỏ kiểm tra biên runtime trên RegionLoad/Store.</td></tr>
+<tr><td>8</td><td>FuncRegionEffect</td><td>Dấu vết region theo frame-rule và chuyển đổi typestate.</td></tr>
+<tr><td>9</td><td>ConstDataSeg</td><td>Segment const_data chỉ đọc (tự sinh bởi <code>data seg</code>).</td></tr>
+<tr><td>10</td><td>ConstDataInBounds</td><td>Chứng nhận chỉ số ConstDataLoad.</td></tr>
+<tr><td>11</td><td>BrTableSpec</td><td>Bảng đích switch dày đặc (tự sinh).</td></tr>
+<tr><td>12</td><td>CallTable</td><td>Bảng gọi gián tiếp có kiểu (tự sinh).</td></tr>
+<tr><td>13</td><td>ChanDecl</td><td>Khai báo channel có giới hạn (tự sinh).</td></tr>
+<tr><td>14</td><td>FuncProofBase (v1.1)</td><td>Cửa sổ proof theo hàm; cho phép &gt; 1.000 proof trên các module đã liên kết.</td></tr>
+</table>
+<h2 id="sections">Sections 5a / 5b / 5c</h2>
+<ul>
+<li><strong>5a const_data (≤ 8 MiB)</strong>: payload bất biến được tham chiếu bởi các proof ConstDataSeg, BrTableSpec và CallTable. Các khoảng phải tăng nghiêm ngặt và không chồng lấn.</li>
+<li><strong>5b link_meta, PDMK v1 (≤ 2 MiB)</strong>: header <code>b"PDMK"</code>, version 1, ≤ 4096 entry gồm <code>(direction, kind, local_id, name_len, name_ascii)</code>. Bị lược bỏ sau khi liên kết đã xác minh.</li>
+<li><strong>5c ffi_meta, PDFF v1/v2 (≤ 2 MiB)</strong>: header 12 byte <code>(b"PDFF", version, lib_count, import_count)</code>, bảng SONAME và các entry FfiImport (arity 0–6). v2 thêm cho mỗi import <code>import_flags</code> (worker_safe). Mọi discriminant hoặc trailing byte không hợp lệ đều fail-closed.</li>
+<li><strong>Section 5d (v1.1, PDFX v1)</strong>: metadata export shared-library C-ABI, được gating bởi <code>PD_MAGIC_V1_1</code> (minor = 1). Xem <a href="/vi/isa/">ISA §6.4</a> và <a href="/vi/cli/">pmd build --shared</a>.</li>
+</ul>
+<h2 id="verify">Xác minh &amp; liên kết</h2>
+<p>Verifier chạy trong một lần duyệt xuôi duy nhất: SSA topo và scope sealing, sở hữu AffineToken đa arena qua ArenaVersionTrie (O(N + A)), typestate region với frame-rule composition, và capability gating. Liên kết đã xác minh (<code>pmd link</code>) thực thi không leo thang capability âm thầm (<code>(mod.cap &amp; !final_cap) == 0</code>), thỏa thuận chính xác FuncSig/FuncRegionContract, khử trùng lặp SONAME/import, sắp xếp topo xác định, và xác minh lại file thực thi đã liên kết. Mọi lỗi assembler, format, verifier và linker đều được ánh xạ thành một bản chẩn đoán JSON có cấu trúc <code>PMD-E001..PMD-E093</code> kèm gợi ý sửa lỗi và ví dụ khắc phục.</p>
+<h3>Mã thoát trap fail-closed</h3>
+<p>Người dùng <code>SysExit</code> mã là 0–63. Trap của ISA không trùng lặp: <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> out-of-bounds Gather/Region/ConstData/FfiBuf · <strong>72</strong> checked Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> giới hạn cấp phát region · <strong>75</strong> tràn độ sâu gọi/ngăn xếp · <strong>76</strong> CallIndirect vượt biên.</p>
+<h2 id="compat">Hợp đồng tương thích</h2>
+<p>Trên mọi bản v1.x, magic, header, bố cục frame, các section 5a–5c, thuật toán graph_hash, toàn bộ 105 opcode, 13 ProofRuleKind, capability bit và trap code đều <strong>đóng băng vĩnh viễn</strong>. Bản minor v1.y chỉ được gán opcode, proof kind (≥ 14), capability bit (≥ 0x800) hoặc header byte dự trữ chưa từng được gán — và phải tăng byte minor version. Mọi thay đổi không tương thích đều cần major version 2.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
+<div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(sắp tạo)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

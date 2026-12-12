@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper — Eerste principes van een binaire taal voor AI-agents — Pmd (.pd)</title>
+<meta name="description" content="Samenvatting van het Pmd-whitepaper v0.1: eerste principes, resultaten en citaat.">
+<link rel="canonical" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/whitepaper/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/whitepaper/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/whitepaper/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/whitepaper/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/whitepaper/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/whitepaper/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/whitepaper/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/whitepaper/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/whitepaper/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/whitepaper/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/whitepaper/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Whitepaper — Eerste principes van een binaire taal voor AI-agents — Pmd (.pd)">
+<meta property="og:description" content="Samenvatting van het Pmd-whitepaper v0.1: eerste principes, resultaten en citaat.">
+<meta property="og:url" content="https://pmdlang.com/whitepaper/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ga naar de inhoud</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/nl/"><img src="/assets/logo.svg" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Hoofd"><a href="/nl/">Home</a>
+<a href="/nl/spec/">Spec</a>
+<a href="/nl/isa/">ISA</a>
+<a href="/nl/cli/">CLI</a>
+<a href="/nl/mcp/">MCP</a>
+<a href="/nl/stdlib/">Stdlib</a>
+<a href="/nl/install/">Installeren</a>
+<a href="/nl/web/">Web</a>
+<a href="/nl/cloud/">Cloud</a>
+<a href="/nl/benchmark/">Benchmarks</a>
+<a href="/nl/roadmap/">Roadmap</a>
+<a href="/nl/changelog/">Changelog</a>
+<a href="/nl/whitepaper/" class="active">Whitepaper</a>
+<a href="/nl/about/">Over</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-nl.json" type="search" placeholder="Zoeken…" aria-label="Zoeken"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal">Nederlands <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/whitepaper/">English</a><a href="/vi/whitepaper/">Tiếng Việt</a><a href="/zh/whitepaper/">中文</a><a href="/ja/whitepaper/">日本語</a><a href="/ko/whitepaper/">한국어</a><a href="/ru/whitepaper/">Русский</a><a href="/de/whitepaper/">Deutsch</a><a href="/fr/whitepaper/">Français</a><a href="/es/whitepaper/">Español</a><a href="/pt/whitepaper/">Português</a><a href="/it/whitepaper/">Italiano</a><a href="/nl/whitepaper/" class="active" aria-current="true">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Whitepaper — eerste principes van een binaire taal voor AI-agents</h1>
+<p><span class="badge">v0.1</span> <span class="badge">Open Archive</span></p>
+<div class="notice"><b>Over dit paper:</b> het Pmd-whitepaper v0.1 formuleert de eerste principes achter de taal. De volledige tekst staat in <code>docs/WHITEPAPER_PMD_V0_1.md</code> in de Pmd-repository.</div>
+<h2>Abstract</h2>
+<p>AI-agents denken in getallen; CPU's voeren binair uit. Toch dwingt elke mainstream-taal AI om zijn intentie te serialiseren naar menselijke tekst, en betaalt vervolgens een compiler seconden om het terug te parsen naar een graaf, het schema te raden en geheugenveiligheid te bewijzen. Dit paper stelt het tegenovergestelde voor: een platte binaire instructieset waarin elk vast frame van 16 byte de operatie, het hardwareschema en de veiligheidsgetuige al meedraagt — zodat verificatie één enkele lineaire pass is en compilatie een directe stencil-naar-native-vertaling.</p>
+<h2>Eerste principes</h2>
+<ol>
+<li><strong>Binair is de native interface.</strong> Een agent die weet wat te berekenen, moet machine-controleerbare structuur uitsturen, geen proza dat opnieuw geparst moet worden.</li>
+<li><strong>Schema is data, geen inferentie.</strong> Eén schemabyte per instructie (SIMD vs multi-core vs GPU) verwijdert het raadspel van de optimiser.</li>
+<li><strong>Veiligheid is een ticket, geen solver.</strong> Geversioneerde geheugentickets maken ownership een lokale O(1)-controle in plaats van een globaal constraint-probleem.</li>
+<li><strong>Vertrouwen is controleerbaar.</strong> Elk binair bestand decompileert verliesloos naar leesbare tekst en traceert elke waarde; mensen houden de controle zonder binair te typen.</li>
+</ol>
+<h2>Resultaten (referentiemetingen)</h2>
+<p>Bij de filter–kwadraat–som-werklast van 80 MB haalt het ontwerp 51,53 GB/s (4,72× vs handgeschreven single-core C) door één schemabyte te muteren; verificatie kost ~5,8 ns per instructie; zelfstandige ELF64-compilatie duurt ~6,4 µs. Dit zijn referentiecijfers, nog niet onafhankelijk opnieuw uitgevoerd voor deze release — zie <a href="/nl/benchmark/">Benchmarks</a>.</p>
+<h2>Citaat</h2>
+<pre><code>@misc{pmd_whitepaper_v01,
+  title        = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
+  note         = {Pmd whitepaper v0.1},
+  year         = {2026},
+  url          = {https://pmdlang.com/whitepaper/}
+}</code></pre>
+<h2>Over dit paper</h2>
+<p>Het whitepaper is het ontwerpdocument voor Pmd: waarom een binaire instructieset, waarom het schema data is, waarom veiligheid een ticket is, en wat de gemeten resultaten zijn. Het is een levend document — correcties en hermetingen gaan naar <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Een binaire programmeertaal van 128 bit voor AI-agents.</p><p><a href="/nl/about/">Over Pmd</a> · <a href="/nl/install/">Installeren</a></p></div>
+<div><h4>Documentatie</h4><ul><li><a href="/nl/spec/">Binaire specificatie v1.0</a></li><li><a href="/nl/isa/">ISA-referentiekaart</a></li><li><a href="/nl/cli/">CLI-referentie</a></li><li><a href="/nl/mcp/">MCP-server</a></li><li><a href="/nl/stdlib/">Standaardbibliotheek</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(nog aan te maken)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+[
+ {
+  "t": "Pmd (.pd) — Un langage de programmation binaire 128 bits pour agents IA",
+  "d": "Pmd (.pd) est un langage de programmation binaire 128 bits pour agents IA : des instructions fixes de 16 octets portant algorithme, planification CPU et preuve de sécurité mémoire.",
+  "u": "/fr/",
+  "k": "pmd binary language ai agents 128-bit opcode verifier"
+ },
+ {
+  "t": "Spécification binaire Pmd v1.0 (figée)",
+  "d": "Résumé normatif du format binaire figé .pd v1.0 : PmdHeader, disposition NodeFrame, types de ProofEntry, sections 5a/5b/5c, vérification et contrat de compatibilité.",
+  "u": "/fr/spec/",
+  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+ },
+ {
+  "t": "Fiche de référence ISA — 105 opcodes figés",
+  "d": "Fiche de référence complète de l'ISA figée v1.0 à 105 opcodes pour Pmd (.pd) : données, arithmétique, flux de contrôle, régions, appels système, sockets, canaux, FFI.",
+  "u": "/fr/isa/",
+  "k": "isa opcode reference card 105"
+ },
+ {
+  "t": "Référence CLI — pmd",
+  "d": "Référence complète de la ligne de commande pmd : new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "u": "/fr/cli/",
+  "k": "cli pmd new check build run trace"
+ },
+ {
+  "t": "Serveur MCP — pmd-mcp",
+  "d": "pmd-mcp : un serveur MCP stdio JSON-RPC 2.0 avec 11 outils et 14 ressources embarquées pour agents IA.",
+  "u": "/fr/mcp/",
+  "k": "mcp server pmd-mcp tools json-rpc"
+ },
+ {
+  "t": "Bibliothèque standard — 11 modules",
+  "d": "La bibliothèque standard Pmd : 11 modules sans nouvel opcode (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "u": "/fr/stdlib/",
+  "k": "stdlib vec string hashmap http sqlite tls"
+ },
+ {
+  "t": "Installer Pmd",
+  "d": "Installez Pmd 0.1.0 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.",
+  "u": "/fr/install/",
+  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
+ },
+ {
+  "t": "Pmd Web — Créer et déployer des sites web avec Pmd",
+  "d": "Pmd Web : génération de projet pmd new --web, pmd serve/dev, fichiers statiques, /health, API JSON, déploiement VPS avec systemd ou Nginx, et limites honnêtes.",
+  "u": "/fr/web/",
+  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
+ },
+ {
+  "t": "Pmd Cloud — Déployer Pmd sur AWS",
+  "d": "Déployer Pmd sur AWS : runtime personnalisé Lambda (pmd new --lambda), Docker sur ECS Fargate ou App Runner, EC2 Graviton avec Nginx, modèles Terraform, /health et /metrics.",
+  "u": "/fr/cloud/",
+  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap"
+ },
+ {
+  "t": "Benchmarks",
+  "d": "Benchmarks Pmd : mesures de référence (filtre–carré–somme 51.53 GB/s, serveur KV HTTP, Pmd-50 96% pass@1) — pas encore réexécutées indépendamment pour cette version.",
+  "u": "/fr/benchmark/",
+  "k": "benchmark performance GB/s Pmd-50"
+ },
+ {
+  "t": "Feuille de route",
+  "d": "Feuille de route Pmd : fonctionnalités livrées en 0.1.0, et phases Pmd 1–5 (publication, packaging, stdlib, outillage, preuve).",
+  "u": "/fr/roadmap/",
+  "k": "roadmap milestones phases"
+ },
+ {
+  "t": "Journal des modifications",
+  "d": "Journal des modifications Pmd : 0.1.0, première version publique.",
+  "u": "/fr/changelog/",
+  "k": "changelog release history"
+ },
+ {
+  "t": "Livre blanc — Principes premiers d'un langage binaire pour agents IA",
+  "d": "Résumé du livre blanc Pmd v0.1 : principes premiers, résultats et citation.",
+  "u": "/fr/whitepaper/",
+  "k": "whitepaper first principles citation"
+ },
+ {
+  "t": "À propos de Pmd",
+  "d": "À propos de Pmd (.pd) : Pmd Language, MIT OR Apache-2.0. Licence et contact : thuong@pmdlang.com.",
+  "u": "/fr/about/",
+  "k": "about license contact"
+ }
+]

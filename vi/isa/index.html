@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẻ tham chiếu ISA — 105 opcode đã đóng băng — Pmd (.pd)</title>
+<meta name="description" content="Thẻ tham chiếu ISA v1.0 đóng băng đầy đủ 105 opcode cho Pmd (.pd): dữ liệu, số học, control flow, region, syscall, socket, channel, FFI.">
+<link rel="canonical" href="https://pmdlang.com/isa/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/isa/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/isa/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/isa/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/isa/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/isa/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/isa/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/isa/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/isa/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/isa/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/isa/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/isa/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/isa/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/isa/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Thẻ tham chiếu ISA — 105 opcode đã đóng băng — Pmd (.pd)">
+<meta property="og:description" content="Thẻ tham chiếu ISA v1.0 đóng băng đầy đủ 105 opcode cho Pmd (.pd): dữ liệu, số học, control flow, region, syscall, socket, channel, FFI.">
+<meta property="og:url" content="https://pmdlang.com/vi/isa/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/vi/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
+<a href="/vi/spec/">Đặc tả</a>
+<a href="/vi/isa/" class="active">ISA</a>
+<a href="/vi/cli/">CLI</a>
+<a href="/vi/mcp/">MCP</a>
+<a href="/vi/stdlib/">Stdlib</a>
+<a href="/vi/install/">Cài đặt</a>
+<a href="/vi/web/">Web</a>
+<a href="/vi/cloud/">Cloud</a>
+<a href="/vi/benchmark/">Benchmark</a>
+<a href="/vi/roadmap/">Lộ trình</a>
+<a href="/vi/changelog/">Thay đổi</a>
+<a href="/vi/whitepaper/">Sách trắng</a>
+<a href="/vi/about/">Giới thiệu</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/isa/">English</a><a href="/vi/isa/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/isa/">中文</a><a href="/ja/isa/">日本語</a><a href="/ko/isa/">한국어</a><a href="/ru/isa/">Русский</a><a href="/de/isa/">Deutsch</a><a href="/fr/isa/">Français</a><a href="/es/isa/">Español</a><a href="/pt/isa/">Português</a><a href="/it/isa/">Italiano</a><a href="/nl/isa/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Thẻ tham chiếu ISA — 105 opcode đã đóng băng</h1>
+<p><span class="badge green">ĐÃ ĐÓNG BĂNG v1.0</span> <span class="badge">0x01–0x92</span> <span class="badge">14 ProofRuleKinds</span></p>
+<p>Mọi chương trình Pmd đều là một đồ thị SSA xuôi, phẳng, một lần duyệt, gồm các lệnh cố định 16 byte <code>NodeFrame</code> . Mọi toán hạng phải trỏ tới một node xuất hiện trước đó một cách nghiêm ngặt (hoặc một node tương đối theo hàm bên trong <code>Func</code>..<code>End</code>). Dùng bảng dưới đây làm tham chiếu nhanh chính thức; văn bản chuẩn nằm trong <a href="/vi/spec/">đặc tả v1.0</a>.</p>
+<div class="toc"><strong>Nhóm opcode</strong><ul>
+<li><a href="#g-data">Dữ liệu, hằng số &amp; biến local — 0x01–0x09 (9)</a></li>
+<li><a href="#g-arith">Số học, toán học, reduction &amp; bitwise — 0x10–0x2F, 0x38–0x39 (34)</a></li>
+<li><a href="#g-io">I/O phần cứng &amp; hợp đồng — 0x30, 0x40 (2)</a></li>
+<li><a href="#g-control">Control flow, hàm &amp; dispatch — 0x50–0x5C (13)</a></li>
+<li><a href="#g-region">Region, typestate &amp; cầu nối dạng cột — 0x60–0x6B (12)</a></li>
+<li><a href="#g-syscall">Đối số OS, filesystem, đồng hồ &amp; exit — 0x70–0x78 (9)</a></li>
+<li><a href="#g-net">Socket &amp; epoll — 0x79–0x84 (12)</a></li>
+<li><a href="#g-chan">Channel, eventfd &amp; worker task — 0x85–0x90 (12)</a></li>
+<li><a href="#g-ffi">C-ABI FFI — 0x91–0x92 (2)</a></li>
+</ul></div>
+<p><label>Lọc opcode: <input id="isa-filter" type="search" placeholder="vd: RegionLoad, 0x63, epoll…" style="background:#111827;border:1px solid #1e293b;color:#f8fafc;border-radius:8px;padding:7px 10px;width:280px"></label></p>
+<h2 id="g-data">Dữ liệu, hằng số & biến local — 0x01–0x09 (9)</h2><table class="opcodes"><tr><th>Opcode</th><th>Tên</th><th>Mô tả</th></tr><tr><td><code>0x01</code></td><td><code>ArenaInput</code></td><td>Nạp slice f64 dạng cột từ một arena.</td></tr><tr><td><code>0x02</code></td><td><code>ConstF64</code></td><td>Hằng số thực dấu phẩy động IEEE-754 64 bit.</td></tr><tr><td><code>0x03</code></td><td><code>ArenaSlice</code></td><td>Sub-slice zero-copy, được chứng nhận bởi proof SliceBounds.</td></tr><tr><td><code>0x04</code></td><td><code>ArenaMutate</code></td><td>Sửa đổi tuyến tính tại chỗ; tiêu thụ AffineToken, tăng version +1.</td></tr><tr><td><code>0x05</code></td><td><code>ConstI64</code></td><td>Hằng số nguyên bù hai 64 bit.</td></tr><tr><td><code>0x06</code></td><td><code>LocalGet</code></td><td>Đọc một slot local scalar chắc chắn đã khởi tạo.</td></tr><tr><td><code>0x07</code></td><td><code>LocalSet</code></td><td>Ghi một giá trị scalar vào slot local.</td></tr><tr><td><code>0x08</code></td><td><code>ConstDataLen</code></td><td>Độ dài byte của một segment const_data.</td></tr><tr><td><code>0x09</code></td><td><code>ConstDataLoad</code></td><td>Nạp u8 hoặc i64 little-endian từ một segment const_data.</td></tr></table>
+<h2 id="g-arith">Số học, toán học, reduction & bitwise — 0x10–0x2F, 0x38–0x39 (34)</h2><table class="opcodes"><tr><th>Opcode</th><th>Tên</th><th>Mô tả</th></tr><tr><td><code>0x10</code></td><td><code>Add</code></td><td>Cộng từng phần tử / cộng scalar.</td></tr><tr><td><code>0x11</code></td><td><code>Sub</code></td><td>Trừ từng phần tử / trừ scalar.</td></tr><tr><td><code>0x12</code></td><td><code>Mul</code></td><td>Nhân từng phần tử / nhân scalar.</td></tr><tr><td><code>0x13</code></td><td><code>Div</code></td><td>Chia F64, hoặc chia scalar I64/U8 có kiểm tra (trap 72).</td></tr><tr><td><code>0x14</code></td><td><code>CmpGt</code></td><td>Predicate lớn-hơn không rẽ nhánh.</td></tr><tr><td><code>0x15</code></td><td><code>SelectZero</code></td><td>Select không rẽ nhánh: mask ? value : 0.</td></tr><tr><td><code>0x16</code></td><td><code>Min</code></td><td>Min từng phần tử không rẽ nhánh.</td></tr><tr><td><code>0x17</code></td><td><code>Max</code></td><td>Max từng phần tử không rẽ nhánh.</td></tr><tr><td><code>0x18</code></td><td><code>CmpLt</code></td><td>Predicate nhỏ-hơn không rẽ nhánh.</td></tr><tr><td><code>0x19</code></td><td><code>CmpEq</code></td><td>Predicate bằng nhau không rẽ nhánh.</td></tr><tr><td><code>0x1A</code></td><td><code>Abs</code></td><td>Giá trị tuyệt đối IEEE-754.</td></tr><tr><td><code>0x1B</code></td><td><code>Sqrt</code></td><td>Căn bậc hai IEEE-754.</td></tr><tr><td><code>0x1C</code></td><td><code>Floor</code></td><td>Làm tròn về -vô cực.</td></tr><tr><td><code>0x1D</code></td><td><code>Ceil</code></td><td>Làm tròn về +vô cực.</td></tr><tr><td><code>0x1E</code></td><td><code>Ln</code></td><td>Logarit tự nhiên từng phần tử.</td></tr><tr><td><code>0x1F</code></td><td><code>Exp</code></td><td>Hàm mũ tự nhiên từng phần tử.</td></tr><tr><td><code>0x20</code></td><td><code>FilterCompact</code></td><td>Nén stream, giữ lại các phần tử có mask đúng.</td></tr><tr><td><code>0x21</code></td><td><code>ReduceSum</code></td><td>Tổng ngang; fold 8 lane ghép trái chuẩn, bit-identical ở mọi nơi.</td></tr><tr><td><code>0x22</code></td><td><code>ReduceMax</code></td><td>Reduction max ngang.</td></tr><tr><td><code>0x23</code></td><td><code>Gather</code></td><td>Gather gián tiếp theo chỉ số, được chứng nhận bởi GatherIndexInBounds.</td></tr><tr><td><code>0x24</code></td><td><code>ReduceMin</code></td><td>Reduction min ngang.</td></tr><tr><td><code>0x25</code></td><td><code>MaskAnd</code></td><td>Phép hội mask boolean.</td></tr><tr><td><code>0x26</code></td><td><code>MaskOr</code></td><td>Phép tuyển mask boolean.</td></tr><tr><td><code>0x27</code></td><td><code>Fma</code></td><td>Fused multiply-add làm tròn một lần x*y+z.</td></tr><tr><td><code>0x28</code></td><td><code>MaskNot</code></td><td>Phủ định mask boolean scalar.</td></tr><tr><td><code>0x29</code></td><td><code>Cast</code></td><td>Cast scalar tường minh; float-to-int xấu sẽ trap (exit 73).</td></tr><tr><td><code>0x2A</code></td><td><code>BitAnd</code></td><td>AND bitwise scalar I64/U8.</td></tr><tr><td><code>0x2B</code></td><td><code>BitOr</code></td><td>OR bitwise scalar I64/U8.</td></tr><tr><td><code>0x2C</code></td><td><code>BitXor</code></td><td>XOR bitwise scalar I64/U8.</td></tr><tr><td><code>0x2D</code></td><td><code>Shl</code></td><td>Dịch trái scalar.</td></tr><tr><td><code>0x2E</code></td><td><code>ShrU</code></td><td>Dịch phải logic scalar.</td></tr><tr><td><code>0x2F</code></td><td><code>Rem</code></td><td>Phần dư scalar có kiểm tra (trap 72).</td></tr><tr><td><code>0x38</code></td><td><code>ShrS</code></td><td>Dịch phải số học scalar I64.</td></tr><tr><td><code>0x39</code></td><td><code>CmpLtU</code></td><td>So sánh nhỏ-hơn không dấu scalar I64.</td></tr></table>
+<h2 id="g-io">I/O phần cứng & hợp đồng — 0x30, 0x40 (2)</h2><table class="opcodes"><tr><th>Opcode</th><th>Tên</th><th>Mô tả</th></tr><tr><td><code>0x30</code></td><td><code>RingEnqueue</code></td><td>Enqueue đầu ra vào ring buffer phần cứng (cap NET_RING).</td></tr><tr><td><code>0x40</code></td><td><code>AssertContract</code></td><td>Assert đầu ra scalar hữu hạn, không NaN (trap 70).</td></tr></table>
+<h2 id="g-control">Control flow, hàm & dispatch — 0x50–0x5C (13)</h2><table class="opcodes"><tr><th>Opcode</th><th>Tên</th><th>Mô tả</th></tr><tr><td><code>0x50</code></td><td><code>Block</code></td><td>Header block thoát xuôi có cấu trúc.</td></tr><tr><td><code>0x51</code></td><td><code>Loop</code></td><td>Header vòng lặp rẽ nhánh ngược có cấu trúc (cần LoopBound trừ khi DIVERGE).</td></tr><tr><td><code>0x52</code></td><td><code>If</code></td><td>Header điều kiện có cấu trúc.</td></tr><tr><td><code>0x53</code></td><td><code>Else</code></td><td>Dấu phân cách nhánh thay thế của If bao quanh.</td></tr><tr><td><code>0x54</code></td><td><code>End</code></td><td>Terminator của Func, Block, Loop hoặc If.</td></tr><tr><td><code>0x55</code></td><td><code>Br</code></td><td>Rẽ nhánh có cấu trúc tương đối không điều kiện.</td></tr><tr><td><code>0x56</code></td><td><code>BrIf</code></td><td>Rẽ nhánh có cấu trúc tương đối có điều kiện.</td></tr><tr><td><code>0x57</code></td><td><code>Func</code></td><td>Header scope hàm.</td></tr><tr><td><code>0x58</code></td><td><code>Return</code></td><td>Return khỏi hàm bao quanh.</td></tr><tr><td><code>0x59</code></td><td><code>Call</code></td><td>Lời gọi hàm trực tiếp.</td></tr><tr><td><code>0x5A</code></td><td><code>CallArg</code></td><td>Đối số bổ sung đứng trước Call / CallIndirect / TaskSpawn / FfiCall.</td></tr><tr><td><code>0x5B</code></td><td><code>BrTable</code></td><td>Switch đa hướng dày đặc có cấu trúc.</td></tr><tr><td><code>0x5C</code></td><td><code>CallIndirect</code></td><td>Lời gọi gián tiếp có kiểu qua CallTable (trap 76 nếu vượt phạm vi).</td></tr></table>
+<h2 id="g-region">Region, typestate & cầu nối dạng cột — 0x60–0x6B (12)</h2><table class="opcodes"><tr><th>Opcode</th><th>Tên</th><th>Mô tả</th></tr><tr><td><code>0x60</code></td><td><code>RegionNew</code></td><td>Đặt lại một slot region thành N phần tử 0.</td></tr><tr><td><code>0x61</code></td><td><code>RegionGrow</code></td><td>Nối thêm các phần tử 0; trả về độ dài mới.</td></tr><tr><td><code>0x62</code></td><td><code>RegionLen</code></td><td>Số phần tử hiện tại của một region.</td></tr><tr><td><code>0x63</code></td><td><code>RegionLoad</code></td><td>Đọc phần tử có kiểm tra biên.</td></tr><tr><td><code>0x64</code></td><td><code>RegionStore</code></td><td>Ghi phần tử có kiểm tra biên (cần Owned).</td></tr><tr><td><code>0x65</code></td><td><code>RegionFree</code></td><td>Giải phóng một mapping region; độ dài trở thành 0.</td></tr><tr><td><code>0x66</code></td><td><code>RegionLease</code></td><td>Bắt đầu một read lease không tốn chi phí (Owned -> Leased).</td></tr><tr><td><code>0x67</code></td><td><code>RegionEndLease</code></td><td>Kết thúc một read lease (Leased -> Owned).</td></tr><tr><td><code>0x68</code></td><td><code>RegionMove</code></td><td>Di chuyển descriptor tuyến tính giữa các slot.</td></tr><tr><td><code>0x69</code></td><td><code>RegionDrop</code></td><td>Đánh dấu một region Plain Owned là Moved.</td></tr><tr><td><code>0x6A</code></td><td><code>RegionColumn</code></td><td>View cột SIMD zero-copy trên một region F64/BoolMask.</td></tr><tr><td><code>0x6B</code></td><td><code>RegionColumnStore</code></td><td>Store SIMD tại chỗ vào một region F64/BoolMask.</td></tr></table>
+<h2 id="g-syscall">Đối số OS, filesystem, đồng hồ & exit — 0x70–0x78 (9)</h2><table class="opcodes"><tr><th>Opcode</th><th>Tên</th><th>Mô tả</th></tr><tr><td><code>0x70</code></td><td><code>SysArgc</code></td><td>Số đối số guest (cap STDIO).</td></tr><tr><td><code>0x71</code></td><td><code>SysArgv</code></td><td>Sao chép một đối số CLI vào một region U8 Owned.</td></tr><tr><td><code>0x72</code></td><td><code>SysOpenAt</code></td><td>Mở một file/thư mục tương đối theo dirfd.</td></tr><tr><td><code>0x73</code></td><td><code>SysRead</code></td><td>Đọc byte từ stdin, một VFD file hoặc VFD socket.</td></tr><tr><td><code>0x74</code></td><td><code>SysWrite</code></td><td>Ghi byte ra stdout/stderr, một VFD file hoặc VFD socket.</td></tr><tr><td><code>0x75</code></td><td><code>SysClose</code></td><td>Đóng một FD ảo đang mở (>= 3).</td></tr><tr><td><code>0x76</code></td><td><code>SysStat</code></td><td>Stat một file thành 8 trường i64 chuẩn.</td></tr><tr><td><code>0x77</code></td><td><code>SysClockGettime</code></td><td>Đồng hồ OS theo nanosecond (cap CLOCK).</td></tr><tr><td><code>0x78</code></td><td><code>SysExit</code></td><td>Kết thúc ngay lập tức; mã thoát kẹp trong 0..=63.</td></tr></table>
+<h2 id="g-net">Socket & epoll — 0x79–0x84 (12)</h2><table class="opcodes"><tr><th>Opcode</th><th>Tên</th><th>Mô tả</th></tr><tr><td><code>0x79</code></td><td><code>SysSocket</code></td><td>Tạo một socket TCP/UDP IPv4/IPv6 (cap NET).</td></tr><tr><td><code>0x7A</code></td><td><code>SysSetsockopt</code></td><td>SO_REUSEADDR, TCP_NODELAY, SO_REUSEPORT.</td></tr><tr><td><code>0x7B</code></td><td><code>SysBind</code></td><td>Bind một socket tới sockaddr_in / sockaddr_in6.</td></tr><tr><td><code>0x7C</code></td><td><code>SysListen</code></td><td>Đánh dấu một socket TCP đã bind là listening.</td></tr><tr><td><code>0x7D</code></td><td><code>SysAccept</code></td><td>Chấp nhận một kết nối TCP.</td></tr><tr><td><code>0x7E</code></td><td><code>SysConnect</code></td><td>Kết nối một socket (lan truyền -EINPROGRESS khi non-blocking).</td></tr><tr><td><code>0x7F</code></td><td><code>SysGetsockname</code></td><td>Truy vấn địa chỉ socket local đã bind.</td></tr><tr><td><code>0x80</code></td><td><code>SysSendTo</code></td><td>Gửi byte trên một socket, kèm địa chỉ peer tùy chọn.</td></tr><tr><td><code>0x81</code></td><td><code>SysRecvFrom</code></td><td>Nhận byte vào một region U8 Owned.</td></tr><tr><td><code>0x82</code></td><td><code>SysEpollCreate</code></td><td>Tạo một FD ảo epoll.</td></tr><tr><td><code>0x83</code></td><td><code>SysEpollCtl</code></td><td>Thêm, xóa hoặc sửa một epoll watch.</td></tr><tr><td><code>0x84</code></td><td><code>SysEpollWait</code></td><td>Chờ các event sẵn sàng, giải nén thành các cặp [events, token].</td></tr></table>
+<h2 id="g-chan">Channel, eventfd & worker task — 0x85–0x90 (12)</h2><table class="opcodes"><tr><th>Opcode</th><th>Tên</th><th>Mô tả</th></tr><tr><td><code>0x85</code></td><td><code>ChanSend</code></td><td>Gửi channel blocking (cap TASK | DIVERGE).</td></tr><tr><td><code>0x86</code></td><td><code>ChanTrySend</code></td><td>Gửi channel non-blocking.</td></tr><tr><td><code>0x87</code></td><td><code>ChanRecv</code></td><td>Nhận channel blocking.</td></tr><tr><td><code>0x88</code></td><td><code>ChanTryRecv</code></td><td>Nhận channel non-blocking.</td></tr><tr><td><code>0x89</code></td><td><code>ChanRecvVal</code></td><td>Đọc payload scalar i64 nhận được gần nhất.</td></tr><tr><td><code>0x8A</code></td><td><code>ChanClose</code></td><td>Đóng một channel một cách idempotent; đánh thức các waiter.</td></tr><tr><td><code>0x8B</code></td><td><code>SysEventfd</code></td><td>Tạo một FD ảo eventfd Linux (cap NET).</td></tr><tr><td><code>0x8C</code></td><td><code>ChanBindEventfd</code></td><td>Bind một eventfd tới một channel để đánh thức epoll.</td></tr><tr><td><code>0x8D</code></td><td><code>TaskSpawn</code></td><td>Spawn một OS worker thread 1:1 share-nothing.</td></tr><tr><td><code>0x8E</code></td><td><code>TaskJoin</code></td><td>Join một worker; thu hồi stack của nó và trả về kết quả.</td></tr><tr><td><code>0x8F</code></td><td><code>TaskSelf</code></td><td>Handle của thread hiện tại (0 trên main, >0 trên worker).</td></tr><tr><td><code>0x90</code></td><td><code>SysCpuCount</code></td><td>Số CPU phần cứng khả dụng (>= 1).</td></tr></table>
+<h2 id="g-ffi">C-ABI FFI — 0x91–0x92 (2)</h2><table class="opcodes"><tr><th>Opcode</th><th>Tên</th><th>Mô tả</th></tr><tr><td><code>0x91</code></td><td><code>FfiBuf</code></td><td>Xây dựng một descriptor slice region không thoát cho FFI (cap FFI).</td></tr><tr><td><code>0x92</code></td><td><code>FfiCall</code></td><td>Gọi một hàm ngoại Section 5c (tối đa 6 đối số).</td></tr></table>
+<h2>Cú pháp node</h2>
+<pre><code>node $&lt;name&gt; = &lt;Opcode&gt; &lt;lane&gt; [fg=0] [pol=l1|simd|multicore|gpu] [proof=0] [tok=pure|read(a,v)|consume(a,v)] &lt;operands&gt;
+output $&lt;label&gt;</code></pre>
+<ul>
+<li><strong>Type lane</strong>: <code>f64x1</code>, <code>f64x4</code>, <code>f64x8</code>, <code>i64x1</code>, <code>u8x1</code>, <code>maskx1</code>, <code>maskx4</code>, <code>maskx8</code>.</li>
+<li><strong>Gợi ý lịch trình</strong>: <code>fg=0..63</code> (fusion group), <code>pol=l1</code> (AutoL1Tile), <code>pol=simd</code> (SimdStream), <code>pol=multicore</code> (MultiCore), <code>pol=gpu</code> (GpuDispatch).</li>
+<li><strong>Token tuyến tính</strong>: <code>tok=pure</code>, <code>tok=read(arena, ver)</code>, <code>tok=consume(arena, ver)</code> — version bắt đầu từ 1; một lần sửa đổi tiêu thụ nó và tăng lên ver + 1.</li>
+<li><strong>Chỉ thị header</strong>: <code>cap</code>, <code>arena</code>, <code>export</code>/<code>import</code>, <code>data seg</code>, <code>br_table</code>, <code>call_table</code>, <code>chan</code>, <code>ffi</code>, <code>const</code>, <code>record</code>. <code>output $label</code> phải đứng cuối.</li>
+</ul>
+<h2>Ví dụ thực hành</h2>
+<p>Ba chương trình tối thiểu bao phủ các tier chính. Dán chúng vào các file <code>.pds</code> và chạy <code>pmd check</code> / <code>pmd run</code>.</p>
+<pre><code># Tier A — columnar SIMD: sum x &gt; 5.0
+cap 0x0
+arena 0 len=8 lane=f64x8
+node $x = ArenaInput f64x8 fg=1 pol=simd tok=read(0,1) a=0 b=0
+node $c = ConstF64 f64x1 fg=1 pol=simd const=5.0
+node $m = CmpGt maskx8 fg=1 pol=simd a=$x b=$c
+node $s = SelectZero f64x8 fg=1 pol=simd a=$m b=$x
+node $r = ReduceSum f64x1 fg=1 pol=simd a=$s b=0
+node $o = AssertContract f64x1 fg=1 pol=simd a=$r b=0
+output $o</code></pre>
+<pre><code># Tier B — structured core: sum bytes in u8:input
+cap 0x0
+proof 1 rule=loop_bound target=0 lo=0 hi=1024 witness=0
+proof 2 rule=region_decl target=0 lo=0 hi=1024 witness=u8:input
+node $z = ConstI64 i64x1 const_i64=0
+node $one = ConstI64 i64x1 const_i64=1
+node $n = RegionLen i64x1 a=0 b=0
+node $s0 = LocalSet i64x1 a=0 b=$z
+node $s1 = LocalSet i64x1 a=1 b=$z
+node $blk = Block i64x1 a=0 b=0
+node $lp = Loop i64x1 proof=1 a=0 b=0
+node $i = LocalGet i64x1 a=0 b=0
+node $lt = CmpLt maskx1 a=$i b=$n
+node $done = MaskNot maskx1 a=$lt b=0
+node $exit = BrIf i64x1 a=$done b=1
+node $b = RegionLoad u8x1 a=0 b=$i
+node $bi = Cast i64x1 a=$b b=0
+node $acc = LocalGet i64x1 a=1 b=0
+node $acc2 = Add i64x1 a=$acc b=$bi
+node $sa = LocalSet i64x1 a=1 b=$acc2
+node $i2 = Add i64x1 a=$i b=$one
+node $si = LocalSet i64x1 a=0 b=$i2
+node $cont = Br i64x1 a=0 b=0
+node $e1 = End i64x1 a=0 b=0
+node $e2 = End i64x1 a=0 b=0
+node $res = LocalGet i64x1 a=1 b=0
+output $res</code></pre>
+<pre><code># Tier D — CLI args &amp; exit (cap STDIO)
+cap STDIO
+proof 1 rule=region_decl target=0 lo=0 hi=64 witness=u8:plain
+node $n64 = ConstI64 i64x1 const_i64=64
+node $z = ConstI64 i64x1 const_i64=0
+node $fd1 = ConstI64 i64x1 const_i64=1
+node $rn = RegionNew u8x1 a=0 b=$n64
+node $len = SysArgv i64x1 a=$z b=0 c=$z d=$n64
+node $w = SysWrite i64x1 a=$fd1 b=0 c=$z d=$len
+node $ex = SysExit i64x1 a=$z b=0
+output $z</code></pre>
+<script>
+(function(){var f=document.getElementById("isa-filter");if(!f)return;
+f.addEventListener("input",function(){var q=f.value.trim().toLowerCase();
+document.querySelectorAll("table.opcodes tbody tr").forEach(function(r){
+r.style.display=(!q||r.textContent.toLowerCase().indexOf(q)>=0)?"":"none";});});})();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
+<div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(sắp tạo)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

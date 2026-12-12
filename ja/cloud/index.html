@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd Cloud — AWS に Pmd をデプロイ (.pd)</title>
+<meta name="description" content="Pmd を AWS にデプロイ：Lambda カスタムランタイム（pmd new --lambda）、ECS Fargate / App Runner 上の Docker、Nginx 付き EC2 Graviton、Terraform テンプレート、/health と /metrics。">
+<link rel="canonical" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cloud/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/cloud/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/cloud/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/cloud/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/cloud/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/cloud/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/cloud/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/cloud/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/cloud/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/cloud/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/cloud/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/cloud/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd Cloud — AWS に Pmd をデプロイ (.pd)">
+<meta property="og:description" content="Pmd を AWS にデプロイ：Lambda カスタムランタイム（pmd new --lambda）、ECS Fargate / App Runner 上の Docker、Nginx 付き EC2 Graviton、Terraform テンプレート、/health と /metrics。">
+<meta property="og:url" content="https://pmdlang.com/ja/cloud/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ja/"><img src="/assets/logo.svg" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
+<nav aria-label="メイン"><a href="/ja/">ホーム</a>
+<a href="/ja/spec/">仕様</a>
+<a href="/ja/isa/">ISA</a>
+<a href="/ja/cli/">CLI</a>
+<a href="/ja/mcp/">MCP</a>
+<a href="/ja/stdlib/">Stdlib</a>
+<a href="/ja/install/">インストール</a>
+<a href="/ja/web/">Web</a>
+<a href="/ja/cloud/" class="active">Cloud</a>
+<a href="/ja/benchmark/">ベンチマーク</a>
+<a href="/ja/roadmap/">ロードマップ</a>
+<a href="/ja/changelog/">変更履歴</a>
+<a href="/ja/whitepaper/">ホワイトペーパー</a>
+<a href="/ja/about/">概要</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ja.json" type="search" placeholder="検索…" aria-label="検索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cloud/">English</a><a href="/vi/cloud/">Tiếng Việt</a><a href="/zh/cloud/">中文</a><a href="/ja/cloud/" class="active" aria-current="true">日本語</a><a href="/ko/cloud/">한국어</a><a href="/ru/cloud/">Русский</a><a href="/de/cloud/">Deutsch</a><a href="/fr/cloud/">Français</a><a href="/es/cloud/">Español</a><a href="/pt/cloud/">Português</a><a href="/it/cloud/">Italiano</a><a href="/nl/cloud/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Pmd Cloud</h1>
+<p><span class="badge green">Pmd 0.1.0 の新機能</span></p>
+<p>Pmd プログラムは外部ランタイム不要の単体ネイティブバイナリなので、AWS に自然に適合します。同じバイナリが Lambda カスタムランタイム、ECS Fargate や App Runner のコンテナ、あるいは EC2 インスタンス（Graviton (ARM64) を含む）で直接動きます。</p>
+<div class="notice"><b>状態：</b>Lambda 生成物、コンテナ構成、<code>deploy/aws/</code> テンプレートはこのリリースラインの新機能で、プロジェクトはまだ実際の AWS アカウントでエンドツーエンド実行していません。まずサンドボックスアカウントでテストし、実トラフィックの前に IAM ロールとセキュリティグループを確認してください。</div>
+<h2>1. Lambda カスタムランタイム</h2>
+<p><code>pmd new --lambda</code> はカスタムランタイム（<code>provided.al2023</code>）で動く関数を生成します。生成された <code>bootstrap</code> が Lambda Runtime API をポーリングし、イベントを1つずつ処理します。関数パッケージに言語ランタイムは入りません。HTTP 用に API Gateway か Lambda 関数 URL を前に置き、<code>--architectures</code>（Graviton は <code>arm64</code>、または <code>x86_64</code>）をビルドしたバイナリに合わせてください。</p>
+<pre><code>pmd new --lambda my-function
+cd my-function
+# build the bootstrap executable (see the generated README)
+zip function.zip bootstrap
+aws lambda create-function \
+  --function-name pmd-hello \
+  --runtime provided.al2023 \
+  --architectures arm64 \
+  --role arn:aws:iam::&lt;account-id&gt;:role/&lt;lambda-role&gt; \
+  --handler bootstrap \
+  --zip-file fileb://function.zip</code></pre>
+<h2>2. コンテナ：ECS Fargate と App Runner</h2>
+<p>リポジトリの <code>Dockerfile</code> はポート 8080 の Pmd Web サーバーを含む小さなイメージをビルドします。Amazon ECR にプッシュし、ECS Fargate（前に Application Load Balancer、ターゲットグループのヘルスチェック <code>/health</code>、Graviton は ARM64 タスクプラットフォーム）か、運用が最も少ない App Runner（そちらは <code>x86_64</code> イメージ）で実行します。TLS はロードバランサーか App Runner で終端します。Pmd 自体は TLS を終端しません。</p>
+<pre><code>docker build -t pmd-web .
+docker run --rm -p 8080:8080 pmd-web
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/metrics
+docker tag pmd-web:latest &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest
+docker push &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest</code></pre>
+<h2>3. Nginx 付き EC2 Graviton</h2>
+<p>Ubuntu を実行する Graviton インスタンス（例：<code>t4g</code> ファミリー）で <code>aarch64</code> 用 Pmd をインストールし、<code>pmd new --web</code> でサイトを生成し、systemd で <code>127.0.0.1:8080</code> に実行して、Nginx が TLS を終端してプロキシします。セキュリティグループでポート 8080 への直接アクセスを遮断してください。</p>
+<h2>4. Terraform</h2>
+<p><code>deploy/aws/terraform/</code> のテンプレートはインフラをコードとして記述し、デプロイをレビュー・再現可能にします。適用前にプランを読んでください。<code>apply</code> は課金対象リソースを作成します。テスト用スタックは終わったら <code>destroy</code> してください。</p>
+<pre><code>cd deploy/aws/terraform
+terraform init
+terraform plan
+terraform apply</code></pre>
+<h2>5. Graviton (ARM64)、ヘルスとメトリクス</h2>
+<p>Pmd の AOT コンパイラは Linux AArch64 ELF64 と x86_64 の両方を対象とするため、同じ <code>.pds</code> ソースが Graviton インスタンス、ARM64 Lambda、ARM64 Fargate タスク向けにビルドできます。デプロイ先のアーキテクチャ向けにビルドしてテストしてください。Pmd Web は <code>GET /health</code> にロードバランサーのヘルスチェック用 JSON を、<code>GET /metrics</code> にスクレイプ用テキストメトリクスを返します。ログは CloudWatch Logs に送ってください。</p>
+<h2>6. クラウドプログラム：AWS Activate と NVIDIA Inception</h2>
+<p>私たちは AWS Activate と NVIDIA Inception への申請を準備しています。目的は、上記のデプロイ経路を実際のクラウドアカウントで検証し、AI コード生成ツールをベンチマークし、将来の GPU スケジュールヒント設計を検討することです。これは計画であり、メンバーシップではありません。Pmd は現在 AWS や NVIDIA のメンバーやパートナーではなく、どちらの企業も Pmd を推薦していません。GPU サポートも将来のロードマップ項目です。Pmd は現在 GPU や CUDA をサポートしていません。</p>
+<h2>正直な制限</h2>
+<ul><li>Pmd Web サーバーは現在シングルスレッドでブロッキングです。Lambda の同時実行、Fargate タスク、インスタンスを増やしてスケールアウトしてください。</li><li>Pmd 自体に TLS、keep-alive、パスパラメータはありません。API ルートは完全一致です。</li><li>小さく始め、デプロイ前に AWS Budgets アラートを設定し、現在の AWS 価格を確認してください。価格はリージョンで異なります。</li></ul>
+<p>コストとクレジットの注意点を含む完全な手順は、リポジトリドキュメントの AWS ガイド（<code>docs/i18n/&lt;lang&gt;/aws.md</code>）にあります。質問は <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a> へ。</p>
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
+<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.0</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li><li><a href="/ja/web/">Pmd Web</a></li><li><a href="/ja/cloud/">Pmd Cloud</a></li></ul></div>
+<div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
+<div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（作成予定）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

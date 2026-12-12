@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd Cloud — 在 AWS 上部署 Pmd (.pd)</title>
+<meta name="description" content="在 AWS 上部署 Pmd：Lambda 自定义运行时（pmd new --lambda）、ECS Fargate 或 App Runner 上的 Docker、带 Nginx 的 EC2 Graviton、Terraform 模板、/health 与 /metrics。">
+<link rel="canonical" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cloud/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/cloud/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/cloud/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/cloud/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/cloud/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/cloud/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/cloud/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/cloud/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/cloud/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/cloud/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/cloud/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/cloud/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd Cloud — 在 AWS 上部署 Pmd (.pd)">
+<meta property="og:description" content="在 AWS 上部署 Pmd：Lambda 自定义运行时（pmd new --lambda）、ECS Fargate 或 App Runner 上的 Docker、带 Nginx 的 EC2 Graviton、Terraform 模板、/health 与 /metrics。">
+<meta property="og:url" content="https://pmdlang.com/zh/cloud/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/zh/"><img src="/assets/logo.svg" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="菜单">☰</button>
+<nav aria-label="主内容"><a href="/zh/">首页</a>
+<a href="/zh/spec/">规范</a>
+<a href="/zh/isa/">ISA</a>
+<a href="/zh/cli/">CLI</a>
+<a href="/zh/mcp/">MCP</a>
+<a href="/zh/stdlib/">Stdlib</a>
+<a href="/zh/install/">安装</a>
+<a href="/zh/web/">Web</a>
+<a href="/zh/cloud/" class="active">Cloud</a>
+<a href="/zh/benchmark/">基准测试</a>
+<a href="/zh/roadmap/">路线图</a>
+<a href="/zh/changelog/">更新日志</a>
+<a href="/zh/whitepaper/">白皮书</a>
+<a href="/zh/about/">关于</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cloud/">English</a><a href="/vi/cloud/">Tiếng Việt</a><a href="/zh/cloud/" class="active" aria-current="true">中文</a><a href="/ja/cloud/">日本語</a><a href="/ko/cloud/">한국어</a><a href="/ru/cloud/">Русский</a><a href="/de/cloud/">Deutsch</a><a href="/fr/cloud/">Français</a><a href="/es/cloud/">Español</a><a href="/pt/cloud/">Português</a><a href="/it/cloud/">Italiano</a><a href="/nl/cloud/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Pmd Cloud</h1>
+<p><span class="badge green">Pmd 0.1.0 新功能</span></p>
+<p>Pmd 程序是无需外部运行时的独立原生二进制文件，因此很适合 AWS：同一个二进制文件可作为 Lambda 自定义运行时、在 ECS Fargate 或 App Runner 的容器中，或直接在 EC2 实例上运行——包括 Graviton (ARM64)。</p>
+<div class="notice"><b>状态：</b>Lambda 脚手架、容器配置和 <code>deploy/aws/</code> 模板是本发布线的新功能，项目尚未在真实 AWS 账户上端到端运行验证。请先在沙盒账户中测试，并在真实流量前检查 IAM 角色和安全组。</div>
+<h2>1. Lambda 自定义运行时</h2>
+<p><code>pmd new --lambda</code> 生成以自定义运行时（<code>provided.al2023</code>）运行的函数：生成的 <code>bootstrap</code> 可执行文件轮询 Lambda Runtime API，逐个处理事件。函数包中不包含任何语言运行时。在前面放置 API Gateway 或 Lambda 函数 URL 处理 HTTP，并让 <code>--architectures</code>（Graviton 用 <code>arm64</code>，或 <code>x86_64</code>）与构建的二进制文件一致。</p>
+<pre><code>pmd new --lambda my-function
+cd my-function
+# build the bootstrap executable (see the generated README)
+zip function.zip bootstrap
+aws lambda create-function \
+  --function-name pmd-hello \
+  --runtime provided.al2023 \
+  --architectures arm64 \
+  --role arn:aws:iam::&lt;account-id&gt;:role/&lt;lambda-role&gt; \
+  --handler bootstrap \
+  --zip-file fileb://function.zip</code></pre>
+<h2>2. 容器：ECS Fargate 与 App Runner</h2>
+<p>仓库的 <code>Dockerfile</code> 构建一个在 8080 端口运行 Pmd Web 服务器的小镜像。将其推送到 Amazon ECR，然后在 ECS Fargate 上运行（前面放 Application Load Balancer、目标组健康检查 <code>/health</code>、Graviton 使用 ARM64 任务平台），或在 App Runner 上以最少运维运行（那里使用 <code>x86_64</code> 镜像）。TLS 在负载均衡器或 App Runner 处终止——Pmd 本身不终止 TLS。</p>
+<pre><code>docker build -t pmd-web .
+docker run --rm -p 8080:8080 pmd-web
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/metrics
+docker tag pmd-web:latest &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest
+docker push &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest</code></pre>
+<h2>3. 带 Nginx 的 EC2 Graviton</h2>
+<p>在运行 Ubuntu 的 Graviton 实例（例如 <code>t4g</code> 系列）上，为 <code>aarch64</code> 安装 Pmd，用 <code>pmd new --web</code> 生成站点，用 systemd 在 <code>127.0.0.1:8080</code> 运行，并让 Nginx 终止 TLS 并反向代理。在安全组中阻止直接访问 8080 端口。</p>
+<h2>4. Terraform</h2>
+<p><code>deploy/aws/terraform/</code> 中的模板以代码形式描述基础设施，使部署可审查、可重复。应用前阅读计划——<code>apply</code> 会创建收费资源——测试栈用完后执行 <code>destroy</code>。</p>
+<pre><code>cd deploy/aws/terraform
+terraform init
+terraform plan
+terraform apply</code></pre>
+<h2>5. Graviton (ARM64)、健康检查与指标</h2>
+<p>Pmd 的 AOT 编译器同时支持 Linux AArch64 ELF64 和 x86_64，因此同一份 <code>.pds</code> 源码可为 Graviton 实例、ARM64 Lambda 和 ARM64 Fargate 任务构建；请为部署架构构建并测试。Pmd Web 以 JSON 回答 <code>GET /health</code> 供负载均衡器健康检查，以文本指标回答 <code>GET /metrics</code> 供抓取；将日志发送到 CloudWatch Logs。</p>
+<h2>6. 云计划：AWS Activate 与 NVIDIA Inception</h2>
+<p>我们正在准备 AWS Activate 和 NVIDIA Inception 的申请——以便在真实云账户上验证上述部署路径、基准测试 AI 代码生成工具，并探索未来的 GPU 调度提示设计。这是计划，不是成员资格：Pmd 目前不是 AWS 或 NVIDIA 的成员或合作伙伴，两家公司也未为 Pmd 背书。GPU 支持同样是未来路线图事项——Pmd 目前不支持 GPU 或 CUDA。</p>
+<h2>如实说明的限制</h2>
+<ul><li>Pmd Web 服务器目前是单线程阻塞式：请通过 Lambda 并发、Fargate 任务或实例横向扩展。</li><li>Pmd 本身没有 TLS、keep-alive 或路径参数；API 路由精确匹配。</li><li>从小规格开始，部署前设置 AWS Budgets 警报，并核实当前 AWS 价格——价格随区域而异。</li></ul>
+<p>完整分步说明（包括成本与积分说明）见仓库文档中的 AWS 指南（<code>docs/i18n/&lt;lang&gt;/aws.md</code>）。有问题请发邮件至 <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>。</p>
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li><li><a href="/zh/web/">Pmd Web</a></li><li><a href="/zh/cloud/">Pmd Cloud</a></li></ul></div>
+<div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
+<div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（待创建）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

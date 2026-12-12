@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap — Pmd (.pd)</title>
+<meta name="description" content="Pmd roadmap: features shipped in 0.1.0, and Pmd phases 1–5 (publish, packaging, stdlib, tooling, proof).">
+<link rel="canonical" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/roadmap/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/roadmap/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/roadmap/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/roadmap/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/roadmap/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/roadmap/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Roadmap — Pmd (.pd)">
+<meta property="og:description" content="Pmd roadmap: features shipped in 0.1.0, and Pmd phases 1–5 (publish, packaging, stdlib, tooling, proof).">
+<meta property="og:url" content="https://pmdlang.com/roadmap/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/"><img src="/assets/logo.svg" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Main"><a href="/">Home</a>
+<a href="/spec/">Spec</a>
+<a href="/isa/">ISA</a>
+<a href="/cli/">CLI</a>
+<a href="/mcp/">MCP</a>
+<a href="/stdlib/">Stdlib</a>
+<a href="/install/">Install</a>
+<a href="/web/">Web</a>
+<a href="/cloud/">Cloud</a>
+<a href="/benchmark/">Benchmark</a>
+<a href="/roadmap/" class="active">Roadmap</a>
+<a href="/changelog/">Changelog</a>
+<a href="/whitepaper/">Whitepaper</a>
+<a href="/about/">About</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-en.json" type="search" placeholder="Search…" aria-label="Search"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">English <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/roadmap/" class="active" aria-current="true">English</a><a href="/vi/roadmap/">Tiếng Việt</a><a href="/zh/roadmap/">中文</a><a href="/ja/roadmap/">日本語</a><a href="/ko/roadmap/">한국어</a><a href="/ru/roadmap/">Русский</a><a href="/de/roadmap/">Deutsch</a><a href="/fr/roadmap/">Français</a><a href="/es/roadmap/">Español</a><a href="/pt/roadmap/">Português</a><a href="/it/roadmap/">Italiano</a><a href="/nl/roadmap/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Roadmap</h1>
+<p>Pmd 0.1.0 ships with the full feature set below. The work ahead is packaging, stdlib depth, tooling and proof.</p>
+<h2>Shipped in 0.1.0</h2>
+<table>
+<tr><th>Area</th><th>Delivered</th></tr>
+<tr><td>Core ISA</td><td>105-opcode frozen v1.0 ISA, single-pass O(N) verifier, 14 ProofRuleKinds.</td></tr>
+<tr><td>Control flow &amp; data</td><td>Structured control flow, functions, typed locals, growable regions, region ownership typestate.</td></tr>
+<tr><td>Systems I/O</td><td>Capability-gated OS syscalls, TCP/UDP sockets, epoll/kqueue/WSAPoll, channels and worker tasks.</td></tr>
+<tr><td>Services</td><td>HTTP KV server, SQLite service, C-ABI FFI and shared libraries.</td></tr>
+<tr><td>Backends</td><td>Four zero-LLVM native AOT targets: Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64.</td></tr>
+<tr><td>Agents</td><td>11-module stdlib, 11-tool MCP server, Kani proofs, 64-program conformance suite, Pmd-50 benchmark.</td></tr>
+</table>
+<h2>Pmd phases</h2>
+<table>
+<tr><th>Phase</th><th>Version</th><th>Work</th></tr>
+<tr><td>0 — done</td><td>0.1.0</td><td>First public release: build, smoke test, this website.</td></tr>
+<tr><td>1 — publish</td><td>0.1.x</td><td>Create <code>PMD-Lang/pmd</code> on GitHub, enable CI, finish the full test suite on a normal runner, cut the first release tarball, fix <code>install.sh</code>.</td></tr>
+<tr><td>2 — packaging</td><td>0.2.0</td><td><code>pmd.toml</code> dependencies + lockfile + registry index; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
+<tr><td>3 — stdlib</td><td>0.3.0</td><td>Regex, time, rand, crypto, env/process, fuller FS; decide the arity &gt; 4 story (struct args vs a versioned format bump — never silent).</td></tr>
+<tr><td>4 — targets &amp; tooling</td><td>0.4.0</td><td>WASI backend, LSP + formatter, a real debugger on top of <code>pmd trace</code>.</td></tr>
+<tr><td>5 — proof</td><td>1.0.0</td><td>Re-run all benchmarks + Pmd-50 on neutral hardware, publish reproducible results, and only then claim parity with Rust/Go for a defined workload class.</td></tr>
+</table>
+<h2>Non-goals</h2>
+<ul>
+<li><strong>No backtracking solvers</strong> — verification stays single-pass O(N).</li>
+<li><strong>No garbage collector</strong> — ownership is linear and compile-time.</li>
+<li><strong>No silent fallbacks</strong> — unknown versions, opcodes or capabilities fail closed.</li>
+<li><strong>No weakening the verifier</strong> — any change to safety guarantees needs a versioned format bump and a regression test.</li>
+</ul>
+<p>Discussion and corrections: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
+<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.0</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(to be created)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark figures on this site are reference measurements, not yet independently re-run for this release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>标准库 — 11 个模块 — Pmd (.pd)</title>
+<meta name="description" content="Pmd 标准库：11 个零新增操作码模块（vec、string、hashmap、io、http、sqlite、slab、json_tape、http_client、ws_frame、tls）。">
+<link rel="canonical" href="https://pmdlang.com/stdlib/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/stdlib/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/stdlib/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/stdlib/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/stdlib/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/stdlib/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/stdlib/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/stdlib/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/stdlib/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/stdlib/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/stdlib/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/stdlib/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/stdlib/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/stdlib/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="标准库 — 11 个模块 — Pmd (.pd)">
+<meta property="og:description" content="Pmd 标准库：11 个零新增操作码模块（vec、string、hashmap、io、http、sqlite、slab、json_tape、http_client、ws_frame、tls）。">
+<meta property="og:url" content="https://pmdlang.com/zh/stdlib/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/zh/"><img src="/assets/logo.svg" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="菜单">☰</button>
+<nav aria-label="主内容"><a href="/zh/">首页</a>
+<a href="/zh/spec/">规范</a>
+<a href="/zh/isa/">ISA</a>
+<a href="/zh/cli/">CLI</a>
+<a href="/zh/mcp/">MCP</a>
+<a href="/zh/stdlib/" class="active">Stdlib</a>
+<a href="/zh/install/">安装</a>
+<a href="/zh/web/">Web</a>
+<a href="/zh/cloud/">Cloud</a>
+<a href="/zh/benchmark/">基准测试</a>
+<a href="/zh/roadmap/">路线图</a>
+<a href="/zh/changelog/">更新日志</a>
+<a href="/zh/whitepaper/">白皮书</a>
+<a href="/zh/about/">关于</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/stdlib/">English</a><a href="/vi/stdlib/">Tiếng Việt</a><a href="/zh/stdlib/" class="active" aria-current="true">中文</a><a href="/ja/stdlib/">日本語</a><a href="/ko/stdlib/">한국어</a><a href="/ru/stdlib/">Русский</a><a href="/de/stdlib/">Deutsch</a><a href="/fr/stdlib/">Français</a><a href="/es/stdlib/">Español</a><a href="/pt/stdlib/">Português</a><a href="/it/stdlib/">Italiano</a><a href="/nl/stdlib/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>标准库 — 11 个模块，零新增操作码</h1>
+<p>每个标准库模块都用纯 <code>.pds</code> 编写并内嵌于 <code>pmd-mcp</code>，智能体无需检出即可冷启动使用。在 <code>pmd_link_modules</code>' <code>stdlib</code> 数组中传入简称（<code>["vec"]</code>, <code>["slab", "json_tape"]</code>），或查看逐字源代码： <code>pmd://stdlib/&lt;name&gt;</code>.</p>
+<table>
+<tr><th>模块</th><th>能力</th><th>提供内容</th></tr>
+<tr><td><code>vec</code></td><td>CAP_NONE</td><td>区域上的可增长类型化向量：push、pop、get/set、length、迭代辅助函数。</td></tr>
+<tr><td><code>string</code></td><td>CAP_NONE</td><td>字节区域上的 UTF-8 字符串处理：length、compare、search、slice、append。</td></tr>
+<tr><td><code>hashmap</code></td><td>CAP_NONE</td><td>开放寻址哈希表，迭代确定、有界探测。</td></tr>
+<tr><td><code>io</code></td><td>STDIO</td><td>stdin/stdout 上的行与缓冲 I/O 辅助函数，带显式错误码。</td></tr>
+<tr><td><code>http</code></td><td>NET</td><td>HTTP/1.1 服务器原语：请求解析、路由、响应写入。</td></tr>
+<tr><td><code>sqlite</code></td><td>FFI</td><td>经由 C-ABI FFI 的 SQLite3：open、prepare、bind、step、列读取、finalize、close。</td></tr>
+<tr><td><code>slab</code></td><td>CAP_NONE</td><td>分代式 64 位 <code>GenHandle</code> 记录分配器（O(1) 空闲链表、ABA 安全、过期句柄触发陷阱 71）。</td></tr>
+<tr><td><code>json_tape</code></td><td>CAP_NONE</td><td>RFC 8259 JSON 索引器：扁平 64 位结构带、O(1) 子树跳过、UTF-16 代理对反转义。</td></tr>
+<tr><td><code>http_client</code></td><td>CAP_NONE</td><td>防注入的 HTTP/1.1 请求与 WebSocket 升级序列化器；流式分块响应解析器（按 RFC 9112 拒绝走私）。</td></tr>
+<tr><td><code>ws_frame</code></td><td>CAP_NONE</td><td>RFC 6455 WebSocket 成帧：7/16/64 位长度、32 位 XOR 掩码。</td></tr>
+<tr><td><code>tls</code></td><td>FFI | DIVERGE</td><td>OpenSSL 3 Memory-BIO TLS 1.2/1.3 封装（libssl + libcrypto），跨 Linux、macOS 与 Windows 映射。</td></tr>
+</table>
+<h2>示例：与标准库链接</h2>
+<pre><code>// via MCP
+pmd_link_modules({ modules: [myApp], stdlib: ["vec", "string"], entry: "app::main" })
+
+// via CLI
+pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::main</code></pre>
+<p>如今尚缺的一等标准库：regex、datetime/timezone、random、crypto（SHA-256 目前仅可经由 FFI/OpenSSL）、更完整的文件系统/进程/环境 API、日志与指标。见 <a href="/zh/roadmap/">路线图</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li></ul></div>
+<div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
+<div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（待创建）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

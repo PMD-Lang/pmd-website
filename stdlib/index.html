@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard Library — 11 Modules — Pmd (.pd)</title>
+<meta name="description" content="The Pmd standard library: 11 zero-new-opcode modules (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).">
+<link rel="canonical" href="https://pmdlang.com/stdlib/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/stdlib/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/stdlib/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/stdlib/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/stdlib/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/stdlib/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/stdlib/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/stdlib/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/stdlib/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/stdlib/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/stdlib/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/stdlib/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/stdlib/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/stdlib/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Standard Library — 11 Modules — Pmd (.pd)">
+<meta property="og:description" content="The Pmd standard library: 11 zero-new-opcode modules (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).">
+<meta property="og:url" content="https://pmdlang.com/stdlib/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/"><img src="/assets/logo.svg" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Main"><a href="/">Home</a>
+<a href="/spec/">Spec</a>
+<a href="/isa/">ISA</a>
+<a href="/cli/">CLI</a>
+<a href="/mcp/">MCP</a>
+<a href="/stdlib/" class="active">Stdlib</a>
+<a href="/install/">Install</a>
+<a href="/web/">Web</a>
+<a href="/cloud/">Cloud</a>
+<a href="/benchmark/">Benchmark</a>
+<a href="/roadmap/">Roadmap</a>
+<a href="/changelog/">Changelog</a>
+<a href="/whitepaper/">Whitepaper</a>
+<a href="/about/">About</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-en.json" type="search" placeholder="Search…" aria-label="Search"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">English <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/stdlib/" class="active" aria-current="true">English</a><a href="/vi/stdlib/">Tiếng Việt</a><a href="/zh/stdlib/">中文</a><a href="/ja/stdlib/">日本語</a><a href="/ko/stdlib/">한국어</a><a href="/ru/stdlib/">Русский</a><a href="/de/stdlib/">Deutsch</a><a href="/fr/stdlib/">Français</a><a href="/es/stdlib/">Español</a><a href="/pt/stdlib/">Português</a><a href="/it/stdlib/">Italiano</a><a href="/nl/stdlib/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Standard library — 11 modules, zero new opcodes</h1>
+<p>Every stdlib module is written in pure <code>.pds</code> and embedded in <code>pmd-mcp</code>, so agents can use them cold-start with no checkout. Pass short names in <code>pmd_link_modules</code>' <code>stdlib</code> array (<code>["vec"]</code>, <code>["slab", "json_tape"]</code>), or inspect verbatim source via <code>pmd://stdlib/&lt;name&gt;</code>.</p>
+<table>
+<tr><th>Module</th><th>Capability</th><th>What it provides</th></tr>
+<tr><td><code>vec</code></td><td>CAP_NONE</td><td>Growable typed vector over regions: push, pop, get/set, length, iteration helpers.</td></tr>
+<tr><td><code>string</code></td><td>CAP_NONE</td><td>UTF-8 string handling on byte regions: length, compare, search, slice, append.</td></tr>
+<tr><td><code>hashmap</code></td><td>CAP_NONE</td><td>Open-addressing hash map with deterministic iteration and bounded probes.</td></tr>
+<tr><td><code>io</code></td><td>STDIO</td><td>Line and buffer I/O helpers over stdin/stdout with explicit error codes.</td></tr>
+<tr><td><code>http</code></td><td>NET</td><td>HTTP/1.1 server primitives: request parsing, routing, response writing.</td></tr>
+<tr><td><code>sqlite</code></td><td>FFI</td><td>SQLite3 via C-ABI FFI: open, prepare, bind, step, column reads, finalize, close.</td></tr>
+<tr><td><code>slab</code></td><td>CAP_NONE</td><td>Generational 64-bit <code>GenHandle</code> record allocator (O(1) free-list, ABA-safe, trap 71 on stale handles).</td></tr>
+<tr><td><code>json_tape</code></td><td>CAP_NONE</td><td>RFC 8259 JSON indexer: flat 64-bit structural tape, O(1) subtree skip, UTF-16 surrogate unescaping.</td></tr>
+<tr><td><code>http_client</code></td><td>CAP_NONE</td><td>Injection-safe HTTP/1.1 request and WebSocket-upgrade serializer; streaming chunked response parser (RFC 9112 smuggling rejection).</td></tr>
+<tr><td><code>ws_frame</code></td><td>CAP_NONE</td><td>RFC 6455 WebSocket framing: 7/16/64-bit lengths, 32-bit XOR masking.</td></tr>
+<tr><td><code>tls</code></td><td>FFI | DIVERGE</td><td>OpenSSL 3 Memory-BIO TLS 1.2/1.3 wrapper (libssl + libcrypto), cross-mapped across Linux, macOS and Windows.</td></tr>
+</table>
+<h2>Example: link with stdlib</h2>
+<pre><code>// via MCP
+pmd_link_modules({ modules: [myApp], stdlib: ["vec", "string"], entry: "app::main" })
+
+// via CLI
+pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::main</code></pre>
+<p>Missing as first-class stdlib today: regex, datetime/timezone, random, crypto (SHA-256 currently only via FFI/OpenSSL), fuller filesystem/process/env APIs, logging and metrics. See the <a href="/roadmap/">roadmap</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
+<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.0</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(to be created)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark figures on this site are reference measurements, not yet independently re-run for this release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

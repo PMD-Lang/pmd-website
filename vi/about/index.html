@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới thiệu về Pmd — Pmd (.pd)</title>
+<meta name="description" content="Giới thiệu về Pmd (.pd): Pmd Language, MIT OR Apache-2.0. Giấy phép và liên hệ: thuong@pmdlang.com.">
+<link rel="canonical" href="https://pmdlang.com/about/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/about/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/about/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/about/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/about/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/about/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/about/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/about/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/about/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/about/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/about/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/about/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/about/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/about/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Giới thiệu về Pmd — Pmd (.pd)">
+<meta property="og:description" content="Giới thiệu về Pmd (.pd): Pmd Language, MIT OR Apache-2.0. Giấy phép và liên hệ: thuong@pmdlang.com.">
+<meta property="og:url" content="https://pmdlang.com/vi/about/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/vi/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
+<a href="/vi/spec/">Đặc tả</a>
+<a href="/vi/isa/">ISA</a>
+<a href="/vi/cli/">CLI</a>
+<a href="/vi/mcp/">MCP</a>
+<a href="/vi/stdlib/">Stdlib</a>
+<a href="/vi/install/">Cài đặt</a>
+<a href="/vi/web/">Web</a>
+<a href="/vi/cloud/">Cloud</a>
+<a href="/vi/benchmark/">Benchmark</a>
+<a href="/vi/roadmap/">Lộ trình</a>
+<a href="/vi/changelog/">Thay đổi</a>
+<a href="/vi/whitepaper/">Sách trắng</a>
+<a href="/vi/about/" class="active">Giới thiệu</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/about/">English</a><a href="/vi/about/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/about/">中文</a><a href="/ja/about/">日本語</a><a href="/ko/about/">한국어</a><a href="/ru/about/">Русский</a><a href="/de/about/">Deutsch</a><a href="/fr/about/">Français</a><a href="/es/about/">Español</a><a href="/pt/about/">Português</a><a href="/it/about/">Italiano</a><a href="/nl/about/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Giới thiệu về Pmd</h1>
+<p>Pmd (.pd) là ngôn ngữ lập trình nhị phân 128-bit cho AI agent: thay vì gõ văn bản của con người, agent phát ra các lệnh cố định 16 byte đã mang sẵn thuật toán, lịch trình CPU và chứng minh an toàn bộ nhớ. Nó được thiết kế để thay thế Rust và Go cho phần mềm hệ thống do AI tạo ra — với sự trung thực rằng phiên bản 0.1.0 là điểm khởi đầu của con đường đó, chứ không phải đích đến.</p>
+<h2>Lịch sử</h2>
+<div class="callout"><p><strong>Pmd 0.1.0 là bản phát hành công khai đầu tiên</strong> (2026-12-11) của Pmd Language. Nó mang định dạng nhị phân v1.0 đã đóng băng, ISA 105 opcode, verifier O(N), bốn backend native không LLVM, 11 module stdlib và máy chủ MCP — một nền tảng hoàn chỉnh cho phần mềm hệ thống do AI tạo ra, với packaging, WASI, stdlib dày hơn và công cụ editor vẫn đang tới (xem <a href="/vi/roadmap/">lộ trình</a>).</p></div>
+<h2>Pmd là gì (và không là gì)</h2>
+<ul>
+<li><strong>Là:</strong> một ISA ưu tiên nhị phân với định dạng v1.0 đã đóng băng, verifier O(N), bốn backend native không LLVM, 11 module stdlib và máy chủ MCP cho agent.</li>
+<li><strong>Không phải:</strong> một sản phẩm thay thế Rust/Go sẵn sàng cho production, hay một tuyên bố rằng các benchmark tham chiếu đã được chạy lại độc lập.</li>
+<li><strong>Sẽ trở thành:</strong> một ngôn ngữ đa dụng với package manager, WASI, stdlib dày hơn và công cụ editor — xem <a href="/vi/roadmap/">lộ trình</a>.</li>
+</ul>
+<h2>Giấy phép</h2>
+<p>Pmd được cấp phép kép <strong>MIT OR Apache-2.0</strong>. Bạn có thể sử dụng, sửa đổi và phân phối nó theo một trong hai giấy phép, miễn là <code>NOTICE</code> ghi công trong repository được giữ nguyên trong các bản sao và tác phẩm phái sinh.</p>
+<h2>Liên hệ</h2>
+<ul>
+<li>Email: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>
+<li>Mã nguồn (sắp tạo): <a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
+<li>Website: <a href="https://pmdlang.com/">pmdlang.com</a></li>
+</ul>
+<h2>Nhãn hiệu</h2>
+<p>"Pmd" và dấu Pmd là các định danh của Pmd Language.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
+<div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(sắp tạo)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

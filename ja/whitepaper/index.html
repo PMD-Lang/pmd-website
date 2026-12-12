@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ホワイトペーパー — AIエージェントのためのバイナリ言語の第一原理 — Pmd (.pd)</title>
+<meta name="description" content="Pmd ホワイトペーパー v0.1 の概要：第一原理、結果、引用。">
+<link rel="canonical" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/whitepaper/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/whitepaper/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/whitepaper/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/whitepaper/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/whitepaper/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/whitepaper/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/whitepaper/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/whitepaper/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/whitepaper/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/whitepaper/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/whitepaper/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="ホワイトペーパー — AIエージェントのためのバイナリ言語の第一原理 — Pmd (.pd)">
+<meta property="og:description" content="Pmd ホワイトペーパー v0.1 の概要：第一原理、結果、引用。">
+<meta property="og:url" content="https://pmdlang.com/ja/whitepaper/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ja/"><img src="/assets/logo.svg" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
+<nav aria-label="メイン"><a href="/ja/">ホーム</a>
+<a href="/ja/spec/">仕様</a>
+<a href="/ja/isa/">ISA</a>
+<a href="/ja/cli/">CLI</a>
+<a href="/ja/mcp/">MCP</a>
+<a href="/ja/stdlib/">Stdlib</a>
+<a href="/ja/install/">インストール</a>
+<a href="/ja/web/">Web</a>
+<a href="/ja/cloud/">Cloud</a>
+<a href="/ja/benchmark/">ベンチマーク</a>
+<a href="/ja/roadmap/">ロードマップ</a>
+<a href="/ja/changelog/">変更履歴</a>
+<a href="/ja/whitepaper/" class="active">ホワイトペーパー</a>
+<a href="/ja/about/">概要</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ja.json" type="search" placeholder="検索…" aria-label="検索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/whitepaper/">English</a><a href="/vi/whitepaper/">Tiếng Việt</a><a href="/zh/whitepaper/">中文</a><a href="/ja/whitepaper/" class="active" aria-current="true">日本語</a><a href="/ko/whitepaper/">한국어</a><a href="/ru/whitepaper/">Русский</a><a href="/de/whitepaper/">Deutsch</a><a href="/fr/whitepaper/">Français</a><a href="/es/whitepaper/">Español</a><a href="/pt/whitepaper/">Português</a><a href="/it/whitepaper/">Italiano</a><a href="/nl/whitepaper/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>ホワイトペーパー — AIエージェントのためのバイナリ言語の第一原理</h1>
+<p><span class="badge">v0.1</span> <span class="badge">オープンアーカイブ</span></p>
+<div class="notice"><b>本論文について：</b> Pmd ホワイトペーパー v0.1 は、この言語の背後にある第一原理を述べる。全文は <code>docs/WHITEPAPER_PMD_V0_1.md</code> 、Pmd リポジトリにある。</div>
+<h2>要旨</h2>
+<p>AI エージェントは数で考え、CPU はバイナリを実行する。それなのに、あらゆる主流言語は AI に意図を人間のテキストへ直列化させ、コンパイラに数秒かけてそれをグラフへ解析し直し、スケジュールを推測し、メモリ安全性を証明させる。本論文はその逆を提案する。フラットなバイナリ命令セットで、各固定 16 バイトフレームはすでに操作、ハードウェアスケジュール、安全証人を内包している——だから検証は 1 回の線形パスで済み、コンパイルはステンシルからネイティブへの直接翻訳になる。</p>
+<h2>第一原理</h2>
+<ol>
+<li><strong>バイナリこそネイティブなインターフェースである。</strong> 何を計算すべきかを知るエージェントは、再解析が必要な散文ではなく、機械で検証可能な構造を出すべきである。</li>
+<li><strong>スケジュールはデータであり、推論ではない。</strong> 命令あたり 1 バイトのスケジュール（SIMD vs マルチコア vs GPU）により、最適化ツールの推測ゲームがなくなる。</li>
+<li><strong>安全性はチケットであり、ソルバーではない。</strong> バージョン付きメモリチケットにより、所有権はグローバルな制約問題ではなく、局所的な O(1) チェックになる。</li>
+<li><strong>信頼は監査可能である。</strong> あらゆるバイナリはロスレスに可読テキストへデコンパイルでき、すべての値をトレースできる。人間はバイナリを打つことなく制御を保つ。</li>
+</ol>
+<h2>結果（参考測定値）</h2>
+<p>80 MB のフィルタ–二乗–合計ワークロードで、この設計は 1 バイトのスケジュール変更だけで 51.53 GB/s（手書きシングルコア C の 4.72 倍）に到達する。検証コストは命令あたり約 5.8 ns、独立 ELF64 コンパイルは約 6.4 µs。これらは参考数値であり、このリリースではまだ独立に再測定されていない——参照： <a href="/ja/benchmark/">ベンチマーク</a>.</p>
+<h2>引用</h2>
+<pre><code>@misc{pmd_whitepaper_v01,
+  title        = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
+  note         = {Pmd whitepaper v0.1},
+  year         = {2026},
+  url          = {https://pmdlang.com/whitepaper/}
+}</code></pre>
+<h2>本論文について</h2>
+<p>ホワイトペーパーは Pmd の設計記録である。なぜバイナリ命令セットなのか、なぜスケジュールがデータなのか、なぜ安全性がチケットなのか、測定結果は何かを示す。これは生きた文書である——修正と再測定は <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
+<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.0</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li></ul></div>
+<div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
+<div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（作成予定）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thay đổi — Pmd (.pd)</title>
+<meta name="description" content="Nhật ký thay đổi Pmd: 0.1.0 là bản phát hành công khai đầu tiên.">
+<link rel="canonical" href="https://pmdlang.com/changelog/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/changelog/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/changelog/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/changelog/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/changelog/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/changelog/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/changelog/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/changelog/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/changelog/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/changelog/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/changelog/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/changelog/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Thay đổi — Pmd (.pd)">
+<meta property="og:description" content="Nhật ký thay đổi Pmd: 0.1.0 là bản phát hành công khai đầu tiên.">
+<meta property="og:url" content="https://pmdlang.com/vi/changelog/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/vi/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
+<a href="/vi/spec/">Đặc tả</a>
+<a href="/vi/isa/">ISA</a>
+<a href="/vi/cli/">CLI</a>
+<a href="/vi/mcp/">MCP</a>
+<a href="/vi/stdlib/">Stdlib</a>
+<a href="/vi/install/">Cài đặt</a>
+<a href="/vi/web/">Web</a>
+<a href="/vi/cloud/">Cloud</a>
+<a href="/vi/benchmark/">Benchmark</a>
+<a href="/vi/roadmap/">Lộ trình</a>
+<a href="/vi/changelog/" class="active">Thay đổi</a>
+<a href="/vi/whitepaper/">Sách trắng</a>
+<a href="/vi/about/">Giới thiệu</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/changelog/">English</a><a href="/vi/changelog/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/changelog/">中文</a><a href="/ja/changelog/">日本語</a><a href="/ko/changelog/">한국어</a><a href="/ru/changelog/">Русский</a><a href="/de/changelog/">Deutsch</a><a href="/fr/changelog/">Français</a><a href="/es/changelog/">Español</a><a href="/pt/changelog/">Português</a><a href="/it/changelog/">Italiano</a><a href="/nl/changelog/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Thay đổi</h1>
+<p>Mọi thay đổi đáng chú ý với định dạng nhị phân Pmd, verifier, execution engine và trình biên dịch AOT native. Pmd 0.1.0 là bản phát hành công khai đầu tiên.</p>
+<h2>[0.1.0] — 2026-12-11 — Bản phát hành công khai đầu tiên</h2>
+<ul>
+<li><strong>Định dạng nhị phân v1.0 đã đóng băng</strong>: 105 opcode (0x01–0x92), 14 ProofRuleKind, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> file, các section 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
+<li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd-mcp</code> server (11 công cụ, 14 tài nguyên), <code>pmd-bench</code> (benchmark + fuzzing).</li>
+<li><strong>Ngôn ngữ</strong>: control flow có cấu trúc, hàm và đệ quy, local có kiểu, region mở rộng được với typestate sở hữu, liên kết module đã xác minh, I/O hệ điều hành có giới hạn capability, channel và worker task 1:1, FFI C-ABI và shared library.</li>
+<li><strong>Backend</strong>: bốn target AOT native không LLVM — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — với parity opcode 105/105.</li>
+<li><strong>Stdlib</strong>: 11 module không thêm opcode mới (<code>vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls</code>).</li>
+<li><strong>Xác minh</strong>: verifier một lần duyệt O(N), <code>PMD-E001..PMD-E093</code> chẩn đoán có cấu trúc, proof model-checking có giới hạn Kani, fuzzing adversarial/differential xác định, bộ conformance đa kiến trúc 64 chương trình.</li>
+<li><strong>Benchmark</strong>: kết quả tham chiếu Pmd-50 pass@1 = 96% (48/50), pass@2 = 98% (49/50); server HTTP KV tham chiếu 1,73×–2,84× so với Go <code>net/http</code>.</li>
+<li><strong>Chất lượng</strong>: <code>cargo build</code> pass; <code>pmd new/check/run</code> smoke test pass (output 77999800, Tier 0 == ELF64 native). Toàn bộ test suite: 159 lib test, 142 pass sau khi sửa; các test mạng còn lại cần một máy mà UDP loopback hoạt động được.</li>
+</ul>
+<h2>Tiếp theo là gì</h2>
+<p>Xem <a href="/vi/roadmap/">lộ trình</a>: công bố repository và tarball phát hành đầu tiên (0.1.x), rồi packaging (0.2.0), stdlib (0.3.0), target &amp; tooling (0.4.0) và proof (1.0.0).</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
+<div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(sắp tạo)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

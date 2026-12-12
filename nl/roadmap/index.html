@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap — Pmd (.pd)</title>
+<meta name="description" content="Pmd-roadmap: functies geleverd in 0.1.0, en Pmd-fasen 1–5 (publiceren, packaging, stdlib, tooling, bewijs).">
+<link rel="canonical" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/roadmap/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/roadmap/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/roadmap/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/roadmap/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/roadmap/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/roadmap/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Roadmap — Pmd (.pd)">
+<meta property="og:description" content="Pmd-roadmap: functies geleverd in 0.1.0, en Pmd-fasen 1–5 (publiceren, packaging, stdlib, tooling, bewijs).">
+<meta property="og:url" content="https://pmdlang.com/roadmap/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ga naar de inhoud</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/nl/"><img src="/assets/logo.svg" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Hoofd"><a href="/nl/">Home</a>
+<a href="/nl/spec/">Spec</a>
+<a href="/nl/isa/">ISA</a>
+<a href="/nl/cli/">CLI</a>
+<a href="/nl/mcp/">MCP</a>
+<a href="/nl/stdlib/">Stdlib</a>
+<a href="/nl/install/">Installeren</a>
+<a href="/nl/web/">Web</a>
+<a href="/nl/cloud/">Cloud</a>
+<a href="/nl/benchmark/">Benchmarks</a>
+<a href="/nl/roadmap/" class="active">Roadmap</a>
+<a href="/nl/changelog/">Changelog</a>
+<a href="/nl/whitepaper/">Whitepaper</a>
+<a href="/nl/about/">Over</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-nl.json" type="search" placeholder="Zoeken…" aria-label="Zoeken"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal">Nederlands <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/roadmap/">English</a><a href="/vi/roadmap/">Tiếng Việt</a><a href="/zh/roadmap/">中文</a><a href="/ja/roadmap/">日本語</a><a href="/ko/roadmap/">한국어</a><a href="/ru/roadmap/">Русский</a><a href="/de/roadmap/">Deutsch</a><a href="/fr/roadmap/">Français</a><a href="/es/roadmap/">Español</a><a href="/pt/roadmap/">Português</a><a href="/it/roadmap/">Italiano</a><a href="/nl/roadmap/" class="active" aria-current="true">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Roadmap</h1>
+<p>Pmd 0.1.0 levert de volledige functieset hieronder. Het werk dat volgt is packaging, stdlib-diepte, tooling en bewijs.</p>
+<h2>Geleverd in 0.1.0</h2>
+<table>
+<tr><th>Gebied</th><th>Geleverd</th></tr>
+<tr><td>Core-ISA</td><td>Bevroren v1.0-ISA met 105 opcodes, single-pass O(N)-verifier, 14 ProofRuleKinds.</td></tr>
+<tr><td>Control flow en data</td><td>Gestructureerde control flow, functies, getypeerde locals, groeiende regions, region-ownership-typestate.</td></tr>
+<tr><td>Systeem-I/O</td><td>Capaciteitsbegrensde OS-syscalls, TCP/UDP-sockets, epoll/kqueue/WSAPoll, channels en worker-taken.</td></tr>
+<tr><td>Services</td><td>HTTP KV-server, SQLite-service, C-ABI FFI en shared libraries.</td></tr>
+<tr><td>Backends</td><td>Vier native AOT-targets zonder LLVM: Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64.</td></tr>
+<tr><td>Agents</td><td>Stdlib met 11 modules, MCP-server met 11 tools, Kani-bewijzen, conformiteitssuite van 64 programma's, Pmd-50-benchmark.</td></tr>
+</table>
+<h2>Pmd-fasen</h2>
+<table>
+<tr><th>Fase</th><th>Versie</th><th>Werk</th></tr>
+<tr><td>0 — klaar</td><td>0.1.0</td><td>Eerste openbare release 0.1.0: build, smoke-test en deze website.</td></tr>
+<tr><td>1 — publiceren</td><td>0.1.x</td><td>Maak <code>PMD-Lang/pmd</code> op GitHub, schakel CI in, voltooi de volledige testsuite op een normale runner, maak de eerste release-tarball, herstel <code>install.sh</code>.</td></tr>
+<tr><td>2 — packaging</td><td>0.2.0</td><td><code>pmd.toml</code> dependencies + lockfile + registry-index; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
+<tr><td>3 — stdlib</td><td>0.3.0</td><td>Regex, tijd, rand, crypto, env/process, vollere FS; beslis het arity &gt; 4-verhaal (struct-argumenten vs een geversioneerde formaatbump — nooit stil).</td></tr>
+<tr><td>4 — targets en tooling</td><td>0.4.0</td><td>WASI-backend, LSP + formatter, een echte debugger bovenop <code>pmd trace</code>.</td></tr>
+<tr><td>5 — bewijs</td><td>1.0.0</td><td>Voer alle benchmarks + Pmd-50 opnieuw uit op neutrale hardware, publiceer reproduceerbare resultaten, en claim pas dan pariteit met Rust/Go voor een gedefinieerde werklastklasse.</td></tr>
+</table>
+<h2>Niet-doelen</h2>
+<ul>
+<li><strong>Geen backtracking-solvers</strong> — verificatie blijft single-pass O(N).</li>
+<li><strong>Geen garbage collector</strong> — ownership is lineair en compile-time.</li>
+<li><strong>Geen stille fallbacks</strong> — onbekende versies, opcodes of capaciteiten falen gesloten.</li>
+<li><strong>Geen verzwakking van de verifier</strong> — elke wijziging in veiligheidsgaranties vereist een geversioneerde formaatbump en een regressietest.</li>
+</ul>
+<p>Discussie en correcties: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Een binaire programmeertaal van 128 bit voor AI-agents.</p><p><a href="/nl/about/">Over Pmd</a> · <a href="/nl/install/">Installeren</a></p></div>
+<div><h4>Documentatie</h4><ul><li><a href="/nl/spec/">Binaire specificatie v1.0</a></li><li><a href="/nl/isa/">ISA-referentiekaart</a></li><li><a href="/nl/cli/">CLI-referentie</a></li><li><a href="/nl/mcp/">MCP-server</a></li><li><a href="/nl/stdlib/">Standaardbibliotheek</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(nog aan te maken)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

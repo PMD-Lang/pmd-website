@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre o Pmd — Pmd (.pd)</title>
+<meta name="description" content="Sobre o Pmd (.pd): Pmd Language, MIT OR Apache-2.0. Licença e contato: thuong@pmdlang.com.">
+<link rel="canonical" href="https://pmdlang.com/about/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/about/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/about/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/about/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/about/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/about/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/about/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/about/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/about/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/about/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/about/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/about/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/about/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/about/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="About Pmd — Pmd (.pd)">
+<meta property="og:description" content="Sobre o Pmd (.pd): Pmd Language, MIT OR Apache-2.0. Licença e contato: thuong@pmdlang.com.">
+<meta property="og:url" content="https://pmdlang.com/about/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/pt/"><img src="/assets/logo.svg" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Principal"><a href="/pt/">Início</a>
+<a href="/pt/spec/">Espec.</a>
+<a href="/pt/isa/">ISA</a>
+<a href="/pt/cli/">CLI</a>
+<a href="/pt/mcp/">MCP</a>
+<a href="/pt/stdlib/">Stdlib</a>
+<a href="/pt/install/">Instalar</a>
+<a href="/pt/web/">Web</a>
+<a href="/pt/cloud/">Cloud</a>
+<a href="/pt/benchmark/">Benchmark</a>
+<a href="/pt/roadmap/">Roteiro</a>
+<a href="/pt/changelog/">Changelog</a>
+<a href="/pt/whitepaper/">Whitepaper</a>
+<a href="/pt/about/" class="active">Sobre</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-pt.json" type="search" placeholder="Pesquisar…" aria-label="Pesquisa"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma">Português <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/about/">English</a><a href="/vi/about/">Tiếng Việt</a><a href="/zh/about/">中文</a><a href="/ja/about/">日本語</a><a href="/ko/about/">한국어</a><a href="/ru/about/">Русский</a><a href="/de/about/">Deutsch</a><a href="/fr/about/">Français</a><a href="/es/about/">Español</a><a href="/pt/about/" class="active" aria-current="true">Português</a><a href="/it/about/">Italiano</a><a href="/nl/about/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Sobre o Pmd</h1>
+<p>Pmd (.pd) é uma linguagem de programação binária de 128 bits para agentes de IA: em vez de digitar texto humano, um agente emite instruções fixas de 16 bytes que já carregam o algoritmo, o agendamento de CPU e a prova de segurança de memória. Foi projetada para substituir Rust e Go no software de sistemas gerado por IA — com honestidade, a versão 0.1.0 está no início desse caminho, não na linha de chegada.</p>
+<h2>Histórico</h2>
+<div class="callout"><p><strong>O Pmd 0.1.0 é a primeira versão pública</strong> (2026-12-11) do Pmd Language. Ele traz o formato binário congelado v1.0, a ISA de 105 opcodes, o verificador O(N), quatro backends nativos sem LLVM, 11 módulos stdlib e o servidor MCP — uma base completa para software de sistemas gerado por IA, com empacotamento, WASI, uma stdlib mais ampla e ferramentas de editor ainda por vir (ver o <a href="/pt/roadmap/">roteiro</a>).</p></div>
+<h2>O que o Pmd é (e não é)</h2>
+<ul>
+<li><strong>É:</strong> uma ISA binária em primeiro lugar, com formato v1.0 congelado, um verificador O(N), quatro backends nativos sem LLVM, 11 módulos stdlib e um servidor MCP para agentes.</li>
+<li><strong>Não é:</strong> um substituto de Rust/Go pronto para produção ainda, nem uma afirmação de que os benchmarks de referência foram executados novamente de forma independente.</li>
+<li><strong>Se tornará:</strong> uma linguagem de propósito geral com gerenciador de pacotes, WASI, uma stdlib mais ampla e ferramentas de editor — ver o <a href="/pt/roadmap/">roteiro</a>.</li>
+</ul>
+<h2>Licença</h2>
+<p>O Pmd tem licença dupla <strong>MIT OR Apache-2.0</strong>. Você pode usá-lo, modificá-lo e distribuí-lo sob qualquer uma das licenças, desde que a atribuição <code>NOTICE</code> do repositório seja preservada nas cópias e obras derivadas.</p>
+<h2>Contato</h2>
+<ul>
+<li>E-mail: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>
+<li>Código-fonte (a ser criado): <a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
+<li>Site: <a href="https://pmdlang.com/">pmdlang.com</a></li>
+</ul>
+<h2>Marcas</h2>
+<p>«Pmd» e a marca Pmd são os identificadores do Pmd Language.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Uma linguagem de programação binária de 128 bits para agentes de IA.</p><p><a href="/pt/about/">Sobre o Pmd</a> · <a href="/pt/install/">Instalar</a></p></div>
+<div><h4>Documentação</h4><ul><li><a href="/pt/spec/">Especificação binária v1.0</a></li><li><a href="/pt/isa/">Cartão de referência ISA</a></li><li><a href="/pt/cli/">Referência CLI</a></li><li><a href="/pt/mcp/">Servidor MCP</a></li><li><a href="/pt/stdlib/">Biblioteca padrão</a></li></ul></div>
+<div><h4>Projeto</h4><ul><li><a href="/pt/roadmap/">Roteiro</a></li><li><a href="/pt/changelog/">Changelog</a></li><li><a href="/pt/benchmark/">Benchmarks</a></li><li><a href="/pt/whitepaper/">Whitepaper</a></li><li><a href="/pt/about/">Licença e atribuição</a></li></ul></div>
+<div><h4>Contato</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Código-fonte</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(a ser criado)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

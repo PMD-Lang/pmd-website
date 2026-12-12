@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cài đặt Pmd — Pmd (.pd)</title>
+<meta name="description" content="Cài Pmd 0.1.0 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.">
+<link rel="canonical" href="https://pmdlang.com/install/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/install/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/install/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/install/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/install/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/install/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/install/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/install/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/install/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/install/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/install/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/install/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/install/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/install/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Cài đặt Pmd — Pmd (.pd)">
+<meta property="og:description" content="Cài Pmd 0.1.0 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.">
+<meta property="og:url" content="https://pmdlang.com/vi/install/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/vi/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
+<a href="/vi/spec/">Đặc tả</a>
+<a href="/vi/isa/">ISA</a>
+<a href="/vi/cli/">CLI</a>
+<a href="/vi/mcp/">MCP</a>
+<a href="/vi/stdlib/">Stdlib</a>
+<a href="/vi/install/" class="active">Cài đặt</a>
+<a href="/vi/web/">Web</a>
+<a href="/vi/cloud/">Cloud</a>
+<a href="/vi/benchmark/">Benchmark</a>
+<a href="/vi/roadmap/">Lộ trình</a>
+<a href="/vi/changelog/">Thay đổi</a>
+<a href="/vi/whitepaper/">Sách trắng</a>
+<a href="/vi/about/">Giới thiệu</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/install/">English</a><a href="/vi/install/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/install/">中文</a><a href="/ja/install/">日本語</a><a href="/ko/install/">한국어</a><a href="/ru/install/">Русский</a><a href="/de/install/">Deutsch</a><a href="/fr/install/">Français</a><a href="/es/install/">Español</a><a href="/pt/install/">Português</a><a href="/it/install/">Italiano</a><a href="/nl/install/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Cài đặt Pmd</h1>
+<p><span class="badge amber">Đã có gói .deb cho Ubuntu + tarball Linux cho 0.1.0</span></p>
+<div class="notice"><b>Trạng thái — đọc trước khi cài đặt:</b> Các gói Pmd 0.1.0 đã build xong: gói Debian/Ubuntu (<code>pmd_0.1.0_amd64.deb</code>) và tarball Linux (<code>pmd-0.1.0-linux-x86_64.tar.gz</code>). Bản tải công khai sẽ được đăng trên GitHub Releases tại <code>github.com/PMD-Lang/pmd</code>; cho tới khi repository đó và bản phát hành đầu tiên được công khai, link tải và trình cài đặt một dòng bên dưới chưa hoạt động. Pmd <strong>chưa</strong> có trong kho apt chính thức của Ubuntu — xem lộ trình apt ở cuối trang này. Build từ source hoạt động ngay hôm nay nếu bạn đã có cây source.</div>
+<h2>Lựa chọn A — gói .deb cho Ubuntu / Debian (khuyên dùng cho VPS)</h2>
+<p>Tải <code>pmd_0.1.0_amd64.deb</code> từ trang GitHub Releases, chép lên server Ubuntu hoặc Debian (amd64) của bạn, rồi cài bằng apt để các phụ thuộc được xử lý tự động:</p>
+<pre><code>sudo apt update
+sudo apt install ./pmd_0.1.0_amd64.deb
+pmd --version   # pmd 0.1.0
+which pmd       # /usr/bin/pmd</code></pre>
+<p>Gói này cài <code>pmd</code>, <code>pmd-mcp</code> và <code>pmd-bench</code> vào <code>/usr/bin</code>, nên <code>pmd</code> nằm trên PATH cho mọi user. Muốn gỡ sau này: <code>sudo apt remove pmd</code>.</p>
+<h2>Lựa chọn B — tarball Linux (x86_64)</h2>
+<p>Nếu bạn không muốn dùng gói hệ thống, hãy tải <code>pmd-0.1.0-linux-x86_64.tar.gz</code> từ GitHub Releases, giải nén, rồi đưa các binary vào PATH:</p>
+<pre><code>tar -xzf pmd-0.1.0-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd /usr/local/bin/pmd
+sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd-mcp /usr/local/bin/pmd-mcp
+sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd-bench /usr/local/bin/pmd-bench
+pmd --version   # pmd 0.1.0</code></pre>
+<h2>Lựa chọn C — trình cài đặt một dòng install.sh (sau bản phát hành đầu tiên)</h2>
+<p>Khi repository và bản GitHub Release đầu tiên đã tồn tại, lệnh một dòng này sẽ tải và cài bản build phù hợp cho máy của bạn. Trước thời điểm đó nó sẽ lỗi, vì chưa có gì để tải:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/PMD-Lang/pmd/main/install.sh | sh
+pmd --version</code></pre>
+<h2>Lựa chọn D — build từ source bằng cargo</h2>
+<p>Hoạt động ngay hôm nay với bản source có sẵn trên máy; bước <code>git clone</code> cần repository được công khai.</p>
+<pre><code># 1. Install Rust (stable)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# 2. Get the source (once the repository is public)
+git clone https://github.com/PMD-Lang/pmd.git
+cd pmd
+
+# 3. Build and check
+cargo build --release
+./target/release/pmd --version   # pmd 0.1.0
+
+# 4. Optional: install to ~/.cargo/bin
+cargo install --path .</code></pre>
+<h2>Yêu cầu</h2>
+<ul>
+<li><strong>.deb:</strong> Ubuntu hoặc Debian trên amd64 (x86_64). <strong>Tarball:</strong> Linux x86_64.</li>
+<li>Để build từ source: Rust stable (đã thử với 1.100.1), ~500 MB đĩa cho toolchain và thư mục target.</li>
+<li>Để chạy chương trình <code>.pd</code>: không cần gì — file nhị phân <code>pmd</code> tự chứa mọi thứ; chương trình guest không cần runtime.</li>
+</ul>
+<h2>Chạy lần đầu (30 giây)</h2>
+<pre><code>pmd new hello_pmd &amp;&amp; cd hello_pmd
+pmd check
+pmd build
+pmd run        # Output=77999800.000000</code></pre>
+<h2>Build web server bằng Pmd</h2>
+<p>Cây source kèm sẵn một ví dụ web server HTTP/1.1 hoàn chỉnh tại <code>examples/web_server</code> (một file <code>main.pds</code> duy nhất). <code>pmd build</code> biên dịch nó thành binary native độc lập — không cần runtime ngoài, không cần bước link thư viện:</p>
+<pre><code>cd examples/web_server
+pmd check main.pds
+pmd build main.pds -o web_server
+./web_server   # Pmd web server listening on http://127.0.0.1:8080/</code></pre>
+<p>Sau đó, ở một terminal khác, kiểm tra hai route: <code>GET /</code> trả về trang HTML và <code>GET /health</code> trả về JSON <code>{"status":"ok","server":"pmd"}</code> (các đường dẫn khác trả 404). Muốn chạy nhanh không cần bước build riêng, dùng <code>pmd run main.pds</code>. Nhấn Ctrl+C để dừng server. Đây cũng là cách bạn phục vụ một website thật từ VPS: cài gói .deb, build server của bạn, rồi chạy binary.</p>
+<pre><code>curl -i http://127.0.0.1:8080/
+curl -i http://127.0.0.1:8080/health</code></pre>
+<h2>Lộ trình: đưa Pmd vào apt</h2>
+<p>Nói rõ ngay: hôm nay bạn chưa thể <code>apt install pmd</code> từ kho chính thức của Ubuntu, vì Pmd chưa có trong đó. Con đường tới đó gồm ba bước:</p>
+<ol>
+<li><strong>Hiện tại — gói cài trực tiếp.</strong> File <code>.deb</code> và tarball ở trên, phân phối qua GitHub Releases. Bạn tự cài và tự nâng cấp thủ công.</li>
+<li><strong>Tiếp theo — kho apt riêng.</strong> Một kho có ký số tại <code>apt.pmdlang.com</code>: thêm nguồn và khóa ký một lần, sau đó <code>sudo apt install pmd</code> chạy được và bản cập nhật đến cùng đợt <code>apt upgrade</code> thông thường.</li>
+<li><strong>Dài hạn — Debian, rồi Ubuntu.</strong> Con đường chính thức là Debian ITP (Intent To Package) kèm sponsor/maintainer của Debian; gói đã vào Debian sẽ chảy sang Ubuntu. Đây là quy trình xét duyệt của cộng đồng và cần thời gian, nên chúng tôi không hứa một mốc ngày cụ thể.</li>
+</ol>
+<p>Cho tới khi bước 2 hoàn thành, gói .deb ở Lựa chọn A là cách khuyên dùng để chạy Pmd trên VPS Ubuntu.</p>
+<p>Có câu hỏi hay sự cố? Gửi mail tới <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a> hoặc mở issue trong repository khi nó được công khai.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
+<div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(sắp tạo)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

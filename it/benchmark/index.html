@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark — Pmd (.pd)</title>
+<meta name="description" content="Benchmark Pmd: misurazioni di riferimento (filter-square-sum 51,53 GB/s, server HTTP KV, Pmd-50 96% pass@1) — non ancora rieseguite in modo indipendente per questa release.">
+<link rel="canonical" href="https://pmdlang.com/benchmark/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/benchmark/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/benchmark/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/benchmark/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/benchmark/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/benchmark/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/benchmark/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/benchmark/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/benchmark/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/benchmark/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/benchmark/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/benchmark/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/benchmark/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/benchmark/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Benchmark — Pmd (.pd)">
+<meta property="og:description" content="Benchmark Pmd: misurazioni di riferimento (filter-square-sum 51,53 GB/s, server HTTP KV, Pmd-50 96% pass@1) — non ancora rieseguite in modo indipendente per questa release.">
+<meta property="og:url" content="https://pmdlang.com/benchmark/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Salta al contenuto</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/it/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Principale"><a href="/it/">Home</a>
+<a href="/it/spec/">Spec</a>
+<a href="/it/isa/">ISA</a>
+<a href="/it/cli/">CLI</a>
+<a href="/it/mcp/">MCP</a>
+<a href="/it/stdlib/">Stdlib</a>
+<a href="/it/install/">Installa</a>
+<a href="/it/web/">Web</a>
+<a href="/it/cloud/">Cloud</a>
+<a href="/it/benchmark/" class="active">Benchmark</a>
+<a href="/it/roadmap/">Roadmap</a>
+<a href="/it/changelog/">Changelog</a>
+<a href="/it/whitepaper/">Whitepaper</a>
+<a href="/it/about/">Chi siamo</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-it.json" type="search" placeholder="Cerca…" aria-label="Cerca"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua">Italiano <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/benchmark/">English</a><a href="/vi/benchmark/">Tiếng Việt</a><a href="/zh/benchmark/">中文</a><a href="/ja/benchmark/">日本語</a><a href="/ko/benchmark/">한국어</a><a href="/ru/benchmark/">Русский</a><a href="/de/benchmark/">Deutsch</a><a href="/fr/benchmark/">Français</a><a href="/es/benchmark/">Español</a><a href="/pt/benchmark/">Português</a><a href="/it/benchmark/" class="active" aria-current="true">Italiano</a><a href="/nl/benchmark/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Benchmark</h1>
+<div class="notice"><b>Nota di onestà:</b> ogni dato in questa pagina è una <strong>misurazione di riferimento</strong> pubblicata con Pmd 0.1.0. <strong>Nessuno di essi è stato ancora rieseguito in modo indipendente per questa release.</strong> Tratta i numeri come risultati di riferimento, non come risultati Pmd verificati in modo indipendente. La rimisurazione su hardware neutro è tracciata sulla <a href="/it/roadmap/">roadmap</a>.</div>
+<h2>Filtro–quadrato–somma: un byte, 4,72×</h2>
+<p>Carico: 10.000.000 di valori f64 (80 MB) — filtro &gt; 1000.0, quadrato, somma. Cambiare solo il byte 2 (<code>schedule_hint</code>) del nodo di moltiplicazione:</p>
+<table>
+<tr><th>Implementazione</th><th>Tempo</th><th>Throughput</th><th>vs C</th></tr>
+<tr><td>AoS imperativo + Vec::collect()</td><td>70.66 ms</td><td>1.13 GB/s</td><td>0.10×</td></tr>
+<tr><td>Rust SoA idiomatico</td><td>19.12 ms</td><td>4.18 GB/s</td><td>0.38×</td></tr>
+<tr><td>C/Rust scritto a mano, 8 accumulatori</td><td>7.32 ms</td><td>10.92 GB/s</td><td>1.00×</td></tr>
+<tr><td>Pmd Tier 2 SIMD fuso (0x11)</td><td>5.91 ms</td><td>13.53 GB/s</td><td>1.24×</td></tr>
+<tr><td>Pmd Tier 2 MultiCore (0x12)</td><td>3.19 ms</td><td>25.04 GB/s</td><td>2.29×</td></tr>
+<tr><td><strong>Pmd Tier 2 MultiCore + ZoneMap</strong></td><td><strong>1.55 ms</strong></td><td><strong>51.53 GB/s</strong></td><td><strong>4.72×</strong></td></tr>
+</table>
+<h2>Pipeline profonda: Horner-50</h2>
+<p>Polinomio in 50 passaggi, 104 nodi SSA, 80 MB: l'allocatore di registri YMM a scansione lineare compila un binario ELF64 autonomo da 3.872 byte in ~20,4 µs e lo esegue in 106,58 ms — alla pari con C/Rust scritto a mano a 8 accumulatori (107,96 ms), con zero LLVM.</p>
+<h2>Server HTTP chiave–valore</h2>
+<p>ELF64 autonomo ≤ 64 KiB su x86_64 e AArch64, codegen AOT &lt; 1,0 ms. Confronto diretto di riferimento: <strong>1,73×–2,84× richieste/s vs Go <code>net/http</code></strong> e <strong>1,10×–2,30× vs Rust <code>axum</code></strong> sul bench di riferimento.</p>
+<h2>Pmd-50: benchmark di sintesi LLM</h2>
+<p>50 task (tier A–E: SIMD colonnare → core strutturato → ownership → syscall OS → FFI/task), ciascuna con soluzioni di riferimento <code>.pds</code> e oracoli in <code>bench/pmd50/</code>. Risultato di riferimento: <strong>pass@1 = 96% (48/50)</strong>, guidato dal verificatore in un turno <strong>pass@2 = 98% (49/50)</strong>.</p>
+<h2>Conformità</h2>
+<p>Suite cross-architettura da 64 programmi (50 task Pmd-50 + 14 programmi exit: brainfuck, fib, quicksort, sieve, sha256, json_parser, kv_store, wc/grep/cat, csv_agg, http_kv_server, sqlite_service) — ogni programma fa round-trip attraverso <code>.pd</code>, si cross-compila sia per Linux x86_64 che AArch64, e si esegue nativamente alla pari con Tier 0. Verifica/codegen scala linearmente (≤ 50 ns/nodo a 60k nodi).</p>
+<h2>Come riprodurre</h2>
+<pre><code>cargo test --release --lib        # conformance + differential suites
+pmd-bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
+pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
+<p>Metodologia, hardware e tabelle complete dei risultati saranno pubblicati con la run di rimisurazione. Se riesegui qualcosa di tutto ciò, condividi i numeri — scrivi a <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Un linguaggio di programmazione binario a 128 bit per agenti AI.</p><p><a href="/it/about/">Informazioni su Pmd</a> · <a href="/it/install/">Installa</a></p></div>
+<div><h4>Documentazione</h4><ul><li><a href="/it/spec/">Specifica binaria v1.0</a></li><li><a href="/it/isa/">Scheda di riferimento ISA</a></li><li><a href="/it/cli/">Riferimento CLI</a></li><li><a href="/it/mcp/">Server MCP</a></li><li><a href="/it/stdlib/">Libreria standard</a></li></ul></div>
+<div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
+<div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(da creare)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

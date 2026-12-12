@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd Web — создание и развёртывание сайтов на Pmd (.pd)</title>
+<meta name="description" content="Pmd Web в Pmd 0.1.0: pmd new --web создаёт проект сайта, pmd serve/dev запускает мини-фреймворк на .pds со статикой, /health и JSON API — плюс развёртывание на VPS и честные ограничения.">
+<link rel="canonical" href="https://pmdlang.com/web/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/web/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/web/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/web/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/web/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/web/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/web/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/web/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/web/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/web/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/web/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/web/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd Web — создание и развёртывание сайтов на Pmd (.pd)">
+<meta property="og:description" content="Pmd Web в Pmd 0.1.0: pmd new --web создаёт проект сайта, pmd serve/dev запускает мини-фреймворк на .pds со статикой, /health и JSON API — плюс развёртывание на VPS и честные ограничения.">
+<meta property="og:url" content="https://pmdlang.com/web/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ru/"><img src="/assets/logo.svg" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Меню">☰</button>
+<nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
+<a href="/ru/spec/">Спецификация</a>
+<a href="/ru/isa/">ISA</a>
+<a href="/ru/cli/">CLI</a>
+<a href="/ru/mcp/">MCP</a>
+<a href="/ru/stdlib/">Стандартная библиотека</a>
+<a href="/ru/install/">Установка</a>
+<a href="/ru/web/" class="active">Web</a>
+<a href="/ru/cloud/">Cloud</a>
+<a href="/ru/benchmark/">Бенчмарк</a>
+<a href="/ru/roadmap/">Дорожная карта</a>
+<a href="/ru/changelog/">Журнал изменений</a>
+<a href="/ru/whitepaper/">Белая книга</a>
+<a href="/ru/about/">О проекте</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ru.json" type="search" placeholder="Поиск…" aria-label="Поиск"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">Русский <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/web/">English</a><a href="/vi/web/">Tiếng Việt</a><a href="/zh/web/">中文</a><a href="/ja/web/">日本語</a><a href="/ko/web/">한국어</a><a href="/ru/web/" class="active" aria-current="true">Русский</a><a href="/de/web/">Deutsch</a><a href="/fr/web/">Français</a><a href="/es/web/">Español</a><a href="/pt/web/">Português</a><a href="/it/web/">Italiano</a><a href="/nl/web/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Pmd Web</h1>
+<p><span class="badge green">Новое в Pmd 0.1.0</span></p>
+<p>Pmd Web превращает Pmd в практичный способ создавать и обслуживать веб-сайт: одна команда генерирует проект, а небольшой фреймворк на <code>.pds</code> раздаёт статические файлы и JSON API. Отдельный веб-стек устанавливать не нужно — сервер запускает тот же бинарник <code>pmd</code>, который собирает ваши программы.</p>
+<div class="notice"><b>Статус:</b> Pmd Web — новая функция Pmd 0.1.0, проверенная через curl для <code>/</code>, <code>/health</code>, <code>/api/hello</code>, статических файлов и ответа 404. Пакет <code>.deb</code> и tarball для Linux готовы к использованию через GitHub Releases, когда репозиторий станет публичным; в официальном архиве apt Ubuntu Pmd пока нет — см. страницу <a href="/ru/install/">Установка</a>.</div>
+<h2>1. Создание веб-проекта</h2>
+<pre><code>pmd new --web my_site
+cd my_site
+pmd serve   # http://127.0.0.1:8080/</code></pre>
+<p><code>pmd new --web &lt;dir&gt;</code> генерирует полноценный веб-проект:</p>
+<ul>
+<li><code>src/main.pds</code> — серверная программа (мини-фреймворк, символический исходник Pmd)</li>
+<li><code>public/</code> — статические файлы, раздаваемые как есть (HTML, CSS, JS, изображения)</li>
+<li><code>pmd.toml</code> — конфигурация проекта</li>
+<li><code>pmd-website.service</code> — юнит systemd для запуска сайта на сервере</li>
+<li><code>README</code> — документация проекта на 12 языках</li>
+</ul>
+<h2>2. Запуск: pmd serve / pmd dev</h2>
+<p><code>pmd serve</code> и <code>pmd dev</code> собирают проект и запускают сервер. По умолчанию он слушает порт <code>8080</code> и раздаёт каталог <code>public/</code>; и то и другое можно изменить:</p>
+<pre><code>pmd serve                        # port 8080, docroot public/
+pmd dev --port 3000              # http://127.0.0.1:3000/
+pmd dev --port 8080 --docroot public</code></pre>
+<p>Откройте <code>http://127.0.0.1:8080/</code> в браузере или проверьте из терминала:</p>
+<pre><code>curl -i http://127.0.0.1:8080/
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/api/hello
+# {"message":"Hello from Pmd","framework":"pmd-web"}</code></pre>
+<h2>3. Маршрутизация и статические файлы</h2>
+<p>Фреймворк намеренно мал. Маршруты совпадают точно, всё остальное раздаётся из <code>public/</code>:</p>
+<table><thead><tr><th>Запрос</th><th></th><th>Ответ</th></tr></thead><tbody>
+<tr><td><code>GET /</code></td><td><code>200</code></td><td>Индекс каталога из <code>public/</code> (главная страница сайта)</td></tr>
+<tr><td><code>GET /health</code></td><td><code>200</code></td><td>Проверка состояния, ответ JSON</td></tr>
+<tr><td><code>GET /api/hello</code></td><td><code>200</code></td><td>Пример JSON API: <code>{"message":"Hello from Pmd","framework":"pmd-web"}</code></td></tr>
+<tr><td><code>GET /&lt;file&gt;</code></td><td><code>200</code></td><td>Статический файл из <code>public/</code> с корректным <code>Content-Type</code> (html, css, js, svg, png, ico, json, txt, xml)</td></tr>
+<tr><td><code>HEAD /…</code></td><td><code>200</code></td><td>Те же заголовки, что у <code>GET</code>, без тела</td></tr>
+<tr><td><code>POST /…</code></td><td><code>405</code></td><td>Метод не разрешён</td></tr>
+<tr><td><code>GET /unknown</code></td><td><code>404</code></td><td>Не найдено</td></tr>
+<tr><td><code>GET /../…</code></td><td><code>blocked</code></td><td>Выход за пределы <code>public/</code> (traversal) блокируется</td></tr>
+</tbody></table>
+<h2>4. JSON API</h2>
+<p><code>GET /api/hello</code> показывает паттерн API: маршрут совпадает точно и отвечает JSON. <code>GET /health</code> возвращает JSON-ответ о состоянии, на который можно направить балансировщик или проверку доступности. Чтобы добавить свой эндпоинт, добавьте ещё один точно совпадающий маршрут в <code>src/main.pds</code> рядом с существующими.</p>
+<h2>5. Развёртывание на VPS</h2>
+<p>Тот же проект работает на Linux VPS:</p>
+<ol>
+<li>Установите Pmd из пакета <code>.deb</code> или tarball для Linux (GitHub Releases, когда репозиторий станет публичным). В официальном архиве apt Ubuntu Pmd пока нет.</li>
+<li>Скопируйте проект на сервер и соберите серверную программу или запустите её напрямую через <code>pmd serve</code>.</li>
+<li>Держите сервер запущенным через systemd с прилагаемым юнитом <code>pmd-website.service</code> или поставьте впереди Nginx как обратный прокси на <code>127.0.0.1:8080</code>.</li>
+<li>Проверьте через curl: <code>/</code>, <code>/health</code> и <code>/api/hello</code>.</li>
+</ol>
+<pre><code>sudo apt install ./pmd_0.1.0_amd64.deb
+pmd --version   # pmd 0.1.0
+curl -i http://127.0.0.1:8080/health</code></pre>
+<p>Для прямой привязки к порту 80 нужна возможность <code>CAP_NET_BIND_SERVICE</code>; проще отдать порты 80/443 (и TLS) Nginx и проксировать запросы на Pmd на порту 8080.</p>
+<h2>6. Честные ограничения</h2>
+<p>Pmd Web 0.1.0 — мини-фреймворк, а не полноценная веб-платформа. Учтите эти ограничения, прежде чем полагаться на него:</p>
+<ul>
+<li>Однопоточный и блокирующий: запросы обрабатываются по одному.</li>
+<li>Нет TLS — завершайте HTTPS на Nginx или другом обратном прокси.</li>
+<li>Нет keep-alive соединений и сжатия ответов.</li>
+<li>Нет процентного декодирования путей запросов.</li>
+<li>Нет параметров пути; маршруты API совпадают точно (например, <code>/api/hello</code>, а не <code>/api/:name</code>).</li>
+<li>Сегодня лучше всего подходит для небольших сайтов, лендингов, health/API-эндпоинтов и прототипов — не для высоконагруженных продакшн-задач.</li>
+</ul>
+<h2>Проверено</h2>
+<p>Для этого релиза через curl проверены: <code>GET /</code>, <code>GET /health</code>, <code>GET /api/hello</code>, раздача статических файлов с корректным <code>Content-Type</code> и ответ 404 для неизвестных путей.</p>
+<p>Вопросы о Pmd Web? Пишите на <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>. Чтобы получить сам Pmd, см. страницу <a href="/ru/install/">Установка</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>128-битный бинарный язык программирования для ИИ-агентов.</p><p><a href="/ru/about/">О Pmd</a> · <a href="/ru/install/">Установка</a></p></div>
+<div><h4>Документация</h4><ul><li><a href="/ru/spec/">Бинарная спецификация v1.0</a></li><li><a href="/ru/isa/">справочная карта ISA</a></li><li><a href="/ru/cli/">Справочник CLI</a></li><li><a href="/ru/mcp/">MCP-сервер</a></li><li><a href="/ru/stdlib/">Стандартная библиотека</a></li><li><a href="/ru/web/">Pmd Web</a></li></ul></div>
+<div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
+<div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(будет создан)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

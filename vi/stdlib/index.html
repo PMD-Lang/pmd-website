@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thư viện chuẩn — 11 module — Pmd (.pd)</title>
+<meta name="description" content="Thư viện chuẩn Pmd: 11 module không thêm opcode mới (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).">
+<link rel="canonical" href="https://pmdlang.com/stdlib/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/stdlib/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/stdlib/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/stdlib/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/stdlib/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/stdlib/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/stdlib/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/stdlib/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/stdlib/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/stdlib/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/stdlib/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/stdlib/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/stdlib/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/stdlib/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Thư viện chuẩn — 11 module — Pmd (.pd)">
+<meta property="og:description" content="Thư viện chuẩn Pmd: 11 module không thêm opcode mới (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).">
+<meta property="og:url" content="https://pmdlang.com/vi/stdlib/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/vi/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
+<a href="/vi/spec/">Đặc tả</a>
+<a href="/vi/isa/">ISA</a>
+<a href="/vi/cli/">CLI</a>
+<a href="/vi/mcp/">MCP</a>
+<a href="/vi/stdlib/" class="active">Stdlib</a>
+<a href="/vi/install/">Cài đặt</a>
+<a href="/vi/web/">Web</a>
+<a href="/vi/cloud/">Cloud</a>
+<a href="/vi/benchmark/">Benchmark</a>
+<a href="/vi/roadmap/">Lộ trình</a>
+<a href="/vi/changelog/">Thay đổi</a>
+<a href="/vi/whitepaper/">Sách trắng</a>
+<a href="/vi/about/">Giới thiệu</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/stdlib/">English</a><a href="/vi/stdlib/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/stdlib/">中文</a><a href="/ja/stdlib/">日本語</a><a href="/ko/stdlib/">한국어</a><a href="/ru/stdlib/">Русский</a><a href="/de/stdlib/">Deutsch</a><a href="/fr/stdlib/">Français</a><a href="/es/stdlib/">Español</a><a href="/pt/stdlib/">Português</a><a href="/it/stdlib/">Italiano</a><a href="/nl/stdlib/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Thư viện chuẩn — 11 module, không thêm opcode mới</h1>
+<p>Mọi module stdlib đều được viết bằng <code>.pds</code> thuần túy và nhúng trong <code>pmd-mcp</code>, để agent dùng ngay cold-start mà không cần checkout. Truyền tên ngắn vào mảng <code>pmd_link_modules</code>' <code>stdlib</code>  (<code>["vec"]</code>, <code>["slab", "json_tape"]</code>), hoặc xem source nguyên văn tại <code>pmd://stdlib/&lt;name&gt;</code>.</p>
+<table>
+<tr><th>Module</th><th>Capability</th><th>Cung cấp gì</th></tr>
+<tr><td><code>vec</code></td><td>CAP_NONE</td><td>Vector có kiểu, mở rộng được trên region: push, pop, get/set, length, helper lặp.</td></tr>
+<tr><td><code>string</code></td><td>CAP_NONE</td><td>Xử lý chuỗi UTF-8 trên byte region: length, compare, search, slice, append.</td></tr>
+<tr><td><code>hashmap</code></td><td>CAP_NONE</td><td>Hash map open-addressing với iteration xác định và probe có giới hạn.</td></tr>
+<tr><td><code>io</code></td><td>STDIO</td><td>Helper I/O dòng và buffer trên stdin/stdout với mã lỗi tường minh.</td></tr>
+<tr><td><code>http</code></td><td>NET</td><td>Primitive server HTTP/1.1: phân tích request, routing, ghi response.</td></tr>
+<tr><td><code>sqlite</code></td><td>FFI</td><td>SQLite3 qua FFI C-ABI: open, prepare, bind, step, đọc column, finalize, close.</td></tr>
+<tr><td><code>slab</code></td><td>CAP_NONE</td><td>Bộ cấp phát record <code>GenHandle</code> theo thế hệ 64-bit (free-list O(1), ABA-safe, trap 71 trên handle cũ).</td></tr>
+<tr><td><code>json_tape</code></td><td>CAP_NONE</td><td>JSON indexer RFC 8259: structural tape phẳng 64-bit, bỏ qua subtree trong O(1), unescape surrogate UTF-16.</td></tr>
+<tr><td><code>http_client</code></td><td>CAP_NONE</td><td>Serializer request HTTP/1.1 và nâng cấp WebSocket an toàn trước injection; parser response chunked streaming (từ chối smuggling theo RFC 9112).</td></tr>
+<tr><td><code>ws_frame</code></td><td>CAP_NONE</td><td>Framing WebSocket RFC 6455: độ dài 7/16/64-bit, masking XOR 32-bit.</td></tr>
+<tr><td><code>tls</code></td><td>FFI | DIVERGE</td><td>Wrapper TLS 1.2/1.3 Memory-BIO OpenSSL 3 (libssl + libcrypto), ánh xạ chéo trên Linux, macOS và Windows.</td></tr>
+</table>
+<h2>Ví dụ: liên kết với stdlib</h2>
+<pre><code>// via MCP
+pmd_link_modules({ modules: [myApp], stdlib: ["vec", "string"], entry: "app::main" })
+
+// via CLI
+pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::main</code></pre>
+<p>Hiện còn thiếu trong stdlib hạng nhất: regex, datetime/timezone, random, crypto (SHA-256 hiện chỉ có qua FFI/OpenSSL), API filesystem/process/env đầy đủ hơn, logging và metrics. Xem <a href="/vi/roadmap/">lộ trình</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
+<div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(sắp tạo)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

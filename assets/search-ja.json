@@ -1,0 +1,86 @@
+[
+ {
+  "t": "Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語",
+  "d": "Pmd（.pd）は AI エージェントのための 128 ビット・バイナリ・プログラミング言語である。固定 16 バイト命令がアルゴリズム、CPU スケジュール、メモリ安全性の証明を内包する。",
+  "u": "/ja/",
+  "k": "pmd binary language ai agents 128-bit opcode verifier"
+ },
+ {
+  "t": "Pmdバイナリ仕様 v1.0（凍結済み）",
+  "d": "凍結済み .pd v1.0 バイナリ形式の規範サマリー：PmdHeader、NodeFrame レイアウト、ProofEntry の種類、セクション 5a/5b/5c、検証と互換性契約。",
+  "u": "/ja/spec/",
+  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+ },
+ {
+  "t": "ISAリファレンスカード — 105 凍結オペコード",
+  "d": "Pmd（.pd）の完全な 105 オペコード凍結 v1.0 ISA リファレンスカード：データ、算術、制御フロー、リージョン、syscall、ソケット、チャネル、FFI。",
+  "u": "/ja/isa/",
+  "k": "isa opcode reference card 105"
+ },
+ {
+  "t": "CLIリファレンス — pmd",
+  "d": "pmd コマンドラインの完全なリファレンス：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。",
+  "u": "/ja/cli/",
+  "k": "cli pmd new check build run trace"
+ },
+ {
+  "t": "MCPサーバー — pmd-mcp",
+  "d": "pmd-mcp：AI エージェント向けに 11 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。",
+  "u": "/ja/mcp/",
+  "k": "mcp server pmd-mcp tools json-rpc"
+ },
+ {
+  "t": "標準ライブラリ — 11モジュール",
+  "d": "Pmd 標準ライブラリ：新規オペコードなしの 11 モジュール（vec、string、hashmap、io、http、sqlite、slab、json_tape、http_client、ws_frame、tls）。",
+  "u": "/ja/stdlib/",
+  "k": "stdlib vec string hashmap http sqlite tls"
+ },
+ {
+  "t": "Pmdをインストール",
+  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 0.1.0 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
+  "u": "/ja/install/",
+  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
+ },
+ {
+  "t": "Pmd Web — Pmd でウェブサイトを構築・デプロイ",
+  "d": "Pmd Web：pmd new --web のスキャフォールド、pmd serve/dev、静的ファイル、/health、JSON API、systemd または Nginx による VPS デプロイ、正直な制限。",
+  "u": "/ja/web/",
+  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
+ },
+ {
+  "t": "Pmd Cloud — AWS に Pmd をデプロイ",
+  "d": "Pmd を AWS にデプロイ：Lambda カスタムランタイム（pmd new --lambda）、ECS Fargate / App Runner 上の Docker、Nginx 付き EC2 Graviton、Terraform テンプレート、/health と /metrics。",
+  "u": "/ja/cloud/",
+  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap"
+ },
+ {
+  "t": "ベンチマーク",
+  "d": "Pmd ベンチマーク：参考測定値（フィルタ–二乗–合計 51.53 GB/s、HTTP KV サーバー、Pmd-50 96% pass@1）——このリリースではまだ独立に再測定されていない。",
+  "u": "/ja/benchmark/",
+  "k": "benchmark performance GB/s Pmd-50"
+ },
+ {
+  "t": "ロードマップ",
+  "d": "Pmd ロードマップ：0.1.0 に含まれる機能と Pmd フェーズ 1〜5（公開、パッケージング、stdlib、ツール、証明）。",
+  "u": "/ja/roadmap/",
+  "k": "roadmap milestones phases"
+ },
+ {
+  "t": "変更履歴",
+  "d": "Pmd 変更履歴：0.1.0 初の公開リリース。",
+  "u": "/ja/changelog/",
+  "k": "changelog release history"
+ },
+ {
+  "t": "ホワイトペーパー — AIエージェントのためのバイナリ言語の第一原理",
+  "d": "Pmd ホワイトペーパー v0.1 の概要：第一原理、結果、引用。",
+  "u": "/ja/whitepaper/",
+  "k": "whitepaper first principles citation"
+ },
+ {
+  "t": "Pmdについて",
+  "d": "Pmd（.pd）について：Pmd Language、MIT OR Apache-2.0。ライセンスと連絡先：thuong@pmdlang.com。",
+  "u": "/ja/about/",
+  "k": "about license contact"
+ }
+]

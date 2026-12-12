@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語 — Pmd (.pd)</title>
+<meta name="description" content="Pmd（.pd）は AI エージェントのための 128 ビット・バイナリ・プログラミング言語である。固定 16 バイト命令がアルゴリズム、CPU スケジュール、メモリ安全性の証明を内包する。">
+<link rel="canonical" href="https://pmdlang.com/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語 — Pmd (.pd)">
+<meta property="og:description" content="Pmd（.pd）は AI エージェントのための 128 ビット・バイナリ・プログラミング言語である。固定 16 バイト命令がアルゴリズム、CPU スケジュール、メモリ安全性の証明を内包する。">
+<meta property="og:url" content="https://pmdlang.com/ja/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script type="application/json" id="wb-data">{"0":{"t":"Node #0 — ArenaInput f64x8","b":"opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)\narena 0から4,096要素のf64列を読み込む。純粋な列指向入力で、境界チェックは不要（形状で証明済み）。"},"1":{"t":"Node #1 — ConstF64 100.0","b":"opcode 0x02 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n64 ビット IEEE-754 定数 100.0。比較のため 8 レーンにブロードキャスト。"},"2":{"t":"Node #2 — CmpGt maskx8","b":"opcode 0x14 · type_lane maskx8 · schedule simd · proof 0 · tok=pure\n分岐なし述語：mask[i] = (x[i] > 100.0)。4,096 レーン中 2,400 が真。"},"3":{"t":"Node #3 — Mul f64x8","b":"opcode 0x12 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\n要素ごとの二乗：x[i] * x[i]、AVX2 YMM レジスタに融合。バイト 2（schedule_hint）を 0x11 SimdStream から 0x12 MultiCore に変えるだけで、アルゴリズムに触れずにこのノードをマルチコア並列化できる。"},"4":{"t":"Node #4 — SelectZero f64x8","b":"opcode 0x15 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\n分岐なし選択：mask ? x² : 0.0。選択された二乗の合計 = 77,999,800。"},"5":{"t":"Node #5 — ReduceSum f64x1","b":"opcode 0x21 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n標準の左ペア 8 レーン水平リダクション——Tier 0、Tier 1、Tier 2、x86_64 AVX2、AArch64 NEON でビット同一。"},"6":{"t":"Node #6 — AssertContract f64x1","b":"opcode 0x40 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n出力契約：結果は有限かつ非 NaN でなければならない（違反時は exit 70 でトラップ）。最終出力：77,999,800。"}}</script>
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ja/"><img src="/assets/logo.svg" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
+<nav aria-label="メイン"><a href="/ja/" class="active">ホーム</a>
+<a href="/ja/spec/">仕様</a>
+<a href="/ja/isa/">ISA</a>
+<a href="/ja/cli/">CLI</a>
+<a href="/ja/mcp/">MCP</a>
+<a href="/ja/stdlib/">Stdlib</a>
+<a href="/ja/install/">インストール</a>
+<a href="/ja/web/">Web</a>
+<a href="/ja/cloud/">Cloud</a>
+<a href="/ja/benchmark/">ベンチマーク</a>
+<a href="/ja/roadmap/">ロードマップ</a>
+<a href="/ja/changelog/">変更履歴</a>
+<a href="/ja/whitepaper/">ホワイトペーパー</a>
+<a href="/ja/about/">概要</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ja.json" type="search" placeholder="検索…" aria-label="検索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/">English</a><a href="/vi/">Tiếng Việt</a><a href="/zh/">中文</a><a href="/ja/" class="active" aria-current="true">日本語</a><a href="/ko/">한국어</a><a href="/ru/">Русский</a><a href="/de/">Deutsch</a><a href="/fr/">Français</a><a href="/es/">Español</a><a href="/pt/">Português</a><a href="/it/">Italiano</a><a href="/nl/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<section class="hero">
+<p><span class="badge">Pmd 0.1.0</span> <span class="badge green">初の公開リリース</span> <span class="badge">105オペコードISA · 凍結済み.pd v1.0</span></p>
+<h1>Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語</h1>
+<p class="tagline">AIは数で考え、CPUはバイナリで動く——それなのにC、Go、Rustは今もAIに人間のテキストを打たせ、コンパイラが意図を推測するのを数秒待たせる。Pmdはテキストという仲介者を削除する。AIはアルゴリズム、CPUスケジュール、メモリ安全性の証明をすでに内包した固定16バイトのバイナリ命令を直接出す。</p>
+<div class="cta"><a class="btn" href="/ja/install/">Pmdをインストール</a><a class="btn ghost" href="/ja/spec/">v1.0仕様を読む</a><a class="btn ghost" href="/ja/isa/">105オペコードISA</a></div>
+<div class="stats">
+<div class="stat"><b>~5.8 ns</b><span>命令あたりの検証時間（参考測定値）</span></div>
+<div class="stat"><b>16 bytes</b><span>1つの固定命令 = アルゴリズム + スケジュール + 証明</span></div>
+<div class="stat"><b>105</b><span>凍結済みオペコード、0x01–0x92</span></div>
+<div class="stat"><b>4</b><span>LLVM不要のネイティブターゲット：Linux x86_64 / AArch64、macOS ARM64、Windows x86_64</span></div>
+<div class="stat"><b>11</b><span>stdlibモジュール、新規オペコードなし</span></div>
+<div class="stat"><b>11</b><span>AIエージェント向けMCPツール</span></div>
+</div>
+</section>
+
+<section class="workbench">
+<h2>ライブ.pdバイナリイメージ · SSAノード7個 = 208バイト → 884バイトELF64</h2>
+<p>下の16バイト命令フレームをクリックすると、そのビット、検証証明、トレースをデコードできる。これはまさに <code>pmd new</code>のプログラムで、 <code>x²</code> のすべてについて <code>x &gt; 100.0</code> の二乗和を、4,096要素のf64アリーナ上で計算する。検証済みの結果： <strong>77,999,800</strong> ——Tier 0でもネイティブELF64でも同一。</p>
+<div class="wb-frames">
+<button class="wb-frame sel" data-node="0" type="button">#0 ArenaInput</button>
+<button class="wb-frame" data-node="1" type="button">#1 ConstF64</button>
+<button class="wb-frame" data-node="2" type="button">#2 CmpGt</button>
+<button class="wb-frame" data-node="3" type="button">#3 Mul</button>
+<button class="wb-frame" data-node="4" type="button">#4 SelectZero</button>
+<button class="wb-frame" data-node="5" type="button">#5 ReduceSum</button>
+<button class="wb-frame" data-node="6" type="button">#6 AssertContract</button>
+</div>
+<div class="wb-detail" id="wb-detail">Node #0 — ArenaInput f64x8
+opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)
+arena 0から4,096要素のf64列を読み込む。純粋な列指向入力で、境界チェックは不要（形状で証明済み）。</div>
+<pre><code># src/main.pds — 7-node 128-bit symbolic SSA-DAG program
+cap 0x0
+arena 0 len=4096 lane=f64x8 mut=false align=64 ver=1
+node $n0 = ArenaInput f64x8 fg=1 pol=simd proof=0 tok=read(0,1) a=0 b=0
+node $n1 = ConstF64 f64x1 fg=1 pol=simd proof=0 tok=pure const=100.0
+node $n2 = CmpGt maskx8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n1
+node $n3 = Mul f64x8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n0
+node $n4 = SelectZero f64x8 fg=1 pol=simd proof=0 tok=pure a=$n2 b=$n3
+node $n5 = ReduceSum f64x1 fg=1 pol=simd proof=0 tok=pure a=$n4 b=0
+node $n6 = AssertContract f64x1 fg=1 pol=simd proof=0 tok=pure a=$n5 b=0
+output $n6</code></pre>
+<pre><code>$ pmd new hello_pmd &amp;&amp; cd hello_pmd
+$ pmd check
+[PMD CHECK OK] src/main.pds | Nodes=7 | ZeroBoundsChecks=true
+$ pmd run
+[PMD RUN OK] Output=77999800.000000 (Tier0 Oracle=77999800.000000, Native ELF64=77999800.000000)</code></pre>
+</section>
+
+<section>
+<h2>1つの16バイト命令 = アルゴリズム + スケジュール + 証明</h2>
+<div class="grid">
+<div class="card"><h3>1 · テキスト解析ゼロ</h3><p>AIは16バイトのバイナリブロックを直接出力する——あるいはフラットな <code>.pds</code> リストを数マイクロ秒で組み立てる。1000万個の数に対する7ステップのパイプラインは、 <code>.pd</code> でわずか208バイト、独立した884バイトのLinux ELF64実行ファイルにコンパイルされる。レキサもASTも構文エラーもない。</p></div>
+<div class="card"><h3>2 · バージョン付きメモリチケット</h3><p>各arenaは、バージョン1から始まる番号付きチケットを持つ部屋である。多くの命令がバージョン1を一緒に読むことができる（<code>ReadLease</code>）。インプレースの変更には <code>AffineConsume</code>が必要で、部屋はバージョン2に上がり、古いバージョン1のチケットはロード時にO(1)で却下される——借用チェッカーなしでRust級の安全性を実現する。</p></div>
+<div class="card"><h3>3 · ゼロトラスト・サンドボックス</h3><p>境界証明書（<code>ProofEntry</code>）はスライスとギャザーのためにロード時に提示される。ファイルヘッダ内の64ビット <code>CapabilityMask</code> はハードウェアレベルの権限スイッチである。 <code>cap 0x0</code> の場合、バイナリは物理的にネットワークやディスクへ触れることができない。</p></div>
+<div class="card"><h3>4 · ホワイトボックス監査性</h3><p>人間はバイナリを打つことなく制御を保つ。データレイアウト、ケーパビリティマスク、出力契約を定め、AIが <code>.pd</code> バイナリを再生成する。 <code>pmd decompile</code> は可読テキストを出し、 <code>pmd trace</code> 各ステップで正確な最小値、最大値、合計、NaN件数を表示する。</p></div>
+</div>
+</section>
+
+<section>
+<h2>1バイト変えれば、変わるのはハードウェアスケジュール——アルゴリズムではない</h2>
+<p>80&nbsp;MBのワークロード（1000万個のf64値： &gt; 1000.0でフィルタ、二乗、合計）では、乗算ノードのバイト2（<code>schedule_hint</code>）だけを変えると、同じアルゴリズムの実行方法が変わる。以下の数値は <strong>参考測定値であり、このリリースではまだ独立に再測定されていない</strong>.</p>
+<table>
+<tr><th>実装</th><th>時間</th><th>スループット</th></tr>
+<tr><td>Imperative AoS + Vec::collect()</td><td>70.66 ms</td><td>1.13 GB/s</td></tr>
+<tr><td>Idiomatic Rust SoA (filter/map/sum)</td><td>19.12 ms</td><td>4.18 GB/s</td></tr>
+<tr><td>手書きC/Rust、8個のアキュムレータ</td><td>7.32 ms</td><td>10.92 GB/s</td></tr>
+<tr><td>Pmd Tier 2 fused SIMD (0x11)</td><td>5.91 ms</td><td>13.53 GB/s</td></tr>
+<tr><td>Pmd Tier 2 MultiCore (0x12)</td><td>3.19 ms</td><td>25.04 GB/s</td></tr>
+<tr><td><strong>Pmd Tier 2 MultiCore + ZoneMap</strong></td><td><strong>1.55 ms</strong></td><td><strong>51.53 GB/s</strong></td></tr>
+</table>
+<p class="muted">ZoneMapのブロック単位の最小・最大メタデータにより、エンジンはDRAM読み取りなしに冷えた1,024要素タイルをO(1)でスキップできる。参考主張：このワークロードで手書きシングルコアCより4.72倍高速。</p>
+</section>
+
+<section>
+<h2>C vs Go vs Rust vs Pmd</h2>
+<table>
+<tr><th>観点</th><th>C</th><th>Go</th><th>Rust</th><th>Pmd (.pd)</th></tr>
+<tr><td>主な書き手</td><td>人間のプログラマ</td><td>エンジニアリングチーム</td><td>システムエンジニア</td><td>AIエージェント（人間が監査可能）</td></tr>
+<tr><td>成果物</td><td>Text (.c)</td><td>Text (.go)</td><td>Text (.rs)</td><td>フラットバイナリ.pd（16バイト命令）</td></tr>
+<tr><td>解析オーバーヘッド</td><td>高</td><td>中</td><td>非常に高</td><td>0 ms（ゼロコピー・バイナリmmap）</td></tr>
+<tr><td>メモリ安全性</td><td>なし（手動ポインタ）</td><td>ガベージコレクタ</td><td>借用チェッカー</td><td>Versioned TokenOp (O(1) per node)</td></tr>
+<tr><td>境界チェック</td><td>チェックなし</td><td>ランタイム分岐</td><td>ランタイム分岐（除去されない場合）</td><td>Load-time shape + ProofEntry</td></tr>
+<tr><td>検証 + コンパイル</td><td>数秒</td><td>1秒未満〜数秒</td><td>数秒〜数分</td><td>検証 約5.8 ns/ノード + ELF64 AOT 約6.4 µs（参考測定値）</td></tr>
+<tr><td>サンドボックス</td><td>完全なOSプロセス</td><td>完全なOSプロセス</td><td>完全なOSプロセス</td><td>ヘッダ内の64ビットCapabilityMask</td></tr>
+</table>
+</section>
+
+<section>
+<h2>内蔵MCPサーバー（<code>pmd-mcp</code>)</h2>
+<p>依存関係ゼロのstdio JSON-RPC 2.0サーバーで、自律AIエージェントに11のネイティブツールを提供する——アセンブルと検証、差分テスト、自動チューニング、AOTコンパイル、トレース、モジュールリンク、修復ヒント付き診断、デコンパイル/検査、CAS組み込み関数、確認付き問題レポーター——さらに14の組み込みリソース（<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>）。参照： <a href="/ja/mcp/">MCPページ</a> と <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
+</section>
+
+<section>
+<h2>列指向エンジンから汎用言語へ</h2>
+<p>Pmd 0.1.0は完全な機能セットを備える。105オペコードの凍結ISA、構造化制御フローと関数、リージョン所有権、検証済みモジュールリンク、ケーパビリティで制御されるOS I/O、チャネルとワーカータスク、C-ABI FFIと共有ライブラリ、11のstdlibモジュール、LLVM不要のネイティブバックエンド4種、MCPサーバーである。Rust/Goを本気で置き換えるためにまだ足りないもの——パッケージマネージャ、WASI、より広い関数アリティ、より厚いstdlib、LSP/デバッガツール、独立に再測定されたベンチマーク——は <a href="/ja/roadmap/">ロードマップ</a>.</p>
+<div class="cta"><a class="btn" href="/ja/roadmap/">ロードマップを見る</a><a class="btn ghost" href="/ja/about/">Pmdについて</a></div>
+</section>
+
+<section class="faq">
+<h2>よくある質問</h2>
+<details><summary>Pmd (.pd)とは何か、なぜ人間のテキストではなく16バイトのバイナリ形式なのか？</summary><p>AIは数で考え、CPUはバイナリで動くのに、C、Go、RustはAIに何千もの人間の単語を打たせ、コンパイラがそれを翻訳し直すのを待たせる。Pmdはその仲介者を削除する。AIはアルゴリズム、CPUスケジュール、安全チケットをあらかじめ内包した固定16バイト（128ビット）命令を出す——テキスト解析なし（0 ms）、独立ELF64コンパイルは数マイクロ秒。</p></details>
+<details><summary>Pmdはどのように1命令あたり約5.8 nsでRust級のメモリ安全性を検証するのか？</summary><p>各arenaはバージョンチケットを持つ。共有読み取りには <code>ReadLease</code>を使い、インプレースの変更には <code>AffineConsume</code>が必要で、バージョンが上がる。古いチケットを持つ後の命令は、1回のフォワードパスでO(1)却下される——数秒かかる借用チェッカーのソルバーは不要。（参考測定値。）</p></details>
+<details><summary>人間が.pdを手書きしないなら、チームはPmdシステムをどうデバッグするのか？</summary><p>人間は最初にルールを定める——データスキーマ（<code>ArenaDescriptor</code>）、権限スイッチ（<code>CapabilityMask</code>）、受け入れチェック（<code>AssertContract</code>）——その間、AIが検証済みバイナリを再生成する。 <code>pmd decompile</code> は任意の <code>.pd</code> ファイルを可読な <code>.pds</code> テキストに戻し、 <code>pmd trace</code> 各ステップで正確な最小値、最大値、合計、NaN件数を表示する。</p></details>
+<details><summary>Pmdがテキスト言語を置き換えるためのものなら、なぜPmdツールチェーンはRustで書かれているのか？</summary><p>新しい言語にはどれもブートストラップ用のホスト言語が必要だ——最初のCコンパイラはアセンブリで、最初のRustコンパイラはOCamlで書かれた。Pmdの検証器、エンジン、ELF64コンパイラは依存関係ゼロのRustで、 <code>#![forbid(unsafe_code)]</code>の下にある。独立した <code>pmd</code> バイナリをインストールすれば、ユーザーとエージェントは <code>.pd</code> プログラムをrustc、Cargo、LLVMなしでビルド・実行できる。</p></details>
+<details><summary>PmdはバックエンドやシステムソフトウェアでRustやGoを置き換えられるか？</summary><p>それが掲げる目標であり、0.1.0の基盤はすでに制御フロー、所有権、OS I/O、並行性、FFI、4つのネイティブバックエンドをカバーしている。正直なギャップ——パッケージ管理、WASI、アリティ &gt; 4、stdlibの幅、エディタツール、独立に再測定されたベンチマーク——は <a href="/ja/roadmap/">ロードマップ</a>に載っている。Pmd 0.1.0はまだ同等とは主張しない。</p></details>
+<details><summary>.pd形式はPmdのバージョン間で安定しているか？</summary><p>はい。v1.0形式——マジック、ヘッダ、フレームレイアウト、全105オペコード、ケーパビリティビット、トラップコード——はすべてのv1.xリリースで永久に凍結されている。マイナーリリースで追加できるのは未割り当てのオペコード、証明種別、ケーパビリティビットのみで、マイナーバージョンのバイトを上げる必要がある。互換性のない変更にはメジャーバージョン2が必要だ。</p></details>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
+<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.0</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li></ul></div>
+<div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
+<div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（作成予定）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

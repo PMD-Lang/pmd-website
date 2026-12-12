@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libreria standard — 11 moduli — Pmd (.pd)</title>
+<meta name="description" content="La libreria standard Pmd: 11 moduli zero-nuovi-opcode (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).">
+<link rel="canonical" href="https://pmdlang.com/stdlib/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/stdlib/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/stdlib/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/stdlib/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/stdlib/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/stdlib/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/stdlib/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/stdlib/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/stdlib/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/stdlib/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/stdlib/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/stdlib/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/stdlib/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/stdlib/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Libreria standard — 11 moduli — Pmd (.pd)">
+<meta property="og:description" content="La libreria standard Pmd: 11 moduli zero-nuovi-opcode (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).">
+<meta property="og:url" content="https://pmdlang.com/stdlib/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Salta al contenuto</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/it/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Principale"><a href="/it/">Home</a>
+<a href="/it/spec/">Spec</a>
+<a href="/it/isa/">ISA</a>
+<a href="/it/cli/">CLI</a>
+<a href="/it/mcp/">MCP</a>
+<a href="/it/stdlib/" class="active">Stdlib</a>
+<a href="/it/install/">Installa</a>
+<a href="/it/web/">Web</a>
+<a href="/it/cloud/">Cloud</a>
+<a href="/it/benchmark/">Benchmark</a>
+<a href="/it/roadmap/">Roadmap</a>
+<a href="/it/changelog/">Changelog</a>
+<a href="/it/whitepaper/">Whitepaper</a>
+<a href="/it/about/">Chi siamo</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-it.json" type="search" placeholder="Cerca…" aria-label="Cerca"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua">Italiano <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/stdlib/">English</a><a href="/vi/stdlib/">Tiếng Việt</a><a href="/zh/stdlib/">中文</a><a href="/ja/stdlib/">日本語</a><a href="/ko/stdlib/">한국어</a><a href="/ru/stdlib/">Русский</a><a href="/de/stdlib/">Deutsch</a><a href="/fr/stdlib/">Français</a><a href="/es/stdlib/">Español</a><a href="/pt/stdlib/">Português</a><a href="/it/stdlib/" class="active" aria-current="true">Italiano</a><a href="/nl/stdlib/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Libreria standard — 11 moduli, zero nuovi opcode</h1>
+<p>Ogni modulo stdlib è scritto in puro <code>.pds</code> e incorporato in <code>pmd-mcp</code>, così gli agenti possono usarli cold-start senza checkout. Passa i nomi brevi nell' <code>pmd_link_modules</code>' <code>stdlib</code> array (<code>["vec"]</code>, <code>["slab", "json_tape"]</code>), o ispeziona la sorgente verbatim tramite <code>pmd://stdlib/&lt;name&gt;</code>.</p>
+<table>
+<tr><th>Modulo</th><th>Capacità</th><th>Cosa fornisce</th></tr>
+<tr><td><code>vec</code></td><td>CAP_NONE</td><td>Vettore tipizzato crescibile su regioni: push, pop, get/set, lunghezza, helper di iterazione.</td></tr>
+<tr><td><code>string</code></td><td>CAP_NONE</td><td>Gestione di stringhe UTF-8 su regioni di byte: lunghezza, confronto, ricerca, slice, append.</td></tr>
+<tr><td><code>hashmap</code></td><td>CAP_NONE</td><td>Hash map ad addressing aperto con iterazione deterministica e probe limitati.</td></tr>
+<tr><td><code>io</code></td><td>STDIO</td><td>Helper di I/O di linee e buffer su stdin/stdout con codici di errore espliciti.</td></tr>
+<tr><td><code>http</code></td><td>NET</td><td>Primitive di server HTTP/1.1: parsing di richieste, routing, scrittura di risposte.</td></tr>
+<tr><td><code>sqlite</code></td><td>FFI</td><td>SQLite3 tramite FFI C-ABI: open, prepare, bind, step, letture di colonne, finalize, close.</td></tr>
+<tr><td><code>slab</code></td><td>CAP_NONE</td><td>Allocatore di record generazionale a 64 bit <code>GenHandle</code> (free-list O(1), ABA-safe, trap 71 su handle obsoleti).</td></tr>
+<tr><td><code>json_tape</code></td><td>CAP_NONE</td><td>Indexer JSON RFC 8259: nastro strutturale piatto a 64 bit, skip di sottoalbero O(1), unescaping di surrogati UTF-16.</td></tr>
+<tr><td><code>http_client</code></td><td>CAP_NONE</td><td>Serializzatore di richieste HTTP/1.1 e upgrade WebSocket injection-safe; parser streaming di risposte chunked (rifiuto di smuggling RFC 9112).</td></tr>
+<tr><td><code>ws_frame</code></td><td>CAP_NONE</td><td>Framing WebSocket RFC 6455: lunghezze 7/16/64 bit, masking XOR a 32 bit.</td></tr>
+<tr><td><code>tls</code></td><td>FFI | DIVERGE</td><td>Wrapper TLS 1.2/1.3 OpenSSL 3 Memory-BIO (libssl + libcrypto), mappato tra Linux, macOS e Windows.</td></tr>
+</table>
+<h2>Esempio: linking con stdlib</h2>
+<pre><code>// via MCP
+pmd_link_modules({ modules: [myApp], stdlib: ["vec", "string"], entry: "app::main" })
+
+// via CLI
+pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::main</code></pre>
+<p>Mancano oggi come stdlib di prima classe: regex, datetime/timezone, random, crypto (SHA-256 attualmente solo via FFI/OpenSSL), API filesystem/process/env più complete, logging e metriche. Vedi la <a href="/it/roadmap/">roadmap</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Un linguaggio di programmazione binario a 128 bit per agenti AI.</p><p><a href="/it/about/">Informazioni su Pmd</a> · <a href="/it/install/">Installa</a></p></div>
+<div><h4>Documentazione</h4><ul><li><a href="/it/spec/">Specifica binaria v1.0</a></li><li><a href="/it/isa/">Scheda di riferimento ISA</a></li><li><a href="/it/cli/">Riferimento CLI</a></li><li><a href="/it/mcp/">Server MCP</a></li><li><a href="/it/stdlib/">Libreria standard</a></li></ul></div>
+<div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
+<div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(da creare)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

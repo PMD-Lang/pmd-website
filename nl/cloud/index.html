@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd Cloud — Pmd deployen op AWS (.pd)</title>
+<meta name="description" content="Pmd deployen op AWS: Lambda custom runtime (pmd new --lambda), Docker op ECS Fargate of App Runner, EC2 Graviton met Nginx, Terraform-templates, /health en /metrics.">
+<link rel="canonical" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cloud/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/cloud/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/cloud/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/cloud/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/cloud/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/cloud/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/cloud/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/cloud/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/cloud/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/cloud/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/cloud/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/cloud/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd Cloud — Pmd deployen op AWS (.pd)">
+<meta property="og:description" content="Pmd deployen op AWS: Lambda custom runtime (pmd new --lambda), Docker op ECS Fargate of App Runner, EC2 Graviton met Nginx, Terraform-templates, /health en /metrics.">
+<meta property="og:url" content="https://pmdlang.com/cloud/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ga naar de inhoud</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/nl/"><img src="/assets/logo.svg" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Hoofd"><a href="/nl/">Home</a>
+<a href="/nl/spec/">Spec</a>
+<a href="/nl/isa/">ISA</a>
+<a href="/nl/cli/">CLI</a>
+<a href="/nl/mcp/">MCP</a>
+<a href="/nl/stdlib/">Stdlib</a>
+<a href="/nl/install/">Installeren</a>
+<a href="/nl/web/">Web</a>
+<a href="/nl/cloud/" class="active">Cloud</a>
+<a href="/nl/benchmark/">Benchmarks</a>
+<a href="/nl/roadmap/">Roadmap</a>
+<a href="/nl/changelog/">Changelog</a>
+<a href="/nl/whitepaper/">Whitepaper</a>
+<a href="/nl/about/">Over</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-nl.json" type="search" placeholder="Zoeken…" aria-label="Zoeken"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal">Nederlands <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cloud/">English</a><a href="/vi/cloud/">Tiếng Việt</a><a href="/zh/cloud/">中文</a><a href="/ja/cloud/">日本語</a><a href="/ko/cloud/">한국어</a><a href="/ru/cloud/">Русский</a><a href="/de/cloud/">Deutsch</a><a href="/fr/cloud/">Français</a><a href="/es/cloud/">Español</a><a href="/pt/cloud/">Português</a><a href="/it/cloud/">Italiano</a><a href="/nl/cloud/" class="active" aria-current="true">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Pmd Cloud</h1>
+<p><span class="badge green">Nieuw in Pmd 0.1.0</span></p>
+<p>Een Pmd-programma is een zelfstandige native binary zonder externe runtime en past daardoor natuurlijk bij AWS: dezelfde binary draait als Lambda custom runtime, in een container op ECS Fargate of App Runner, of direct op een EC2-instantie — inclusief Graviton (ARM64).</p>
+<div class="notice"><b>Status:</b> het Lambda-skelet, de containerconfiguratie en de <code>deploy/aws/</code>-templates zijn nieuw in deze releaselijn en zijn door het project nog niet end-to-end tegen een echt AWS-account gedraaid. Test ze eerst in een sandboxaccount en controleer IAM-rollen en security groups vóór echt verkeer.</div>
+<h2>1. Lambda custom runtime</h2>
+<p><code>pmd new --lambda</code> genereert een functie die draait als custom runtime (<code>provided.al2023</code>): het gegenereerde <code>bootstrap</code>-bestand pollt de Lambda Runtime API en verwerkt één event tegelijk. Er gaat geen taalruntime in het functiepakket. Zet er voor HTTP een API Gateway of Lambda-functie-URL voor en stem <code>--architectures</code> (<code>arm64</code> voor Graviton, of <code>x86_64</code>) af op de gebouwde binary.</p>
+<pre><code>pmd new --lambda my-function
+cd my-function
+# build the bootstrap executable (see the generated README)
+zip function.zip bootstrap
+aws lambda create-function \
+  --function-name pmd-hello \
+  --runtime provided.al2023 \
+  --architectures arm64 \
+  --role arn:aws:iam::&lt;account-id&gt;:role/&lt;lambda-role&gt; \
+  --handler bootstrap \
+  --zip-file fileb://function.zip</code></pre>
+<h2>2. Containers: ECS Fargate en App Runner</h2>
+<p>De <code>Dockerfile</code> in de repository bouwt een kleine image met de Pmd-webserver op poort 8080. Push die naar Amazon ECR en draai haar op ECS Fargate (Application Load Balancer ervoor, health check van de target group <code>/health</code>, ARM64-taakplatform voor Graviton) of op App Runner met het minste beheer (daar een <code>x86_64</code>-image). TLS eindigt bij de load balancer of App Runner — Pmd zelf termineert geen TLS.</p>
+<pre><code>docker build -t pmd-web .
+docker run --rm -p 8080:8080 pmd-web
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/metrics
+docker tag pmd-web:latest &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest
+docker push &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest</code></pre>
+<h2>3. EC2 Graviton met Nginx</h2>
+<p>Installeer op een Graviton-instantie (bijvoorbeeld familie <code>t4g</code>) met Ubuntu Pmd voor <code>aarch64</code>, genereer een site met <code>pmd new --web</code>, draai die onder systemd op <code>127.0.0.1:8080</code> en laat Nginx TLS termineren en proxyen. Blokkeer directe toegang tot poort 8080 in de security group.</p>
+<h2>4. Terraform</h2>
+<p>Templates onder <code>deploy/aws/terraform/</code> beschrijven infrastructuur als code, zodat een deployment kan worden beoordeeld en herhaald. Lees het plan vóór het toepassen — <code>apply</code> maakt factureerbare resources aan — en voer <code>destroy</code> uit voor teststacks als je klaar bent.</p>
+<pre><code>cd deploy/aws/terraform
+terraform init
+terraform plan
+terraform apply</code></pre>
+<h2>5. Graviton (ARM64), health en metrics</h2>
+<p>De AOT-compiler van Pmd richt zich op Linux AArch64 ELF64 én x86_64, dus dezelfde <code>.pds</code>-bron bouwt voor Graviton-instanties, ARM64 Lambda en ARM64 Fargate-taken; bouw en test voor de doelarchitectuur. Pmd Web beantwoordt <code>GET /health</code> met JSON voor load-balancer-health-checks en <code>GET /metrics</code> met tekstmetrics om te scrapen; stuur logs naar CloudWatch Logs.</p>
+<h2>6. Cloudprogramma&#x27;s: AWS Activate en NVIDIA Inception</h2>
+<p>We bereiden aanvragen voor AWS Activate en NVIDIA Inception voor — om de bovenstaande deploymentroutes op echte cloudaccounts te valideren, AI-codegeneratietools te benchmarken en een toekomstig GPU-schedule-hintontwerp te verkennen. Dit is een plan, geen lidmaatschap: Pmd is momenteel geen lid of partner van AWS of NVIDIA, en geen van beide bedrijven onderschrijft Pmd. GPU-ondersteuning is eveneens een toekomstig roadmapitem — Pmd ondersteunt vandaag geen GPU of CUDA.</p>
+<h2>Eerlijke grenzen</h2>
+<ul><li>De Pmd-webserver is vandaag single-threaded en blokkerend: schaal uit met Lambda-concurrency, Fargate-taken of instanties.</li><li>Geen TLS, keep-alive of padparameters in Pmd zelf; API-routes matchen exact.</li><li>Begin klein, zet vóór deployment een AWS Budgets-alarm en controleer actuele AWS-prijzen — die verschillen per regio.</li></ul>
+<p>De volledige stap-voor-stapinstructies, inclusief kosten- en creditnotities, staan in de AWS-gids in de repositorydocumentatie (<code>docs/i18n/&lt;lang&gt;/aws.md</code>). Vragen: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Een binaire programmeertaal van 128 bit voor AI-agents.</p><p><a href="/nl/about/">Over Pmd</a> · <a href="/nl/install/">Installeren</a></p></div>
+<div><h4>Documentatie</h4><ul><li><a href="/nl/spec/">Binaire specificatie v1.0</a></li><li><a href="/nl/isa/">ISA-referentiekaart</a></li><li><a href="/nl/cli/">CLI-referentie</a></li><li><a href="/nl/mcp/">MCP-server</a></li><li><a href="/nl/stdlib/">Standaardbibliotheek</a></li><li><a href="/nl/web/">Pmd Web</a></li><li><a href="/nl/cloud/">Pmd Cloud</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(nog aan te maken)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

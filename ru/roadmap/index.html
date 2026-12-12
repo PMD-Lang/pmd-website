@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дорожная карта — Pmd (.pd)</title>
+<meta name="description" content="Дорожная карта Pmd: функции в 0.1.0 и этапы Pmd 1–5 (публикация, упаковка, стандартная библиотека, инструменты, доказательство).">
+<link rel="canonical" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/roadmap/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/roadmap/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/roadmap/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/roadmap/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/roadmap/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/roadmap/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Дорожная карта — Pmd (.pd)">
+<meta property="og:description" content="Дорожная карта Pmd: функции в 0.1.0 и этапы Pmd 1–5 (публикация, упаковка, стандартная библиотека, инструменты, доказательство).">
+<meta property="og:url" content="https://pmdlang.com/roadmap/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ru/"><img src="/assets/logo.svg" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Меню">☰</button>
+<nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
+<a href="/ru/spec/">Спецификация</a>
+<a href="/ru/isa/">ISA</a>
+<a href="/ru/cli/">CLI</a>
+<a href="/ru/mcp/">MCP</a>
+<a href="/ru/stdlib/">Стандартная библиотека</a>
+<a href="/ru/install/">Установка</a>
+<a href="/ru/web/">Web</a>
+<a href="/ru/cloud/">Cloud</a>
+<a href="/ru/benchmark/">Бенчмарк</a>
+<a href="/ru/roadmap/" class="active">Дорожная карта</a>
+<a href="/ru/changelog/">Журнал изменений</a>
+<a href="/ru/whitepaper/">Белая книга</a>
+<a href="/ru/about/">О проекте</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ru.json" type="search" placeholder="Поиск…" aria-label="Поиск"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">Русский <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/roadmap/">English</a><a href="/vi/roadmap/">Tiếng Việt</a><a href="/zh/roadmap/">中文</a><a href="/ja/roadmap/">日本語</a><a href="/ko/roadmap/">한국어</a><a href="/ru/roadmap/" class="active" aria-current="true">Русский</a><a href="/de/roadmap/">Deutsch</a><a href="/fr/roadmap/">Français</a><a href="/es/roadmap/">Español</a><a href="/pt/roadmap/">Português</a><a href="/it/roadmap/">Italiano</a><a href="/nl/roadmap/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>Дорожная карта</h1>
+<p>Pmd 0.1.0 поставляется с полным набором функций ниже. Впереди — упаковка, глубина стандартной библиотеки, инструменты и доказательство.</p>
+<h2>Включено в 0.1.0</h2>
+<table>
+<tr><th>Область</th><th>Поставлено</th></tr>
+<tr><td>Ядро ISA</td><td>Замороженная ISA v1.0 из 105 опкодов, однопроходной верификатор O(N), 14 ProofRuleKind.</td></tr>
+<tr><td>Поток управления и данные</td><td>Структурированный поток управления, функции, типизированные локальные переменные, расширяемые регионы, состояние типа владения регионами.</td></tr>
+<tr><td>Системный ввод-вывод</td><td>Системные вызовы ОС с контролем возможностей, сокеты TCP/UDP, epoll/kqueue/WSAPoll, каналы и рабочие задачи.</td></tr>
+<tr><td>Сервисы</td><td>HTTP KV-сервер, сервис SQLite, C-ABI FFI и разделяемые библиотеки.</td></tr>
+<tr><td>Бэкенды</td><td>Четыре нативные AOT-цели без LLVM: Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64.</td></tr>
+<tr><td>Агенты</td><td>Стандартная библиотека из 11 модулей, MCP-сервер с 11 инструментами, доказательства Kani, набор соответствия из 64 программ, бенчмарк Pmd-50.</td></tr>
+</table>
+<h2>Этапы Pmd</h2>
+<table>
+<tr><th>Этап</th><th>Версия</th><th>Работа</th></tr>
+<tr><td>0 — готово</td><td>0.1.0</td><td>Первый публичный релиз: сборка, дымовой тест, этот сайт.</td></tr>
+<tr><td>1 — публикация</td><td>0.1.x</td><td>Создать <code>PMD-Lang/pmd</code> на GitHub, включить CI, завершить полный набор тестов на обычном раннере, выпустить первый релизный архив, исправить <code>install.sh</code>.</td></tr>
+<tr><td>2 — упаковка</td><td>0.2.0</td><td><code>pmd.toml</code> зависимости + lockfile + индекс реестра; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
+<tr><td>3 — стандартная библиотека</td><td>0.3.0</td><td>Regex, time, rand, crypto, env/process, более полная ФС; решить вопрос арности &gt; 4 (аргументы-структуры против версионированного изменения формата — никогда молча).</td></tr>
+<tr><td>4 — цели и инструменты</td><td>0.4.0</td><td>Бэкенд WASI, LSP + форматтер, настоящий отладчик поверх <code>pmd trace</code>.</td></tr>
+<tr><td>5 — доказательство</td><td>1.0.0</td><td>Повторно запустить все бенчмарки + Pmd-50 на нейтральном оборудовании, опубликовать воспроизводимые результаты и только тогда заявлять о паритете с Rust/Go для определённого класса нагрузок.</td></tr>
+</table>
+<h2>Вне целей</h2>
+<ul>
+<li><strong>Нет решателей с возвратами</strong> — верификация остаётся однопроходной O(N).</li>
+<li><strong>Нет сборщика мусора</strong> — владение линейно и проверяется во время компиляции.</li>
+<li><strong>Нет скрытых запасных вариантов</strong> — неизвестные версии, опкоды или возможности приводят к безопасному отказу.</li>
+<li><strong>Нет ослабления верификатора</strong> — любое изменение гарантий безопасности требует версионированного изменения формата и регрессионного теста.</li>
+</ul>
+<p>Обсуждение и исправления: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>128-битный бинарный язык программирования для ИИ-агентов.</p><p><a href="/ru/about/">О Pmd</a> · <a href="/ru/install/">Установка</a></p></div>
+<div><h4>Документация</h4><ul><li><a href="/ru/spec/">Бинарная спецификация v1.0</a></li><li><a href="/ru/isa/">справочная карта ISA</a></li><li><a href="/ru/cli/">Справочник CLI</a></li><li><a href="/ru/mcp/">MCP-сервер</a></li><li><a href="/ru/stdlib/">Стандартная библиотека</a></li></ul></div>
+<div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
+<div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(будет создан)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

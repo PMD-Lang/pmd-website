@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "name": "pmd-mcp",
+  "version": "0.1.0",
+  "description": "Pmd (.pd) MCP server \u2014 11 tools for AI agents to assemble, verify, test, autotune and compile .pd programs. Pmd MCP server.",
+  "transport": {
+    "type": "stdio",
+    "command": "pmd-mcp"
+  },
+  "installCommand": "cargo install --git https://github.com/PMD-Lang/pmd.git pmd-mcp",
+  "homepage": "https://pmdlang.com/mcp/",
+  "repository": "https://github.com/PMD-Lang/pmd",
+  "contact": "thuong@pmdlang.com",
+  "tools": [
+    {
+      "name": "pmd_isa_reference",
+      "description": "Read the embedded Pmd v1.0 105-opcode ISA Reference Card or inspect a stdlib module."
+    },
+    {
+      "name": "pmd_assemble_and_verify",
+      "description": "Assemble .pds text into a .pd binary and run the O(N) linear verifier."
+    },
+    {
+      "name": "pmd_diagnose_and_repair_hint",
+      "description": "Return a structured PMD-E* diagnostic with repair hint and example fix."
+    },
+    {
+      "name": "pmd_link_modules",
+      "description": "Verify and deterministically link 1-32 .pds modules (stdlib prependable)."
+    },
+    {
+      "name": "pmd_decompile_and_inspect",
+      "description": "Decompile (.pds) or disassemble (NodeFrame table) a .pd binary."
+    },
+    {
+      "name": "pmd_test_differential",
+      "description": "Prove Tier 0 == native AOT (structured) or Tier 0/1/2 equivalence (columnar)."
+    },
+    {
+      "name": "pmd_autotune_schedule",
+      "description": "Sweep schedule hints and return the tuned .pds program."
+    },
+    {
+      "name": "pmd_compile_standalone",
+      "description": "Compile to a standalone native executable or C-ABI shared library."
+    },
+    {
+      "name": "pmd_trace",
+      "description": "White-box trace: per-node min, max, sum/trues, NaN/Inf count, samples."
+    },
+    {
+      "name": "pmd_cas_intrinsics",
+      "description": "List verified 64-bit content-addressed intrinsics."
+    },
+    {
+      "name": "pmd_report_issue",
+      "description": "Confirmation-gated GitHub issue reporter (preview by default)."
+    }
+  ],
+  "resources": [
+    "pmd://spec/isa-card",
+    "pmd://spec/diagnostics",
+    "pmd://stdlib/catalog",
+    "pmd://stdlib/vec",
+    "pmd://stdlib/string",
+    "pmd://stdlib/hashmap",
+    "pmd://stdlib/io",
+    "pmd://stdlib/http",
+    "pmd://stdlib/sqlite",
+    "pmd://stdlib/slab",
+    "pmd://stdlib/json_tape",
+    "pmd://stdlib/http_client",
+    "pmd://stdlib/ws_frame",
+    "pmd://stdlib/tls"
+  ]
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pmd Cloud — Triển khai Pmd trên AWS (.pd)</title>
+<meta name="description" content="Triển khai Pmd trên AWS: Lambda custom runtime (pmd new --lambda), Docker trên ECS Fargate hoặc App Runner, EC2 Graviton với Nginx, template Terraform, /health và /metrics.">
+<link rel="canonical" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/cloud/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cloud/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/cloud/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/cloud/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/cloud/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/cloud/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/cloud/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/cloud/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/cloud/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/cloud/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/cloud/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/cloud/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/cloud/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="Pmd Cloud — Triển khai Pmd trên AWS (.pd)">
+<meta property="og:description" content="Triển khai Pmd trên AWS: Lambda custom runtime (pmd new --lambda), Docker trên ECS Fargate hoặc App Runner, EC2 Graviton với Nginx, template Terraform, /health và /metrics.">
+<meta property="og:url" content="https://pmdlang.com/vi/cloud/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/vi/"><img src="/assets/logo.svg" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
+<a href="/vi/spec/">Đặc tả</a>
+<a href="/vi/isa/">ISA</a>
+<a href="/vi/cli/">CLI</a>
+<a href="/vi/mcp/">MCP</a>
+<a href="/vi/stdlib/">Stdlib</a>
+<a href="/vi/install/">Cài đặt</a>
+<a href="/vi/web/">Web</a>
+<a href="/vi/cloud/" class="active">Cloud</a>
+<a href="/vi/benchmark/">Benchmark</a>
+<a href="/vi/roadmap/">Lộ trình</a>
+<a href="/vi/changelog/">Thay đổi</a>
+<a href="/vi/whitepaper/">Sách trắng</a>
+<a href="/vi/about/">Giới thiệu</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cloud/">English</a><a href="/vi/cloud/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/cloud/">中文</a><a href="/ja/cloud/">日本語</a><a href="/ko/cloud/">한국어</a><a href="/ru/cloud/">Русский</a><a href="/de/cloud/">Deutsch</a><a href="/fr/cloud/">Français</a><a href="/es/cloud/">Español</a><a href="/pt/cloud/">Português</a><a href="/it/cloud/">Italiano</a><a href="/nl/cloud/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Pmd Cloud</h1>
+<p><span class="badge green">Tính năng mới của Pmd 0.1.0</span></p>
+<p>Chương trình Pmd là binary native độc lập, không cần runtime ngoài, nên rất hợp với AWS: cùng một binary chạy dạng Lambda custom runtime, trong container trên ECS Fargate hoặc App Runner, hoặc trực tiếp trên EC2 — kể cả Graviton (ARM64).</p>
+<div class="notice"><b>Trạng thái:</b> scaffold Lambda, cấu hình container và template <code>deploy/aws/</code> là tính năng mới trong dòng phát hành này và dự án chưa chạy kiểm chứng đầu-cuối trên tài khoản AWS thật. Hãy test trong tài khoản sandbox trước, và rà soát IAM role cùng security group trước khi đón lưu lượng thật.</div>
+<h2>1. Lambda custom runtime</h2>
+<p><code>pmd new --lambda</code> tạo sẵn function chạy dạng custom runtime (<code>provided.al2023</code>): file thực thi <code>bootstrap</code> được sinh ra poll Lambda Runtime API và xử lý từng event. Gói function không chứa language runtime nào. Đặt API Gateway hoặc Lambda function URL phía trước để nhận HTTP, và chọn <code>--architectures</code> (<code>arm64</code> cho Graviton, hoặc <code>x86_64</code>) khớp với binary đã build.</p>
+<pre><code>pmd new --lambda my-function
+cd my-function
+# build the bootstrap executable (see the generated README)
+zip function.zip bootstrap
+aws lambda create-function \
+  --function-name pmd-hello \
+  --runtime provided.al2023 \
+  --architectures arm64 \
+  --role arn:aws:iam::&lt;account-id&gt;:role/&lt;lambda-role&gt; \
+  --handler bootstrap \
+  --zip-file fileb://function.zip</code></pre>
+<h2>2. Container: ECS Fargate và App Runner</h2>
+<p><code>Dockerfile</code> trong repo build image nhỏ chứa web server Pmd ở cổng 8080. Đẩy image lên Amazon ECR, rồi chạy trên ECS Fargate (Application Load Balancer phía trước, health check target group tại <code>/health</code>, nền tảng task ARM64 cho Graviton) hoặc App Runner để ít vận hành nhất (dùng image <code>x86_64</code> ở đó). TLS kết thúc ở load balancer hoặc App Runner — bản thân Pmd không kết thúc TLS.</p>
+<pre><code>docker build -t pmd-web .
+docker run --rm -p 8080:8080 pmd-web
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/metrics
+docker tag pmd-web:latest &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest
+docker push &lt;account-id&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com/pmd-web:latest</code></pre>
+<h2>3. EC2 Graviton với Nginx</h2>
+<p>Trên instance Graviton (ví dụ họ <code>t4g</code>) chạy Ubuntu, cài Pmd cho <code>aarch64</code>, tạo site bằng <code>pmd new --web</code>, chạy bằng systemd ở <code>127.0.0.1:8080</code>, và để Nginx kết thúc TLS rồi proxy vào. Chặn truy cập trực tiếp cổng 8080 trong security group.</p>
+<h2>4. Terraform</h2>
+<p>Template trong <code>deploy/aws/terraform/</code> mô tả hạ tầng dạng code để việc triển khai xem xét và lặp lại được. Đọc plan trước khi apply — <code>apply</code> tạo tài nguyên tính phí — và <code>destroy</code> các stack thử nghiệm khi xong.</p>
+<pre><code>cd deploy/aws/terraform
+terraform init
+terraform plan
+terraform apply</code></pre>
+<h2>5. Graviton (ARM64), health và metrics</h2>
+<p>Trình biên dịch AOT của Pmd hỗ trợ Linux AArch64 ELF64 bên cạnh x86_64, nên cùng mã nguồn <code>.pds</code> build được cho instance Graviton, Lambda ARM64 và task Fargate ARM64; hãy build và test đúng kiến trúc sẽ deploy. Pmd Web trả lời <code>GET /health</code> bằng JSON cho health check của load balancer và <code>GET /metrics</code> bằng metrics dạng text để scrape; gửi log về CloudWatch Logs.</p>
+<h2>6. Chương trình cloud: AWS Activate và NVIDIA Inception</h2>
+<p>Chúng tôi đang chuẩn bị hồ sơ AWS Activate và NVIDIA Inception — để kiểm chứng các đường triển khai ở trên trên tài khoản cloud thật, benchmark công cụ sinh code bằng AI, và nghiên cứu thiết kế GPU schedule hint trong tương lai. Đây là kế hoạch, không phải tư cách thành viên: Pmd hiện không phải thành viên hay đối tác của AWS hoặc NVIDIA, và không công ty nào trong hai công ty bảo chứng cho Pmd. Hỗ trợ GPU cũng là lộ trình tương lai — Pmd hiện không hỗ trợ GPU hay CUDA.</p>
+<h2>Giới hạn trung thực</h2>
+<ul><li>Web server Pmd hiện single-thread và blocking: hãy scale out bằng concurrency Lambda, task Fargate hoặc instance.</li><li>Pmd chưa có TLS, keep-alive hay path param; route API khớp chính xác.</li><li>Bắt đầu nhỏ, đặt cảnh báo AWS Budgets trước khi deploy, và kiểm tra giá AWS hiện tại — giá khác nhau theo region.</li></ul>
+<p>Hướng dẫn từng bước đầy đủ, gồm lưu ý chi phí và credit, nằm trong tài liệu AWS của repo (<code>docs/i18n/&lt;lang&gt;/aws.md</code>). Có câu hỏi? Gửi email <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li><li><a href="/vi/web/">Pmd Web</a></li><li><a href="/vi/cloud/">Pmd Cloud</a></li></ul></div>
+<div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
+<div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(sắp tạo)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

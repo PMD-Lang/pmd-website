@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI-referentie — pmd — Pmd (.pd)</title>
+<meta name="description" content="Complete referentie voor de pmd-commandline: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.">
+<link rel="canonical" href="https://pmdlang.com/cli/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/cli/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cli/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/cli/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/cli/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/cli/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/cli/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/cli/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/cli/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/cli/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/cli/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/cli/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/cli/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/cli/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="CLI-referentie — pmd — Pmd (.pd)">
+<meta property="og:description" content="Complete referentie voor de pmd-commandline: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.">
+<meta property="og:url" content="https://pmdlang.com/cli/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ga naar de inhoud</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/nl/"><img src="/assets/logo.svg" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+<nav aria-label="Hoofd"><a href="/nl/">Home</a>
+<a href="/nl/spec/">Spec</a>
+<a href="/nl/isa/">ISA</a>
+<a href="/nl/cli/" class="active">CLI</a>
+<a href="/nl/mcp/">MCP</a>
+<a href="/nl/stdlib/">Stdlib</a>
+<a href="/nl/install/">Installeren</a>
+<a href="/nl/web/">Web</a>
+<a href="/nl/cloud/">Cloud</a>
+<a href="/nl/benchmark/">Benchmarks</a>
+<a href="/nl/roadmap/">Roadmap</a>
+<a href="/nl/changelog/">Changelog</a>
+<a href="/nl/whitepaper/">Whitepaper</a>
+<a href="/nl/about/">Over</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-nl.json" type="search" placeholder="Zoeken…" aria-label="Zoeken"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal">Nederlands <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/" class="active" aria-current="true">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>CLI-referentie — <code>pmd</code></h1>
+<p>De zelfstandige <code>pmd</code> toolchain heeft na installatie geen Cargo of rustc nodig. Elk commando verifieert vóór uitvoering; fouten worden gerapporteerd als gestructureerde <code>PMD-E001..PMD-E093</code> diagnostiek (voeg toe <code>--json</code> waar ondersteund).</p>
+<div class="toc"><strong>Commando's</strong><ul>
+<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#version">pmd version</a></li>
+</ul></div>
+<pre><code>pmd &lt;COMMAND&gt; [ARGS]
+
+new &lt;dir&gt;             Create a new pure Pmd project (pmd.toml, src/main.pds, data/arena_0.bin)
+check [--module] [--json] [file]
+                      Run the single-pass O(N) static verifier (defaults to src/main.pds)
+link [--json] &lt;mods...&gt; -o &lt;out.pd&gt; [--entry &lt;name&gt;] [--cap &lt;hex&gt;]
+                      Verify and link modular .pd/.pds files into one verified .pd executable
+build [--target x86_64|aarch64|aarch64-macos|x86_64-windows] [file]
+                      Pack .pds -&gt; build/*.pd and compile a standalone native binary
+run [--tier0 | --diff-ro] [file] [-- &lt;args...&gt;]
+                      Verify and execute (.pd/.pds); dual Tier 0 == AOT for pure compute
+autotune [file]       Autotune the hardware ScheduleHint (AutoL1Tile, SimdStream, MultiCore)
+trace [file]          Execute in white-box trace mode (per-node min/max/sum/NaN/samples)
+inspect &lt;file&gt;      Disassemble a .pd or .pds file into a 128-bit NodeFrame table
+decompile &lt;file.pd&gt; Decompile a binary .pd graph into lossless .pds symbolic text
+report-issue [OPTS]   Draft, deduplicate, sanitize, confirmation-gate GitHub issue reports
+version               Print the Pmd toolchain version</code></pre>
+
+<h2 id="new">pmd new</h2>
+<pre><code>$ pmd new my-ai-pipeline &amp;&amp; cd my-ai-pipeline
+[PMD NEW] Created pure Pmd (.pd) project `my-ai-pipeline`
+  ├── pmd.toml          (Pmd project manifest)
+  ├── src/main.pds      (7-node 128-bit symbolic SSA-DAG program)
+  └── data/arena_0.bin  (32768 bytes = 4,096 x f64 columnar arena)</code></pre>
+<p><code>pmd.toml</code> declareert naam, versie, entry (<code>src/main.pds</code>), binaire en native outputs en het arenabestand. Er is nog geen <code>[dependencies]</code> sectie — modules worden gelinkt via expliciete bestandspaden (zie <a href="#link">pmd link</a> en de <a href="/nl/roadmap/">roadmap</a>).</p>
+
+<h2 id="check">pmd check</h2>
+<pre><code>$ pmd check
+[PMD CHECK OK] src/main.pds | Nodes=7 | FusionGroups=1 | OutputShape=Scalar | ZeroBoundsChecks=true | Cost(steps=20482, depth=1, stack_units=0, stack_bytes=0, region_bytes=32768)</code></pre>
+<p>Draait de single-pass O(N)-verifier: topologie, AffineToken-ownership, region-typestate, grensbewijzen en capaciteitsbegrenzing. Gebruik <code>--module</code> voor linkbare library-modules en <code>--json</code> voor gestructureerde <code>PMD-E*</code> diagnostiek. <code>pmd check --shared</code> valideert een C-ABI-shared-library-module.</p>
+
+<h2 id="link">pmd link</h2>
+<pre><code>$ pmd link stdlib/vec.pds lib.pds -o build/lib.pd --entry app::main
+$ pmd link --shared stdlib/vec.pds lib.pds -o build/lib.pd   # Section 5d PDFX shared library</code></pre>
+<p>Verifieert elke inputmodule, dwingt nul capaciteitsescalatie af, controleert exacte FuncSig-/region-/channel-overeenstemming, verplaatst slots en bewijzen, verwijdert sectie 5b en verifieert het gelinkte uitvoerbare bestand opnieuw. Orden modules library-eerst, entry-als-laatste. Automatische vensters voor bewijstabellen boven 1.000 bewijzen.</p>
+
+<h2 id="build">pmd build</h2>
+<pre><code>$ pmd build
+[PMD BUILD OK] src/main.pds -&gt; build/main.pd (192 B) + build/main (884 B ELF64 x86_64, SIMD=true, AVX2=true)
+$ pmd build --target aarch64-macos
+$ pmd build --shared --header build/lib.h -o build/libdemo.so build/lib.pd</code></pre>
+<p>Targets: <code>x86_64</code> (Linux ELF64), <code>aarch64</code> (Linux ELF64), <code>aarch64-macos</code> (Mach-O 64), <code>x86_64-windows</code> (PE32+). Nul LLVM, nul externe linker. <code>--shared</code> emitteert een position-independent C-ABI-shared-library (<code>.so</code> / <code>.dylib</code> / <code>.dll</code>) met trap-geïsoleerde <code>pmd_abi_result_t</code> landing pads; <code>--header</code> genereert de bijpassende C-header.</p>
+
+<h2 id="run">pmd run</h2>
+<pre><code>$ pmd run
+[PMD RUN OK] Output=77999800.000000 (Tier0 Oracle=77999800.000000, Native ELF64=77999800.000000 in 342.1 us)
+$ pmd run --tier0 app.pd -- --input data.bin
+$ pmd run --diff-ro app.pd</code></pre>
+<p>Pure-compute-programma's draaien dual Tier 0 == AOT en vergelijken resultaten; OS-I/O-programma's draaien als één enkel native AOT-binair bestand. Argumenten na <code>--</code> worden doorgegeven aan het guest-programma als <code>SysArgv</code>.</p>
+
+<h2 id="autotune">pmd autotune</h2>
+<pre><code>$ pmd autotune
+[PMD AUTOTUNE] best=MultiCore (0x12) reward=51.53 GB/s — tuned schedule written back to src/main.pds</code></pre>
+<p>Test AutoL1Tile (0x10), SimdStream (0x11) en MultiCore (0x12) en behoudt het snelste hardwareschema — dezelfde één-byte-mutatie als gedemonstreerd op de <a href="/nl/">homepage</a>.</p>
+
+<h2 id="trace">pmd trace</h2>
+<pre><code>$ pmd trace
+NODE  OPCODE        KIND       LEN     MIN        MAX        SUM/TRUES    NAN  SAMPLE[0..4]
+#0    ArenaInput    ColumnF64  4096    0.5000     249.5000   504608.0000  0    [0.500, 1.500, 2.500, 3.500]
+#3    Mul           ColumnF64  4096    0.2500     62250.2500 83627904.0  0    [0.250, 2.250, 6.250, 12.250]
+#5    ReduceSum     Scalar     1       77999800.0 77999800.0 77999800.0 0    [77999800.000]</code></pre>
+
+<h2 id="inspect">pmd inspect · pmd decompile</h2>
+<pre><code>$ pmd inspect build/main.pd     # 128-bit NodeFrame table
+$ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
+<p>Inspecteer alles, vertrouw niets blindelings: elk <code>.pd</code> binair bestand kan op elk moment worden gedisassembleerd en terug gedecompileerd naar leesbare tekst.</p>
+
+<h2 id="report">pmd report-issue</h2>
+<p>Stelt een GitHub-issue op met secret-redactie, deduplicatie (fingerprint <code>pmd-fp:&lt;16-hex&gt;</code>) en een bevestigingstoken. Standaard een voorbeeldweergave; indienen vereist <code>--submit --confirm-token &lt;tok&gt; --yes</code>. Toolchain-bugs gaan naar de Pmd-repository; applicatiebugs gaan naar het huidige project.</p>
+
+<h2 id="version">pmd version</h2>
+<pre><code>$ pmd --version
+pmd 0.1.0 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+<p>Begeleidende binaries: <code>pmd-mcp</code> (MCP-server — zie <a href="/nl/mcp/">MCP</a>) en <code>pmd-bench</code> (benchmarks en fuzzing, waaronder <code>--fuzz</code>).</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>Een binaire programmeertaal van 128 bit voor AI-agents.</p><p><a href="/nl/about/">Over Pmd</a> · <a href="/nl/install/">Installeren</a></p></div>
+<div><h4>Documentatie</h4><ul><li><a href="/nl/spec/">Binaire specificatie v1.0</a></li><li><a href="/nl/isa/">ISA-referentiekaart</a></li><li><a href="/nl/cli/">CLI-referentie</a></li><li><a href="/nl/mcp/">MCP-server</a></li><li><a href="/nl/stdlib/">Standaardbibliotheek</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">(nog aan te maken)</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

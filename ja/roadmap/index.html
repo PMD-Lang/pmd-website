@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ロードマップ — Pmd (.pd)</title>
+<meta name="description" content="Pmd ロードマップ：0.1.0 に含まれる機能と Pmd フェーズ 1〜5（公開、パッケージング、stdlib、ツール、証明）。">
+<link rel="canonical" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/roadmap/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/roadmap/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/roadmap/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/roadmap/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/roadmap/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/roadmap/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/roadmap/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/roadmap/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/roadmap/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/roadmap/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="ロードマップ — Pmd (.pd)">
+<meta property="og:description" content="Pmd ロードマップ：0.1.0 に含まれる機能と Pmd フェーズ 1〜5（公開、パッケージング、stdlib、ツール、証明）。">
+<meta property="og:url" content="https://pmdlang.com/ja/roadmap/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ja/"><img src="/assets/logo.svg" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
+<nav aria-label="メイン"><a href="/ja/">ホーム</a>
+<a href="/ja/spec/">仕様</a>
+<a href="/ja/isa/">ISA</a>
+<a href="/ja/cli/">CLI</a>
+<a href="/ja/mcp/">MCP</a>
+<a href="/ja/stdlib/">Stdlib</a>
+<a href="/ja/install/">インストール</a>
+<a href="/ja/web/">Web</a>
+<a href="/ja/cloud/">Cloud</a>
+<a href="/ja/benchmark/">ベンチマーク</a>
+<a href="/ja/roadmap/" class="active">ロードマップ</a>
+<a href="/ja/changelog/">変更履歴</a>
+<a href="/ja/whitepaper/">ホワイトペーパー</a>
+<a href="/ja/about/">概要</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ja.json" type="search" placeholder="検索…" aria-label="検索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/roadmap/">English</a><a href="/vi/roadmap/">Tiếng Việt</a><a href="/zh/roadmap/">中文</a><a href="/ja/roadmap/" class="active" aria-current="true">日本語</a><a href="/ko/roadmap/">한국어</a><a href="/ru/roadmap/">Русский</a><a href="/de/roadmap/">Deutsch</a><a href="/fr/roadmap/">Français</a><a href="/es/roadmap/">Español</a><a href="/pt/roadmap/">Português</a><a href="/it/roadmap/">Italiano</a><a href="/nl/roadmap/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>ロードマップ</h1>
+<p>Pmd 0.1.0 には以下の完全な機能セットが含まれている。今後の作業はパッケージング、stdlib の深さ、ツール、証明である。</p>
+<h2>0.1.0 に含まれるもの</h2>
+<table>
+<tr><th>分野</th><th>提供済み</th></tr>
+<tr><td>コア ISA</td><td>105 オペコードの凍結 v1.0 ISA、単一パス O(N) 検証器、14 の ProofRuleKind。</td></tr>
+<tr><td>制御フロー &amp; データ</td><td>構造化制御フロー、関数、型付きローカル、拡張可能リージョン、リージョン所有権の型状態。</td></tr>
+<tr><td>システム I/O</td><td>ケーパビリティで制御される OS syscall、TCP/UDP ソケット、epoll/kqueue/WSAPoll、チャネル、ワーカータスク。</td></tr>
+<tr><td>サービス</td><td>HTTP KV サーバー、SQLite サービス、C-ABI FFI、共有ライブラリ。</td></tr>
+<tr><td>バックエンド</td><td>LLVM 不要のネイティブ AOT ターゲット 4 種：Linux ELF64 x86_64 + AArch64、macOS Mach-O 64 ARM64、Windows PE32+ x86_64。</td></tr>
+<tr><td>エージェント</td><td>11 モジュール stdlib、11 ツール MCP サーバー、Kani 証明、64 プログラム適合スイート、Pmd-50 ベンチマーク。</td></tr>
+</table>
+<h2>Pmd のフェーズ</h2>
+<table>
+<tr><th>フェーズ</th><th>バージョン</th><th>作業</th></tr>
+<tr><td>0 —— 完了</td><td>0.1.0</td><td>初の公開リリース：ビルド、スモークテスト、このウェブサイト。</td></tr>
+<tr><td>1 —— 公開</td><td>0.1.x</td><td>GitHub 上に <code>PMD-Lang/pmd</code> を作成し、CI を有効化し、通常のランナーで完全なテストスイートを仕上げ、最初のリリース tarball を切り、修正する <code>install.sh</code>.</td></tr>
+<tr><td>2 —— パッケージング</td><td>0.2.0</td><td><code>pmd.toml</code> dependencies + lockfile + registry index; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
+<tr><td>3 —— stdlib</td><td>0.3.0</td><td>Regex、time、rand、crypto、env/process、より充実した FS。アリティ &gt; 4 の方針を決める（struct 引数 vs バージョン付きフォーマットバンプ——決して無言では行わない）。</td></tr>
+<tr><td>4 —— ターゲット &amp; ツール</td><td>0.4.0</td><td>WASI バックエンド、LSP + フォーマッタ、本物のデバッガ <code>pmd trace</code>.</td></tr>
+<tr><td>5 —— 証明</td><td>1.0.0</td><td>中立ハードウェアですべてのベンチマークと Pmd-50 を再実行し、再現可能な結果を公開する。その後初めて、定義されたワークロードクラスにおいて Rust/Go との同等性を主張する。</td></tr>
+</table>
+<h2>非目標</h2>
+<ul>
+<li><strong>バックトラックソルバーを使わない</strong> ——検証は単一パス O(N) のまま。</li>
+<li><strong>ガベージコレクタなし</strong> ——所有権は線形でコンパイル時に決まる。</li>
+<li><strong>無言のフォールバックなし</strong> ——未知のバージョン、オペコード、ケーパビリティは fail-closed になる。</li>
+<li><strong>検証器を弱めない</strong> ——安全性保証の変更にはバージョン付きフォーマットバンプと回帰テストが必要。</li>
+</ul>
+<p>議論と修正： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
+<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.0</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li></ul></div>
+<div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
+<div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（作成予定）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>

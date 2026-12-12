@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ベンチマーク — Pmd (.pd)</title>
+<meta name="description" content="Pmd ベンチマーク：参考測定値（フィルタ–二乗–合計 51.53 GB/s、HTTP KV サーバー、Pmd-50 96% pass@1）——このリリースではまだ独立に再測定されていない。">
+<link rel="canonical" href="https://pmdlang.com/benchmark/">
+<link rel="alternate" hreflang="en" href="https://pmdlang.com/benchmark/">
+<link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/benchmark/">
+<link rel="alternate" hreflang="zh" href="https://pmdlang.com/zh/benchmark/">
+<link rel="alternate" hreflang="ja" href="https://pmdlang.com/ja/benchmark/">
+<link rel="alternate" hreflang="ko" href="https://pmdlang.com/ko/benchmark/">
+<link rel="alternate" hreflang="ru" href="https://pmdlang.com/ru/benchmark/">
+<link rel="alternate" hreflang="de" href="https://pmdlang.com/de/benchmark/">
+<link rel="alternate" hreflang="fr" href="https://pmdlang.com/fr/benchmark/">
+<link rel="alternate" hreflang="es" href="https://pmdlang.com/es/benchmark/">
+<link rel="alternate" hreflang="pt" href="https://pmdlang.com/pt/benchmark/">
+<link rel="alternate" hreflang="it" href="https://pmdlang.com/it/benchmark/">
+<link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/benchmark/">
+<link rel="alternate" hreflang="x-default" href="https://pmdlang.com/benchmark/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pmd (.pd)">
+<meta property="og:title" content="ベンチマーク — Pmd (.pd)">
+<meta property="og:description" content="Pmd ベンチマーク：参考測定値（フィルタ–二乗–合計 51.53 GB/s、HTTP KV サーバー、Pmd-50 96% pass@1）——このリリースではまだ独立に再測定されていない。">
+<meta property="og:url" content="https://pmdlang.com/ja/benchmark/">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<script src="/assets/site.js?v=20261212b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/ja/"><img src="/assets/logo.svg" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
+<nav aria-label="メイン"><a href="/ja/">ホーム</a>
+<a href="/ja/spec/">仕様</a>
+<a href="/ja/isa/">ISA</a>
+<a href="/ja/cli/">CLI</a>
+<a href="/ja/mcp/">MCP</a>
+<a href="/ja/stdlib/">Stdlib</a>
+<a href="/ja/install/">インストール</a>
+<a href="/ja/web/">Web</a>
+<a href="/ja/cloud/">Cloud</a>
+<a href="/ja/benchmark/" class="active">ベンチマーク</a>
+<a href="/ja/roadmap/">ロードマップ</a>
+<a href="/ja/changelog/">変更履歴</a>
+<a href="/ja/whitepaper/">ホワイトペーパー</a>
+<a href="/ja/about/">概要</a></nav>
+<div class="searchbox"><input id="site-search" data-index="/assets/search-ja.json" type="search" placeholder="検索…" aria-label="検索"><div class="search-results" id="search-results"></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/benchmark/">English</a><a href="/vi/benchmark/">Tiếng Việt</a><a href="/zh/benchmark/">中文</a><a href="/ja/benchmark/" class="active" aria-current="true">日本語</a><a href="/ko/benchmark/">한국어</a><a href="/ru/benchmark/">Русский</a><a href="/de/benchmark/">Deutsch</a><a href="/fr/benchmark/">Français</a><a href="/es/benchmark/">Español</a><a href="/pt/benchmark/">Português</a><a href="/it/benchmark/">Italiano</a><a href="/nl/benchmark/">Nederlands</a></div></div>
+</div></header>
+<main id="main"><div class="wrap">
+
+<h1>ベンチマーク</h1>
+<div class="notice"><b>正直な注記：</b> このページのすべての数値は <strong>参考測定値</strong> であり、Pmd 0.1.0 とともに公開されたものである。 <strong>このリリースではまだいずれも独立に再測定されていない。</strong> 数値は参考結果として扱うこと。独立に検証された Pmd の結果ではない。中立ハードウェアでの再測定は <a href="/ja/roadmap/">ロードマップ</a>.</div>
+<h2>フィルタ–二乗–合計：1バイトで 4.72 倍</h2>
+<p>ワークロード：1000 万個の f64 値（80 MB）—— &gt; 1000.0 でフィルタ、二乗、合計。バイト 2（<code>schedule_hint</code>）だけを変えると：</p>
+<table>
+<tr><th>実装</th><th>時間</th><th>スループット</th><th>C 比</th></tr>
+<tr><td>Imperative AoS + Vec::collect()</td><td>70.66 ms</td><td>1.13 GB/s</td><td>0.10×</td></tr>
+<tr><td>Idiomatic Rust SoA</td><td>19.12 ms</td><td>4.18 GB/s</td><td>0.38×</td></tr>
+<tr><td>手書きC/Rust、8個のアキュムレータ</td><td>7.32 ms</td><td>10.92 GB/s</td><td>1.00×</td></tr>
+<tr><td>Pmd Tier 2 fused SIMD (0x11)</td><td>5.91 ms</td><td>13.53 GB/s</td><td>1.24×</td></tr>
+<tr><td>Pmd Tier 2 MultiCore (0x12)</td><td>3.19 ms</td><td>25.04 GB/s</td><td>2.29×</td></tr>
+<tr><td><strong>Pmd Tier 2 MultiCore + ZoneMap</strong></td><td><strong>1.55 ms</strong></td><td><strong>51.53 GB/s</strong></td><td><strong>4.72×</strong></td></tr>
+</table>
+<h2>深いパイプライン：Horner-50</h2>
+<p>50 ステップ多項式、104 SSA ノード、80 MB：線形スキャン YMM レジスタアロケータは 3,872 バイトの独立 ELF64 バイナリを約 20.4 µs でコンパイルし、106.58 ms で実行する——手書き 8 アキュムレータ C/Rust（107.96 ms）と同等で、LLVM はゼロ。</p>
+<h2>HTTP キーバリューサーバー</h2>
+<p>x86_64 と AArch64 上の独立した ≤ 64 KiB ELF64、 &lt; AOT コード生成 1.0 ms 未満。参考の直接比較： <strong>Go の net/http に対して 1.73×–2.84× requests/s <code>net/http</code></strong> と <strong>Rust の axum に対して 1.10×–2.30× <code>axum</code></strong> （参考ベンチでの結果）。</p>
+<h2>Pmd-50：LLM 合成ベンチマーク</h2>
+<p>50 タスク（ティア A〜E：列指向 SIMD → 構造化コア → 所有権 → OS syscall → FFI/タスク）。各タスクには参考の <code>.pds</code> 解法とオラクルがあり、 <code>bench/pmd50/</code>にある。参考結果： <strong>pass@1 = 96% (48/50)</strong>、1 ターンの検証器ガイド付きで <strong>pass@2 = 98% (49/50)</strong>.</p>
+<h2>適合性</h2>
+<p>64 プログラムのクロスアーキテクチャスイート（50 の Pmd-50 タスク + 14 の終了プログラム：brainfuck、fib、quicksort、sieve、sha256、json_parser、kv_store、wc/grep/cat、csv_agg、http_kv_server、sqlite_service）——すべてのプログラムは <code>.pd</code>を往復し、x86_64 と AArch64 の両 Linux にクロスコンパイルされ、Tier 0 と一致してネイティブ実行される。検証/コード生成は線形にスケールする（60k ノードで ≤ 50 ns/ノード）。</p>
+<h2>再現方法</h2>
+<pre><code>cargo test --release --lib        # conformance + differential suites
+pmd-bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
+pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
+<p>方法論、ハードウェア、完全な結果表は再測定とともに公開される。いずれかを再実行した場合は、ぜひ数値を共有してほしい——連絡先は <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
+<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.0</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li></ul></div>
+<div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
+<div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
+<div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a> <span class="muted">（作成予定）</span></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
+</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</body>
+</html>
