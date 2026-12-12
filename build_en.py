@@ -70,15 +70,15 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{url}">
 {hreflang_links(slug)}
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261212c">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=20261212c">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261212c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="{html.escape(title)} — Pmd (.pd)">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}{url}">
-<meta property="og:image" content="{SITE}/assets/og-image.png">
+<meta property="og:image" content="{SITE}/assets/og-image.png?v=20261212c">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/style.css?v=20261212b">
 <script src="/assets/site.js?v=20261212b" defer></script>
@@ -86,7 +86,7 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="{page_url(lang, 'index')}"><img src="/assets/logo.svg" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v{VER}</small></a>
+<a class="brand" href="{page_url(lang, 'index')}"><img src="/assets/logo.svg?v=20261212c" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v{VER}</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main">{nav_html(lang, slug)}</nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-{lang}.json" type="search" placeholder="Search…" aria-label="Search"><div class="search-results" id="search-results"></div></div>

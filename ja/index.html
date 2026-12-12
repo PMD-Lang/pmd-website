@@ -19,15 +19,15 @@
 <link rel="alternate" hreflang="it" href="https://pmdlang.com/it/">
 <link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/">
 <link rel="alternate" hreflang="x-default" href="https://pmdlang.com/">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261212c">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=20261212c">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261212c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語 — Pmd (.pd)">
 <meta property="og:description" content="Pmd（.pd）は AI エージェントのための 128 ビット・バイナリ・プログラミング言語である。固定 16 バイト命令がアルゴリズム、CPU スケジュール、メモリ安全性の証明を内包する。">
 <meta property="og:url" content="https://pmdlang.com/ja/">
-<meta property="og:image" content="https://pmdlang.com/assets/og-image.png">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212c">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/style.css?v=20261212b">
 <script type="application/json" id="wb-data">{"0":{"t":"Node #0 — ArenaInput f64x8","b":"opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)\narena 0から4,096要素のf64列を読み込む。純粋な列指向入力で、境界チェックは不要（形状で証明済み）。"},"1":{"t":"Node #1 — ConstF64 100.0","b":"opcode 0x02 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n64 ビット IEEE-754 定数 100.0。比較のため 8 レーンにブロードキャスト。"},"2":{"t":"Node #2 — CmpGt maskx8","b":"opcode 0x14 · type_lane maskx8 · schedule simd · proof 0 · tok=pure\n分岐なし述語：mask[i] = (x[i] > 100.0)。4,096 レーン中 2,400 が真。"},"3":{"t":"Node #3 — Mul f64x8","b":"opcode 0x12 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\n要素ごとの二乗：x[i] * x[i]、AVX2 YMM レジスタに融合。バイト 2（schedule_hint）を 0x11 SimdStream から 0x12 MultiCore に変えるだけで、アルゴリズムに触れずにこのノードをマルチコア並列化できる。"},"4":{"t":"Node #4 — SelectZero f64x8","b":"opcode 0x15 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\n分岐なし選択：mask ? x² : 0.0。選択された二乗の合計 = 77,999,800。"},"5":{"t":"Node #5 — ReduceSum f64x1","b":"opcode 0x21 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n標準の左ペア 8 レーン水平リダクション——Tier 0、Tier 1、Tier 2、x86_64 AVX2、AArch64 NEON でビット同一。"},"6":{"t":"Node #6 — AssertContract f64x1","b":"opcode 0x40 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n出力契約：結果は有限かつ非 NaN でなければならない（違反時は exit 70 でトラップ）。最終出力：77,999,800。"}}</script>
@@ -36,7 +36,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212c" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/" class="active">ホーム</a>
 <a href="/ja/spec/">仕様</a>
