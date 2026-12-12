@@ -37,13 +37,13 @@
  },
  {
   "t": "Cài đặt Pmd",
-  "d": "Cài Pmd 1.0.7 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.",
+  "d": "Cài Pmd 1.0.9 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.",
   "u": "/vi/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Xây dựng và triển khai website bằng Pmd",
-  "d": "Pmd Web trong Pmd 1.0.7: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.",
+  "d": "Pmd Web trong Pmd 1.0.9: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.",
   "u": "/vi/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "Benchmark",
-  "d": "Benchmark Pmd 1.0.7: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.",
+  "d": "Benchmark Pmd 1.0.6: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.",
   "u": "/vi/benchmark/",
   "k": "benchmark performance cross-language http"
  },
  {
   "t": "Lộ trình",
-  "d": "Pmd 1.0.7 có tập tính năng dưới đây. Việc phía trước là độ sâu và tầm với, theo thứ tự đó — không khẳng định điều gì trước khi đo.",
+  "d": "Pmd 1.0.9 có tập tính năng dưới đây. Việc phía trước là độ sâu và tầm với, theo thứ tự đó — không khẳng định điều gì trước khi đo.",
   "u": "/vi/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Thay đổi",
-  "d": "Nhật ký thay đổi Pmd: 1.0.7 benchmark 11 ngôn ngữ + tối ưu; 1.0.4 chứng chỉ bằng chứng + replay xác định (certify, verify-cert, record, replay; MCP 16 tool); 1.0.3 công cụ phân tích cho agent; 1.0.2 benchmark + hỗ trợ AI.",
+  "d": "Nhật ký thay đổi Pmd: 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmark 11 ngôn ngữ + tối ưu; 1.0.4 chứng chỉ bằng chứng + replay xác định (certify, verify-cert, record, replay; MCP 16 tool); 1.0.3 công cụ phân tích cho agent; 1.0.2 benchmark + hỗ trợ AI.",
   "u": "/vi/changelog/",
   "k": "changelog release history"
  },
  {
   "t": "Sách trắng — nguyên lý đầu tiên của ngôn ngữ nhị phân cho AI agent",
-  "d": "Nguyên lý đầu tiên của Pmd (.pd): frame SSA cố định 16 byte, xác minh tĩnh, capability khai báo, thực thi giới hạn và xác định, chứng chỉ chứng minh và replay, kèm số đo 1.0.7 và giới hạn trung thực.",
+  "d": "Nguyên lý đầu tiên của Pmd (.pd): frame SSA cố định 16 byte, xác minh tĩnh, capability khai báo, thực thi giới hạn và xác định, chứng chỉ chứng minh và replay, kèm số đo 1.0.6 và giới hạn trung thực.",
   "u": "/vi/whitepaper/",
   "k": "whitepaper first principles citation"
  },

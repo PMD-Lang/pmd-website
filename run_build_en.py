@@ -40,7 +40,7 @@ def opcode_table():
 def main():
     isa = ISA.replace("<!--OPCODES-->", opcode_table())
     B.add("en", "index", "Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents",
-          "Pmd (.pd) 1.0.7: fixed 16-byte SSA binary instructions, typed lanes, declared capabilities, static verification, interpreter and native Linux AOT, MCP server with 16 tools.",
+          "Pmd (.pd) 1.0.9: fixed 16-byte SSA binary instructions, typed lanes, declared capabilities, static verification, interpreter and native Linux AOT, MCP server with 16 tools.",
           HOME, "pmd binary language ai agents 128-bit opcode verifier")
     B.add("en", "spec", 'Pmd Binary Specification — .pd Format v1.2',
           'Summary of the current Pmd specification: PMDC magic, 64-byte header, 16-byte SSA frames, typed lanes, capabilities, verifier, limits, MCP 16 tools, proof certificates and deterministic replay.',
@@ -64,10 +64,10 @@ def main():
           "Pmd 1.0.6 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
           BENCHMARK, "benchmark performance cross-language http")
     B.add("en", "roadmap", "Roadmap",
-          'Pmd 1.0.7 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.',
+          'Pmd 1.0.9 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.',
           ROADMAP, "roadmap milestones phases")
     B.add("en", "changelog", "Changelog",
-          "Pmd changelog: 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
+          "Pmd changelog: 1.0.9; 1.0.9; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
           CHANGELOG, "changelog release history")
     B.add("en", "whitepaper", "Whitepaper — First Principles of a Binary Language for AI Agents",
           'First principles of Pmd (.pd): fixed 16-byte SSA frames, static verification, declared capabilities, bounded deterministic execution, proof certificates and replay, with measured 1.0.6 results and honest limits.',
@@ -78,7 +78,7 @@ def main():
 
     # NOTE: assets/search-*.json, llms.txt, llms-full.txt and
     # .well-known/mcp.json are curated/synchronized separately (16 MCP
-    # tools, 1.0.7) and are intentionally NOT overwritten here, so a
+    # tools, 1.0.9) and are intentionally NOT overwritten here, so a
     # rebuild cannot regress them. Web/Cloud pages are likewise kept.
 
     print(f"Built {len(B.PAGES)} English pages + robots.txt + 404.html (curated llms/mcp.json/search preserved)")

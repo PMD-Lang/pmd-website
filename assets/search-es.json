@@ -37,13 +37,13 @@
  },
  {
   "t": "Instalar Pmd",
-  "d": "Instale Pmd 1.0.7 en Ubuntu/Debian con el paquete .deb, el tarball de Linux, install.sh o cargo, además de un ejemplo de servidor web y la hoja de ruta del repositorio apt.",
+  "d": "Instale Pmd 1.0.9 en Ubuntu/Debian con el paquete .deb, el tarball de Linux, install.sh o cargo, además de un ejemplo de servidor web y la hoja de ruta del repositorio apt.",
   "u": "/es/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Crear y desplegar sitios web con Pmd",
-  "d": "Pmd Web en Pmd 1.0.7: pmd new --web genera un proyecto web, pmd serve/dev ejecuta un mini framework .pds con archivos estáticos, /health y API JSON, además de despliegue en VPS y límites honestos.",
+  "d": "Pmd Web en Pmd 1.0.9: pmd new --web genera un proyecto web, pmd serve/dev ejecuta un mini framework .pds con archivos estáticos, /health y API JSON, además de despliegue en VPS y límites honestos.",
   "u": "/es/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "Benchmarks",
-  "d": "Benchmarks Pmd 1.0.7: tabla entre lenguajes contra Rust, Go, C, C++, Java, Zig, Node, Deno, Bun y Python, HTTP Pmd contra Go, método y advertencias.",
+  "d": "Benchmarks Pmd 1.0.6: tabla entre lenguajes contra Rust, Go, C, C++, Java, Zig, Node, Deno, Bun y Python, HTTP Pmd contra Go, método y advertencias.",
   "u": "/es/benchmark/",
   "k": "benchmark performance cross-language http"
  },
  {
   "t": "Hoja de ruta",
-  "d": "Pmd 1.0.7 entrega el conjunto de funciones siguiente. El trabajo por delante es profundidad y alcance, en ese orden — nada se pretende antes de medirse.",
+  "d": "Pmd 1.0.9 entrega el conjunto de funciones siguiente. El trabajo por delante es profundidad y alcance, en ese orden — nada se pretende antes de medirse.",
   "u": "/es/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Changelog de Pmd: 1.0.6 benchmarks en 11 lenguajes + optimizaciones; 1.0.4 certificados de prueba + replay determinista (certify, verify-cert, record, replay; MCP 16 herramientas); 1.0.3 herramientas de análisis para agentes; 1.0.2 benchmarks + soporte de IA.",
+  "d": "Changelog de Pmd: 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks en 11 lenguajes + optimizaciones; 1.0.4 certificados de prueba + replay determinista (certify, verify-cert, record, replay; MCP 16 herramientas); 1.0.3 herramientas de análisis para agentes; 1.0.2 benchmarks + soporte de IA.",
   "u": "/es/changelog/",
   "k": "changelog release history"
  },
  {
   "t": "Whitepaper — principios fundamentales de un lenguaje binario para agentes de IA",
-  "d": "Principios fundamentales de Pmd (.pd): marcos SSA fijos de 16 bytes, verificación estática, capabilities declaradas, ejecución acotada y determinista, certificados de prueba y repetición, con medidas 1.0.7 y límites honestos.",
+  "d": "Principios fundamentales de Pmd (.pd): marcos SSA fijos de 16 bytes, verificación estática, capabilities declaradas, ejecución acotada y determinista, certificados de prueba y repetición, con medidas 1.0.6 y límites honestos.",
   "u": "/es/whitepaper/",
   "k": "whitepaper first principles citation"
  },

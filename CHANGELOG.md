@@ -7,10 +7,6 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 for the toolchain. The `.pd` binary format is versioned separately; see
 `SPEC.md`.
 
-## [1.0.7] - 2026-12-12
-
-**Windows/macOS backends, SQLite, WebSocket and TLS.** `pmd build --target windows-x86_64` emits a PE32+ console executable (kernel32 imports: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) and `--target macos-arm64` emits a Mach-O arm64 executable (libSystem `_mmap`/`_write`/`_exit`, ad-hoc code signature). Both cover the 59-opcode inline core subset only in 1.0.7; host-operation opcodes (strings, JSON, file I/O, FFI, SQLite, `print_str`/`print_f`) are rejected by name, so this is not yet full Windows/macOS parity — Linux x86_64/AArch64 remain the full 116-opcode targets. Four new SQLite opcodes (`sqlite_open`/`sqlite_exec`/`sqlite_query`/`sqlite_close`, 0xd3–0xd6, capability `db`) use the system `libsqlite3` via dlopen in the interpreter and Linux native binaries; query results are JSON arrays of objects (100,000-row cap). Pmd Web gains an RFC 6455 WebSocket echo endpoint at `/ws` (text/binary echo, ping→pong, close handshake; not a programmable pub/sub bus) and built-in TLS termination via the system OpenSSL (`pmd serve --tls-cert PEM --tls-key PEM`; missing libssl is a startup error, never a silent plaintext fallback). GitHub Actions now runs a macOS/Windows/Ubuntu (x86_64 + ARM64) matrix that executes the PE/Mach-O/ELF outputs natively. The `.pd` binary format version 1.2 is unchanged; the ISA grows to 116 opcodes and MCP stays at 16 tools.
-
 ## [Unreleased]
 
 ### Changed
@@ -19,7 +15,7 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 - **Accessibility + performance**: GitHub header button (`a.gh-btn`, icon-only on mobile) now has a localized `aria-label` in all 12 languages on all 169 pages; ISA filter inputs gained `label for=` association and localized `aria-label`; footer column headings changed h4→h3 so heading order no longer skips (verified: exactly one h1 per page, no heading-level skips, every icon-only link/button labelled, every input labelled, every image has alt). Performance: critical CSS (theme variables for light/dark, header/nav, hero, buttons; ~11.4 KB raw / ~3.0 KB gzip) is inlined in `<head>`, the full stylesheet loads asynchronously via `rel=preload` + onload swap with a `<noscript>` fallback (CSS cache-bust `v=20261212o`), and `site.js` stays `defer` — no render-blocking stylesheet remains in the HTML. Cloudflare Web Analytics beacon and email-decode scripts are injected by Cloudflare at the edge and are outside this repo's code; removing them requires Cloudflare dashboard settings, not a code change. Build template (`build_en.py`) synced.
 
-- **FAQ accordion + schema.org knowledge graph**: homepage FAQ rebuilt in 12 languages (mono section label, large heading, Q01–Q08 accordion with smooth open/close, diamond toggle, light/dark/mobile; 8 truthful Q&As covering binary format, verifier scope, Rust/Go position, platform targets incl. Windows/macOS core subset, MCP usage, capabilities/audit/certificates, honest 1.0.6 benchmark wins/losses, install/license). JSON-LD added to all 169 pages: Organization, WebSite, ComputerLanguage (Pmd as a programming language), SoftwareApplication (1.0.8, downloadUrl, MIT OR Apache-2.0), SoftwareSourceCode, WebPage and BreadcrumbList with consistent @id/sameAs/inLanguage, plus FAQPage matching the visible FAQ on the 12 homepages. No invented Wikidata/DOI/ratings. Also fixed canonical URLs on 154 localized pages (they previously pointed at the English URL). CSS cache-bust `v=20261212n`, JS `v=20261212k`; build template (`build_en.py`/`build_en_pages1.py`) synced.
+- **FAQ accordion + schema.org knowledge graph**: homepage FAQ rebuilt in 12 languages (mono section label, large heading, Q01–Q08 accordion with smooth open/close, diamond toggle, light/dark/mobile; 8 truthful Q&As covering binary format, verifier scope, Rust/Go position, platform targets incl. Windows/macOS core subset, MCP usage, capabilities/audit/certificates, honest 1.0.6 benchmark wins/losses, install/license). JSON-LD added to all 169 pages: Organization, WebSite, ComputerLanguage (Pmd as a programming language), SoftwareApplication (1.0.9, downloadUrl, MIT OR Apache-2.0), SoftwareSourceCode, WebPage and BreadcrumbList with consistent @id/sameAs/inLanguage, plus FAQPage matching the visible FAQ on the 12 homepages. No invented Wikidata/DOI/ratings. Also fixed canonical URLs on 154 localized pages (they previously pointed at the English URL). CSS cache-bust `v=20261212n`, JS `v=20261212k`; build template (`build_en.py`/`build_en_pages1.py`) synced.
 
 - **UI polish**: CTA button groups now use even flex gaps everywhere (homepage Install/MCP/llms.txt/llms-full.txt included, 12 languages), focus-visible outlines, overflow-wrap for long words/code, card-in-grid double margins removed, section heading rules cleaned, stats/frame rows no longer overflow on mobile, footer pill spacing and small-screen CTA stacking fixed; CSS cache-bust `v=20261212m` on all 169 pages.
 
@@ -27,8 +23,24 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 - **Hero + interactive workbench**: magic/release pills, two-color headline, live .pd binary panel with 15 real factorial frames (368 B, fact(10)=3628800); selecting a frame syncs the byte decoder (B0-B15 values), assembly and execution tracer, in 12 languages, light/dark and mobile stacked. Prepared (not switched) Pmd Web serving config in `deploy/` after verifying `pmd serve` on the real site tree.
 
-- **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.8 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
+- **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.9 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
 - **Layout standardization**: fixed 73 pages whose appended section sat outside the content container (full-bleed width); one consistent 1140px container for nav, content and footer, docs-style font/card polish, byte-box frame diagram and synced assembly/tracer panels on the homepage in 12 languages.
+
+## [1.0.9] - 2026-12-12
+
+- Version sync to Pmd 1.0.9 across all 169 pages and 12 languages
+  (brand/release pill, schema.org JSON-LD, install links, llms files);
+  homepage "What's new" updated from 1.0.7 to 1.0.9 with the CI fixes
+  (macOS HTTP blocking sockets, per-platform FFI system libraries,
+  Windows Lambda bootstrap.cmd).
+
+## [1.0.8] - 2026-12-12
+
+CI clippy fix for ARM, macOS and Windows (cfg-gated native test helpers); no language changes. Version sync to Pmd 1.0.8 across all 169 pages and 12 languages, including the homepage "What's new", meta/schema descriptions, search indexes, install/roadmap/spec/ISA pages, READMEs, `.well-known/mcp.json` and SECURITY supported versions; benchmark/whitepaper figures correctly attributed to the 1.0.6 record.
+
+## [1.0.7] - 2026-12-12
+
+**Windows/macOS backends, SQLite, WebSocket and TLS.** `pmd build --target windows-x86_64` emits a PE32+ console executable (kernel32 imports: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) and `--target macos-arm64` emits a Mach-O arm64 executable (libSystem `_mmap`/`_write`/`_exit`, ad-hoc code signature). Both cover the 59-opcode inline core subset only in 1.0.7; host-operation opcodes (strings, JSON, file I/O, FFI, SQLite, `print_str`/`print_f`) are rejected by name, so this is not yet full Windows/macOS parity — Linux x86_64/AArch64 remain the full 116-opcode targets. Four new SQLite opcodes (`sqlite_open`/`sqlite_exec`/`sqlite_query`/`sqlite_close`, 0xd3–0xd6, capability `db`) use the system `libsqlite3` via dlopen in the interpreter and Linux native binaries; query results are JSON arrays of objects (100,000-row cap). Pmd Web gains an RFC 6455 WebSocket echo endpoint at `/ws` (text/binary echo, ping→pong, close handshake; not a programmable pub/sub bus) and built-in TLS termination via the system OpenSSL (`pmd serve --tls-cert PEM --tls-key PEM`; missing libssl is a startup error, never a silent plaintext fallback). GitHub Actions now runs a macOS/Windows/Ubuntu (x86_64 + ARM64) matrix that executes the PE/Mach-O/ELF outputs natively. The `.pd` binary format version 1.2 is unchanged; the ISA grows to 116 opcodes and MCP stays at 16 tools.
 
 ## [1.0.6] - 2026-12-12
 
