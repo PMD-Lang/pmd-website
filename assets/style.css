@@ -323,3 +323,27 @@ footer.site{background:linear-gradient(180deg,transparent,var(--bg2));padding:44
   .nav-more-menu{position:static;box-shadow:none;border:0;background:transparent;padding:0 0 0 14px}
   .nav-more.open .nav-more-menu{display:flex}
 }
+/* Homepage sections */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-size:1.9rem;letter-spacing:-.02em;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.9rem}
+.home-sec{margin:44px 0}
+.sec-kicker{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.home-sec h2{margin:0 0 14px;font-size:1.7rem;letter-spacing:-.02em}
+.sec-lead{color:var(--muted);max-width:46rem}
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.home-grid.three{grid-template-columns:repeat(3,1fr)}
+.home-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+.home-card h3{margin:0 0 8px;font-size:1.05rem}
+.home-card p{margin:0;color:var(--muted);line-height:1.55}
+.bench-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.bench-table{width:100%;border-collapse:collapse;min-width:560px}
+.bench-table td{padding:12px 16px;border-bottom:1px solid var(--border)}
+.bench-table tr:last-child td{border-bottom:0}
+.bench-pmd{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--accent);white-space:nowrap}
+.sec-links{margin-top:14px}
+.home-cta{margin:48px 0 8px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;text-align:center}
+.home-cta pre{text-align:left;max-width:30rem;margin:16px auto;overflow-x:auto}
+@media(max-width:900px){.home-grid,.home-grid.three{grid-template-columns:repeat(2,1fr)}.stats-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.home-grid,.home-grid.three{grid-template-columns:1fr}.home-cta{padding:20px 16px}}

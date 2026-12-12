@@ -15,6 +15,8 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ### Changed
 
+- **Homepage sections**: stats strip (116 opcodes, 16 MCP tools, 0.6 ms startup, 7.5 ms vector), agent-tooling cards (repair, audit, semantic diff, budget, certificate, replay), benchmark mini-table with wins and losses from the 1.0.6 record, targets, spec, roadmap and install CTA sections, in 12 languages, light/dark, responsive; removed dense 1.0.4/1.0.5 release paragraphs from the homepage.
+
 - **Hero + interactive workbench**: magic/release pills, two-color headline, live .pd binary panel with 15 real factorial frames (368 B, fact(10)=3628800); selecting a frame syncs the byte decoder (B0-B15 values), assembly and execution tracer, in 12 languages, light/dark and mobile stacked. Prepared (not switched) Pmd Web serving config in `deploy/` after verifying `pmd serve` on the real site tree.
 
 - **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.7 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
