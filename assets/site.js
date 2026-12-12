@@ -143,13 +143,30 @@
     if(b<12)return String(f.b);
     return String(f.imm);
   }
+  var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Center the selected row inside its own scrollable panel only
+     (.frame-list hero, .duo-body assembly/tracer) — never scrolls the page,
+     and the row lands mid-panel instead of clipped at the panel edge. */
+  function centerInPanel(r){
+    var p=r.parentNode;
+    while(p&&p!==document.body){
+      if(p.classList&&(p.classList.contains("frame-list")||p.classList.contains("duo-body")))break;
+      p=p.parentNode;
+    }
+    if(!p||!p.getBoundingClientRect||!r.getBoundingClientRect)return;
+    var pr=p.getBoundingClientRect(), rr=r.getBoundingClientRect();
+    var top=p.scrollTop+(rr.top-pr.top)-(p.clientHeight-rr.height)/2;
+    if(p.scrollTo)p.scrollTo({top:Math.max(0,top),behavior:reduceMotion?"auto":"smooth"});
+    else p.scrollTop=Math.max(0,top);
+  }
   function render(scroll){
     var f=frames[cur]; if(!f) return;
     rows.forEach(function(r){
       var on=+r.getAttribute("data-line")===cur;
       r.classList.toggle("sel",on);
+      if(on)r.classList.remove("preview");
       r.setAttribute("aria-pressed",on?"true":"false");
-      if(on&&scroll&&r.scrollIntoView)r.scrollIntoView({block:"nearest"});
+      if(on&&scroll)centerInPanel(r);
     });
     byteBoxes.forEach(function(box,b){
       var val=box.querySelector("[data-byte]");
@@ -169,9 +186,21 @@
     }
   }
   function select(i,scroll){ if(frames[i]){cur=i;render(scroll);} }
+  /* Hover/focus on any panel previews the same frame in every panel. */
+  function preview(i,on){
+    rows.forEach(function(r){
+      if(+r.getAttribute("data-line")===i&&i!==cur)r.classList.toggle("preview",on);
+    });
+    byteBoxes.forEach(function(box){box.classList.toggle("preview",on&&i!==cur);});
+  }
   rows.forEach(function(r){
     if(!r.hasAttribute("tabindex"))r.setAttribute("tabindex","0");
-    r.addEventListener("click",function(){select(+r.getAttribute("data-line"),true);});
+    var line=+r.getAttribute("data-line");
+    r.addEventListener("mouseenter",function(){preview(line,true);});
+    r.addEventListener("mouseleave",function(){preview(line,false);});
+    r.addEventListener("focus",function(){preview(line,true);});
+    r.addEventListener("blur",function(){preview(line,false);});
+    r.addEventListener("click",function(){preview(line,false);select(line,true);});
     r.addEventListener("keydown",function(e){
       var i=+r.getAttribute("data-line");
       if(e.key==="Enter"||e.key===" "){e.preventDefault();select(i,true);}
@@ -200,7 +229,7 @@
       }
     });
   });
-  render(false);
+  render(true);
 })();
 
 /* Nav More dropdown */
