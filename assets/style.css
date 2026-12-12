@@ -349,3 +349,62 @@ footer.site{background:linear-gradient(180deg,transparent,var(--bg2));padding:44
 @media(max-width:560px){.home-grid,.home-grid.three{grid-template-columns:1fr}.home-cta{padding:20px 16px}}
 
 a.ver-pill:hover{color:var(--accent);border-color:var(--accent)}
+
+/* UI polish pass (2026-12-12): spacing, alignment, overflow, focus */
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.home-cta .cta{justify-content:center;margin-top:20px}
+.btn{border:1px solid transparent;line-height:1.35;text-align:center;transition:filter .15s,border-color .15s,transform .1s}
+.btn.ghost{border-color:var(--border)}
+.btn:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.duo-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent-ring)}
+h1,h2,h3,h4,p,li,td,th{overflow-wrap:break-word}
+a{overflow-wrap:break-word}
+code{overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+main{padding-bottom:8px}
+main>.wrap>h1:first-child,main>.wrap>section:first-child>h1:first-child{margin-top:36px}
+.home-sec h2,.home-cta h2,.hero2 h1{border-bottom:0;padding-bottom:0}
+.grid .card{margin:0}
+.grid{align-items:stretch}
+.card>:last-child,.home-card>:last-child,.toc>:last-child{margin-bottom:0}
+.card>:first-child,.toc>:first-child{margin-top:0}
+.stats-strip .stat{min-width:0}
+.stat b{overflow-wrap:anywhere}
+.sec-links{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.sec-links a{font-weight:600}
+.foot-pills{gap:9px}
+.foot-pill{padding:6px 12px}
+footer.site li a{display:inline-block;padding:2px 0}
+.faq summary{padding:2px 0}
+.faq details p:last-child{margin-bottom:4px}
+.frame-row{min-width:0;overflow:hidden}
+.fr-bytes{flex-wrap:nowrap;overflow:hidden}
+.live-head{flex-wrap:wrap}
+.hero-pills{gap:10px}
+.badge{vertical-align:middle}
+td .badge,th .badge{white-space:nowrap}
+.copy-btn{margin:-2px -4px 6px 12px}
+.filter-input{font-size:16px}
+.nav-actions{flex-wrap:wrap;justify-content:flex-end}
+img{vertical-align:middle}
+@media(max-width:640px){
+  .cta{gap:10px}
+  .cta .btn{flex:1 1 auto}
+  .home-cta .cta .btn{flex:1 1 30%}
+  .hero2{padding-top:32px}
+  .home-sec{margin:36px 0}
+  .stats-strip{gap:10px}
+  .stat{padding:14px 10px}
+  .stat b{font-size:1.55rem}
+  .live-panel{padding:14px}
+  .byte-grid{gap:5px}
+  .foot-grid{gap:26px}
+  pre{padding:14px;font-size:13px}
+}
+@media(max-width:400px){
+  .home-cta .cta .btn{flex-basis:100%}
+  .brand-name{font-size:1.05rem}
+  .nav{gap:8px}
+  .nav-actions{gap:7px}
+}
