@@ -399,7 +399,7 @@ ABOUT = """
 <h2>Contact</h2>
 <ul>
 <li>Email: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>
-<li>Source (to be created): <a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
+<li>Source: <a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
 <li>Website: <a href="https://pmdlang.com/">pmdlang.com</a></li>
 </ul>
 <h2>Trademarks</h2>
