@@ -13,7 +13,7 @@
 **Pmd — бинарный язык программирования, созданный для того, чтобы ИИ-агенты писали, проверяли и запускали код.** Программы представляют собой графы фиксированных 16-байтных кадров инструкций. Статический верификатор до запуска проверяет структуру, границы, типы, ограничения вызовов и выданные возможности, а символьная форма ассемблера (`.pds`) делает программы читаемыми и для людей, и для агентов.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.12](https://img.shields.io/badge/Version-1.0.12-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.13](https://img.shields.io/badge/Version-1.0.13-informational.svg)](./CHANGELOG.md)
 
 **Pmd 1.0.12 / 1.0.11:** Оптимизации производительности в 1.0.12, до/после в одной сессии: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. В 1.0.11 добавлен agent harness; в симулированной оценке выполнено 50/50 задач (симуляция, а не гарантия для реального мира). Честное сравнение vector в 1.0.11: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. Оговорка: best-of-9 в одной сессии на шумной общей VM — малые различия считайте ничьей и перезапустите на своём оборудовании.
 [![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
@@ -53,7 +53,7 @@
 
 ## Установка
 
-Скачайте Pmd 1.0.12 из [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): архивы для Linux x86_64 и AArch64 или пакет Debian, с проверкой по `SHA256SUMS`.
+Скачайте Pmd 1.0.13 из [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): архивы для Linux x86_64 и AArch64 или пакет Debian, с проверкой по `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -63,6 +63,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-Текущая стабильная версия — 1.0.12. Полная спецификация — [SPEC.md](SPEC.md) (на английском); эта страница является кратким изложением.
+Текущая стабильная версия — 1.0.13. Полная спецификация — [SPEC.md](SPEC.md) (на английском); эта страница является кратким изложением.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

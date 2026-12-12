@@ -1,6 +1,6 @@
 # Pmd — full reference for AI agents
 
-> Pmd (`.pd`) 1.0.12: a general-purpose programming language designed
+> Pmd (`.pd`) 1.0.13: a general-purpose programming language designed
 > for AI agents to write software in. Fixed 16-byte (128-bit) binary
 > instruction frames in SSA form, 116 opcodes, typed lanes, declared
 > capabilities, bounded recursion, single-pass static verification,
@@ -437,7 +437,9 @@ MCP tools. None executes the analyzed program.
 - MCP: `certify`, `verify_cert`, `record`, `replay` (16 tools total).
   `record` executes like `run`; `replay` touches nothing outside.
 
-## Performance update (1.0.12, with 1.0.11)
+Proof pack (1.0.13): reproducible clean-source build, pmdlang.com served by Pmd itself, a Pmd JSON API backed by SQLite, and an HTTP load test (2000 requests, concurrency 16, zero errors; loopback, shared VM — re-run before quoting). macOS/Windows CI fixes: versioned OpenSSL names only, Mach-O bind opcodes, Windows LSP/git file:// path normalization.
+
+## Performance update (1.0.13, with 1.0.11)
 
 Performance optimizations in 1.0.12, same-session before/after: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 added an agent harness; in simulated evaluation it completed 50/50 tasks (simulated, not a real-world guarantee). 1.0.11 fair vector comparison: Pmd 7.7 ms vs Rust 9.2 ms vs C 17.5 ms. Caveat: best-of-9 in the same session on a noisy shared VM — treat small differences as ties and re-run on your own hardware. The 1.0.6 cross-language table below remains the historical record and is not directly comparable.
 
