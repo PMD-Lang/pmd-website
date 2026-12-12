@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Ngôn ngữ lập trình nhị phân 128-bit cho AI Agent",
   "d": "AI agent phát ra lệnh nhị phân cố định 16 byte dạng SSA — lane có kiểu, capability khai báo, đệ quy có giới hạn — được xác minh tĩnh trước khi chạy, rồi chạy bằng interpreter hoặc biên dịch thành executable Linux độc lập.",
   "u": "/vi/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.13 whats new agent harness"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.14 whats new agent harness"
  },
  {
   "t": "Đặc tả nhị phân Pmd — định dạng nhị phân phiên bản 1.2",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Cài đặt Pmd",
-  "d": "Cài Pmd 1.0.13 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.",
+  "d": "Cài Pmd 1.0.14 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.",
   "u": "/vi/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Xây dựng và triển khai website bằng Pmd",
-  "d": "Pmd Web trong Pmd 1.0.13: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.",
+  "d": "Pmd Web trong Pmd 1.0.14: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.",
   "u": "/vi/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "Benchmark",
-  "d": "Benchmark Pmd 1.0.13: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.",
+  "d": "Benchmark Pmd 1.0.14: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.",
   "u": "/vi/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.13 1.0.11 agent harness fair vector fib strings json small arrays"
+  "k": "benchmark performance cross-language http 1.0.14 1.0.11 agent harness fair vector fib strings json small arrays"
  },
  {
   "t": "Lộ trình",
-  "d": "Pmd 1.0.13 có tập tính năng dưới đây. Việc phía trước là độ sâu và tầm với, theo thứ tự đó — không khẳng định điều gì trước khi đo.",
+  "d": "Pmd 1.0.14 có tập tính năng dưới đây. Việc phía trước là độ sâu và tầm với, theo thứ tự đó — không khẳng định điều gì trước khi đo.",
   "u": "/vi/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Thay đổi",
-  "d": "Nhật ký thay đổi Pmd: 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmark 11 ngôn ngữ + tối ưu; 1.0.4 chứng chỉ bằng chứng + replay xác định (certify, verify-cert, record, replay; MCP 16 tool); 1.0.3 công cụ phân tích cho agent; 1.0.2 benchmark + hỗ trợ AI.",
+  "d": "Nhật ký thay đổi Pmd: 1.0.14; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmark 11 ngôn ngữ + tối ưu; 1.0.4 chứng chỉ bằng chứng + replay xác định (certify, verify-cert, record, replay; MCP 16 tool); 1.0.3 công cụ phân tích cho agent; 1.0.2 benchmark + hỗ trợ AI.",
   "u": "/vi/changelog/",
-  "k": "changelog release history 1.0.13 1.0.12 1.0.11"
+  "k": "changelog release history 1.0.14 1.0.13 1.0.12 1.0.11"
  },
  {
   "t": "Sách trắng — nguyên lý đầu tiên của ngôn ngữ nhị phân cho AI agent",

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>安装 Pmd — Pmd (.pd)</title>
-<meta name="description" content="在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.13——附 Web 服务器示例和 apt 仓库路线图。">
+<meta name="description" content="在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.14——附 Web 服务器示例和 apt 仓库路线图。">
 <link rel="canonical" href="https://pmdlang.com/zh/install/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/install/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="安装 Pmd — Pmd (.pd)">
-<meta property="og:description" content="在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.13——附 Web 服务器示例和 apt 仓库路线图。">
+<meta property="og:description" content="在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.14——附 Web 服务器示例和 apt 仓库路线图。">
 <meta property="og:url" content="https://pmdlang.com/zh/install/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,12 +48,12 @@
 <link rel="preload" href="/assets/style.css?v=20261212s" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/style.css?v=20261212s"></noscript>
 <script src="/assets/site.js?v=20261212n" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pmdlang.com/#organization","name":"Pmd Language","alternateName":"PMD-Lang","url":"https://pmdlang.com/","logo":"https://pmdlang.com/assets/logo.png","email":"thuong@pmdlang.com","sameAs":["https://github.com/PMD-Lang"],"contactPoint":{"@type":"ContactPoint","email":"thuong@pmdlang.com","contactType":"technical support"}},{"@type":"WebSite","@id":"https://pmdlang.com/#website","url":"https://pmdlang.com/","name":"Pmd Language","alternateName":"Pmd (.pd)","inLanguage":["en","vi","zh","ja","ko","ru","de","fr","es","pt","it","nl"],"publisher":{"@id":"https://pmdlang.com/#organization"},"about":{"@id":"https://pmdlang.com/#language"}},{"@type":"ComputerLanguage","@id":"https://pmdlang.com/#language","name":"Pmd","alternateName":["Pmd (.pd)",".pd","Pmd Language"],"description":"Pmd (.pd) 是为 AI 智能体编写软件而设计的 128 位二进制编程语言：固定 16 字节 SSA 帧、声明式能力、静态验证、解释器、原生 AOT 编译与内置 MCP 服务器。","url":"https://pmdlang.com/zh/","inLanguage":"zh","sameAs":["https://github.com/PMD-Lang/pmd"],"subjectOf":{"@id":"https://pmdlang.com/#sourcecode"}},{"@type":"SoftwareApplication","@id":"https://pmdlang.com/#software","name":"Pmd toolchain","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","softwareVersion":"1.0.13","downloadUrl":"https://github.com/PMD-Lang/pmd/releases/tag/v1.0.13","url":"https://pmdlang.com/zh/install/","description":"Pmd (.pd) 是为 AI 智能体编写软件而设计的 128 位二进制编程语言：固定 16 字节 SSA 帧、声明式能力、静态验证、解释器、原生 AOT 编译与内置 MCP 服务器。","inLanguage":"zh","license":["https://opensource.org/license/mit","https://opensource.org/license/apache-2-0"],"author":{"@id":"https://pmdlang.com/#organization"},"publisher":{"@id":"https://pmdlang.com/#organization"},"programmingLanguage":{"@id":"https://pmdlang.com/#language"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/PMD-Lang/pmd"]},{"@type":"SoftwareSourceCode","@id":"https://pmdlang.com/#sourcecode","name":"PMD-Lang/pmd","codeRepository":"https://github.com/PMD-Lang/pmd","version":"1.0.13","programmingLanguage":[{"@id":"https://pmdlang.com/#language"},{"@type":"ComputerLanguage","name":"Rust"}],"license":["https://opensource.org/license/mit","https://opensource.org/license/apache-2-0"],"author":{"@id":"https://pmdlang.com/#organization"},"targetProduct":{"@id":"https://pmdlang.com/#software"},"sameAs":["https://github.com/PMD-Lang/pmd"]},{"@type":"WebPage","@id":"https://pmdlang.com/zh/install/#webpage","url":"https://pmdlang.com/zh/install/","name":"安装 Pmd — Pmd (.pd)","description":"在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.13——附 Web 服务器示例和 apt 仓库路线图。","inLanguage":"zh","isPartOf":{"@id":"https://pmdlang.com/#website"},"about":{"@id":"https://pmdlang.com/#language"},"breadcrumb":{"@id":"https://pmdlang.com/zh/install/#breadcrumb"},"primaryImageOfPage":"https://pmdlang.com/assets/og-image.png","publisher":{"@id":"https://pmdlang.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://pmdlang.com/zh/install/#breadcrumb","inLanguage":"zh","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://pmdlang.com/zh/"},{"@type":"ListItem","position":2,"name":"安装 Pmd","item":"https://pmdlang.com/zh/install/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pmdlang.com/#organization","name":"Pmd Language","alternateName":"PMD-Lang","url":"https://pmdlang.com/","logo":"https://pmdlang.com/assets/logo.png","email":"thuong@pmdlang.com","sameAs":["https://github.com/PMD-Lang"],"contactPoint":{"@type":"ContactPoint","email":"thuong@pmdlang.com","contactType":"technical support"}},{"@type":"WebSite","@id":"https://pmdlang.com/#website","url":"https://pmdlang.com/","name":"Pmd Language","alternateName":"Pmd (.pd)","inLanguage":["en","vi","zh","ja","ko","ru","de","fr","es","pt","it","nl"],"publisher":{"@id":"https://pmdlang.com/#organization"},"about":{"@id":"https://pmdlang.com/#language"}},{"@type":"ComputerLanguage","@id":"https://pmdlang.com/#language","name":"Pmd","alternateName":["Pmd (.pd)",".pd","Pmd Language"],"description":"Pmd (.pd) 是为 AI 智能体编写软件而设计的 128 位二进制编程语言：固定 16 字节 SSA 帧、声明式能力、静态验证、解释器、原生 AOT 编译与内置 MCP 服务器。","url":"https://pmdlang.com/zh/","inLanguage":"zh","sameAs":["https://github.com/PMD-Lang/pmd"],"subjectOf":{"@id":"https://pmdlang.com/#sourcecode"}},{"@type":"SoftwareApplication","@id":"https://pmdlang.com/#software","name":"Pmd toolchain","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","softwareVersion":"1.0.14","downloadUrl":"https://github.com/PMD-Lang/pmd/releases/tag/v1.0.14","url":"https://pmdlang.com/zh/install/","description":"Pmd (.pd) 是为 AI 智能体编写软件而设计的 128 位二进制编程语言：固定 16 字节 SSA 帧、声明式能力、静态验证、解释器、原生 AOT 编译与内置 MCP 服务器。","inLanguage":"zh","license":["https://opensource.org/license/mit","https://opensource.org/license/apache-2-0"],"author":{"@id":"https://pmdlang.com/#organization"},"publisher":{"@id":"https://pmdlang.com/#organization"},"programmingLanguage":{"@id":"https://pmdlang.com/#language"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/PMD-Lang/pmd"]},{"@type":"SoftwareSourceCode","@id":"https://pmdlang.com/#sourcecode","name":"PMD-Lang/pmd","codeRepository":"https://github.com/PMD-Lang/pmd","version":"1.0.14","programmingLanguage":[{"@id":"https://pmdlang.com/#language"},{"@type":"ComputerLanguage","name":"Rust"}],"license":["https://opensource.org/license/mit","https://opensource.org/license/apache-2-0"],"author":{"@id":"https://pmdlang.com/#organization"},"targetProduct":{"@id":"https://pmdlang.com/#software"},"sameAs":["https://github.com/PMD-Lang/pmd"]},{"@type":"WebPage","@id":"https://pmdlang.com/zh/install/#webpage","url":"https://pmdlang.com/zh/install/","name":"安装 Pmd — Pmd (.pd)","description":"在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.14——附 Web 服务器示例和 apt 仓库路线图。","inLanguage":"zh","isPartOf":{"@id":"https://pmdlang.com/#website"},"about":{"@id":"https://pmdlang.com/#language"},"breadcrumb":{"@id":"https://pmdlang.com/zh/install/#breadcrumb"},"primaryImageOfPage":"https://pmdlang.com/assets/og-image.png","publisher":{"@id":"https://pmdlang.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://pmdlang.com/zh/install/#breadcrumb","inLanguage":"zh","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://pmdlang.com/zh/"},{"@type":"ListItem","position":2,"name":"安装 Pmd","item":"https://pmdlang.com/zh/install/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span></a><a class="ver-pill" href="https://github.com/PMD-Lang/pmd/releases/tag/v1.0.13"><span class="ver-dot" aria-hidden="true"></span>v1.0.13</a>
+<a class="brand" href="/zh/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span></a><a class="ver-pill" href="https://github.com/PMD-Lang/pmd/releases/tag/v1.0.14"><span class="ver-dot" aria-hidden="true"></span>v1.0.14</a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a><a href="/zh/spec/">规范</a><a href="/zh/isa/">ISA</a><a href="/zh/cli/">CLI</a><a href="/zh/mcp/">MCP</a><a href="/zh/install/" class="active">安装</a><a href="/zh/benchmark/">基准测试</a><a href="/zh/changelog/">更新日志</a><span class="nav-more"><button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false">更多 ▾</button><span class="nav-more-menu" role="menu"><a href="/zh/stdlib/">Stdlib</a><a href="/zh/web/">Web</a><a href="/zh/cloud/">Cloud</a><a href="/zh/roadmap/">路线图</a><a href="/zh/whitepaper/">白皮书</a><a href="/zh/about/">关于</a></span></span></nav>
 <div class="nav-actions"><div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
@@ -63,22 +63,22 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>安装 Pmd</h1>
-<p><b>Pmd 1.0.13 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.13_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.13-linux-x86_64.tar.gz</code>, <code>pmd-1.0.13-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
+<p><b>Pmd 1.0.14 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.14_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.14-linux-x86_64.tar.gz</code>, <code>pmd-1.0.14-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
 
-<p><span class="badge amber">1.0.13 已备好 Ubuntu .deb + Linux tarball</span></p>
-<div class="notice"><b>状态——安装前请先阅读：</b> Pmd 1.0.13 的软件包已经构建完成：Debian/Ubuntu 包（<code>pmd_1.0.13_amd64.deb</code>）和 Linux tarball（<code>pmd-1.0.13-linux-x86_64.tar.gz</code>）。公开下载将发布在 <code>github.com/PMD-Lang/pmd</code> 的 GitHub Releases 上；在该仓库和首个版本公开之前，下面的下载和一行安装程序还无法使用。Pmd 目前<strong>还不在</strong> Ubuntu 官方软件源中——见本页底部的 apt 路线图。如果你已经有源码树，今天就可以从源码构建。</div>
+<p><span class="badge amber">1.0.14 已备好 Ubuntu .deb + Linux tarball</span></p>
+<div class="notice"><b>状态——安装前请先阅读：</b> Pmd 1.0.14 的软件包已经构建完成：Debian/Ubuntu 包（<code>pmd_1.0.14_amd64.deb</code>）和 Linux tarball（<code>pmd-1.0.14-linux-x86_64.tar.gz</code>）。公开下载将发布在 <code>github.com/PMD-Lang/pmd</code> 的 GitHub Releases 上；在该仓库和首个版本公开之前，下面的下载和一行安装程序还无法使用。Pmd 目前<strong>还不在</strong> Ubuntu 官方软件源中——见本页底部的 apt 路线图。如果你已经有源码树，今天就可以从源码构建。</div>
 <h2>选项 A — Ubuntu / Debian .deb（推荐用于 VPS）</h2>
-<p>从 GitHub Releases 页面下载 <code>pmd_1.0.13_amd64.deb</code>，复制到你的 Ubuntu 或 Debian 服务器（amd64），然后用 apt 安装，依赖会自动解决：</p>
+<p>从 GitHub Releases 页面下载 <code>pmd_1.0.14_amd64.deb</code>，复制到你的 Ubuntu 或 Debian 服务器（amd64），然后用 apt 安装，依赖会自动解决：</p>
 <pre><code>sudo apt update
-sudo apt install ./pmd_1.0.13_amd64.deb
-pmd --version   # pmd 1.0.13
+sudo apt install ./pmd_1.0.14_amd64.deb
+pmd --version   # pmd 1.0.14
 which pmd       # /usr/bin/pmd</code></pre>
 <p>该包会把 <code>pmd</code>、<code>pmd mcp</code> 和 <code>pmd bench</code> 安装到 <code>/usr/bin</code>，因此所有用户的 PATH 中都有 <code>pmd</code>。以后要卸载：<code>sudo apt remove pmd</code>。</p>
 <h2>选项 B — Linux tarball（x86_64）</h2>
-<p>如果你不想用系统软件包，可以从 GitHub Releases 下载 <code>pmd-1.0.13-linux-x86_64.tar.gz</code>，解压后把二进制文件放进 PATH：</p>
-<pre><code>tar -xzf pmd-1.0.13-linux-x86_64.tar.gz
-sudo install -m 0755 pmd-1.0.13-linux-x86_64/pmd /usr/local/bin/pmd
-pmd --version   # pmd 1.0.13</code></pre>
+<p>如果你不想用系统软件包，可以从 GitHub Releases 下载 <code>pmd-1.0.14-linux-x86_64.tar.gz</code>，解压后把二进制文件放进 PATH：</p>
+<pre><code>tar -xzf pmd-1.0.14-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-1.0.14-linux-x86_64/pmd /usr/local/bin/pmd
+pmd --version   # pmd 1.0.14</code></pre>
 <h2>选项 C — 一行安装程序 install.sh</h2>
 <p>当仓库和首个 GitHub Release 存在后，这一行命令会下载并安装适合你机器的构建。在此之前它会失败，因为还没有可下载的内容：</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PMD-Lang/pmd/main/install.sh | sh
@@ -95,7 +95,7 @@ cd pmd
 
 # 3. Build and check
 cargo build --release
-./target/release/pmd --version   # pmd 1.0.13
+./target/release/pmd --version   # pmd 1.0.14
 
 # 4. Optional: install to ~/.cargo/bin
 cargo install --path .</code></pre>
@@ -133,7 +133,7 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
 <div class="foot-brand">
-<a class="brand" href="/zh/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span></a><a class="ver-pill" href="https://github.com/PMD-Lang/pmd/releases/tag/v1.0.13"><span class="ver-dot" aria-hidden="true"></span>v1.0.13</a>
+<a class="brand" href="/zh/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span></a><a class="ver-pill" href="https://github.com/PMD-Lang/pmd/releases/tag/v1.0.14"><span class="ver-dot" aria-hidden="true"></span>v1.0.14</a>
 <p>面向 AI 智能体的 128 位二进制编程语言。</p>
 <p class="foot-magic"><span class="magic-pill">magic = b"PMDC" · binary format 1.2 · 128-bit frames</span></p>
 <p><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
@@ -143,7 +143,7 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <ul><li><a href="/zh/web/">Web</a></li><li><a href="/zh/cloud/">Cloud</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/about/">关于 Pmd</a></li></ul></div>
 <div><h3>GitHub</h3><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="https://github.com/PMD-Lang/pmd-website">github.com/PMD-Lang/pmd-website</a></li></ul></div>
 </div>
-<hr><p class="foot-note">Pmd 1.0.13 — Pmd Language。基准数据于 2026-12-12 测量；见基准测试页。 <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
+<hr><p class="foot-note">Pmd 1.0.14 — Pmd Language。基准数据于 2026-12-12 测量；见基准测试页。 <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
 </div></footer>
 </body>
 </html>

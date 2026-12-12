@@ -34,11 +34,11 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 - **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.12 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
 - **Layout standardization**: fixed 73 pages whose appended section sat outside the content container (full-bleed width); one consistent 1140px container for nav, content and footer, docs-style font/card polish, byte-box frame diagram and synced assembly/tracer panels on the homepage in 12 languages.
 
-## [1.0.13] - 2026-12-12
+## [1.0.14] - 2026-12-12
 
 - Proof pack: reproducible clean-source build, this website served by Pmd itself, a Pmd JSON API backed by SQLite, and an HTTP load test (2000 requests, concurrency 16, zero errors; loopback on a shared VM — re-run before quoting).
 - macOS/Windows CI fixes: versioned OpenSSL names only (libcrypto abort), Mach-O bind opcodes/CodeDirectory, Windows LSP/git `file://` path normalization. No test skipped; native confirmation via GitHub Actions.
-- Version synchronized to 1.0.13 across all 169 pages / 12 languages, schema, install/download, search index, llms.txt/llms-full.txt and READMEs; historical 1.0.12/1.0.11 entries kept.
+- Version synchronized to 1.0.14 across all 169 pages / 12 languages, schema, install/download, search index, llms.txt/llms-full.txt and READMEs; historical 1.0.12/1.0.11 entries kept.
 
 ## [1.0.12] - 2026-12-12
 
