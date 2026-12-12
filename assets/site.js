@@ -150,3 +150,9 @@
   });
   select(8);
 })();
+
+/* Nav More dropdown */
+(function(){var m=document.querySelector(".nav-more");if(!m)return;var b=m.querySelector(".nav-more-btn");
+b.addEventListener("click",function(e){e.stopPropagation();var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});
+document.addEventListener("click",function(e){if(!m.contains(e.target)){m.classList.remove("open");b.setAttribute("aria-expanded","false");}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){m.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();
