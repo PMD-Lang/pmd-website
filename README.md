@@ -22,11 +22,13 @@ linker.
 - Website: <https://pmdlang.com>
 - Source repository: <https://github.com/PMD-Lang/pmd>
 - Contact: <thuong@pmdlang.com>
-- Current release: **Pmd 1.0.14**
+- Current release: **Pmd 1.0.15**
 - License: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.14](https://img.shields.io/badge/Version-1.0.14-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.15](https://img.shields.io/badge/Version-1.0.15-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.15:** Technical-review release (PMD-001..013): repair no longer widens capabilities by default — explicit approval required, deny always wins, with an audit trail; the verifier rejects statically proven out-of-bounds array indices; type-aware repair; proof-certificate scope and tamper checks; SQLite loader diagnostics; differential/fuzz tests; honest limitations documented, no token-saving figure claimed.
 
 **Pmd 1.0.12 / 1.0.11:** Performance optimizations in 1.0.12, same-session before/after: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 added an agent harness; in simulated evaluation it completed 50/50 tasks (simulated, not a real-world guarantee). 1.0.11 fair vector comparison: Pmd 7.7 ms vs Rust 9.2 ms vs C 17.5 ms. Caveat: best-of-9 in the same session on a noisy shared VM — treat small differences as ties and re-run on your own hardware.
 [![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
@@ -287,7 +289,7 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ## Installation
 
-> **Status:** Pmd 1.0.14 is the current stable release. Pmd is **not yet in
+> **Status:** Pmd 1.0.15 is the current stable release. Pmd is **not yet in
 > the official Ubuntu package archive** — `sudo apt install pmd` does not
 > work today. The supported routes are the `.deb` package, the release
 > tarball, the install script, or building from source with Cargo. A
@@ -298,12 +300,12 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ### Ubuntu / Debian (`.deb` package)
 
-Download `pmd_1.0.14_amd64.deb` from the release page at
+Download `pmd_1.0.15_amd64.deb` from the release page at
 <https://github.com/PMD-Lang/pmd/releases> (or from <https://pmdlang.com>),
 then install it with APT so dependencies are resolved automatically:
 
 ```bash
-sudo apt install ./pmd_1.0.14_amd64.deb
+sudo apt install ./pmd_1.0.15_amd64.deb
 pmd --version
 ```
 
@@ -313,14 +315,14 @@ or a VPS.
 ### Linux tarball
 
 Release tarballs are published for `x86_64` and `AArch64`
-(`pmd-1.0.14-linux-x86_64.tar.gz`, `pmd-1.0.14-linux-aarch64.tar.gz`),
+(`pmd-1.0.15-linux-x86_64.tar.gz`, `pmd-1.0.15-linux-aarch64.tar.gz`),
 together with `SHA256SUMS` for verification. The archive extracts into a
-`pmd-1.0.14-linux-x86_64/` subdirectory containing the `pmd` binary, the
+`pmd-1.0.15-linux-x86_64/` subdirectory containing the `pmd` binary, the
 license files, and an install script:
 
 ```bash
-tar -xzf pmd-1.0.14-linux-x86_64.tar.gz
-cd pmd-1.0.14-linux-x86_64
+tar -xzf pmd-1.0.15-linux-x86_64.tar.gz
+cd pmd-1.0.15-linux-x86_64
 ./install.sh            # installs to ~/.local by default
 pmd --version
 ```
@@ -333,8 +335,8 @@ Releases:
 
 ```bash
 ./install.sh                          # from this directory / tarball
-PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.14 from GitHub
-PMD_VERSION=1.0.14 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.15 from GitHub
+PMD_VERSION=1.0.15 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 The script is [`install.sh`](./install.sh) in this repository; read it
@@ -350,7 +352,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.14
+# pmd 1.0.15
 ```
 
 Building Pmd itself needs only Cargo — there are no external crates.
@@ -660,7 +662,7 @@ The cloud guide is on the website at <https://pmdlang.com/cloud/>.
 
 ## Project Status and Roadmap
 
-Pmd 1.0.14 is the current stable release: the language, verifier, native
+Pmd 1.0.15 is the current stable release: the language, verifier, native
 compiler, web framework, Lambda runtime, package manager, MCP/LSP servers,
 formatter, and debugger are complete and tested — 169 tests, with CI
 running format, clippy, the full test suite, and an AArch64 build check on

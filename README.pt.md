@@ -13,7 +13,9 @@
 **Pmd é uma linguagem de programação binária projetada para agentes de IA escreverem, verificarem e executarem.** Os programas são grafos de quadros de instruções fixos de 16 bytes. Um verificador estático confere estrutura, limites, tipos, limites de chamadas e permissões de capacidade antes da execução, e a forma de montagem simbólica (`.pds`) mantém os programas legíveis para humanos e agentes.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.14](https://img.shields.io/badge/Version-1.0.14-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.15](https://img.shields.io/badge/Version-1.0.15-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.15:** Versão de revisão técnica (PMD-001..013): repair não amplia mais capabilities por padrão — aprovação explícita necessária, deny sempre vence, com trilha de auditoria; o verifier rejeita índices de array comprovadamente fora dos limites; repair ciente de tipos; escopo e verificação de adulteração de proof certificates; diagnóstico do carregador SQLite; testes diferenciais/fuzz; limitações documentadas honestamente, sem alegar economia de tokens.
 
 **Pmd 1.0.12 / 1.0.11:** Otimizações de desempenho no 1.0.12, antes/depois na mesma sessão: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. O 1.0.11 adicionou um agent harness; em avaliação simulada concluiu 50/50 tarefas (simulação, não uma garantia no mundo real). Comparação vector justa do 1.0.11: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. Ressalva: best-of-9 na mesma sessão em uma VM compartilhada ruidosa — trate diferenças pequenas como empate e execute novamente no seu hardware.
 [![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
@@ -53,7 +55,7 @@
 
 ## Instalação
 
-Baixe o Pmd 1.0.14 em [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): pacotes tar para Linux x86_64 e AArch64 ou o pacote Debian, verificáveis com `SHA256SUMS`.
+Baixe o Pmd 1.0.15 em [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): pacotes tar para Linux x86_64 e AArch64 ou o pacote Debian, verificáveis com `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -63,6 +65,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-A versão estável atual é 1.0.14. A especificação completa está em [SPEC.md](SPEC.md) (em inglês); esta página é um resumo.
+A versão estável atual é 1.0.15. A especificação completa está em [SPEC.md](SPEC.md) (em inglês); esta página é um resumo.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

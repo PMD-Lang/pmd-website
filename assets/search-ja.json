@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語",
   "d": "AIエージェントが固定16バイトのSSAバイナリ命令を発行します。型付きレーン、宣言されたcapability、有界な再帰。実行前に静的検証され、インタプリタで実行されるか独立したLinux実行ファイルにコンパイルされます。",
   "u": "/ja/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.14 whats new agent harness"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.15 whats new agent harness"
  },
  {
   "t": "Pmdバイナリ仕様 — バイナリ形式バージョン 1.2",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Pmdのインストール",
-  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.14 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
+  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.15 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
   "u": "/ja/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Pmd でウェブサイトを構築・デプロイ",
-  "d": "Pmd 1.0.14 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。",
+  "d": "Pmd 1.0.15 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。",
   "u": "/ja/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "ベンチマーク",
-  "d": "Pmd 1.0.14 ベンチマーク：Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python との言語横断表、HTTP Pmd 対 Go、方法と注意点。",
+  "d": "Pmd 1.0.15 ベンチマーク：Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python との言語横断表、HTTP Pmd 対 Go、方法と注意点。",
   "u": "/ja/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.14 1.0.11 agent harness fair vector fib strings json small arrays"
+  "k": "benchmark performance cross-language http 1.0.15 1.0.11 agent harness fair vector fib strings json small arrays"
  },
  {
   "t": "ロードマップ",
-  "d": "Pmd 1.0.14は以下の機能セットを備えます。今後の仕事は深さと広さの順です。測定前に主張しません。",
+  "d": "Pmd 1.0.15は以下の機能セットを備えます。今後の仕事は深さと広さの順です。測定前に主張しません。",
   "u": "/ja/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "変更履歴",
-  "d": "Pmd 変更履歴： 1.0.14; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11言語ベンチマークと最適化；1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
+  "d": "Pmd 変更履歴： 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11言語ベンチマークと最適化；1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
   "u": "/ja/changelog/",
-  "k": "changelog release history 1.0.14 1.0.13 1.0.12 1.0.11"
+  "k": "changelog release history 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11"
  },
  {
   "t": "ホワイトペーパー — AIエージェント向けバイナリ言語の第一原理",

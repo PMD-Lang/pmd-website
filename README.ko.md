@@ -13,7 +13,9 @@
 **Pmd는 AI 에이전트가 작성하고, 검증하고, 실행하도록 설계된 바이너리 프로그래밍 언어입니다.** 프로그램은 고정 16바이트 명령 프레임의 그래프입니다. 정적 검증기가 실행 전에 구조, 경계, 타입, 호출 제한, 권한 부여를 검사하며, 기호 어셈블리 형식(`.pds`) 덕분에 사람과 에이전트 모두 읽기 쉽습니다.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.14](https://img.shields.io/badge/Version-1.0.14-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.15](https://img.shields.io/badge/Version-1.0.15-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.15:** 기술 리뷰 대응 릴리스(PMD-001..013): repair는 기본적으로 capability를 확장하지 않습니다 — 명시적 승인이 필요하고 deny가 항상 우선하며 감사 기록이 남습니다. verifier는 정적으로 증명 가능한 배열 범위 초과 인덱스를 거부하고, 타입 인식 repair, proof certificate 범위·변조 검사, SQLite 로더 진단, differential/fuzz 테스트를 추가했습니다. 한계를 정직하게 문서화하고 token 절감 수치는 주장하지 않습니다。
 
 **Pmd 1.0.12 / 1.0.11:** 1.0.12 성능 최적화, 같은 세션 전후 비교: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11에 agent harness 추가; 시뮬레이션 평가에서 50/50 작업 완료(시뮬레이션이며 실제 환경 보장은 아님). 1.0.11 공정한 vector 비교: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. 주의: 노이즈가 많은 공유 VM에서 같은 세션 best-of-9 — 작은 차이는 동률로 보고 본인 하드웨어에서 다시 실행하세요.
 [![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
@@ -53,7 +55,7 @@
 
 ## 설치
 
-[GitHub Releases](https://github.com/PMD-Lang/pmd/releases)에서 Pmd 1.0.14을 내려받으세요. Linux x86_64·AArch64 tarball과 Debian 패키지가 있으며 `SHA256SUMS`로 검증할 수 있습니다.
+[GitHub Releases](https://github.com/PMD-Lang/pmd/releases)에서 Pmd 1.0.15을 내려받으세요. Linux x86_64·AArch64 tarball과 Debian 패키지가 있으며 `SHA256SUMS`로 검증할 수 있습니다.
 
 ```sh
 ./install.sh
@@ -63,6 +65,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-현재 안정 버전은 1.0.14입니다. 전체 사양은 [SPEC.md](SPEC.md)(영어)를 참고하세요. 이 페이지는 요약입니다.
+현재 안정 버전은 1.0.15입니다. 전체 사양은 [SPEC.md](SPEC.md)(영어)를 참고하세요. 이 페이지는 요약입니다.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

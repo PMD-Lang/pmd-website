@@ -34,11 +34,21 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 - **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.12 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
 - **Layout standardization**: fixed 73 pages whose appended section sat outside the content container (full-bleed width); one consistent 1140px container for nav, content and footer, docs-style font/card polish, byte-box frame diagram and synced assembly/tracer panels on the homepage in 12 languages.
 
+## [1.0.15] - 2026-12-12
+
+- Technical-review release (PMD-001..013): repair no longer widens capabilities by default — explicit approval required, deny always wins, with an audit trail; the verifier rejects statically proven out-of-bounds array indices; type-aware repair; proof-certificate scope and tamper checks; SQLite loader diagnostics; differential/fuzz tests; honest limitations documented, no token-saving figure claimed.
+- Version synchronized to 1.0.15 across all 169 pages / 12 languages, schema, install/download, search index, llms.txt/llms-full.txt and READMEs; historical 1.0.14/1.0.13/1.0.12/1.0.11 entries kept.
+
 ## [1.0.14] - 2026-12-12
+
+- Windows PE encoding and core-subset fixes, SQLite in the Windows interpreter, .well-known serving in pmd serve, and interpreter/native performance gains (interpreter fib 475.8 → 195.7 ms, same-session).
+- Version synchronized to 1.0.14 across all 169 pages / 12 languages, schema, install/download, search index, llms.txt/llms-full.txt and READMEs; historical entries kept.
+
+## [1.0.13] - 2026-12-12
 
 - Proof pack: reproducible clean-source build, this website served by Pmd itself, a Pmd JSON API backed by SQLite, and an HTTP load test (2000 requests, concurrency 16, zero errors; loopback on a shared VM — re-run before quoting).
 - macOS/Windows CI fixes: versioned OpenSSL names only (libcrypto abort), Mach-O bind opcodes/CodeDirectory, Windows LSP/git `file://` path normalization. No test skipped; native confirmation via GitHub Actions.
-- Version synchronized to 1.0.14 across all 169 pages / 12 languages, schema, install/download, search index, llms.txt/llms-full.txt and READMEs; historical 1.0.12/1.0.11 entries kept.
+- Version synchronized to 1.0.13 across all 169 pages / 12 languages, schema, install/download, search index, llms.txt/llms-full.txt and READMEs; historical entries kept.
 
 ## [1.0.12] - 2026-12-12
 
