@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Saltar para o conteúdo</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/pt/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/pt/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/pt/">Início</a>
 <a href="/pt/spec/" class="active">Espec.</a>
@@ -71,8 +71,8 @@
 <main id="main"><div class="wrap">
 
 <h1>Especificação binária do Pmd v1.0 (congelada)</h1>
-<p><span class="badge green">CONGELADO</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>Este é o resumo normativo do formato binário congelado <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, maior 1, menor 0), lançado com o Pmd 0.1.0. O texto completo está no repositório como <code>docs/pmd_spec_v1.md</code> (e o histórico pré-congelamento em <code>docs/pmd_spec_v0.md</code>). Equação central: <strong>artefato (.pd) = algoritmo + agendamento + prova</strong>; compilador = verificador linear O(N) + mecanismo AOT em níveis O(N).</p>
+<p><span class="badge green">CONGELADO</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>Este é o resumo normativo do formato binário congelado <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, maior 1, menor 0), lançado com o Pmd 0.9.0. O texto completo está no repositório como <code>docs/pmd_spec_v1.md</code> (e o histórico pré-congelamento em <code>docs/pmd_spec_v0.md</code>). Equação central: <strong>artefato (.pd) = algoritmo + agendamento + prova</strong>; compilador = verificador linear O(N) + mecanismo AOT em níveis O(N).</p>
 <div class="toc"><strong>Nesta página</strong></div>
 <h2 id="layout">Layout do contêiner</h2>
 <p>Uma imagem <code>.pd</code> tem 4 seções obrigatórias seguidas de 3 seções finais opcionais:</p>
@@ -136,7 +136,7 @@
 <li><strong>schedule_hint</strong>: 4 bits altos = grupo de fusão (0 sem fusão, 1–15); 4 bits baixos = política de execução (0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
 <li><strong>token_op</strong>: 2 bits altos = TokenMode (<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); 14 bits do meio = arena_id; 16 bits baixos = versão.</li>
 </ul>
-<p>Cada operando de nó deve referenciar um nó visível anterior (<code>&lt; i</code>), o que garante verificação O(N) em uma única passada sem retrocesso. Ver o catálogo completo de 105 opcodes na <a href="/pt/isa/">página ISA</a>.</p>
+<p>Cada operando de nó deve referenciar um nó visível anterior (<code>&lt; i</code>), o que garante verificação O(N) em uma única passada sem retrocesso. Ver o catálogo completo de 112 opcodes na <a href="/pt/isa/">página ISA</a>.</p>
 <h2 id="proofs">Tipos de ProofEntry (16 bytes cada)</h2>
 <p>Cada <code>ProofEntry</code> é <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> significa <code>TRIVIAL_BY_SHAPE</code>.</p>
 <table>
@@ -168,7 +168,7 @@
 <h3>Códigos de saída de trap em modo fechado</h3>
 <p>Os códigos de usuário <code>SysExit</code> são 0–63. Os traps da ISA são disjuntos: <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> Gather/Region/ConstData/FfiBuf fora dos limites · <strong>72</strong> Div/Rem verificados · <strong>73</strong> Cast float-to-int · <strong>74</strong> limite de alocação de região · <strong>75</strong> estouro de profundidade de chamada/pilha · <strong>76</strong> CallIndirect fora dos limites.</p>
 <h2 id="compat">Contrato de compatibilidade</h2>
-<p>Em todas as versões v1.x, o magic, o cabeçalho, os layouts de frame, as seções 5a–5c, o algoritmo graph_hash, todos os 105 opcodes, todos os 13 ProofRuleKinds, os bits de capacidade e os códigos de trap estão <strong>congelados permanentemente</strong>. As versões menores v1.y só podem atribuir opcodes, tipos de prova (≥ 14), bits de capacidade (≥ 0x800) ou bytes reservados de cabeçalho antes não atribuídos — e devem incrementar o byte de versão menor. Qualquer mudança incompatível exige a versão maior 2.</p>
+<p>Em todas as versões v1.x, o magic, o cabeçalho, os layouts de frame, as seções 5a–5c, o algoritmo graph_hash, todos os 112 opcodes, todos os 13 ProofRuleKinds, os bits de capacidade e os códigos de trap estão <strong>congelados permanentemente</strong>. As versões menores v1.y só podem atribuir opcodes, tipos de prova (≥ 14), bits de capacidade (≥ 0x800) ou bytes reservados de cabeçalho antes não atribuídos — e devem incrementar o byte de versão menor. Qualquer mudança incompatível exige a versão maior 2.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -177,6 +177,6 @@
 <div><h4>Projeto</h4><ul><li><a href="/pt/roadmap/">Roteiro</a></li><li><a href="/pt/changelog/">Changelog</a></li><li><a href="/pt/benchmark/">Benchmarks</a></li><li><a href="/pt/whitepaper/">Whitepaper</a></li><li><a href="/pt/about/">Licença e atribuição</a></li></ul></div>
 <div><h4>Contato</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código-fonte</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

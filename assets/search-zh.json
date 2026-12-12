@@ -12,10 +12,10 @@
   "k": "spec binary format PmdHeader NodeFrame ProofEntry"
  },
  {
-  "t": "ISA 参考卡 — 105 条已冻结操作码",
-  "d": "Pmd（.pd）完整的 105 条操作码冻结 v1.0 ISA 参考卡：数据、算术、控制流、区域、系统调用、套接字、通道、FFI。",
+  "t": "ISA 参考卡 — 112 条已冻结操作码",
+  "d": "Pmd（.pd）完整的 112 条操作码冻结 v1.0 ISA 参考卡：数据、算术、控制流、区域、系统调用、套接字、通道、FFI。",
   "u": "/zh/isa/",
-  "k": "isa opcode reference card 105"
+  "k": "isa opcode reference card 112"
  },
  {
   "t": "CLI 参考 — pmd",
@@ -24,10 +24,10 @@
   "k": "cli pmd new check build run trace"
  },
  {
-  "t": "MCP 服务器 — pmd-mcp",
-  "d": "pmd-mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 11 个工具与 14 个内嵌资源。",
+  "t": "MCP 服务器 — pmd mcp",
+  "d": "pmd mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 11 个工具与 14 个内嵌资源。",
   "u": "/zh/mcp/",
-  "k": "mcp server pmd-mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc"
  },
  {
   "t": "标准库 — 11 个模块",
@@ -37,7 +37,7 @@
  },
  {
   "t": "安装 Pmd",
-  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 0.1.0——附 Web 服务器示例和 apt 仓库路线图。",
+  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 0.9.0——附 Web 服务器示例和 apt 仓库路线图。",
   "u": "/zh/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "路线图",
-  "d": "Pmd 路线图：0.1.0 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。",
+  "d": "Pmd 路线图：0.9.0 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。",
   "u": "/zh/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "更新日志",
-  "d": "Pmd 更新日志：0.1.0 首个公开版本。",
+  "d": "Pmd 更新日志：0.9.0 首个公开版本。",
   "u": "/zh/changelog/",
   "k": "changelog release history"
  },

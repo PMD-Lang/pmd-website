@@ -12,10 +12,10 @@
   "k": "spec binary format PmdHeader NodeFrame ProofEntry"
  },
  {
-  "t": "Scheda di riferimento ISA — 105 opcode congelati",
-  "d": "Scheda di riferimento ISA completa a 105 opcode congelati v1.0 per Pmd (.pd): dati, aritmetica, flusso di controllo, regioni, syscall, socket, canali, FFI.",
+  "t": "Scheda di riferimento ISA — 112 opcode congelati",
+  "d": "Scheda di riferimento ISA completa a 112 opcode congelati v1.0 per Pmd (.pd): dati, aritmetica, flusso di controllo, regioni, syscall, socket, canali, FFI.",
   "u": "/it/isa/",
-  "k": "isa opcode reference card 105"
+  "k": "isa opcode reference card 112"
  },
  {
   "t": "Riferimento CLI — pmd",
@@ -24,10 +24,10 @@
   "k": "cli pmd new check build run trace"
  },
  {
-  "t": "Server MCP — pmd-mcp",
-  "d": "pmd-mcp: un server MCP stdio JSON-RPC 2.0 con 11 strumenti e 14 risorse incorporate per agenti AI.",
+  "t": "Server MCP — pmd mcp",
+  "d": "pmd mcp: un server MCP stdio JSON-RPC 2.0 con 11 strumenti e 14 risorse incorporate per agenti AI.",
   "u": "/it/mcp/",
-  "k": "mcp server pmd-mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc"
  },
  {
   "t": "Libreria standard — 11 moduli",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Installa Pmd",
-  "d": "Installa Pmd 0.1.0 su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.",
+  "d": "Installa Pmd 0.9.0 su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.",
   "u": "/it/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Roadmap",
-  "d": "Roadmap Pmd: funzionalità distribuite in 0.1.0 e fasi Pmd 1–5 (pubblicazione, packaging, stdlib, tooling, prove).",
+  "d": "Roadmap Pmd: funzionalità distribuite in 0.9.0 e fasi Pmd 1–5 (pubblicazione, packaging, stdlib, tooling, prove).",
   "u": "/it/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "Changelog",
-  "d": "Changelog Pmd: 0.1.0 prima release pubblica.",
+  "d": "Changelog Pmd: 0.9.0 prima release pubblica.",
   "u": "/it/changelog/",
   "k": "changelog release history"
  },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feuille de route — Pmd (.pd)</title>
-<meta name="description" content="Feuille de route Pmd : fonctionnalités livrées en 0.1.0, et phases Pmd 1–5 (publication, packaging, stdlib, outillage, preuve).">
+<meta name="description" content="Feuille de route Pmd : fonctionnalités livrées en 0.9.0, et phases Pmd 1–5 (publication, packaging, stdlib, outillage, preuve).">
 <link rel="canonical" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Roadmap — Pmd (.pd)">
-<meta property="og:description" content="Feuille de route Pmd : fonctionnalités livrées en 0.1.0, et phases Pmd 1–5 (publication, packaging, stdlib, outillage, preuve).">
+<meta property="og:description" content="Feuille de route Pmd : fonctionnalités livrées en 0.9.0, et phases Pmd 1–5 (publication, packaging, stdlib, outillage, preuve).">
 <meta property="og:url" content="https://pmdlang.com/roadmap/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/fr/">Accueil</a>
 <a href="/fr/spec/">Spéc.</a>
@@ -71,11 +71,11 @@
 <main id="main"><div class="wrap">
 
 <h1>Feuille de route</h1>
-<p>Pmd 0.1.0 est livré avec l'ensemble complet des fonctionnalités ci-dessous. Le travail à venir porte sur le packaging, la profondeur de la stdlib, l'outillage et la preuve.</p>
-<h2>Livré en 0.1.0</h2>
+<p>Pmd 0.9.0 est livré avec l'ensemble complet des fonctionnalités ci-dessous. Le travail à venir porte sur le packaging, la profondeur de la stdlib, l'outillage et la preuve.</p>
+<h2>Livré en 0.9.0</h2>
 <table>
 <tr><th>Domaine</th><th>Livré</th></tr>
-<tr><td>ISA de base</td><td>ISA figée v1.0 à 105 opcodes, vérificateur O(N) en une seule passe, 14 ProofRuleKinds.</td></tr>
+<tr><td>ISA de base</td><td>ISA figée v1.0 à 112 opcodes, vérificateur O(N) en une seule passe, 14 ProofRuleKinds.</td></tr>
 <tr><td>Flux de contrôle et données</td><td>Flux de contrôle structuré, fonctions, variables locales typées, régions extensibles, typestate de propriété des régions.</td></tr>
 <tr><td>E/S système</td><td>Appels système OS sous contrôle de capacités, sockets TCP/UDP, epoll/kqueue/WSAPoll, canaux et tâches de travail.</td></tr>
 <tr><td>Services</td><td>Serveur KV HTTP, service SQLite, FFI C-ABI et bibliothèques partagées.</td></tr>
@@ -85,7 +85,7 @@
 <h2>Phases Pmd</h2>
 <table>
 <tr><th>Phase</th><th>Version</th><th>Travail</th></tr>
-<tr><td>0 — terminé</td><td>0.1.0</td><td>Première publication : construction, test de fumée, ce site web.</td></tr>
+<tr><td>0 — terminé</td><td>0.9.0</td><td>Première publication : construction, test de fumée, ce site web.</td></tr>
 <tr><td>1 — publication</td><td>0.1.x</td><td>Créer <code>PMD-Lang/pmd</code> sur GitHub, activer la CI, terminer la suite de tests complète sur un runner normal, publier la première archive de version, corriger <code>install.sh</code>.</td></tr>
 <tr><td>2 — paquetage</td><td>0.2.0</td><td><code>pmd.toml</code> dépendances + fichier de verrouillage + index de registre ; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
 <tr><td>3 — stdlib</td><td>0.3.0</td><td>Regex, time, rand, crypto, env/process, FS plus complet ; trancher l'histoire de l'arité &gt; 4 (args struct vs montée de version du format — jamais silencieuse).</td></tr>
@@ -108,6 +108,6 @@
 <div><h4>Projet</h4><ul><li><a href="/fr/roadmap/">Feuille de route</a></li><li><a href="/fr/changelog/">Changelog</a></li><li><a href="/fr/benchmark/">Benchmarks</a></li><li><a href="/fr/whitepaper/">Livre blanc</a></li><li><a href="/fr/about/">Licence et attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

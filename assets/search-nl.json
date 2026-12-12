@@ -12,10 +12,10 @@
   "k": "spec binary format PmdHeader NodeFrame ProofEntry"
  },
  {
-  "t": "ISA-referentiekaart — 105 bevroren opcodes",
-  "d": "Complete ISA-referentiekaart met 105 bevroren v1.0-opcodes voor Pmd (.pd): data, rekenkunde, control flow, regions, syscalls, sockets, channels, FFI.",
+  "t": "ISA-referentiekaart — 112 bevroren opcodes",
+  "d": "Complete ISA-referentiekaart met 112 bevroren v1.0-opcodes voor Pmd (.pd): data, rekenkunde, control flow, regions, syscalls, sockets, channels, FFI.",
   "u": "/nl/isa/",
-  "k": "isa opcode reference card 105"
+  "k": "isa opcode reference card 112"
  },
  {
   "t": "CLI-referentie — pmd",
@@ -24,10 +24,10 @@
   "k": "cli pmd new check build run trace"
  },
  {
-  "t": "MCP-server — pmd-mcp",
-  "d": "pmd-mcp: een stdio JSON-RPC 2.0 MCP-server met 11 tools en 14 ingebedde resources voor AI-agents.",
+  "t": "MCP-server — pmd mcp",
+  "d": "pmd mcp: een stdio JSON-RPC 2.0 MCP-server met 11 tools en 14 ingebedde resources voor AI-agents.",
   "u": "/nl/mcp/",
-  "k": "mcp server pmd-mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc"
  },
  {
   "t": "Standaardbibliotheek — 11 modules",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Installeer Pmd",
-  "d": "Installeer Pmd 0.1.0 op Ubuntu/Debian met het .deb-pakket, de Linux-tarball, install.sh of cargo — plus een webservervoorbeeld en de roadmap voor de apt-repository.",
+  "d": "Installeer Pmd 0.9.0 op Ubuntu/Debian met het .deb-pakket, de Linux-tarball, install.sh of cargo — plus een webservervoorbeeld en de roadmap voor de apt-repository.",
   "u": "/nl/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Roadmap",
-  "d": "Pmd-roadmap: functies geleverd in 0.1.0, en Pmd-fasen 1–5 (publiceren, packaging, stdlib, tooling, bewijs).",
+  "d": "Pmd-roadmap: functies geleverd in 0.9.0, en Pmd-fasen 1–5 (publiceren, packaging, stdlib, tooling, bewijs).",
   "u": "/nl/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "Changelog",
-  "d": "Pmd-changelog: 0.1.0 eerste openbare release.",
+  "d": "Pmd-changelog: 0.9.0 eerste openbare release.",
   "u": "/nl/changelog/",
   "k": "changelog release history"
  },

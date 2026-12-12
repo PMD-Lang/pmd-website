@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pmd Binary Specification v1.0 (Frozen) — Pmd (.pd)</title>
-<meta name="description" content="Normative summary of the frozen .pd v1.0 binary format: PmdHeader, NodeFrame layout, ProofEntry kinds, sections 5a/5b/5c, verification and compatibility contract.">
+<meta name="description" content="Normative summary of the .pd format v1.2 binary format: PmdHeader, NodeFrame layout, ProofEntry kinds, sections 5a/5b/5c, verification and compatibility contract.">
 <link rel="canonical" href="https://pmdlang.com/spec/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/spec/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/spec/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Binary Specification v1.0 (Frozen) — Pmd (.pd)">
-<meta property="og:description" content="Normative summary of the frozen .pd v1.0 binary format: PmdHeader, NodeFrame layout, ProofEntry kinds, sections 5a/5b/5c, verification and compatibility contract.">
+<meta property="og:description" content="Normative summary of the .pd format v1.2 binary format: PmdHeader, NodeFrame layout, ProofEntry kinds, sections 5a/5b/5c, verification and compatibility contract.">
 <meta property="og:url" content="https://pmdlang.com/spec/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/" class="active">Spec</a>
@@ -71,8 +71,8 @@
 <main id="main"><div class="wrap">
 
 <h1>Pmd binary specification v1.0 (frozen)</h1>
-<p><span class="badge green">FROZEN</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>This is the normative summary of the frozen <code>.pd</code> v1.0 binary format (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), shipped with Pmd 0.1.0. The full text lives in the repository as <code>docs/pmd_spec_v1.md</code> (and the pre-freeze history in <code>docs/pmd_spec_v0.md</code>). Core equation: <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<p><span class="badge green">FROZEN</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>This is the normative summary of the frozen <code>.pd</code> v1.0 binary format (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), shipped with Pmd 0.9.0. The full text lives in the repository as <code>docs/pmd_spec_v1.md</code> (and the pre-freeze history in <code>docs/pmd_spec_v0.md</code>). Core equation: <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
 <div class="toc"><strong>On this page</strong><ul><li><a href="#layout">Container layout</a></li><li><a href="#header">PmdHeader (64 bytes)</a></li><li><a href="#frame">128-bit NodeFrame layout</a></li><li><a href="#proofs">ProofEntry kinds</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">Verification &amp; linking</a></li><li><a href="#compat">Compatibility contract</a></li></ul></div>
 <h2 id="layout">Container layout</h2>
 <p>A <code>.pd</code> image is 4 mandatory sections followed by 3 optional trailing sections:</p>
@@ -136,7 +136,7 @@
 <li><strong>schedule_hint</strong>: high 4 bits = fusion group (0 unfused, 1–15); low 4 bits = exec policy (0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
 <li><strong>token_op</strong>: high 2 bits = TokenMode (<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); middle 14 bits = arena_id; low 16 bits = version.</li>
 </ul>
-<p>Every node operand must reference an earlier visible node (<code>&lt; i</code>), which guarantees single-pass O(N) verification with zero backtracking. See the full 105-opcode catalog on the <a href="/isa/">ISA page</a>.</p>
+<p>Every node operand must reference an earlier visible node (<code>&lt; i</code>), which guarantees single-pass O(N) verification with zero backtracking. See the full 112-opcode catalog on the <a href="/isa/">ISA page</a>.</p>
 <h2 id="proofs">ProofEntry kinds (16 bytes each)</h2>
 <p>Each <code>ProofEntry</code> is <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> means <code>TRIVIAL_BY_SHAPE</code>.</p>
 <table>
@@ -168,15 +168,15 @@
 <h3>Fail-closed trap exit codes</h3>
 <p>User <code>SysExit</code> codes are 0–63. ISA traps are disjoint: <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> out-of-bounds Gather/Region/ConstData/FfiBuf · <strong>72</strong> checked Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> region allocation limit · <strong>75</strong> call-depth/stack overflow · <strong>76</strong> CallIndirect out of bounds.</p>
 <h2 id="compat">Compatibility contract</h2>
-<p>Across all v1.x releases, the magic, header, frame layouts, sections 5a–5c, graph_hash algorithm, all 105 opcodes, all 13 ProofRuleKinds, capability bits and trap codes are <strong>permanently frozen</strong>. Minor v1.y releases may only assign previously unassigned opcodes, proof kinds (≥ 14), capability bits (≥ 0x800) or reserved header bytes — and must bump the minor version byte. Any incompatible change requires major version 2.</p>
+<p>Across all v1.x releases, the magic, header, frame layouts, sections 5a–5c, graph_hash algorithm, all 112 opcodes, all 13 ProofRuleKinds, capability bits and trap codes are <strong>permanently frozen</strong>. Minor v1.y releases may only assign previously unassigned opcodes, proof kinds (≥ 14), capability bits (≥ 0x800) or reserved header bytes — and must bump the minor version byte. Any incompatible change requires major version 2.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
-<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.0</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li></ul></div>
+<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark figures on this site are reference measurements, not yet independently re-run for this release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Benchmark figures for Pmd 0.9.0 were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

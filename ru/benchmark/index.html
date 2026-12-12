@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -71,7 +71,16 @@
 <main id="main"><div class="wrap">
 
 <h1>Бенчмарки</h1>
-<div class="notice"><b>Честное примечание:</b> каждая цифра на этой странице — это <strong>эталонное измерение</strong> опубликован с Pmd 0.1.0. <strong>Ничего из этого ещё не было независимо повторено для этого релиза.</strong> Воспринимайте цифры как эталонные результаты, а не как независимо проверенные результаты Pmd. Повторный замер на нейтральном оборудовании отслеживается на странице <a href="/ru/roadmap/">дорожная карта</a>.</div>
+<section class="card"><h2>Pmd 0.9.0 — measured native AOT vs interpreter</h2>
+<p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU, release build, best of 5 runs including process start). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64).</p>
+<table><thead><tr><th>Program</th><th>Interpreter</th><th>AOT native</th><th>Speedup</th></tr></thead><tbody>
+<tr><td>Vector (arena 1M, 10 passes)</td><td>146.5 ms</td><td>46.4 ms</td><td>3.2x</td></tr>
+<tr><td>fib(27) recursion</td><td>435.6 ms</td><td>15.0 ms</td><td>29.0x</td></tr>
+<tr><td>JSON parse/get/stringify x200k</td><td>501.6 ms</td><td>180.4 ms</td><td>2.8x</td></tr>
+<tr><td>String concat/slice x200k</td><td>105.1 ms</td><td>9.8 ms</td><td>10.7x</td></tr>
+</tbody></table></section>
+
+<div class="notice"><b>Честное примечание:</b> каждая цифра на этой странице — это <strong>эталонное измерение</strong> опубликован с Pmd 0.9.0. <strong>Ничего из этого ещё не было независимо повторено для этого релиза.</strong> Воспринимайте цифры как эталонные результаты, а не как независимо проверенные результаты Pmd. Повторный замер на нейтральном оборудовании отслеживается на странице <a href="/ru/roadmap/">дорожная карта</a>.</div>
 <h2>Фильтр–квадрат–сумма: один байт, 4,72×</h2>
 <p>Нагрузка: 10 000 000 значений f64 (80 МБ) — filter &gt; 1000.0, square, sum. Изменение только байта 2 (<code>schedule_hint</code>) узла умножения:</p>
 <table>
@@ -93,8 +102,8 @@
 <p>Кроссархитектурный набор из 64 программ (50 задач Pmd-50 + 14 завершающих программ: brainfuck, fib, quicksort, sieve, sha256, json_parser, kv_store, wc/grep/cat, csv_agg, http_kv_server, sqlite_service) — каждая программа проходит туда и обратно через <code>.pd</code>, кросс-компилируется и под x86_64, и под AArch64 Linux и выполняется нативно, совпадая с Tier 0. Верификация/генерация кода масштабируется линейно (≤ 50 нс/узел при 60k узлов).</p>
 <h2>Как воспроизвести</h2>
 <pre><code>cargo test --release --lib        # conformance + differential suites
-pmd-bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
-pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
+pmd bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
+pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 <p>Методология, оборудование и полные таблицы результатов будут опубликованы вместе с повторным замером. Если вы повторите что-то из этого, поделитесь цифрами — почта <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
 
 </div></main>
@@ -104,6 +113,6 @@ pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

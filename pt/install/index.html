@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instalar o Pmd — Pmd (.pd)</title>
-<meta name="description" content="Instale o Pmd 0.1.0 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.">
+<meta name="description" content="Instale o Pmd 0.9.0 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.">
 <link rel="canonical" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/install/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Install Pmd — Pmd (.pd)">
-<meta property="og:description" content="Instale o Pmd 0.1.0 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.">
+<meta property="og:description" content="Instale o Pmd 0.9.0 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.">
 <meta property="og:url" content="https://pmdlang.com/install/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Saltar para o conteúdo</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/pt/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/pt/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/pt/">Início</a>
 <a href="/pt/spec/">Espec.</a>
@@ -70,23 +70,23 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Instalar o Pmd</h1>
-<p><span class="badge amber">.deb para Ubuntu + tarball Linux prontos para 0.1.0</span></p>
-<div class="notice"><b>Estado — leia antes de instalar:</b> Os pacotes do Pmd 0.1.0 estão compilados: um pacote Debian/Ubuntu (<code>pmd_0.1.0_amd64.deb</code>) e um tarball Linux (<code>pmd-0.1.0-linux-x86_64.tar.gz</code>). Os downloads públicos serão publicados no GitHub Releases em <code>github.com/PMD-Lang/pmd</code>; até esse repositório e a primeira versão serem públicos, o download e o instalador de uma linha abaixo ainda não funcionarão. O Pmd <strong>ainda não</strong> está no arquivo oficial do Ubuntu — veja o roteiro apt no fim desta página. Compilar a partir do código-fonte funciona hoje se você já tiver a árvore de fontes.</div>
+<p><b>Pmd 0.9.0 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_0.9.0_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-0.9.0-linux-x86_64.tar.gz</code>, <code>pmd-0.9.0-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
+
+<p><span class="badge amber">.deb para Ubuntu + tarball Linux prontos para 0.9.0</span></p>
+<div class="notice"><b>Estado — leia antes de instalar:</b> Os pacotes do Pmd 0.9.0 estão compilados: um pacote Debian/Ubuntu (<code>pmd_0.9.0_amd64.deb</code>) e um tarball Linux (<code>pmd-0.9.0-linux-x86_64.tar.gz</code>). Os downloads públicos serão publicados no GitHub Releases em <code>github.com/PMD-Lang/pmd</code>; até esse repositório e a primeira versão serem públicos, o download e o instalador de uma linha abaixo ainda não funcionarão. O Pmd <strong>ainda não</strong> está no arquivo oficial do Ubuntu — veja o roteiro apt no fim desta página. Compilar a partir do código-fonte funciona hoje se você já tiver a árvore de fontes.</div>
 <h2>Opção A — .deb para Ubuntu / Debian (recomendado para VPS)</h2>
-<p>Baixe <code>pmd_0.1.0_amd64.deb</code> da página GitHub Releases, copie para o seu servidor Ubuntu ou Debian (amd64) e instale com apt para que as dependências sejam resolvidas automaticamente:</p>
+<p>Baixe <code>pmd_0.9.0_amd64.deb</code> da página GitHub Releases, copie para o seu servidor Ubuntu ou Debian (amd64) e instale com apt para que as dependências sejam resolvidas automaticamente:</p>
 <pre><code>sudo apt update
-sudo apt install ./pmd_0.1.0_amd64.deb
-pmd --version   # pmd 0.1.0
+sudo apt install ./pmd_0.9.0_amd64.deb
+pmd --version   # pmd 0.9.0
 which pmd       # /usr/bin/pmd</code></pre>
-<p>O pacote instala <code>pmd</code>, <code>pmd-mcp</code> e <code>pmd-bench</code> em <code>/usr/bin</code>, então <code>pmd</code> fica no PATH de todos os usuários. Para remover depois: <code>sudo apt remove pmd</code>.</p>
+<p>O pacote instala <code>pmd</code>, <code>pmd mcp</code> e <code>pmd bench</code> em <code>/usr/bin</code>, então <code>pmd</code> fica no PATH de todos os usuários. Para remover depois: <code>sudo apt remove pmd</code>.</p>
 <h2>Opção B — tarball Linux (x86_64)</h2>
-<p>Se você preferir não usar um pacote do sistema, baixe <code>pmd-0.1.0-linux-x86_64.tar.gz</code> do GitHub Releases, extraia e coloque os binários no seu PATH:</p>
-<pre><code>tar -xzf pmd-0.1.0-linux-x86_64.tar.gz
-sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd /usr/local/bin/pmd
-sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd-mcp /usr/local/bin/pmd-mcp
-sudo install -m 0755 pmd-0.1.0-linux-x86_64/pmd-bench /usr/local/bin/pmd-bench
-pmd --version   # pmd 0.1.0</code></pre>
-<h2>Opção C — instalador de uma linha install.sh (após a primeira versão)</h2>
+<p>Se você preferir não usar um pacote do sistema, baixe <code>pmd-0.9.0-linux-x86_64.tar.gz</code> do GitHub Releases, extraia e coloque os binários no seu PATH:</p>
+<pre><code>tar -xzf pmd-0.9.0-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-0.9.0-linux-x86_64/pmd /usr/local/bin/pmd
+pmd --version   # pmd 0.9.0</code></pre>
+<h2>Opção C — instalador de uma linha install.sh</h2>
 <p>Quando o repositório e a primeira GitHub Release existirem, esta linha baixará e instalará a build adequada para a sua máquina. Até lá ela falhará, porque ainda não há nada para baixar:</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PMD-Lang/pmd/main/install.sh | sh
 pmd --version</code></pre>
@@ -96,13 +96,13 @@ pmd --version</code></pre>
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 export PATH="$HOME/.cargo/bin:$PATH"
 
-# 2. Get the source (once the repository is public)
+# 2. Get the source
 git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 
 # 3. Build and check
 cargo build --release
-./target/release/pmd --version   # pmd 0.1.0
+./target/release/pmd --version   # pmd 0.9.0
 
 # 4. Optional: install to ~/.cargo/bin
 cargo install --path .</code></pre>
@@ -143,6 +143,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>Projeto</h4><ul><li><a href="/pt/roadmap/">Roteiro</a></li><li><a href="/pt/changelog/">Changelog</a></li><li><a href="/pt/benchmark/">Benchmarks</a></li><li><a href="/pt/whitepaper/">Whitepaper</a></li><li><a href="/pt/about/">Licença e atribuição</a></li></ul></div>
 <div><h4>Contato</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código-fonte</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

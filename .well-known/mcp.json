@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "name": "pmd-mcp",
-  "version": "0.1.0",
+  "name": "pmd mcp",
+  "version": "0.9.0",
   "description": "Pmd (.pd) MCP server \u2014 11 tools for AI agents to assemble, verify, test, autotune and compile .pd programs. Pmd MCP server.",
   "transport": {
     "type": "stdio",
-    "command": "pmd-mcp"
+    "command": "pmd mcp"
   },
-  "installCommand": "cargo install --git https://github.com/PMD-Lang/pmd.git pmd-mcp",
+  "installCommand": "cargo install --git https://github.com/PMD-Lang/pmd.git pmd mcp",
   "homepage": "https://pmdlang.com/mcp/",
   "repository": "https://github.com/PMD-Lang/pmd",
   "contact": "thuong@pmdlang.com",
   "tools": [
     {
       "name": "pmd_isa_reference",
-      "description": "Read the embedded Pmd v1.0 105-opcode ISA Reference Card or inspect a stdlib module."
+      "description": "Read the embedded Pmd v1.0 112-opcode ISA Reference Card or inspect a stdlib module."
     },
     {
       "name": "pmd_assemble_and_verify",

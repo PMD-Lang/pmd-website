@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCPサーバー — pmd-mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd-mcp：AI エージェント向けに 11 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
+<title>MCPサーバー — pmd mcp — Pmd (.pd)</title>
+<meta name="description" content="pmd mcp：AI エージェント向けに 11 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -38,8 +38,8 @@
 <meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
-<meta property="og:title" content="MCPサーバー — pmd-mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd-mcp：AI エージェント向けに 11 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
+<meta property="og:title" content="MCPサーバー — pmd mcp — Pmd (.pd)">
+<meta property="og:description" content="pmd mcp：AI エージェント向けに 11 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
 <meta property="og:url" content="https://pmdlang.com/ja/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -70,24 +70,24 @@
 </div></header>
 <main id="main"><div class="wrap">
 
-<h1>MCPサーバー — <code>pmd-mcp</code></h1>
+<h1>MCPサーバー — <code>pmd mcp</code></h1>
 <p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11ツール</span> <span class="badge">14リソース</span></p>
-<p><code>pmd-mcp</code> は依存関係ゼロの stdio MCP サーバーで、AI エージェントクライアント（Claude Code、Cursor、MCP 対応ハーネス）に直接接続する。エージェントは会話を離れることなく <code>.pd</code> プログラムをアセンブル、検証、テスト、自動チューニング、コンパイルできる——すべての操作は CLI と同じ O(N) 検証器を通る。サーバーマニフェストは <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+<p><code>pmd mcp</code> は依存関係ゼロの stdio MCP サーバーで、AI エージェントクライアント（Claude Code、Cursor、MCP 対応ハーネス）に直接接続する。エージェントは会話を離れることなく <code>.pd</code> プログラムをアセンブル、検証、テスト、自動チューニング、コンパイルできる——すべての操作は CLI と同じ O(N) 検証器を通る。サーバーマニフェストは <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>設定</h2>
 <pre><code>{
   "mcpServers": {
     "pmd": {
-      "command": "pmd-mcp",
+      "command": "pmd mcp",
       "args": [],
       "transport": "stdio"
     }
   }
 }</code></pre>
-<div class="notice"><b>注：</b> <code>pmd-mcp</code> には <code>--help</code> フラグはない——stdio サーバーであり、stdin を待ってブロックする。MCP クライアントで設定すること。ターミナルで直接実行しないこと。</div>
+<div class="notice"><b>注：</b> <code>pmd mcp</code> には <code>--help</code> フラグはない——stdio サーバーであり、stdin を待ってブロックする。MCP クライアントで設定すること。ターミナルで直接実行しないこと。</div>
 <h2>11ツール</h2>
 <table>
 <tr><th>ツール</th><th>機能</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>組み込みの 105 オペコード ISA カードを読み、トピックやオペコード名で絞り込み、11 の stdlib モジュールのいずれかを貼り付け可能な呼び出しテンプレート付きで調べる。</td></tr>
+<tr><td><code>pmd_isa_reference</code></td><td>組み込みの 112 オペコード ISA カードを読み、トピックやオペコード名で絞り込み、11 の stdlib モジュールのいずれかを貼り付け可能な呼び出しテンプレート付きで調べる。</td></tr>
 <tr><td><code>pmd_assemble_and_verify</code></td><td>アセンブルする <code>.pds</code> テキストを <code>.pd</code> バイナリに変換し、O(N) 検証器を実行する（&lt; 0.1 ms）。モード：executable / module、テキスト / JSON 出力。</td></tr>
 <tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>安定した <code>PMD-E*</code> コード、期待値/実測値のコンテキスト、修復ヒント、具体的な <code>.pds</code> 修正例を含む決定的 JSON 診断を返す。</td></tr>
 <tr><td><code>pmd_link_modules</code></td><td>1〜32 個の <code>.pds</code> モジュール（stdlib を前置可能）を検証して決定論的にリンクする。ケーパビリティ昇格ゼロを強制し、共有ライブラリ（<code>PDFX</code>）リンクと <code>.pd</code> ファイル出力をサポートする。</td></tr>
@@ -101,7 +101,7 @@
 </table>
 <h2>組み込みリソース（14）</h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> ——完全な 105 オペコード ISA カード。</li>
+<li><code>pmd://spec/isa-card</code> ——完全な 112 オペコード ISA カード。</li>
 <li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> 診断ガイドと修復ループ。</li>
 <li><code>pmd://stdlib/catalog</code> ——全 11 stdlib モジュールの概要。</li>
 <li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> ——逐語的な <code>.pds</code> 各モジュールのソース。</li>
@@ -121,6 +121,6 @@
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

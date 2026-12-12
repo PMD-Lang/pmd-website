@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/" class="active">Spec</a>
@@ -71,8 +71,8 @@
 <main id="main"><div class="wrap">
 
 <h1>Binaire Pmd-specificatie v1.0 (bevroren)</h1>
-<p><span class="badge green">BEVROREN</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>Dit is de normatieve samenvatting van het bevroren <code>.pd</code> binaire v1.0-formaat (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), geleverd met Pmd 0.1.0. De volledige tekst staat in de repository als <code>docs/pmd_spec_v1.md</code> (en de pre-freeze-geschiedenis in <code>docs/pmd_spec_v0.md</code>). Kernvergelijking: <strong>artefact (.pd) = algoritme + schema + bewijs</strong>; compiler = lineaire verifier O(N) + gelaagde AOT-engine O(N).</p>
+<p><span class="badge green">BEVROREN</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>Dit is de normatieve samenvatting van het bevroren <code>.pd</code> binaire v1.0-formaat (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), geleverd met Pmd 0.9.0. De volledige tekst staat in de repository als <code>docs/pmd_spec_v1.md</code> (en de pre-freeze-geschiedenis in <code>docs/pmd_spec_v0.md</code>). Kernvergelijking: <strong>artefact (.pd) = algoritme + schema + bewijs</strong>; compiler = lineaire verifier O(N) + gelaagde AOT-engine O(N).</p>
 <div class="toc"><strong>Op deze pagina</strong><ul><li><a href="#layout">Containerlayout</a></li><li><a href="#header">PmdHeader (64 bytes)</a></li><li><a href="#frame">128-bits NodeFrame-layout</a></li><li><a href="#proofs">ProofEntry-soorten</a></li><li><a href="#sections">Secties 5a / 5b / 5c</a></li><li><a href="#verify">Verificatie en linking</a></li><li><a href="#compat">Compatibiliteitscontract</a></li></ul></div>
 <h2 id="layout">Containerlayout</h2>
 <p>Een <code>.pd</code> bestaat uit 4 verplichte secties gevolgd door 3 optionele afsluitende secties:</p>
@@ -136,7 +136,7 @@
 <li><strong>schedule_hint</strong>: hoge 4 bits = fusiegroep (0 ongefuseerd, 1–15); lage 4 bits = uitvoeringsbeleid (0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
 <li><strong>token_op</strong>: hoge 2 bits = TokenMode (<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); middelste 14 bits = arena_id; lage 16 bits = versie.</li>
 </ul>
-<p>Elke node-operand moet verwijzen naar een eerdere zichtbare node (<code>&lt; i</code>), wat single-pass O(N)-verificatie zonder backtracking garandeert. Zie de volledige catalogus van 105 opcodes op de <a href="/nl/isa/">ISA-pagina</a>.</p>
+<p>Elke node-operand moet verwijzen naar een eerdere zichtbare node (<code>&lt; i</code>), wat single-pass O(N)-verificatie zonder backtracking garandeert. Zie de volledige catalogus van 112 opcodes op de <a href="/nl/isa/">ISA-pagina</a>.</p>
 <h2 id="proofs">ProofEntry-soorten (elk 16 bytes)</h2>
 <p>Elke <code>ProofEntry</code> is <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> betekent <code>TRIVIAL_BY_SHAPE</code>.</p>
 <table>
@@ -168,7 +168,7 @@
 <h3>Fail-closed trap-exitcodes</h3>
 <p>Gebruiker <code>SysExit</code> codes zijn 0–63. ISA-traps zijn disjunct: <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> out-of-bounds Gather/Region/ConstData/FfiBuf · <strong>72</strong> gecontroleerde Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> region-allocatielimiet · <strong>75</strong> call-depth/stack-overflow · <strong>76</strong> CallIndirect out of bounds.</p>
 <h2 id="compat">Compatibiliteitscontract</h2>
-<p>In alle v1.x-releases zijn de magic, header, framelayouts, secties 5a–5c, graph_hash-algoritme, alle 105 opcodes, alle 13 ProofRuleKinds, capaciteitsbits en trapcodes <strong>permanent bevroren</strong>. Minor-v1.y-releases mogen alleen eerder niet-toegewezen opcodes, bewijstypen (≥ 14), capaciteitsbits (≥ 0x800) of gereserveerde headerbytes toewijzen — en moeten de minor-versiebyte verhogen. Elke incompatibele wijziging vereist major-versie 2.</p>
+<p>In alle v1.x-releases zijn de magic, header, framelayouts, secties 5a–5c, graph_hash-algoritme, alle 112 opcodes, alle 13 ProofRuleKinds, capaciteitsbits en trapcodes <strong>permanent bevroren</strong>. Minor-v1.y-releases mogen alleen eerder niet-toegewezen opcodes, bewijstypen (≥ 14), capaciteitsbits (≥ 0x800) of gereserveerde headerbytes toewijzen — en moeten de minor-versiebyte verhogen. Elke incompatibele wijziging vereist major-versie 2.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -177,6 +177,6 @@
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

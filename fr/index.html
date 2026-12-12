@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/fr/" class="active">Accueil</a>
 <a href="/fr/spec/">Spéc.</a>
@@ -72,14 +72,14 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 0.1.0</span> <span class="badge green">Première version publique</span> <span class="badge">ISA à 105 opcodes · .pd v1.0 figé</span></p>
+<p><span class="badge">Pmd 0.9.0</span> <span class="badge green">Première version publique</span> <span class="badge">ISA à 112 opcodes · .pd v1.0 figé</span></p>
 <h1>Pmd (.pd) — un langage de programmation binaire 128 bits pour agents IA</h1>
 <p class="tagline">L'IA pense en nombres et les CPU exécutent du binaire — pourtant C, Go et Rust obligent encore l'IA à taper du texte humain et à attendre des secondes qu'un compilateur devine ce qu'elle voulait dire. Pmd supprime l'intermédiaire textuel : l'IA émet des instructions binaires fixes de 16 octets qui portent déjà l'algorithme, la planification CPU et la preuve de sécurité mémoire.</p>
-<div class="cta"><a class="btn" href="/fr/install/">Installer Pmd</a><a class="btn ghost" href="/fr/spec/">Lire la spécification v1.0</a><a class="btn ghost" href="/fr/isa/">ISA à 105 opcodes</a></div>
+<div class="cta"><a class="btn" href="/fr/install/">Installer Pmd</a><a class="btn ghost" href="/fr/spec/">Lire la spécification v1.0</a><a class="btn ghost" href="/fr/isa/">ISA à 112 opcodes</a></div>
 <div class="stats">
 <div class="stat"><b>~5.8 ns</b><span>temps de vérification par instruction (mesure de référence)</span></div>
 <div class="stat"><b>16 octets</b><span>une instruction fixe = algorithme + planification + preuve</span></div>
-<div class="stat"><b>105</b><span>opcodes figés, 0x01–0x92</span></div>
+<div class="stat"><b>112</b><span>opcodes figés, 0x01–0xd2</span></div>
 <div class="stat"><b>4</b><span>cibles natives sans LLVM : Linux x86_64 / AArch64, macOS ARM64, Windows x86_64</span></div>
 <div class="stat"><b>11</b><span>modules stdlib, zéro nouvel opcode</span></div>
 <div class="stat"><b>11</b><span>outils MCP pour agents IA</span></div>
@@ -159,13 +159,13 @@ $ pmd run
 </section>
 
 <section>
-<h2>Serveur MCP intégré (<code>pmd-mcp</code>)</h2>
+<h2>Serveur MCP intégré (<code>pmd mcp</code>)</h2>
 <p>Un serveur stdio JSON-RPC 2.0 sans dépendance qui offre aux agents IA autonomes 11 outils natifs — assemblage et vérification, tests différentiels, auto-optimisation, compilation AOT, traçage, linkage de modules, diagnostics avec pistes de réparation, décompilation/inspection, intrinsèques CAS et rapporteur d'incidents à confirmation — plus 14 ressources embarquées (<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>). Voir <a href="/fr/mcp/">la page MCP</a> et <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
 </section>
 
 <section>
 <h2>D'un moteur colonnaire à un langage généraliste</h2>
-<p>Pmd 0.1.0 livre l'ensemble complet des fonctionnalités : l'ISA figée à 105 opcodes, le flux de contrôle structuré et les fonctions, la propriété des régions, le linkage de modules vérifié, les E/S OS sous contrôle de capacités, les canaux et tâches de travail, la FFI C-ABI et les bibliothèques partagées, 11 modules stdlib, quatre backends natifs sans LLVM et le serveur MCP. Ce qui manque encore pour remplacer Rust/Go de façon crédible — un gestionnaire de paquets, WASI, une arité de fonction plus large, une stdlib plus épaisse, l'outillage LSP/débogueur et des benchmarks réexécutés indépendamment — est suivi ouvertement sur la <a href="/fr/roadmap/">feuille de route</a>.</p>
+<p>Pmd 0.9.0 livre l'ensemble complet des fonctionnalités : l'ISA figée à 112 opcodes, le flux de contrôle structuré et les fonctions, la propriété des régions, le linkage de modules vérifié, les E/S OS sous contrôle de capacités, les canaux et tâches de travail, la FFI C-ABI et les bibliothèques partagées, 11 modules stdlib, quatre backends natifs sans LLVM et le serveur MCP. Ce qui manque encore pour remplacer Rust/Go de façon crédible — un gestionnaire de paquets, WASI, une arité de fonction plus large, une stdlib plus épaisse, l'outillage LSP/débogueur et des benchmarks réexécutés indépendamment — est suivi ouvertement sur la <a href="/fr/roadmap/">feuille de route</a>.</p>
 <div class="cta"><a class="btn" href="/fr/roadmap/">Voir la feuille de route</a><a class="btn ghost" href="/fr/about/">À propos de Pmd</a></div>
 </section>
 
@@ -175,8 +175,8 @@ $ pmd run
 <details><summary>Comment Pmd vérifie-t-il une sécurité mémoire de niveau Rust en ~5.8 ns par instruction ?</summary><p>Chaque arène porte un ticket de version. Les lectures partagées utilisent <code>ReadLease</code> ; une mutation sur place exige <code>AffineConsume</code>, qui incrémente la version. Une instruction ultérieure détenant un ticket périmé est rejetée en O(1) pendant une seule passe avant — pas de solveur de vérificateur d'emprunts de plusieurs secondes. (Mesure de référence.)</p></details>
 <details><summary>Si les humains n'écrivent pas le .pd à la main, comment les équipes déboguent-elles les systèmes Pmd ?</summary><p>Les humains fixent les règles d'emblée — schémas de données (<code>ArenaDescriptor</code>), interrupteurs de permission (<code>CapabilityMask</code>) et contrôles d'acceptation (<code>AssertContract</code>) — pendant que l'IA régénère le binaire vérifié. <code>pmd decompile</code> retransforme tout fichier <code>.pd</code> en texte <code>.pds</code> lisible, et <code>pmd trace</code> affiche les min, max, sommes et comptes NaN exacts à chaque étape.</p></details>
 <details><summary>Pourquoi la chaîne d'outils Pmd est-elle écrite en Rust si Pmd doit remplacer les langages textuels ?</summary><p>Tout nouveau langage a besoin d'un langage hôte d'amorçage — le premier compilateur C a été écrit en assembleur, le premier compilateur Rust en OCaml. Le vérificateur, le moteur et le compilateur ELF64 de Pmd sont du Rust sans dépendance sous <code>#![forbid(unsafe_code)]</code>. Une fois le binaire autonome <code>pmd</code> installé, utilisateurs et agents compilent et exécutent des programmes <code>.pd</code> sans rustc, Cargo ni LLVM.</p></details>
-<details><summary>Pmd peut-il remplacer Rust et Go pour les logiciels backend et système ?</summary><p>C'est l'objectif affiché, et la base 0.1.0 couvre déjà le flux de contrôle, la propriété, les E/S OS, la concurrence, la FFI et quatre backends natifs. Les lacunes honnêtes — gestion de paquets, WASI, arité &gt; 4, ampleur de la stdlib, outillage d'éditeur et benchmarks remesurés indépendamment — sont listées sur la <a href="/fr/roadmap/">feuille de route</a>. Pmd 0.1.0 ne revendique pas encore la parité.</p></details>
-<details><summary>Le format .pd est-il stable entre les versions de Pmd ?</summary><p>Oui. Le format v1.0 — magic, en-tête, dispositions de frames, les 105 opcodes, bits de capacité et codes de trap — est figé définitivement pour chaque version v1.x. Les versions mineures ne peuvent qu'ajouter des opcodes, types de preuves ou bits de capacité jusque-là non assignés, et doivent incrémenter l'octet de version mineure. Tout changement incompatible exige la version majeure 2.</p></details>
+<details><summary>Pmd peut-il remplacer Rust et Go pour les logiciels backend et système ?</summary><p>C'est l'objectif affiché, et la base 0.9.0 couvre déjà le flux de contrôle, la propriété, les E/S OS, la concurrence, la FFI et quatre backends natifs. Les lacunes honnêtes — gestion de paquets, WASI, arité &gt; 4, ampleur de la stdlib, outillage d'éditeur et benchmarks remesurés indépendamment — sont listées sur la <a href="/fr/roadmap/">feuille de route</a>. Pmd 0.9.0 ne revendique pas encore la parité.</p></details>
+<details><summary>Le format .pd est-il stable entre les versions de Pmd ?</summary><p>Oui. Le format v1.0 — magic, en-tête, dispositions de frames, les 112 opcodes, bits de capacité et codes de trap — est figé définitivement pour chaque version v1.x. Les versions mineures ne peuvent qu'ajouter des opcodes, types de preuves ou bits de capacité jusque-là non assignés, et doivent incrémenter l'octet de version mineure. Tout changement incompatible exige la version majeure 2.</p></details>
 </section>
 
 </div></main>
@@ -186,6 +186,6 @@ $ pmd run
 <div><h4>Projet</h4><ul><li><a href="/fr/roadmap/">Feuille de route</a></li><li><a href="/fr/changelog/">Changelog</a></li><li><a href="/fr/benchmark/">Benchmarks</a></li><li><a href="/fr/whitepaper/">Livre blanc</a></li><li><a href="/fr/about/">Licence et attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

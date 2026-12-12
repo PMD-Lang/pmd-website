@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>路线图 — Pmd (.pd)</title>
-<meta name="description" content="Pmd 路线图：0.1.0 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。">
+<meta name="description" content="Pmd 路线图：0.9.0 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。">
 <link rel="canonical" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="路线图 — Pmd (.pd)">
-<meta property="og:description" content="Pmd 路线图：0.1.0 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。">
+<meta property="og:description" content="Pmd 路线图：0.9.0 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。">
 <meta property="og:url" content="https://pmdlang.com/zh/roadmap/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -71,11 +71,11 @@
 <main id="main"><div class="wrap">
 
 <h1>路线图</h1>
-<p>Pmd 0.1.0 随附以下完整功能集。接下来的工作是打包、标准库深度、工具与证明。</p>
-<h2>0.1.0 已交付</h2>
+<p>Pmd 0.9.0 随附以下完整功能集。接下来的工作是打包、标准库深度、工具与证明。</p>
+<h2>0.9.0 已交付</h2>
 <table>
 <tr><th>领域</th><th>已交付</th></tr>
-<tr><td>核心 ISA</td><td>105 条操作码的冻结 v1.0 ISA、单次遍历 O(N) 验证器、14 种 ProofRuleKind。</td></tr>
+<tr><td>核心 ISA</td><td>112 条操作码的冻结 v1.0 ISA、单次遍历 O(N) 验证器、14 种 ProofRuleKind。</td></tr>
 <tr><td>控制流 &amp; 数据</td><td>结构化控制流、函数、带类型局部变量、可增长区域、区域所有权类型状态。</td></tr>
 <tr><td>系统 I/O</td><td>受能力门控的操作系统调用、TCP/UDP 套接字、epoll/kqueue/WSAPoll、通道与工作任务。</td></tr>
 <tr><td>服务</td><td>HTTP KV 服务器、SQLite 服务、C-ABI FFI 与共享库。</td></tr>
@@ -85,7 +85,7 @@
 <h2>Pmd 阶段</h2>
 <table>
 <tr><th>阶段</th><th>版本</th><th>工作</th></tr>
-<tr><td>0——已完成</td><td>0.1.0</td><td>首个公开版本：构建、冒烟测试、本网站。</td></tr>
+<tr><td>0——已完成</td><td>0.9.0</td><td>首个公开版本：构建、冒烟测试、本网站。</td></tr>
 <tr><td>1——发布</td><td>0.1.x</td><td>创建 <code>PMD-Lang/pmd</code> 于 GitHub，启用 CI，在普通运行器上完成全部测试套件，发布首个版本包，修复 <code>install.sh</code>.</td></tr>
 <tr><td>2——打包</td><td>0.2.0</td><td><code>pmd.toml</code> dependencies + lockfile + registry index; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
 <tr><td>3——标准库</td><td>0.3.0</td><td>Regex、time、rand、crypto、env/process、更完整的文件系统；决定元数 &gt; 4 的方案（结构体参数 vs 版本化格式升级——绝不静默）。</td></tr>
@@ -108,6 +108,6 @@
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

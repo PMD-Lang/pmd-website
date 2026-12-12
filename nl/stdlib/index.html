@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -71,7 +71,7 @@
 <main id="main"><div class="wrap">
 
 <h1>Standaardbibliotheek — 11 modules, nul nieuwe opcodes</h1>
-<p>Elke stdlib-module is geschreven in pure <code>.pds</code> en ingebed in <code>pmd-mcp</code>, zodat agents ze cold-start kunnen gebruiken zonder checkout. Geef korte namen door in de <code>pmd_link_modules</code>' <code>stdlib</code> array (<code>["vec"]</code>, <code>["slab", "json_tape"]</code>), of inspecteer verbatim-bron via <code>pmd://stdlib/&lt;name&gt;</code>.</p>
+<p>Elke stdlib-module is geschreven in pure <code>.pds</code> en ingebed in <code>pmd mcp</code>, zodat agents ze cold-start kunnen gebruiken zonder checkout. Geef korte namen door in de <code>pmd_link_modules</code>' <code>stdlib</code> array (<code>["vec"]</code>, <code>["slab", "json_tape"]</code>), of inspecteer verbatim-bron via <code>pmd://stdlib/&lt;name&gt;</code>.</p>
 <table>
 <tr><th>Module</th><th>Capaciteit</th><th>Wat het biedt</th></tr>
 <tr><td><code>vec</code></td><td>CAP_NONE</td><td>Groeiende getypeerde vector over regions: push, pop, get/set, lengte, iteratiehelpers.</td></tr>
@@ -101,6 +101,6 @@ pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::m
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

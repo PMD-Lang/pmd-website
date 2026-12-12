@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principale"><a href="/it/">Home</a>
 <a href="/it/spec/" class="active">Spec</a>
@@ -71,8 +71,8 @@
 <main id="main"><div class="wrap">
 
 <h1>Specifica binaria Pmd v1.0 (congelata)</h1>
-<p><span class="badge green">CONGELATO</span> <span class="badge">105 opcode · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>Questo è il riassunto normativo del formato binario congelato <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), distribuito con Pmd 0.1.0. Il testo completo si trova nel repository come <code>docs/pmd_spec_v1.md</code> (e la storia pre-congelamento in <code>docs/pmd_spec_v0.md</code>). Equazione centrale: <strong>artefatto (.pd) = algoritmo + schedulazione + prova</strong>; compilatore = verificatore lineare O(N) + motore AOT a tier O(N).</p>
+<p><span class="badge green">CONGELATO</span> <span class="badge">112 opcode · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>Questo è il riassunto normativo del formato binario congelato <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), distribuito con Pmd 0.9.0. Il testo completo si trova nel repository come <code>docs/pmd_spec_v1.md</code> (e la storia pre-congelamento in <code>docs/pmd_spec_v0.md</code>). Equazione centrale: <strong>artefatto (.pd) = algoritmo + schedulazione + prova</strong>; compilatore = verificatore lineare O(N) + motore AOT a tier O(N).</p>
 <div class="toc"><strong>In questa pagina</strong><ul><li><a href="#layout">Layout del contenitore</a></li><li><a href="#header">PmdHeader (64 byte)</a></li><li><a href="#frame">Layout NodeFrame a 128 bit</a></li><li><a href="#proofs">Tipi di ProofEntry</a></li><li><a href="#sections">Sezioni 5a / 5b / 5c</a></li><li><a href="#verify">Verifica e linking</a></li><li><a href="#compat">Contratto di compatibilità</a></li></ul></div>
 <h2 id="layout">Layout del contenitore</h2>
 <p>Un'immagine <code>.pd</code> è composta da 4 sezioni obbligatorie seguite da 3 sezioni finali opzionali:</p>
@@ -136,7 +136,7 @@
 <li><strong>schedule_hint</strong>: i 4 bit alti = gruppo di fusione (0 non fuso, 1–15); i 4 bit bassi = politica di esecuzione (0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
 <li><strong>token_op</strong>: i 2 bit alti = TokenMode (<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); i 14 bit centrali = arena_id; i 16 bit bassi = versione.</li>
 </ul>
-<p>Ogni operando di nodo deve fare riferimento a un nodo visibile precedente (<code>&lt; i</code>), il che garantisce una verifica O(N) in un singolo passaggio senza backtracking. Vedi il catalogo completo a 105 opcode sulla <a href="/it/isa/">pagina ISA</a>.</p>
+<p>Ogni operando di nodo deve fare riferimento a un nodo visibile precedente (<code>&lt; i</code>), il che garantisce una verifica O(N) in un singolo passaggio senza backtracking. Vedi il catalogo completo a 112 opcode sulla <a href="/it/isa/">pagina ISA</a>.</p>
 <h2 id="proofs">Tipi di ProofEntry (16 byte ciascuno)</h2>
 <p>Ciascuno <code>ProofEntry</code> è <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> significa <code>TRIVIAL_BY_SHAPE</code>.</p>
 <table>
@@ -168,7 +168,7 @@
 <h3>Codici di uscita trap fail-closed</h3>
 <p>Utente <code>SysExit</code> i codici sono 0–63. I trap ISA sono disgiunti: <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> Gather/Region/ConstData/FfiBuf fuori dai limiti · <strong>72</strong> Div/Rem controllati · <strong>73</strong> Cast float-to-int · <strong>74</strong> limite di allocazione di regione · <strong>75</strong> overflow di profondità di chiamata/stack · <strong>76</strong> CallIndirect fuori dai limiti.</p>
 <h2 id="compat">Contratto di compatibilità</h2>
-<p>In tutte le release v1.x, magic, header, layout dei frame, sezioni 5a–5c, algoritmo graph_hash, tutti i 105 opcode, tutti i 13 ProofRuleKinds, bit di capacità e codici trap sono <strong>congelati in modo permanente</strong>. Le release minori v1.y possono solo assegnare opcode, tipi di prova (≥ 14), bit di capacità (≥ 0x800) o byte di header riservati precedentemente non assegnati — e devono incrementare il byte della versione minore. Qualsiasi cambiamento incompatibile richiede la versione maggiore 2.</p>
+<p>In tutte le release v1.x, magic, header, layout dei frame, sezioni 5a–5c, algoritmo graph_hash, tutti i 112 opcode, tutti i 13 ProofRuleKinds, bit di capacità e codici trap sono <strong>congelati in modo permanente</strong>. Le release minori v1.y possono solo assegnare opcode, tipi di prova (≥ 14), bit di capacità (≥ 0x800) o byte di header riservati precedentemente non assegnati — e devono incrementare il byte della versione minore. Qualsiasi cambiamento incompatibile richiede la versione maggiore 2.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -177,6 +177,6 @@
 <div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -12,10 +12,10 @@
   "k": "spec binary format PmdHeader NodeFrame ProofEntry"
  },
  {
-  "t": "Cartão de referência ISA — 105 opcodes congelados",
-  "d": "Cartão de referência completo da ISA congelada v1.0 de 105 opcodes para Pmd (.pd): dados, aritmética, fluxo de controle, regiões, chamadas de sistema, sockets, canais, FFI.",
+  "t": "Cartão de referência ISA — 112 opcodes congelados",
+  "d": "Cartão de referência completo da ISA congelada v1.0 de 112 opcodes para Pmd (.pd): dados, aritmética, fluxo de controle, regiões, chamadas de sistema, sockets, canais, FFI.",
   "u": "/pt/isa/",
-  "k": "isa opcode reference card 105"
+  "k": "isa opcode reference card 112"
  },
  {
   "t": "Referência CLI — pmd",
@@ -24,10 +24,10 @@
   "k": "cli pmd new check build run trace"
  },
  {
-  "t": "Servidor MCP — pmd-mcp",
-  "d": "pmd-mcp: um servidor MCP stdio JSON-RPC 2.0 com 11 ferramentas e 14 recursos embutidos para agentes de IA.",
+  "t": "Servidor MCP — pmd mcp",
+  "d": "pmd mcp: um servidor MCP stdio JSON-RPC 2.0 com 11 ferramentas e 14 recursos embutidos para agentes de IA.",
   "u": "/pt/mcp/",
-  "k": "mcp server pmd-mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc"
  },
  {
   "t": "Biblioteca padrão — 11 módulos",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Instalar o Pmd",
-  "d": "Instale o Pmd 0.1.0 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.",
+  "d": "Instale o Pmd 0.9.0 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.",
   "u": "/pt/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Roteiro",
-  "d": "Roteiro do Pmd: recursos lançados no 0.1.0 e fases do Pmd 1–5 (publicação, empacotamento, stdlib, ferramentas, prova).",
+  "d": "Roteiro do Pmd: recursos lançados no 0.9.0 e fases do Pmd 1–5 (publicação, empacotamento, stdlib, ferramentas, prova).",
   "u": "/pt/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "Changelog",
-  "d": "Changelog do Pmd: 0.1.0, primeira versão pública.",
+  "d": "Changelog do Pmd: 0.9.0, primeira versão pública.",
   "u": "/pt/changelog/",
   "k": "changelog release history"
  },

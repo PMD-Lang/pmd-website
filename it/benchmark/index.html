@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principale"><a href="/it/">Home</a>
 <a href="/it/spec/">Spec</a>
@@ -71,7 +71,16 @@
 <main id="main"><div class="wrap">
 
 <h1>Benchmark</h1>
-<div class="notice"><b>Nota di onestà:</b> ogni dato in questa pagina è una <strong>misurazione di riferimento</strong> pubblicata con Pmd 0.1.0. <strong>Nessuno di essi è stato ancora rieseguito in modo indipendente per questa release.</strong> Tratta i numeri come risultati di riferimento, non come risultati Pmd verificati in modo indipendente. La rimisurazione su hardware neutro è tracciata sulla <a href="/it/roadmap/">roadmap</a>.</div>
+<section class="card"><h2>Pmd 0.9.0 — measured native AOT vs interpreter</h2>
+<p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU, release build, best of 5 runs including process start). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64).</p>
+<table><thead><tr><th>Program</th><th>Interpreter</th><th>AOT native</th><th>Speedup</th></tr></thead><tbody>
+<tr><td>Vector (arena 1M, 10 passes)</td><td>146.5 ms</td><td>46.4 ms</td><td>3.2x</td></tr>
+<tr><td>fib(27) recursion</td><td>435.6 ms</td><td>15.0 ms</td><td>29.0x</td></tr>
+<tr><td>JSON parse/get/stringify x200k</td><td>501.6 ms</td><td>180.4 ms</td><td>2.8x</td></tr>
+<tr><td>String concat/slice x200k</td><td>105.1 ms</td><td>9.8 ms</td><td>10.7x</td></tr>
+</tbody></table></section>
+
+<div class="notice"><b>Nota di onestà:</b> ogni dato in questa pagina è una <strong>misurazione di riferimento</strong> pubblicata con Pmd 0.9.0. <strong>Nessuno di essi è stato ancora rieseguito in modo indipendente per questa release.</strong> Tratta i numeri come risultati di riferimento, non come risultati Pmd verificati in modo indipendente. La rimisurazione su hardware neutro è tracciata sulla <a href="/it/roadmap/">roadmap</a>.</div>
 <h2>Filtro–quadrato–somma: un byte, 4,72×</h2>
 <p>Carico: 10.000.000 di valori f64 (80 MB) — filtro &gt; 1000.0, quadrato, somma. Cambiare solo il byte 2 (<code>schedule_hint</code>) del nodo di moltiplicazione:</p>
 <table>
@@ -93,8 +102,8 @@
 <p>Suite cross-architettura da 64 programmi (50 task Pmd-50 + 14 programmi exit: brainfuck, fib, quicksort, sieve, sha256, json_parser, kv_store, wc/grep/cat, csv_agg, http_kv_server, sqlite_service) — ogni programma fa round-trip attraverso <code>.pd</code>, si cross-compila sia per Linux x86_64 che AArch64, e si esegue nativamente alla pari con Tier 0. Verifica/codegen scala linearmente (≤ 50 ns/nodo a 60k nodi).</p>
 <h2>Come riprodurre</h2>
 <pre><code>cargo test --release --lib        # conformance + differential suites
-pmd-bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
-pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
+pmd bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
+pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 <p>Metodologia, hardware e tabelle complete dei risultati saranno pubblicati con la run di rimisurazione. Se riesegui qualcosa di tutto ciò, condividi i numeri — scrivi a <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
 
 </div></main>
@@ -104,6 +113,6 @@ pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
 <div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/" class="active">规范</a>
@@ -71,8 +71,8 @@
 <main id="main"><div class="wrap">
 
 <h1>Pmd 二进制规范 v1.0（已冻结）</h1>
-<p><span class="badge green">已冻结</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>这是已冻结的 <code>.pd</code> v1.0 二进制格式（<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>，主版本 1，次版本 0），随 Pmd 0.1.0 一起发布。全文以 <code>docs/pmd_spec_v1.md</code> （冻结前的历史见 <code>docs/pmd_spec_v0.md</code>）。核心等式： <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<p><span class="badge green">已冻结</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>这是已冻结的 <code>.pd</code> v1.0 二进制格式（<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>，主版本 1，次版本 0），随 Pmd 0.9.0 一起发布。全文以 <code>docs/pmd_spec_v1.md</code> （冻结前的历史见 <code>docs/pmd_spec_v0.md</code>）。核心等式： <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
 <div class="toc"><strong>本页内容</strong><ul><li><a href="#layout">容器布局</a></li><li><a href="#header">PmdHeader（64 字节）</a></li><li><a href="#frame">128 位 NodeFrame 布局</a></li><li><a href="#proofs">ProofEntry 类型</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">验证 &amp; 链接</a></li><li><a href="#compat">兼容性契约</a></li></ul></div>
 <h2 id="layout">容器布局</h2>
 <p>一个 <code>.pd</code> 映像由 4 个必选节和 3 个可选尾部节组成：</p>
@@ -136,7 +136,7 @@
 <li><strong>schedule_hint</strong>：高 4 位 = 融合组（0 表示未融合，1–15）；低 4 位 = 执行策略（0 AutoL1Tile、1 SimdStream、2 MultiCore、3 GpuDma）。</li>
 <li><strong>token_op</strong>：高 2 位 = TokenMode（<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); middle 14 bits = arena_id; low 16 bits = version.</li>
 </ul>
-<p>每个节点操作数必须引用一个先前可见的节点（<code>&lt; i</code>），这保证了单次遍历 O(N) 验证、零回溯。完整的 105 条操作码目录见 <a href="/zh/isa/">ISA 页面</a>.</p>
+<p>每个节点操作数必须引用一个先前可见的节点（<code>&lt; i</code>），这保证了单次遍历 O(N) 验证、零回溯。完整的 112 条操作码目录见 <a href="/zh/isa/">ISA 页面</a>.</p>
 <h2 id="proofs">ProofEntry 类型（每种 16 字节）</h2>
 <p>每个 <code>ProofEntry</code> 是 <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> 即 <code>TRIVIAL_BY_SHAPE</code>.</p>
 <table>
@@ -168,7 +168,7 @@
 <h3>Fail-closed 陷阱退出码</h3>
 <p>用户 <code>SysExit</code> 代码为 0–63。ISA 陷阱互不重叠： <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> out-of-bounds Gather/Region/ConstData/FfiBuf · <strong>72</strong> checked Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> 区域分配上限 · <strong>75</strong> 调用深度/栈溢出 · <strong>76</strong> CallIndirect 越界。</p>
 <h2 id="compat">兼容性契约</h2>
-<p>在所有 v1.x 版本中，魔数、头部、帧布局、第 5a–5c 节、graph_hash 算法、全部 105 条操作码、13 种 ProofRuleKind、能力位与陷阱码都 <strong>永久冻结</strong>。次要版本 v1.y 只能分配此前未分配的操作码、证明类型（≥ 14）、能力位（≥ 0x800）或保留的头部字节——并且必须递增次要版本号。任何不兼容的变更都需要主版本 2。</p>
+<p>在所有 v1.x 版本中，魔数、头部、帧布局、第 5a–5c 节、graph_hash 算法、全部 112 条操作码、13 种 ProofRuleKind、能力位与陷阱码都 <strong>永久冻结</strong>。次要版本 v1.y 只能分配此前未分配的操作码、证明类型（≥ 14）、能力位（≥ 0x800）或保留的头部字节——并且必须递增次要版本号。任何不兼容的变更都需要主版本 2。</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -177,6 +177,6 @@
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

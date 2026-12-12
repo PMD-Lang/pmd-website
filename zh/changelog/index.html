@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 — Pmd (.pd)</title>
-<meta name="description" content="Pmd 更新日志：0.1.0 首个公开版本。">
+<meta name="description" content="Pmd 更新日志：0.9.0 首个公开版本。">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="更新日志 — Pmd (.pd)">
-<meta property="og:description" content="Pmd 更新日志：0.1.0 首个公开版本。">
+<meta property="og:description" content="Pmd 更新日志：0.9.0 首个公开版本。">
 <meta property="og:url" content="https://pmdlang.com/zh/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -71,13 +71,21 @@
 <main id="main"><div class="wrap">
 
 <h1>更新日志</h1>
-<p>Pmd 二进制格式、验证器、执行引擎与原生 AOT 编译器的所有重要变更。Pmd 0.1.0 是首个公开版本。</p>
-<h2>[0.1.0] — 2026-12-11 — 首个公开版本</h2>
+<section class="card"><h2>[0.9.0] — 2026-12-12 — Clean-room core</h2>
+<ul><li>112 opcodes; .pd binary format v1.2 (v1.0/v1.1 files still decode).</li>
+<li>Full native AOT compiler: all 112 opcodes on x86_64 and AArch64, SIMD vector codegen (SSE2/NEON).</li>
+<li>Closures, module globals/constants, result_i64, capability-gated C-ABI FFI.</li>
+<li>Pmd Web: HTTP keep-alive, custom headers, chunked bodies, gzip.</li>
+<li>Package manager with path/registry/git dependencies and checksum lockfile; MCP resources/prompts; LSP completion/hover/definition; frame debugger; AWS Lambda runtime.</li>
+<li>Release packages: .deb and Linux tarballs for x86_64 and AArch64 via GitHub Releases, plus install.sh.</li></ul></section>
+
+<p>Pmd 二进制格式、验证器、执行引擎与原生 AOT 编译器的所有重要变更。Pmd 0.9.0 是首个公开版本。</p>
+<h2>[0.9.0] — 2026-12-11 — 首个公开版本</h2>
 <ul>
-<li><strong>已冻结的 v1.0 二进制格式</strong>：105 条操作码（0x01–0x92）、14 种 ProofRuleKind， <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> 文件，第 5a–5d 节（<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
-<li><strong>工具链</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd-mcp</code> 服务器（11 个工具、14 个资源）， <code>pmd-bench</code> （基准测试 + 模糊测试）。</li>
+<li><strong>已冻结的 v1.0 二进制格式</strong>：112 条操作码（0x01–0xd2）、14 种 ProofRuleKind， <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> 文件，第 5a–5d 节（<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
+<li><strong>工具链</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> 服务器（11 个工具、14 个资源）， <code>pmd bench</code> （基准测试 + 模糊测试）。</li>
 <li><strong>语言</strong>：结构化控制流、函数与递归、带类型局部变量、带所有权类型状态的可增长区域、已验证的模块链接、受能力门控的操作系统 I/O、通道与 1:1 工作任务、C-ABI FFI 与共享库。</li>
-<li><strong>后端</strong>：四个零 LLVM 原生 AOT 目标——Linux ELF64 x86_64 + AArch64、macOS Mach-O 64 ARM64、Windows PE32+ x86_64——操作码对等 105/105。</li>
+<li><strong>后端</strong>：四个零 LLVM 原生 AOT 目标——Linux ELF64 x86_64 + AArch64、macOS Mach-O 64 ARM64、Windows PE32+ x86_64——操作码对等 112/112。</li>
 <li><strong>Stdlib</strong>：11 个零新增操作码模块（<code>vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls</code>).</li>
 <li><strong>验证</strong>：单次遍历 O(N) 验证器， <code>PMD-E001..PMD-E093</code> 结构化诊断、Kani 有界模型检查证明、确定性对抗/差分模糊测试、64 程序跨架构一致性套件。</li>
 <li><strong>基准测试</strong>：Pmd-50 参考结果 pass@1 = 96%（48/50）、pass@2 = 98%（49/50）；HTTP KV 服务器参考值相对 Go 为 1.73×–2.84× <code>net/http</code>.</li>
@@ -93,6 +101,6 @@
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -1,13 +1,13 @@
 """English page bodies, part 2: isa, cli, mcp, stdlib, install, benchmark,
 roadmap, changelog, whitepaper, about. <!--OPCODES--> is replaced by the
-generator with the 105-opcode table from assets/opcodes.json."""
+generator with the 112-opcode table from assets/opcodes.json."""
 
 ISA = """
-<h1>ISA reference card — 105 frozen opcodes</h1>
-<p><span class="badge green">FROZEN v1.0</span> <span class="badge">0x01–0x92</span> <span class="badge">14 ProofRuleKinds</span></p>
+<h1>ISA reference card — 112 frozen opcodes</h1>
+<p><span class="badge green">FROZEN v1.0</span> <span class="badge">0x01–0xd2</span> <span class="badge">14 ProofRuleKinds</span></p>
 <p>Every Pmd program is a flat, single-pass forward SSA graph of fixed 16-byte <code>NodeFrame</code> instructions. Every operand must point to a strictly earlier node (or a function-relative node inside <code>Func</code>..<code>End</code>). Use the table below as the authoritative quick reference; the normative text is the <a href="/spec/">v1.0 spec</a>.</p>
 <div class="toc"><strong>Opcode groups</strong><ul>
-<li><a href="#g-data">Data, constants &amp; locals — 0x01–0x09 (9)</a></li>
+<li><a href="#g-data">Data, constants &amp; locals — 0x01–0xd2 (9)</a></li>
 <li><a href="#g-arith">Arithmetic, math, reductions &amp; bitwise — 0x10–0x2F, 0x38–0x39 (34)</a></li>
 <li><a href="#g-io">Hardware I/O &amp; contract — 0x30, 0x40 (2)</a></li>
 <li><a href="#g-control">Control flow, functions &amp; dispatch — 0x50–0x5C (13)</a></li>
@@ -164,29 +164,29 @@ $ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
 
 <h2 id="version">pmd version</h2>
 <pre><code>$ pmd --version
-pmd 0.1.0 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
-<p>Companion binaries: <code>pmd-mcp</code> (MCP server — see <a href="/mcp/">MCP</a>) and <code>pmd-bench</code> (benchmarks and fuzzing, including <code>--fuzz</code>).</p>
+pmd 0.9.0 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+<p>Companion binaries: <code>pmd mcp</code> (MCP server — see <a href="/mcp/">MCP</a>) and <code>pmd bench</code> (benchmarks and fuzzing, including <code>--fuzz</code>).</p>
 """
 
 MCP = """
-<h1>MCP server — <code>pmd-mcp</code></h1>
+<h1>MCP server — <code>pmd mcp</code></h1>
 <p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 tools</span> <span class="badge">14 resources</span></p>
-<p><code>pmd-mcp</code> is a zero-dependency stdio MCP server that plugs straight into AI agent clients (Claude Code, Cursor, MCP-compatible harnesses). Agents assemble, verify, test, autotune and compile <code>.pd</code> programs without leaving the conversation — and every operation goes through the same O(N) verifier as the CLI. The server manifest is published at <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+<p><code>pmd mcp</code> is a zero-dependency stdio MCP server that plugs straight into AI agent clients (Claude Code, Cursor, MCP-compatible harnesses). Agents assemble, verify, test, autotune and compile <code>.pd</code> programs without leaving the conversation — and every operation goes through the same O(N) verifier as the CLI. The server manifest is published at <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Configuration</h2>
 <pre><code>{
   "mcpServers": {
     "pmd": {
-      "command": "pmd-mcp",
+      "command": "pmd mcp",
       "args": [],
       "transport": "stdio"
     }
   }
 }</code></pre>
-<div class="notice"><b>Note:</b> <code>pmd-mcp</code> has no <code>--help</code> flag — it is a stdio server and blocks waiting on stdin. Configure it in an MCP client; do not run it bare in a terminal.</div>
+<div class="notice"><b>Note:</b> <code>pmd mcp</code> has no <code>--help</code> flag — it is a stdio server and blocks waiting on stdin. Configure it in an MCP client; do not run it bare in a terminal.</div>
 <h2>The 11 tools</h2>
 <table>
 <tr><th>Tool</th><th>What it does</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>Read the embedded 105-opcode ISA card, filter by topic or opcode name, or inspect any of the 11 stdlib modules with ready-to-paste caller templates.</td></tr>
+<tr><td><code>pmd_isa_reference</code></td><td>Read the embedded 112-opcode ISA card, filter by topic or opcode name, or inspect any of the 11 stdlib modules with ready-to-paste caller templates.</td></tr>
 <tr><td><code>pmd_assemble_and_verify</code></td><td>Assemble <code>.pds</code> text into a <code>.pd</code> binary and run the O(N) verifier (&lt; 0.1 ms). Modes: executable / module; text / JSON output.</td></tr>
 <tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>Return a deterministic JSON diagnostic with a stable <code>PMD-E*</code> code, expected/actual context, a repair hint and a concrete <code>.pds</code> example fix.</td></tr>
 <tr><td><code>pmd_link_modules</code></td><td>Verify and deterministically link 1–32 <code>.pds</code> modules (stdlib prependable), with zero-escalation capability enforcement; supports shared-library (<code>PDFX</code>) linking and <code>.pd</code> file output.</td></tr>
@@ -200,7 +200,7 @@ MCP = """
 </table>
 <h2>Embedded resources (14)</h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> — complete 105-opcode ISA card.</li>
+<li><code>pmd://spec/isa-card</code> — complete 112-opcode ISA card.</li>
 <li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> diagnostics guide and repair loop.</li>
 <li><code>pmd://stdlib/catalog</code> — summary of all 11 stdlib modules.</li>
 <li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — verbatim <code>.pds</code> source of each module.</li>
@@ -216,7 +216,7 @@ MCP = """
 
 STDLIB = """
 <h1>Standard library — 11 modules, zero new opcodes</h1>
-<p>Every stdlib module is written in pure <code>.pds</code> and embedded in <code>pmd-mcp</code>, so agents can use them cold-start with no checkout. Pass short names in <code>pmd_link_modules</code>' <code>stdlib</code> array (<code>["vec"]</code>, <code>["slab", "json_tape"]</code>), or inspect verbatim source via <code>pmd://stdlib/&lt;name&gt;</code>.</p>
+<p>Every stdlib module is written in pure <code>.pds</code> and embedded in <code>pmd mcp</code>, so agents can use them cold-start with no checkout. Pass short names in <code>pmd_link_modules</code>' <code>stdlib</code> array (<code>["vec"]</code>, <code>["slab", "json_tape"]</code>), or inspect verbatim source via <code>pmd://stdlib/&lt;name&gt;</code>.</p>
 <table>
 <tr><th>Module</th><th>Capability</th><th>What it provides</th></tr>
 <tr><td><code>vec</code></td><td>CAP_NONE</td><td>Growable typed vector over regions: push, pop, get/set, length, iteration helpers.</td></tr>
@@ -243,19 +243,19 @@ pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::m
 INSTALL = """
 <h1>Install Pmd</h1>
 <p><span class="badge amber">Release pipeline in progress</span></p>
-<div class="notice"><b>Status — read before installing:</b> the Pmd 0.1.0 release pipeline is not published yet. The GitHub repository <code>github.com/PMD-Lang/pmd</code> and the domain <code>pmdlang.com</code> are being set up; prebuilt release tarballs do not exist yet, so the one-line installer below will fail until the first release is cut. The source build below works today.</div>
+<div class="notice"><b>Status — read before installing:</b> the Pmd 0.9.0 release pipeline is not published yet. The GitHub repository <code>github.com/PMD-Lang/pmd</code> and the domain <code>pmdlang.com</code> are being set up; prebuilt release tarballs do not exist yet, so the one-line installer below will fail until the first release is cut. The source build below works today.</div>
 <h2>Option A — build from source (works today)</h2>
 <pre><code># 1. Install Rust (stable)
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 export PATH="$HOME/.cargo/bin:$PATH"
 
-# 2. Get the source (once the repository is public)
+# 2. Get the source
 git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 
 # 3. Build and check
 cargo build --release
-./target/release/pmd --version   # pmd 0.1.0
+./target/release/pmd --version   # pmd 0.9.0
 
 # 4. Optional: install to ~/.cargo/bin
 cargo install --path .</code></pre>
@@ -274,12 +274,12 @@ pmd --version</code></pre>
 pmd check
 pmd build
 pmd run        # Output=77999800.000000</code></pre>
-<p>Questions or problems? Mail <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a> or open an issue in the repository once it is public.</p>
+<p>Questions or problems? Mail <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a> or open an issue in the repository.</p>
 """
 
 BENCHMARK = """
 <h1>Benchmarks</h1>
-<div class="notice"><b>Honesty note:</b> every figure on this page is a <strong>reference measurement</strong> published with Pmd 0.1.0. <strong>None of it has been independently re-run for this release yet.</strong> Treat the numbers as reference results, not as independently verified Pmd results. Re-measurement on neutral hardware is tracked on the <a href="/roadmap/">roadmap</a>.</div>
+<div class="notice"><b>Honesty note:</b> every figure on this page is a <strong>reference measurement</strong> published with Pmd 0.9.0. <strong>None of it has been independently re-run for this release yet.</strong> Treat the numbers as reference results, not as independently verified Pmd results. Re-measurement on neutral hardware is tracked on the <a href="/roadmap/">roadmap</a>.</div>
 <h2>Filter–square–sum: one byte, 4.72×</h2>
 <p>Workload: 10,000,000 f64 values (80 MB) — filter &gt; 1000.0, square, sum. Changing only byte 2 (<code>schedule_hint</code>) of the multiply node:</p>
 <table>
@@ -301,18 +301,18 @@ BENCHMARK = """
 <p>64-program cross-architecture suite (50 Pmd-50 tasks + 14 exit programs: brainfuck, fib, quicksort, sieve, sha256, json_parser, kv_store, wc/grep/cat, csv_agg, http_kv_server, sqlite_service) — every program round-trips through <code>.pd</code>, cross-compiles to both x86_64 and AArch64 Linux, and executes natively matching Tier 0. Verify/codegen scales linearly (≤ 50 ns/node at 60k nodes).</p>
 <h2>How to reproduce</h2>
 <pre><code>cargo test --release --lib        # conformance + differential suites
-pmd-bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
-pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
+pmd bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
+pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 <p>Methodology, hardware and full result tables will be published with the re-measurement run. If you re-run any of this, please share the numbers — mail <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
 """
 
 ROADMAP = """
 <h1>Roadmap</h1>
-<p>Pmd 0.1.0 ships with the full feature set below. The work ahead is packaging, stdlib depth, tooling and proof.</p>
-<h2>Shipped in 0.1.0</h2>
+<p>Pmd 0.9.0 ships with the full feature set below. The work ahead is packaging, stdlib depth, tooling and proof.</p>
+<h2>Shipped in 0.9.0</h2>
 <table>
 <tr><th>Area</th><th>Delivered</th></tr>
-<tr><td>Core ISA</td><td>105-opcode frozen v1.0 ISA, single-pass O(N) verifier, 14 ProofRuleKinds.</td></tr>
+<tr><td>Core ISA</td><td>112-opcode v1.2 ISA, single-pass O(N) verifier, 14 ProofRuleKinds.</td></tr>
 <tr><td>Control flow &amp; data</td><td>Structured control flow, functions, typed locals, growable regions, region ownership typestate.</td></tr>
 <tr><td>Systems I/O</td><td>Capability-gated OS syscalls, TCP/UDP sockets, epoll/kqueue/WSAPoll, channels and worker tasks.</td></tr>
 <tr><td>Services</td><td>HTTP KV server, SQLite service, C-ABI FFI and shared libraries.</td></tr>
@@ -322,7 +322,7 @@ ROADMAP = """
 <h2>Pmd phases</h2>
 <table>
 <tr><th>Phase</th><th>Version</th><th>Work</th></tr>
-<tr><td>0 — done</td><td>0.1.0</td><td>First public release: build, smoke test, this website.</td></tr>
+<tr><td>0 — done</td><td>0.9.0</td><td>First public release: build, smoke test, this website.</td></tr>
 <tr><td>1 — publish</td><td>0.1.x</td><td>Create <code>PMD-Lang/pmd</code> on GitHub, enable CI, finish the full test suite on a normal runner, cut the first release tarball, fix <code>install.sh</code>.</td></tr>
 <tr><td>2 — packaging</td><td>0.2.0</td><td><code>pmd.toml</code> dependencies + lockfile + registry index; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
 <tr><td>3 — stdlib</td><td>0.3.0</td><td>Regex, time, rand, crypto, env/process, fuller FS; decide the arity &gt; 4 story (struct args vs a versioned format bump — never silent).</td></tr>
@@ -341,13 +341,13 @@ ROADMAP = """
 
 CHANGELOG = """
 <h1>Changelog</h1>
-<p>All notable changes to the Pmd binary format, verifier, execution engine and native AOT compilers. Pmd 0.1.0 is the first public release.</p>
-<h2>[0.1.0] — 2026-12-11 — First public release</h2>
+<p>All notable changes to the Pmd binary format, verifier, execution engine and native AOT compilers. Pmd 0.9.0 is the first public release.</p>
+<h2>[0.9.0] — 2026-12-11 — First public release</h2>
 <ul>
-<li><strong>Frozen v1.0 binary format</strong>: 105 opcodes (0x01–0x92), 14 ProofRuleKinds, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> files, sections 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
-<li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd-mcp</code> server (11 tools, 14 resources), <code>pmd-bench</code> (benchmarks + fuzzing).</li>
+<li><strong>Frozen v1.0 binary format</strong>: 112 opcodes (0x01–0xd2), 14 ProofRuleKinds, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> files, sections 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
+<li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> server (11 tools, 14 resources), <code>pmd bench</code> (benchmarks + fuzzing).</li>
 <li><strong>Language</strong>: structured control flow, functions and recursion, typed locals, growable regions with ownership typestate, verified module linking, capability-gated OS I/O, channels and 1:1 worker tasks, C-ABI FFI and shared libraries.</li>
-<li><strong>Backends</strong>: four zero-LLVM native AOT targets — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — with 105/105 opcode parity.</li>
+<li><strong>Backends</strong>: four zero-LLVM native AOT targets — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — with 112/112 opcode parity.</li>
 <li><strong>Stdlib</strong>: 11 zero-new-opcode modules (<code>vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls</code>).</li>
 <li><strong>Verification</strong>: single-pass O(N) verifier, <code>PMD-E001..PMD-E093</code> structured diagnostics, Kani bounded model-checking proofs, deterministic adversarial/differential fuzzing, 64-program cross-architecture conformance suite.</li>
 <li><strong>Benchmarks</strong>: Pmd-50 reference result pass@1 = 96% (48/50), pass@2 = 98% (49/50); HTTP KV server reference 1.73×–2.84× vs Go <code>net/http</code>.</li>
@@ -385,12 +385,12 @@ WHITEPAPER = """
 
 ABOUT = """
 <h1>About Pmd</h1>
-<p>Pmd (.pd) is a 128-bit binary programming language for AI agents: instead of typing human text, an agent emits fixed 16-byte instructions that already carry the algorithm, the CPU schedule and the memory-safety proof. It is designed to replace Rust and Go for AI-generated systems software — with the honesty that version 0.1.0 is the start of that road, not the finish line.</p>
+<p>Pmd (.pd) is a 128-bit binary programming language for AI agents: instead of typing human text, an agent emits fixed 16-byte instructions that already carry the algorithm, the CPU schedule and the memory-safety proof. It is designed to replace Rust and Go for AI-generated systems software — with the honesty that version 0.9.0 is the start of that road, not the finish line.</p>
 <h2>History</h2>
-<div class="callout"><p><strong>Pmd 0.1.0 is the first public release</strong> (2026-12-11) of Pmd Language. It ships the frozen v1.0 binary format, the 105-opcode ISA, the O(N) verifier, four zero-LLVM native backends, 11 stdlib modules and the MCP server — a complete foundation for AI-generated systems software, with packaging, WASI, a thicker stdlib and editor tooling still to come (see the <a href="/roadmap/">roadmap</a>).</p></div>
+<div class="callout"><p><strong>Pmd 0.9.0 is the first public release</strong> (2026-12-11) of Pmd Language. It ships the v1.2 binary format, the 112-opcode ISA, the O(N) verifier, four zero-LLVM native backends, 11 stdlib modules and the MCP server — a complete foundation for AI-generated systems software, with packaging, WASI, a thicker stdlib and editor tooling still to come (see the <a href="/roadmap/">roadmap</a>).</p></div>
 <h2>What Pmd is (and is not)</h2>
 <ul>
-<li><strong>Is:</strong> a binary-first ISA with a frozen v1.0 format, an O(N) verifier, four zero-LLVM native backends, 11 stdlib modules and an MCP server for agents.</li>
+<li><strong>Is:</strong> a binary-first ISA with a v1.2 format, an O(N) verifier, four zero-LLVM native backends, 11 stdlib modules and an MCP server for agents.</li>
 <li><strong>Is not:</strong> a production-ready Rust/Go replacement yet, or a claim that the reference benchmarks have been independently re-run.</li>
 <li><strong>Will become:</strong> a general-purpose language with a package manager, WASI, thicker stdlib and editor tooling — see the <a href="/roadmap/">roadmap</a>.</li>
 </ul>

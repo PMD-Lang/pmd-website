@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/fr/">Accueil</a>
 <a href="/fr/spec/" class="active">Spéc.</a>
@@ -71,8 +71,8 @@
 <main id="main"><div class="wrap">
 
 <h1>Spécification binaire Pmd v1.0 (figée)</h1>
-<p><span class="badge green">FIGÉ</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>Voici le résumé normatif du format binaire figé <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, majeur 1, mineur 0), livré avec Pmd 0.1.0. Le texte intégral se trouve dans le dépôt sous <code>docs/pmd_spec_v1.md</code> (et l'historique pré-figeage dans <code>docs/pmd_spec_v0.md</code>). Équation centrale : <strong>artefact (.pd) = algorithme + planification + preuve</strong> ; compilateur = vérificateur linéaire O(N) + moteur AOT à niveaux O(N).</p>
+<p><span class="badge green">FIGÉ</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>Voici le résumé normatif du format binaire figé <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, majeur 1, mineur 0), livré avec Pmd 0.9.0. Le texte intégral se trouve dans le dépôt sous <code>docs/pmd_spec_v1.md</code> (et l'historique pré-figeage dans <code>docs/pmd_spec_v0.md</code>). Équation centrale : <strong>artefact (.pd) = algorithme + planification + preuve</strong> ; compilateur = vérificateur linéaire O(N) + moteur AOT à niveaux O(N).</p>
 <div class="toc"><strong>Sur cette page</strong></div>
 <h2 id="layout">Disposition du conteneur</h2>
 <p>Une image <code>.pd</code> comprend 4 sections obligatoires suivies de 3 sections finales optionnelles :</p>
@@ -136,7 +136,7 @@
 <li><strong>schedule_hint</strong> : 4 bits hauts = groupe de fusion (0 non fusionné, 1–15) ; 4 bits bas = politique d'exécution (0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
 <li><strong>token_op</strong> : 2 bits hauts = TokenMode (<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume) ; 14 bits médians = arena_id ; 16 bits bas = version.</li>
 </ul>
-<p>Chaque opérande de nœud doit référencer un nœud visible antérieur (<code>&lt; i</code>), ce qui garantit une vérification O(N) en une seule passe sans retour en arrière. Voir le catalogue complet des 105 opcodes sur la <a href="/fr/isa/">page ISA</a>.</p>
+<p>Chaque opérande de nœud doit référencer un nœud visible antérieur (<code>&lt; i</code>), ce qui garantit une vérification O(N) en une seule passe sans retour en arrière. Voir le catalogue complet des 112 opcodes sur la <a href="/fr/isa/">page ISA</a>.</p>
 <h2 id="proofs">Types de ProofEntry (16 octets chacun)</h2>
 <p>Chaque <code>ProofEntry</code> est <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> signifie <code>TRIVIAL_BY_SHAPE</code>.</p>
 <table>
@@ -168,7 +168,7 @@
 <h3>Codes de sortie de trap en mode fermé</h3>
 <p>Les codes utilisateur <code>SysExit</code> vont de 0 à 63. Les traps ISA sont disjoints : <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> Gather/Region/ConstData/FfiBuf hors limites · <strong>72</strong> Div/Rem vérifiés · <strong>73</strong> Cast float-to-int · <strong>74</strong> limite d'allocation de région · <strong>75</strong> débordement de profondeur d'appel/pile · <strong>76</strong> CallIndirect hors limites.</p>
 <h2 id="compat">Contrat de compatibilité</h2>
-<p>Pour toutes les versions v1.x, le magic, l'en-tête, les dispositions de frames, les sections 5a–5c, l'algorithme graph_hash, les 105 opcodes, les 13 ProofRuleKinds, les bits de capacité et les codes de trap sont <strong>figés définitivement</strong>. Les versions mineures v1.y ne peuvent qu'attribuer des opcodes, types de preuves (≥ 14), bits de capacité (≥ 0x800) ou octets d'en-tête réservés jusque-là non assignés — et doivent incrémenter l'octet de version mineure. Tout changement incompatible exige la version majeure 2.</p>
+<p>Pour toutes les versions v1.x, le magic, l'en-tête, les dispositions de frames, les sections 5a–5c, l'algorithme graph_hash, les 112 opcodes, les 13 ProofRuleKinds, les bits de capacité et les codes de trap sont <strong>figés définitivement</strong>. Les versions mineures v1.y ne peuvent qu'attribuer des opcodes, types de preuves (≥ 14), bits de capacité (≥ 0x800) ou octets d'en-tête réservés jusque-là non assignés — et doivent incrémenter l'octet de version mineure. Tout changement incompatible exige la version majeure 2.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -177,6 +177,6 @@
 <div><h4>Projet</h4><ul><li><a href="/fr/roadmap/">Feuille de route</a></li><li><a href="/fr/changelog/">Changelog</a></li><li><a href="/fr/benchmark/">Benchmarks</a></li><li><a href="/fr/whitepaper/">Livre blanc</a></li><li><a href="/fr/about/">Licence et attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

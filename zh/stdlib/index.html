@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -71,7 +71,7 @@
 <main id="main"><div class="wrap">
 
 <h1>标准库 — 11 个模块，零新增操作码</h1>
-<p>每个标准库模块都用纯 <code>.pds</code> 编写并内嵌于 <code>pmd-mcp</code>，智能体无需检出即可冷启动使用。在 <code>pmd_link_modules</code>' <code>stdlib</code> 数组中传入简称（<code>["vec"]</code>, <code>["slab", "json_tape"]</code>），或查看逐字源代码： <code>pmd://stdlib/&lt;name&gt;</code>.</p>
+<p>每个标准库模块都用纯 <code>.pds</code> 编写并内嵌于 <code>pmd mcp</code>，智能体无需检出即可冷启动使用。在 <code>pmd_link_modules</code>' <code>stdlib</code> 数组中传入简称（<code>["vec"]</code>, <code>["slab", "json_tape"]</code>），或查看逐字源代码： <code>pmd://stdlib/&lt;name&gt;</code>.</p>
 <table>
 <tr><th>模块</th><th>能力</th><th>提供内容</th></tr>
 <tr><td><code>vec</code></td><td>CAP_NONE</td><td>区域上的可增长类型化向量：push、pop、get/set、length、迭代辅助函数。</td></tr>
@@ -101,6 +101,6 @@ pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::m
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

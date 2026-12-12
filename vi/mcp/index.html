@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Máy chủ MCP — pmd-mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd-mcp: máy chủ MCP stdio JSON-RPC 2.0 với 11 công cụ và 14 tài nguyên nhúng cho AI agent.">
+<title>Máy chủ MCP — pmd mcp — Pmd (.pd)</title>
+<meta name="description" content="pmd mcp: máy chủ MCP stdio JSON-RPC 2.0 với 11 công cụ và 14 tài nguyên nhúng cho AI agent.">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -38,8 +38,8 @@
 <meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
-<meta property="og:title" content="Máy chủ MCP — pmd-mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd-mcp: máy chủ MCP stdio JSON-RPC 2.0 với 11 công cụ và 14 tài nguyên nhúng cho AI agent.">
+<meta property="og:title" content="Máy chủ MCP — pmd mcp — Pmd (.pd)">
+<meta property="og:description" content="pmd mcp: máy chủ MCP stdio JSON-RPC 2.0 với 11 công cụ và 14 tài nguyên nhúng cho AI agent.">
 <meta property="og:url" content="https://pmdlang.com/vi/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -70,24 +70,24 @@
 </div></header>
 <main id="main"><div class="wrap">
 
-<h1>Máy chủ MCP — <code>pmd-mcp</code></h1>
+<h1>Máy chủ MCP — <code>pmd mcp</code></h1>
 <p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 công cụ</span> <span class="badge">14 tài nguyên</span></p>
-<p><code>pmd-mcp</code> là một máy chủ MCP stdio không phụ thuộc, cắm thẳng vào các client AI agent (Claude Code, Cursor, harness tương thích MCP). Agent lắp ráp, xác minh, kiểm thử, autotune và biên dịch chương trình <code>.pd</code> mà không cần rời khỏi cuộc trò chuyện — và mọi thao tác đều đi qua cùng một verifier O(N) như CLI. Manifest của máy chủ được công bố tại <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+<p><code>pmd mcp</code> là một máy chủ MCP stdio không phụ thuộc, cắm thẳng vào các client AI agent (Claude Code, Cursor, harness tương thích MCP). Agent lắp ráp, xác minh, kiểm thử, autotune và biên dịch chương trình <code>.pd</code> mà không cần rời khỏi cuộc trò chuyện — và mọi thao tác đều đi qua cùng một verifier O(N) như CLI. Manifest của máy chủ được công bố tại <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Cấu hình</h2>
 <pre><code>{
   "mcpServers": {
     "pmd": {
-      "command": "pmd-mcp",
+      "command": "pmd mcp",
       "args": [],
       "transport": "stdio"
     }
   }
 }</code></pre>
-<div class="notice"><b>Lưu ý:</b> <code>pmd-mcp</code> không có cờ <code>--help</code> — nó là một máy chủ stdio và sẽ block chờ stdin. Hãy cấu hình nó trong một MCP client; đừng chạy nó trực tiếp trong terminal.</div>
+<div class="notice"><b>Lưu ý:</b> <code>pmd mcp</code> không có cờ <code>--help</code> — nó là một máy chủ stdio và sẽ block chờ stdin. Hãy cấu hình nó trong một MCP client; đừng chạy nó trực tiếp trong terminal.</div>
 <h2>11 công cụ</h2>
 <table>
 <tr><th>Công cụ</th><th>Chức năng</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>Đọc thẻ ISA 105 opcode nhúng, lọc theo chủ đề hoặc tên opcode, hoặc xem bất kỳ module stdlib nào trong 11 module với template gọi sẵn sàng để dán.</td></tr>
+<tr><td><code>pmd_isa_reference</code></td><td>Đọc thẻ ISA 112 opcode nhúng, lọc theo chủ đề hoặc tên opcode, hoặc xem bất kỳ module stdlib nào trong 11 module với template gọi sẵn sàng để dán.</td></tr>
 <tr><td><code>pmd_assemble_and_verify</code></td><td>Lắp ráp văn bản <code>.pds</code> thành một file nhị phân <code>.pd</code> và chạy verifier O(N) (&lt; 0,1 ms). Chế độ: executable / module; đầu ra text / JSON.</td></tr>
 <tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>Trả về một chẩn đoán JSON xác định với mã <code>PMD-E*</code> ổn định, ngữ cảnh expected/actual, gợi ý sửa lỗi và một ví dụ khắc phục cụ thể bằng <code>.pds</code> .</td></tr>
 <tr><td><code>pmd_link_modules</code></td><td>Xác minh và liên kết xác định 1–32 module <code>.pds</code> (stdlib có thể prepend), với thực thi không leo thang capability; hỗ trợ liên kết shared-library (<code>PDFX</code>) và đầu ra file <code>.pd</code> .</td></tr>
@@ -101,7 +101,7 @@
 </table>
 <h2>Tài nguyên nhúng (14)</h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> — thẻ ISA 105 opcode đầy đủ.</li>
+<li><code>pmd://spec/isa-card</code> — thẻ ISA 112 opcode đầy đủ.</li>
 <li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> hướng dẫn chẩn đoán và vòng lặp sửa lỗi.</li>
 <li><code>pmd://stdlib/catalog</code> — tóm tắt toàn bộ 11 module stdlib.</li>
 <li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — source <code>.pds</code> nguyên văn của từng module.</li>
@@ -121,6 +121,6 @@
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

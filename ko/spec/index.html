@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/">홈</a>
 <a href="/ko/spec/" class="active">사양</a>
@@ -71,8 +71,8 @@
 <main id="main"><div class="wrap">
 
 <h1>Pmd 바이너리 사양 v1.0(동결)</h1>
-<p><span class="badge green">동결됨</span> <span class="badge">105개 옵코드 · 0x01–0x92</span> <span class="badge">13개 ProofRuleKind(+ v1.1 FuncProofBase)</span></p>
-<p>이것은 동결된 <code>.pd</code> v1.0 바이너리 형식(<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0)이며 Pmd 0.1.0과 함께 제공됩니다. 전체 텍스트는 저장소의 <code>docs/pmd_spec_v1.md</code> (동결 전 기록은 <code>docs/pmd_spec_v0.md</code>). 핵심 공식: <strong>아티팩트(.pd) = 알고리즘 + 스케줄 + 증명</strong>; 컴파일러 = 선형 검증기 O(N) + 계층형 AOT 엔진 O(N).</p>
+<p><span class="badge green">동결됨</span> <span class="badge">112개 옵코드 · 0x01–0xd2</span> <span class="badge">13개 ProofRuleKind(+ v1.1 FuncProofBase)</span></p>
+<p>이것은 동결된 <code>.pd</code> v1.0 바이너리 형식(<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0)이며 Pmd 0.9.0과 함께 제공됩니다. 전체 텍스트는 저장소의 <code>docs/pmd_spec_v1.md</code> (동결 전 기록은 <code>docs/pmd_spec_v0.md</code>). 핵심 공식: <strong>아티팩트(.pd) = 알고리즘 + 스케줄 + 증명</strong>; 컴파일러 = 선형 검증기 O(N) + 계층형 AOT 엔진 O(N).</p>
 <div class="toc"><strong>이 페이지</strong><ul><li><a href="#layout">컨테이너 레이아웃</a></li><li><a href="#header">PmdHeader(64바이트)</a></li><li><a href="#frame">128비트 NodeFrame 레이아웃</a></li><li><a href="#proofs">ProofEntry 종류</a></li><li><a href="#sections">섹션 5a / 5b / 5c</a></li><li><a href="#verify">검증 및 링크</a></li><li><a href="#compat">호환성 계약</a></li></ul></div>
 <h2 id="layout">컨테이너 레이아웃</h2>
 <p>A <code>.pd</code> 이미지는 4개의 필수 섹션 뒤에 3개의 선택적 후행 섹션이 옵니다:</p>
@@ -136,7 +136,7 @@
 <li><strong>schedule_hint</strong>: 상위 4비트 = 퓨전 그룹(0 미융합, 1–15), 하위 4비트 = 실행 정책(0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
 <li><strong>token_op</strong>: 상위 2비트 = TokenMode(<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); 중간 14비트 = arena_id, 하위 16비트 = version.</li>
 </ul>
-<p>모든 노드 피연산자는 이전에 보이는 노드를 참조해야 합니다(<code>&lt; i</code>)로, 백트래킹 없이 단일 패스 O(N) 검증을 보장합니다. 전체 105개 옵코드 목록은 <a href="/ko/isa/">ISA 페이지</a>.</p>
+<p>모든 노드 피연산자는 이전에 보이는 노드를 참조해야 합니다(<code>&lt; i</code>)로, 백트래킹 없이 단일 패스 O(N) 검증을 보장합니다. 전체 112개 옵코드 목록은 <a href="/ko/isa/">ISA 페이지</a>.</p>
 <h2 id="proofs">ProofEntry 종류(각 16바이트)</h2>
 <p>각 <code>ProofEntry</code> is <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> 의미합니다 <code>TRIVIAL_BY_SHAPE</code>.</p>
 <table>
@@ -168,7 +168,7 @@
 <h3>안전 실패 트랩 종료 코드</h3>
 <p>사용자 <code>SysExit</code> 코드는 0–63입니다. ISA 트랩은 서로 겹치지 않습니다: <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> 범위 외 Gather/Region/ConstData/FfiBuf · <strong>72</strong> 검사된 Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> 리전 할당 한도 · <strong>75</strong> 호출 깊이/스택 오버플로 · <strong>76</strong> CallIndirect 범위 초과.</p>
 <h2 id="compat">호환성 계약</h2>
-<p>모든 v1.x 릴리스에서 매직, 헤더, 프레임 레이아웃, 섹션 5a–5c, graph_hash 알고리즘, 105개 옵코드 전체, 13개 ProofRuleKind 전체, 권한 비트, 트랩 코드는 <strong>영구적으로 동결됨</strong>. 마이너 v1.y 릴리스는 이전에 할당되지 않은 옵코드, 증명 종류(≥ 14), 권한 비트(≥ 0x800), 예약된 헤더 바이트만 할당할 수 있으며, 마이너 버전 바이트를 올려야 합니다. 호환되지 않는 변경은 메이저 버전 2가 필요합니다.</p>
+<p>모든 v1.x 릴리스에서 매직, 헤더, 프레임 레이아웃, 섹션 5a–5c, graph_hash 알고리즘, 112개 옵코드 전체, 13개 ProofRuleKind 전체, 권한 비트, 트랩 코드는 <strong>영구적으로 동결됨</strong>. 마이너 v1.y 릴리스는 이전에 할당되지 않은 옵코드, 증명 종류(≥ 14), 권한 비트(≥ 0x800), 예약된 헤더 바이트만 할당할 수 있으며, 마이너 버전 바이트를 올려야 합니다. 호환되지 않는 변경은 메이저 버전 2가 필요합니다.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -177,6 +177,6 @@
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

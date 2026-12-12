@@ -18,8 +18,8 @@ cargo build --release
 ## Docs
 
 - [Pmd homepage](https://pmdlang.com/)
-- [Binary spec v1.0 (frozen)](https://pmdlang.com/spec/)
-- [ISA reference card — 105 opcodes](https://pmdlang.com/isa/)
+- [Binary spec v1.2 (frozen)](https://pmdlang.com/spec/)
+- [ISA reference card — 112 opcodes](https://pmdlang.com/isa/)
 - [CLI reference](https://pmdlang.com/cli/)
 - [MCP server](https://pmdlang.com/mcp/)
 - [Standard library](https://pmdlang.com/stdlib/)
@@ -32,10 +32,10 @@ cargo build --release
 - [Whitepaper](https://pmdlang.com/whitepaper/)
 - [About Pmd](https://pmdlang.com/about/)
 
-## MCP server (pmd-mcp)
+## MCP server (pmd mcp)
 
 - Manifest: https://pmdlang.com/.well-known/mcp.json
-- Transport: stdio JSON-RPC 2.0, command `pmd-mcp`
+- Transport: stdio JSON-RPC 2.0, command `pmd mcp`
 - 11 tools: pmd_isa_reference, pmd_assemble_and_verify, pmd_diagnose_and_repair_hint,
   pmd_link_modules, pmd_decompile_and_inspect, pmd_test_differential,
   pmd_autotune_schedule, pmd_compile_standalone, pmd_trace, pmd_cas_intrinsics,
@@ -45,7 +45,7 @@ cargo build --release
 
 ## Key facts
 
-- 105 frozen opcodes (0x01..=0x92), 14 ProofRuleKinds, PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"
+- 112 frozen opcodes (0x01..=0x92), 14 ProofRuleKinds, PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"
 - File extensions: .pd (binary), .pds (symbolic text)
 - CLI: pmd new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version
 - AOT targets (zero LLVM): Linux x86_64 + AArch64 ELF64, macOS AArch64 Mach-O 64, Windows x86_64 PE32+

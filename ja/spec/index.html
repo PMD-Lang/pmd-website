@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/" class="active">仕様</a>
@@ -71,8 +71,8 @@
 <main id="main"><div class="wrap">
 
 <h1>Pmdバイナリ仕様 v1.0（凍結済み）</h1>
-<p><span class="badge green">凍結済み</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>これは凍結された <code>.pd</code> v1.0 バイナリ形式（<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>、メジャー1、マイナー0）、Pmd 0.1.0 とともに提供される。全文はリポジトリに <code>docs/pmd_spec_v1.md</code> （凍結前の履歴は <code>docs/pmd_spec_v0.md</code>）。核心となる等式： <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<p><span class="badge green">凍結済み</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>これは凍結された <code>.pd</code> v1.0 バイナリ形式（<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>、メジャー1、マイナー0）、Pmd 0.9.0 とともに提供される。全文はリポジトリに <code>docs/pmd_spec_v1.md</code> （凍結前の履歴は <code>docs/pmd_spec_v0.md</code>）。核心となる等式： <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
 <div class="toc"><strong>このページ</strong><ul><li><a href="#layout">コンテナレイアウト</a></li><li><a href="#header">PmdHeader（64バイト）</a></li><li><a href="#frame">128ビット NodeFrameレイアウト</a></li><li><a href="#proofs">ProofEntryの種類</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">検証 &amp; リンク</a></li><li><a href="#compat">互換性契約</a></li></ul></div>
 <h2 id="layout">コンテナレイアウト</h2>
 <p>1つの <code>.pd</code> イメージは4つの必須セクションと3つの任意の末尾セクションからなる：</p>
@@ -136,7 +136,7 @@
 <li><strong>schedule_hint</strong>：上位4ビット = 融合グループ（0は未融合、1〜15）、下位4ビット = 実行ポリシー（0 AutoL1Tile、1 SimdStream、2 MultiCore、3 GpuDma）。</li>
 <li><strong>token_op</strong>：上位2ビット = TokenMode（<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); middle 14 bits = arena_id; low 16 bits = version.</li>
 </ul>
-<p>すべてのノードオペランドは、すでに出現した可視ノードを参照しなければならない（<code>&lt; i</code>）。これにより、バックトラックなしの単一パス O(N) 検証が保証される。105 オペコードの全カタログは <a href="/ja/isa/">ISA ページ</a>.</p>
+<p>すべてのノードオペランドは、すでに出現した可視ノードを参照しなければならない（<code>&lt; i</code>）。これにより、バックトラックなしの単一パス O(N) 検証が保証される。112 オペコードの全カタログは <a href="/ja/isa/">ISA ページ</a>.</p>
 <h2 id="proofs">ProofEntry の種類（各16バイト）</h2>
 <p>各 <code>ProofEntry</code> は <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> ＝ <code>TRIVIAL_BY_SHAPE</code>.</p>
 <table>
@@ -168,7 +168,7 @@
 <h3>Fail-closed トラップ終了コード</h3>
 <p>ユーザー <code>SysExit</code> コードは 0〜63。ISA トラップは重ならない： <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> out-of-bounds Gather/Region/ConstData/FfiBuf · <strong>72</strong> checked Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> リージョン割り当て上限 · <strong>75</strong> 呼び出し深度/スタックオーバーフロー · <strong>76</strong> CallIndirect の範囲外。</p>
 <h2 id="compat">互換性契約</h2>
-<p>すべての v1.x リリースにおいて、マジック、ヘッダ、フレームレイアウト、セクション 5a〜5c、graph_hash アルゴリズム、全 105 オペコード、13 の ProofRuleKind、ケーパビリティビット、トラップコードは <strong>永久に凍結されている</strong>。マイナーリリース v1.y で追加できるのは、未割り当てのオペコード、証明種別（≥ 14）、ケーパビリティビット（≥ 0x800）、予約済みヘッダバイトのみで、マイナーバージョンのバイトを上げる必要がある。互換性のない変更にはメジャーバージョン 2 が必要である。</p>
+<p>すべての v1.x リリースにおいて、マジック、ヘッダ、フレームレイアウト、セクション 5a〜5c、graph_hash アルゴリズム、全 112 オペコード、13 の ProofRuleKind、ケーパビリティビット、トラップコードは <strong>永久に凍結されている</strong>。マイナーリリース v1.y で追加できるのは、未割り当てのオペコード、証明種別（≥ 14）、ケーパビリティビット（≥ 0x800）、予約済みヘッダバイトのみで、マイナーバージョンのバイトを上げる必要がある。互換性のない変更にはメジャーバージョン 2 が必要である。</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -177,6 +177,6 @@
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

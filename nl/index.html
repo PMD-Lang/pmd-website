@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/" class="active">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -72,14 +72,14 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 0.1.0</span> <span class="badge green">Eerste openbare release</span> <span class="badge">ISA met 105 opcodes · bevroren .pd v1.0</span></p>
+<p><span class="badge">Pmd 0.9.0</span> <span class="badge green">Eerste openbare release</span> <span class="badge">ISA met 112 opcodes · bevroren .pd v1.0</span></p>
 <h1>Pmd (.pd) — een binaire programmeertaal van 128 bit voor AI-agents</h1>
 <p class="tagline">AI denkt in getallen en CPU's draaien binair — toch laten C, Go en Rust AI nog steeds menselijke tekst typen en seconden wachten tot een compiler raadt wat ermee bedoeld werd. Pmd schrapt de tekstuele tussenpersoon: AI stuurt vaste binaire instructies van 16 byte die het algoritme, het CPU-schema en het bewijs van geheugenveiligheid al in zich dragen.</p>
-<div class="cta"><a class="btn" href="/nl/install/">Installeer Pmd</a><a class="btn ghost" href="/nl/spec/">Lees de v1.0-specificatie</a><a class="btn ghost" href="/nl/isa/">ISA met 105 opcodes</a></div>
+<div class="cta"><a class="btn" href="/nl/install/">Installeer Pmd</a><a class="btn ghost" href="/nl/spec/">Lees de v1.0-specificatie</a><a class="btn ghost" href="/nl/isa/">ISA met 112 opcodes</a></div>
 <div class="stats">
 <div class="stat"><b>~5.8 ns</b><span>verificatietijd per instructie (referentiemeting)</span></div>
 <div class="stat"><b>16 bytes</b><span>één vaste instructie = algoritme + schema + bewijs</span></div>
-<div class="stat"><b>105</b><span>bevroren opcodes, 0x01–0x92</span></div>
+<div class="stat"><b>112</b><span>bevroren opcodes, 0x01–0xd2</span></div>
 <div class="stat"><b>4</b><span>native targets zonder LLVM: Linux x86_64 / AArch64, macOS ARM64, Windows x86_64</span></div>
 <div class="stat"><b>11</b><span>stdlib-modules, nul nieuwe opcodes</span></div>
 <div class="stat"><b>11</b><span>MCP-tools voor AI-agents</span></div>
@@ -157,13 +157,13 @@ $ pmd run
 </section>
 
 <section>
-<h2>Ingebouwde MCP-server (<code>pmd-mcp</code>)</h2>
+<h2>Ingebouwde MCP-server (<code>pmd mcp</code>)</h2>
 <p>Een stdio JSON-RPC 2.0-server zonder afhankelijkheden die autonome AI-agents 11 native tools geeft — assembleren en verifiëren, differentieel testen, autotuning, AOT-compilatie, tracing, module-linking, diagnostiek met reparatiehints, decompile/inspect, CAS-intrinsics en een issue-reporter met bevestiging — plus 14 ingebedde resources (<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>). Zie <a href="/nl/mcp/">de MCP-pagina</a> en <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
 </section>
 
 <section>
 <h2>Van kolom-engine naar general-purpose-taal</h2>
-<p>Pmd 0.1.0 levert de complete functieset: de bevroren ISA met 105 opcodes, gestructureerde control flow en functies, region-ownership, geverifieerde module-linking, capaciteitsbegrensde OS-I/O, channels en worker-taken, C-ABI FFI en shared libraries, 11 stdlib-modules, vier native backends zonder LLVM en de MCP-server. Wat nog ontbreekt om Rust/Go geloofwaardig te vervangen — een package manager, WASI, bredere functie-arity, een dikkere stdlib, LSP/debugger-tooling en onafhankelijk opnieuw uitgevoerde benchmarks — wordt openlijk bijgehouden op de <a href="/nl/roadmap/">roadmap</a>.</p>
+<p>Pmd 0.9.0 levert de complete functieset: de bevroren ISA met 112 opcodes, gestructureerde control flow en functies, region-ownership, geverifieerde module-linking, capaciteitsbegrensde OS-I/O, channels en worker-taken, C-ABI FFI en shared libraries, 11 stdlib-modules, vier native backends zonder LLVM en de MCP-server. Wat nog ontbreekt om Rust/Go geloofwaardig te vervangen — een package manager, WASI, bredere functie-arity, een dikkere stdlib, LSP/debugger-tooling en onafhankelijk opnieuw uitgevoerde benchmarks — wordt openlijk bijgehouden op de <a href="/nl/roadmap/">roadmap</a>.</p>
 <div class="cta"><a class="btn" href="/nl/roadmap/">Bekijk de roadmap</a><a class="btn ghost" href="/nl/about/">Over Pmd</a></div>
 </section>
 
@@ -173,8 +173,8 @@ $ pmd run
 <details><summary>Hoe verifieert Pmd geheugenveiligheid op Rust-niveau in ~5,8 ns per instructie?</summary><p>Elke arena draagt een versieticket. Gedeelde leesacties gebruiken <code>ReadLease</code>; een in-place-mutatie vereist <code>AffineConsume</code>, wat de versie verhoogt. Een latere instructie met een verouderd ticket wordt in O(1) afgewezen tijdens één enkele voorwaartse pass — geen borrow-checker-solver van meerdere seconden. (Referentiemeting.)</p></details>
 <details><summary>Als mensen .pd niet met de hand schrijven, hoe debuggen teams dan Pmd-systemen?</summary><p>Mensen stellen de regels vooraf vast — dataschema's (<code>ArenaDescriptor</code>), permissieschakelaars (<code>CapabilityMask</code>) en acceptatiecontroles (<code>AssertContract</code>) — terwijl AI het geverifieerde binaire bestand regenereert. <code>pmd decompile</code> zet elk <code>.pd</code> bestand terug om in leesbare <code>.pds</code> tekst, en <code>pmd trace</code> print exacte min-, max-, som- en NaN-aantallen bij elke stap.</p></details>
 <details><summary>Waarom is de Pmd-toolchain in Rust geschreven als Pmd teksttalen moet vervangen?</summary><p>Elke nieuwe taal heeft een bootstrap-hosttaal nodig — de eerste C-compiler werd in assembly geschreven, de eerste Rust-compiler in OCaml. De Pmd-verifier, engine en ELF64-compiler zijn Rust zonder afhankelijkheden onder <code>#![forbid(unsafe_code)]</code>. Zodra het zelfstandige <code>pmd</code> binaire bestand is geïnstalleerd, bouwen en draaien gebruikers en agents <code>.pd</code> programma's zonder rustc, Cargo of LLVM.</p></details>
-<details><summary>Kan Pmd Rust en Go vervangen voor backend- en systeemsoftware?</summary><p>Dat is het gestelde doel, en de 0.1.0-basis dekt al control flow, ownership, OS-I/O, concurrency, FFI en vier native backends. De eerlijke hiaten — packagebeheer, WASI, arity &gt; 4, stdlib-breedte, editor-tooling en onafhankelijk opnieuw gemeten benchmarks — staan op de <a href="/nl/roadmap/">roadmap</a>. Pmd 0.1.0 claimt nog geen pariteit.</p></details>
-<details><summary>Is het .pd-formaat stabiel tussen Pmd-versies?</summary><p>Ja. Het v1.0-formaat — magic, header, framelayouts, alle 105 opcodes, capaciteitsbits en trapcodes — is permanent bevroren voor elke v1.x-release. Minor-releases mogen alleen eerder niet-toegewezen opcodes, bewijstypen of capaciteitsbits toevoegen, en moeten de minor-versiebyte verhogen. Elke incompatibele wijziging vereist major-versie 2.</p></details>
+<details><summary>Kan Pmd Rust en Go vervangen voor backend- en systeemsoftware?</summary><p>Dat is het gestelde doel, en de 0.9.0-basis dekt al control flow, ownership, OS-I/O, concurrency, FFI en vier native backends. De eerlijke hiaten — packagebeheer, WASI, arity &gt; 4, stdlib-breedte, editor-tooling en onafhankelijk opnieuw gemeten benchmarks — staan op de <a href="/nl/roadmap/">roadmap</a>. Pmd 0.9.0 claimt nog geen pariteit.</p></details>
+<details><summary>Is het .pd-formaat stabiel tussen Pmd-versies?</summary><p>Ja. Het v1.0-formaat — magic, header, framelayouts, alle 112 opcodes, capaciteitsbits en trapcodes — is permanent bevroren voor elke v1.x-release. Minor-releases mogen alleen eerder niet-toegewezen opcodes, bewijstypen of capaciteitsbits toevoegen, en moeten de minor-versiebyte verhogen. Elke incompatibele wijziging vereist major-versie 2.</p></details>
 </section>
 
 </div></main>
@@ -184,6 +184,6 @@ $ pmd run
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

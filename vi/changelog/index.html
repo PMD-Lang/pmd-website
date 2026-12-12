@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thay đổi — Pmd (.pd)</title>
-<meta name="description" content="Nhật ký thay đổi Pmd: 0.1.0 là bản phát hành công khai đầu tiên.">
+<meta name="description" content="Nhật ký thay đổi Pmd: 0.9.0 là bản phát hành công khai đầu tiên.">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Thay đổi — Pmd (.pd)">
-<meta property="og:description" content="Nhật ký thay đổi Pmd: 0.1.0 là bản phát hành công khai đầu tiên.">
+<meta property="og:description" content="Nhật ký thay đổi Pmd: 0.9.0 là bản phát hành công khai đầu tiên.">
 <meta property="og:url" content="https://pmdlang.com/vi/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -71,13 +71,21 @@
 <main id="main"><div class="wrap">
 
 <h1>Thay đổi</h1>
-<p>Mọi thay đổi đáng chú ý với định dạng nhị phân Pmd, verifier, execution engine và trình biên dịch AOT native. Pmd 0.1.0 là bản phát hành công khai đầu tiên.</p>
-<h2>[0.1.0] — 2026-12-11 — Bản phát hành công khai đầu tiên</h2>
+<section class="card"><h2>[0.9.0] — 2026-12-12 — Clean-room core</h2>
+<ul><li>112 opcodes; .pd binary format v1.2 (v1.0/v1.1 files still decode).</li>
+<li>Full native AOT compiler: all 112 opcodes on x86_64 and AArch64, SIMD vector codegen (SSE2/NEON).</li>
+<li>Closures, module globals/constants, result_i64, capability-gated C-ABI FFI.</li>
+<li>Pmd Web: HTTP keep-alive, custom headers, chunked bodies, gzip.</li>
+<li>Package manager with path/registry/git dependencies and checksum lockfile; MCP resources/prompts; LSP completion/hover/definition; frame debugger; AWS Lambda runtime.</li>
+<li>Release packages: .deb and Linux tarballs for x86_64 and AArch64 via GitHub Releases, plus install.sh.</li></ul></section>
+
+<p>Mọi thay đổi đáng chú ý với định dạng nhị phân Pmd, verifier, execution engine và trình biên dịch AOT native. Pmd 0.9.0 là bản phát hành công khai đầu tiên.</p>
+<h2>[0.9.0] — 2026-12-11 — Bản phát hành công khai đầu tiên</h2>
 <ul>
-<li><strong>Định dạng nhị phân v1.0 đã đóng băng</strong>: 105 opcode (0x01–0x92), 14 ProofRuleKind, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> file, các section 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
-<li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd-mcp</code> server (11 công cụ, 14 tài nguyên), <code>pmd-bench</code> (benchmark + fuzzing).</li>
+<li><strong>Định dạng nhị phân v1.0 đã đóng băng</strong>: 112 opcode (0x01–0xd2), 14 ProofRuleKind, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> file, các section 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
+<li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> server (11 công cụ, 14 tài nguyên), <code>pmd bench</code> (benchmark + fuzzing).</li>
 <li><strong>Ngôn ngữ</strong>: control flow có cấu trúc, hàm và đệ quy, local có kiểu, region mở rộng được với typestate sở hữu, liên kết module đã xác minh, I/O hệ điều hành có giới hạn capability, channel và worker task 1:1, FFI C-ABI và shared library.</li>
-<li><strong>Backend</strong>: bốn target AOT native không LLVM — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — với parity opcode 105/105.</li>
+<li><strong>Backend</strong>: bốn target AOT native không LLVM — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — với parity opcode 112/112.</li>
 <li><strong>Stdlib</strong>: 11 module không thêm opcode mới (<code>vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls</code>).</li>
 <li><strong>Xác minh</strong>: verifier một lần duyệt O(N), <code>PMD-E001..PMD-E093</code> chẩn đoán có cấu trúc, proof model-checking có giới hạn Kani, fuzzing adversarial/differential xác định, bộ conformance đa kiến trúc 64 chương trình.</li>
 <li><strong>Benchmark</strong>: kết quả tham chiếu Pmd-50 pass@1 = 96% (48/50), pass@2 = 98% (49/50); server HTTP KV tham chiếu 1,73×–2,84× so với Go <code>net/http</code>.</li>
@@ -93,6 +101,6 @@
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

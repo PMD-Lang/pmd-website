@@ -12,10 +12,10 @@
   "k": "spec binary format PmdHeader NodeFrame ProofEntry"
  },
  {
-  "t": "Fiche de référence ISA — 105 opcodes figés",
-  "d": "Fiche de référence complète de l'ISA figée v1.0 à 105 opcodes pour Pmd (.pd) : données, arithmétique, flux de contrôle, régions, appels système, sockets, canaux, FFI.",
+  "t": "Fiche de référence ISA — 112 opcodes figés",
+  "d": "Fiche de référence complète de l'ISA figée v1.0 à 112 opcodes pour Pmd (.pd) : données, arithmétique, flux de contrôle, régions, appels système, sockets, canaux, FFI.",
   "u": "/fr/isa/",
-  "k": "isa opcode reference card 105"
+  "k": "isa opcode reference card 112"
  },
  {
   "t": "Référence CLI — pmd",
@@ -24,10 +24,10 @@
   "k": "cli pmd new check build run trace"
  },
  {
-  "t": "Serveur MCP — pmd-mcp",
-  "d": "pmd-mcp : un serveur MCP stdio JSON-RPC 2.0 avec 11 outils et 14 ressources embarquées pour agents IA.",
+  "t": "Serveur MCP — pmd mcp",
+  "d": "pmd mcp : un serveur MCP stdio JSON-RPC 2.0 avec 11 outils et 14 ressources embarquées pour agents IA.",
   "u": "/fr/mcp/",
-  "k": "mcp server pmd-mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc"
  },
  {
   "t": "Bibliothèque standard — 11 modules",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Installer Pmd",
-  "d": "Installez Pmd 0.1.0 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.",
+  "d": "Installez Pmd 0.9.0 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.",
   "u": "/fr/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Feuille de route",
-  "d": "Feuille de route Pmd : fonctionnalités livrées en 0.1.0, et phases Pmd 1–5 (publication, packaging, stdlib, outillage, preuve).",
+  "d": "Feuille de route Pmd : fonctionnalités livrées en 0.9.0, et phases Pmd 1–5 (publication, packaging, stdlib, outillage, preuve).",
   "u": "/fr/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "Journal des modifications",
-  "d": "Journal des modifications Pmd : 0.1.0, première version publique.",
+  "d": "Journal des modifications Pmd : 0.9.0, première version publique.",
   "u": "/fr/changelog/",
   "k": "changelog release history"
  },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roadmap — Pmd (.pd)</title>
-<meta name="description" content="Roadmap Pmd: funzionalità distribuite in 0.1.0 e fasi Pmd 1–5 (pubblicazione, packaging, stdlib, tooling, prove).">
+<meta name="description" content="Roadmap Pmd: funzionalità distribuite in 0.9.0 e fasi Pmd 1–5 (pubblicazione, packaging, stdlib, tooling, prove).">
 <link rel="canonical" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Roadmap — Pmd (.pd)">
-<meta property="og:description" content="Roadmap Pmd: funzionalità distribuite in 0.1.0 e fasi Pmd 1–5 (pubblicazione, packaging, stdlib, tooling, prove).">
+<meta property="og:description" content="Roadmap Pmd: funzionalità distribuite in 0.9.0 e fasi Pmd 1–5 (pubblicazione, packaging, stdlib, tooling, prove).">
 <meta property="og:url" content="https://pmdlang.com/roadmap/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principale"><a href="/it/">Home</a>
 <a href="/it/spec/">Spec</a>
@@ -71,11 +71,11 @@
 <main id="main"><div class="wrap">
 
 <h1>Roadmap</h1>
-<p>Pmd 0.1.0 include il set completo di funzionalità qui sotto. Il lavoro futuro riguarda packaging, profondità della stdlib, tooling e prove.</p>
-<h2>Distribuito in 0.1.0</h2>
+<p>Pmd 0.9.0 include il set completo di funzionalità qui sotto. Il lavoro futuro riguarda packaging, profondità della stdlib, tooling e prove.</p>
+<h2>Distribuito in 0.9.0</h2>
 <table>
 <tr><th>Area</th><th>Consegnato</th></tr>
-<tr><td>ISA core</td><td>ISA v1.0 congelata a 105 opcode, verificatore O(N) a singolo passaggio, 14 ProofRuleKinds.</td></tr>
+<tr><td>ISA core</td><td>ISA v1.0 congelata a 112 opcode, verificatore O(N) a singolo passaggio, 14 ProofRuleKinds.</td></tr>
 <tr><td>Flusso di controllo e dati</td><td>Flusso di controllo strutturato, funzioni, locali tipizzati, regioni crescibili, typestate di ownership delle regioni.</td></tr>
 <tr><td>I/O di sistema</td><td>Syscall OS con gate di capacità, socket TCP/UDP, epoll/kqueue/WSAPoll, canali e worker task.</td></tr>
 <tr><td>Servizi</td><td>Server HTTP KV, servizio SQLite, FFI C-ABI e librerie condivise.</td></tr>
@@ -85,7 +85,7 @@
 <h2>Fasi di Pmd</h2>
 <table>
 <tr><th>Fase</th><th>Versione</th><th>Lavoro</th></tr>
-<tr><td>0 — completata</td><td>0.1.0</td><td>Prima release pubblica 0.1.0: build, smoke test e questo sito web.</td></tr>
+<tr><td>0 — completata</td><td>0.9.0</td><td>Prima release pubblica 0.9.0: build, smoke test e questo sito web.</td></tr>
 <tr><td>1 — pubblicazione</td><td>0.1.x</td><td>Crea <code>PMD-Lang/pmd</code> su GitHub, abilita la CI, completa la suite di test completa su un runner normale, taglia il primo tarball di release, correggi <code>install.sh</code>.</td></tr>
 <tr><td>2 — packaging</td><td>0.2.0</td><td><code>pmd.toml</code> dipendenze + lockfile + indice di registro; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
 <tr><td>3 — stdlib</td><td>0.3.0</td><td>Regex, tempo, rand, crypto, env/process, FS più completo; decidi la storia dell'arità &gt; 4 (argomenti struct vs bump di formato versionato — mai silenzioso).</td></tr>
@@ -108,6 +108,6 @@
 <div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

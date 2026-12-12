@@ -12,10 +12,10 @@
   "k": "spec binary format PmdHeader NodeFrame ProofEntry"
  },
  {
-  "t": "ISAリファレンスカード — 105 凍結オペコード",
-  "d": "Pmd（.pd）の完全な 105 オペコード凍結 v1.0 ISA リファレンスカード：データ、算術、制御フロー、リージョン、syscall、ソケット、チャネル、FFI。",
+  "t": "ISAリファレンスカード — 112 凍結オペコード",
+  "d": "Pmd（.pd）の完全な 112 オペコード凍結 v1.0 ISA リファレンスカード：データ、算術、制御フロー、リージョン、syscall、ソケット、チャネル、FFI。",
   "u": "/ja/isa/",
-  "k": "isa opcode reference card 105"
+  "k": "isa opcode reference card 112"
  },
  {
   "t": "CLIリファレンス — pmd",
@@ -24,10 +24,10 @@
   "k": "cli pmd new check build run trace"
  },
  {
-  "t": "MCPサーバー — pmd-mcp",
-  "d": "pmd-mcp：AI エージェント向けに 11 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。",
+  "t": "MCPサーバー — pmd mcp",
+  "d": "pmd mcp：AI エージェント向けに 11 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。",
   "u": "/ja/mcp/",
-  "k": "mcp server pmd-mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc"
  },
  {
   "t": "標準ライブラリ — 11モジュール",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Pmdをインストール",
-  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 0.1.0 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
+  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 0.9.0 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
   "u": "/ja/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "ロードマップ",
-  "d": "Pmd ロードマップ：0.1.0 に含まれる機能と Pmd フェーズ 1〜5（公開、パッケージング、stdlib、ツール、証明）。",
+  "d": "Pmd ロードマップ：0.9.0 に含まれる機能と Pmd フェーズ 1〜5（公開、パッケージング、stdlib、ツール、証明）。",
   "u": "/ja/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "変更履歴",
-  "d": "Pmd 変更履歴：0.1.0 初の公開リリース。",
+  "d": "Pmd 変更履歴：0.9.0 初の公開リリース。",
   "u": "/ja/changelog/",
   "k": "changelog release history"
  },

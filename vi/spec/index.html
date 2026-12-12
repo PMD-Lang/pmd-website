@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/" class="active">Đặc tả</a>
@@ -71,8 +71,8 @@
 <main id="main"><div class="wrap">
 
 <h1>Đặc tả nhị phân Pmd v1.0 (đã đóng băng)</h1>
-<p><span class="badge green">ĐÃ ĐÓNG BĂNG</span> <span class="badge">105 opcodes · 0x01–0x92</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>Đây là bản tóm tắt chuẩn của định dạng <code>.pd</code> nhị phân v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), phát hành cùng Pmd 0.1.0. Toàn văn nằm trong repository dưới dạng <code>docs/pmd_spec_v1.md</code> (và lịch sử trước khi đóng băng trong <code>docs/pmd_spec_v0.md</code>). Phương trình cốt lõi: <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<p><span class="badge green">ĐÃ ĐÓNG BĂNG</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
+<p>Đây là bản tóm tắt chuẩn của định dạng <code>.pd</code> nhị phân v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), phát hành cùng Pmd 0.9.0. Toàn văn nằm trong repository dưới dạng <code>docs/pmd_spec_v1.md</code> (và lịch sử trước khi đóng băng trong <code>docs/pmd_spec_v0.md</code>). Phương trình cốt lõi: <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
 <div class="toc"><strong>Trên trang này</strong><ul><li><a href="#layout">Bố cục container</a></li><li><a href="#header">PmdHeader (64 byte)</a></li><li><a href="#frame">Bố cục NodeFrame 128-bit</a></li><li><a href="#proofs">Các loại ProofEntry</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">Xác minh &amp; liên kết</a></li><li><a href="#compat">Hợp đồng tương thích</a></li></ul></div>
 <h2 id="layout">Bố cục container</h2>
 <p>Một <code>.pd</code> image gồm 4 section bắt buộc và 3 trailing section tùy chọn:</p>
@@ -136,7 +136,7 @@
 <li><strong>schedule_hint</strong>: 4 bit cao = fusion group (0 chưa fuse, 1–15); 4 bit thấp = exec policy (0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
 <li><strong>token_op</strong>: 2 bit cao = TokenMode (<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume); middle 14 bits = arena_id; low 16 bits = version.</li>
 </ul>
-<p>Mọi toán hạng của node phải tham chiếu tới một node đã xuất hiện trước đó (<code>&lt; i</code>), đảm bảo xác minh một lần duyệt O(N) mà không cần backtracking. Xem toàn bộ danh mục 105 opcode trên <a href="/vi/isa/">trang ISA</a>.</p>
+<p>Mọi toán hạng của node phải tham chiếu tới một node đã xuất hiện trước đó (<code>&lt; i</code>), đảm bảo xác minh một lần duyệt O(N) mà không cần backtracking. Xem toàn bộ danh mục 112 opcode trên <a href="/vi/isa/">trang ISA</a>.</p>
 <h2 id="proofs">Các loại ProofEntry (mỗi loại 16 byte)</h2>
 <p>Mỗi <code>ProofEntry</code> là <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> nghĩa là <code>TRIVIAL_BY_SHAPE</code>.</p>
 <table>
@@ -168,7 +168,7 @@
 <h3>Mã thoát trap fail-closed</h3>
 <p>Người dùng <code>SysExit</code> mã là 0–63. Trap của ISA không trùng lặp: <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> out-of-bounds Gather/Region/ConstData/FfiBuf · <strong>72</strong> checked Div/Rem · <strong>73</strong> float-to-int Cast · <strong>74</strong> giới hạn cấp phát region · <strong>75</strong> tràn độ sâu gọi/ngăn xếp · <strong>76</strong> CallIndirect vượt biên.</p>
 <h2 id="compat">Hợp đồng tương thích</h2>
-<p>Trên mọi bản v1.x, magic, header, bố cục frame, các section 5a–5c, thuật toán graph_hash, toàn bộ 105 opcode, 13 ProofRuleKind, capability bit và trap code đều <strong>đóng băng vĩnh viễn</strong>. Bản minor v1.y chỉ được gán opcode, proof kind (≥ 14), capability bit (≥ 0x800) hoặc header byte dự trữ chưa từng được gán — và phải tăng byte minor version. Mọi thay đổi không tương thích đều cần major version 2.</p>
+<p>Trên mọi bản v1.x, magic, header, bố cục frame, các section 5a–5c, thuật toán graph_hash, toàn bộ 112 opcode, 13 ProofRuleKind, capability bit và trap code đều <strong>đóng băng vĩnh viễn</strong>. Bản minor v1.y chỉ được gán opcode, proof kind (≥ 14), capability bit (≥ 0x800) hoặc header byte dự trữ chưa từng được gán — và phải tăng byte minor version. Mọi thay đổi không tương thích đều cần major version 2.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -177,6 +177,6 @@
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

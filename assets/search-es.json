@@ -12,10 +12,10 @@
   "k": "spec binary format PmdHeader NodeFrame ProofEntry"
  },
  {
-  "t": "Tarjeta de referencia ISA — 105 opcodes congelados",
-  "d": "Tarjeta de referencia completa de la ISA congelada v1.0 de 105 opcodes para Pmd (.pd): datos, aritmética, flujo de control, regiones, llamadas al sistema, sockets, canales, FFI.",
+  "t": "Tarjeta de referencia ISA — 112 opcodes congelados",
+  "d": "Tarjeta de referencia completa de la ISA congelada v1.0 de 112 opcodes para Pmd (.pd): datos, aritmética, flujo de control, regiones, llamadas al sistema, sockets, canales, FFI.",
   "u": "/es/isa/",
-  "k": "isa opcode reference card 105"
+  "k": "isa opcode reference card 112"
  },
  {
   "t": "Referencia CLI — pmd",
@@ -24,10 +24,10 @@
   "k": "cli pmd new check build run trace"
  },
  {
-  "t": "Servidor MCP — pmd-mcp",
-  "d": "pmd-mcp: un servidor MCP stdio JSON-RPC 2.0 con 11 herramientas y 14 recursos integrados para agentes de IA.",
+  "t": "Servidor MCP — pmd mcp",
+  "d": "pmd mcp: un servidor MCP stdio JSON-RPC 2.0 con 11 herramientas y 14 recursos integrados para agentes de IA.",
   "u": "/es/mcp/",
-  "k": "mcp server pmd-mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc"
  },
  {
   "t": "Biblioteca estándar — 11 módulos",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Instalar Pmd",
-  "d": "Instale Pmd 0.1.0 en Ubuntu/Debian con el paquete .deb, el tarball de Linux, install.sh o cargo, además de un ejemplo de servidor web y la hoja de ruta del repositorio apt.",
+  "d": "Instale Pmd 0.9.0 en Ubuntu/Debian con el paquete .deb, el tarball de Linux, install.sh o cargo, además de un ejemplo de servidor web y la hoja de ruta del repositorio apt.",
   "u": "/es/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Hoja de ruta",
-  "d": "Hoja de ruta de Pmd: funciones incluidas en 0.1.0 y fases de Pmd 1–5 (publicación, empaquetado, stdlib, herramientas, prueba).",
+  "d": "Hoja de ruta de Pmd: funciones incluidas en 0.9.0 y fases de Pmd 1–5 (publicación, empaquetado, stdlib, herramientas, prueba).",
   "u": "/es/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "Changelog",
-  "d": "Changelog de Pmd: 0.1.0, primera versión pública.",
+  "d": "Changelog de Pmd: 0.9.0, primera versión pública.",
   "u": "/es/changelog/",
   "k": "changelog release history"
  },

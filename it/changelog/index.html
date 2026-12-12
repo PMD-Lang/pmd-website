@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog — Pmd (.pd)</title>
-<meta name="description" content="Changelog Pmd: 0.1.0 prima release pubblica.">
+<meta name="description" content="Changelog Pmd: 0.9.0 prima release pubblica.">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Changelog — Pmd (.pd)">
-<meta property="og:description" content="Changelog Pmd: 0.1.0 prima release pubblica.">
+<meta property="og:description" content="Changelog Pmd: 0.9.0 prima release pubblica.">
 <meta property="og:url" content="https://pmdlang.com/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principale"><a href="/it/">Home</a>
 <a href="/it/spec/">Spec</a>
@@ -71,13 +71,21 @@
 <main id="main"><div class="wrap">
 
 <h1>Changelog</h1>
-<p>Tutti i cambiamenti notevoli al formato binario Pmd, al verificatore, al motore di esecuzione e ai compilatori AOT nativi. Pmd 0.1.0 è la prima release pubblica.</p>
-<h2>[0.1.0] — 2026-12-11 — Prima release pubblica</h2>
+<section class="card"><h2>[0.9.0] — 2026-12-12 — Clean-room core</h2>
+<ul><li>112 opcodes; .pd binary format v1.2 (v1.0/v1.1 files still decode).</li>
+<li>Full native AOT compiler: all 112 opcodes on x86_64 and AArch64, SIMD vector codegen (SSE2/NEON).</li>
+<li>Closures, module globals/constants, result_i64, capability-gated C-ABI FFI.</li>
+<li>Pmd Web: HTTP keep-alive, custom headers, chunked bodies, gzip.</li>
+<li>Package manager with path/registry/git dependencies and checksum lockfile; MCP resources/prompts; LSP completion/hover/definition; frame debugger; AWS Lambda runtime.</li>
+<li>Release packages: .deb and Linux tarballs for x86_64 and AArch64 via GitHub Releases, plus install.sh.</li></ul></section>
+
+<p>Tutti i cambiamenti notevoli al formato binario Pmd, al verificatore, al motore di esecuzione e ai compilatori AOT nativi. Pmd 0.9.0 è la prima release pubblica.</p>
+<h2>[0.9.0] — 2026-12-11 — Prima release pubblica</h2>
 <ul>
-<li><strong>Formato binario v1.0 congelato</strong>: 105 opcode (0x01–0x92), 14 ProofRuleKinds, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> file, sezioni 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
-<li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd-mcp</code> server (11 strumenti, 14 risorse), <code>pmd-bench</code> (benchmark + fuzzing).</li>
+<li><strong>Formato binario v1.0 congelato</strong>: 112 opcode (0x01–0xd2), 14 ProofRuleKinds, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> file, sezioni 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
+<li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> server (11 strumenti, 14 risorse), <code>pmd bench</code> (benchmark + fuzzing).</li>
 <li><strong>Lingua</strong>: flusso di controllo strutturato, funzioni e ricorsione, locali tipizzati, regioni crescibili con typestate di ownership, linking verificato dei moduli, I/O OS con gate di capacità, canali e worker task 1:1, FFI C-ABI e librerie condivise.</li>
-<li><strong>Backend</strong>: quattro target AOT nativi senza LLVM — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — con parità di opcode 105/105.</li>
+<li><strong>Backend</strong>: quattro target AOT nativi senza LLVM — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — con parità di opcode 112/112.</li>
 <li><strong>Stdlib</strong>: 11 moduli zero-nuovi-opcode (<code>vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls</code>).</li>
 <li><strong>Verifica</strong>: verificatore O(N) a singolo passaggio, <code>PMD-E001..PMD-E093</code> diagnostica strutturata, prove Kani di model-checking limitato, fuzzing avversariale/differenziale deterministico, suite di conformità cross-architettura da 64 programmi.</li>
 <li><strong>Benchmark</strong>: risultato di riferimento Pmd-50 pass@1 = 96% (48/50), pass@2 = 98% (49/50); server HTTP KV di riferimento 1,73×–2,84× vs Go <code>net/http</code>.</li>
@@ -93,6 +101,6 @@
 <div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Servidor MCP — pmd-mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd-mcp: um servidor MCP stdio JSON-RPC 2.0 com 11 ferramentas e 14 recursos embutidos para agentes de IA.">
+<title>Servidor MCP — pmd mcp — Pmd (.pd)</title>
+<meta name="description" content="pmd mcp: um servidor MCP stdio JSON-RPC 2.0 com 11 ferramentas e 14 recursos embutidos para agentes de IA.">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -38,8 +38,8 @@
 <meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
-<meta property="og:title" content="MCP Server — pmd-mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd-mcp: um servidor MCP stdio JSON-RPC 2.0 com 11 ferramentas e 14 recursos embutidos para agentes de IA.">
+<meta property="og:title" content="MCP Server — pmd mcp — Pmd (.pd)">
+<meta property="og:description" content="pmd mcp: um servidor MCP stdio JSON-RPC 2.0 com 11 ferramentas e 14 recursos embutidos para agentes de IA.">
 <meta property="og:url" content="https://pmdlang.com/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Saltar para o conteúdo</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/pt/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/pt/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/pt/">Início</a>
 <a href="/pt/spec/">Espec.</a>
@@ -70,24 +70,24 @@
 </div></header>
 <main id="main"><div class="wrap">
 
-<h1>Servidor MCP — <code>pmd-mcp</code></h1>
+<h1>Servidor MCP — <code>pmd mcp</code></h1>
 <p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 ferramentas</span> <span class="badge">14 recursos</span></p>
-<p><code>pmd-mcp</code> é um servidor MCP stdio sem dependências que se conecta diretamente aos clientes de agentes de IA (Claude Code, Cursor, harnesses compatíveis com MCP). Os agentes montam, verificam, testam, autoajustam e compilam programas <code>.pd</code> sem sair da conversa — e cada operação passa pelo mesmo verificador O(N) da CLI. O manifesto do servidor está publicado em <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+<p><code>pmd mcp</code> é um servidor MCP stdio sem dependências que se conecta diretamente aos clientes de agentes de IA (Claude Code, Cursor, harnesses compatíveis com MCP). Os agentes montam, verificam, testam, autoajustam e compilam programas <code>.pd</code> sem sair da conversa — e cada operação passa pelo mesmo verificador O(N) da CLI. O manifesto do servidor está publicado em <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Configuração</h2>
 <pre><code>{
   "mcpServers": {
     "pmd": {
-      "command": "pmd-mcp",
+      "command": "pmd mcp",
       "args": [],
       "transport": "stdio"
     }
   }
 }</code></pre>
-<div class="notice"><b>Nota:</b> <code>pmd-mcp</code> não tem a opção <code>--help</code> — é um servidor stdio que bloqueia aguardando stdin. Configure-o em um cliente MCP; não o execute diretamente em um terminal.</div>
+<div class="notice"><b>Nota:</b> <code>pmd mcp</code> não tem a opção <code>--help</code> — é um servidor stdio que bloqueia aguardando stdin. Configure-o em um cliente MCP; não o execute diretamente em um terminal.</div>
 <h2>As 11 ferramentas</h2>
 <table>
 <tr><th>Ferramenta</th><th>O que faz</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>Lê o cartão ISA embutido de 105 opcodes, filtra por tópico ou nome de opcode, ou inspeciona qualquer um dos 11 módulos stdlib com modelos de chamada prontos para colar.</td></tr>
+<tr><td><code>pmd_isa_reference</code></td><td>Lê o cartão ISA embutido de 112 opcodes, filtra por tópico ou nome de opcode, ou inspeciona qualquer um dos 11 módulos stdlib com modelos de chamada prontos para colar.</td></tr>
 <tr><td><code>pmd_assemble_and_verify</code></td><td>Monta texto <code>.pds</code> em um binário <code>.pd</code> e executa o verificador O(N) (&lt; 0.1 ms). Modos: executável / módulo; saída de texto / JSON.</td></tr>
 <tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>Retorna um diagnóstico JSON determinístico com um código <code>PMD-E*</code> estável, contexto esperado/real, uma dica de reparo e um exemplo concreto de correção <code>.pds</code>.</td></tr>
 <tr><td><code>pmd_link_modules</code></td><td>Verifica e vincula de forma determinística 1–32 módulos <code>.pds</code> (stdlib prefixável), com aplicação de zero escalonamento de capacidades; suporta vinculação de biblioteca compartilhada (<code>PDFX</code>) e saída de arquivo <code>.pd</code>.</td></tr>
@@ -101,7 +101,7 @@
 </table>
 <h2>Recursos embutidos (14)</h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> — cartão completo da ISA de 105 opcodes.</li>
+<li><code>pmd://spec/isa-card</code> — cartão completo da ISA de 112 opcodes.</li>
 <li><code>pmd://spec/diagnostics</code> — guia de diagnóstico <code>PMD-E001..PMD-E093</code> e ciclo de reparo.</li>
 <li><code>pmd://stdlib/catalog</code> — resumo dos 11 módulos da stdlib.</li>
 <li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — código-fonte <code>.pds</code> literal de cada módulo.</li>
@@ -121,6 +121,6 @@
 <div><h4>Projeto</h4><ul><li><a href="/pt/roadmap/">Roteiro</a></li><li><a href="/pt/changelog/">Changelog</a></li><li><a href="/pt/benchmark/">Benchmarks</a></li><li><a href="/pt/whitepaper/">Whitepaper</a></li><li><a href="/pt/about/">Licença e atribuição</a></li></ul></div>
 <div><h4>Contato</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código-fonte</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

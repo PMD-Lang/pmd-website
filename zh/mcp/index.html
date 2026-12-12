@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCP 服务器 — pmd-mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd-mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 11 个工具与 14 个内嵌资源。">
+<title>MCP 服务器 — pmd mcp — Pmd (.pd)</title>
+<meta name="description" content="pmd mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 11 个工具与 14 个内嵌资源。">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -38,8 +38,8 @@
 <meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
-<meta property="og:title" content="MCP 服务器 — pmd-mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd-mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 11 个工具与 14 个内嵌资源。">
+<meta property="og:title" content="MCP 服务器 — pmd mcp — Pmd (.pd)">
+<meta property="og:description" content="pmd mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 11 个工具与 14 个内嵌资源。">
 <meta property="og:url" content="https://pmdlang.com/zh/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -70,24 +70,24 @@
 </div></header>
 <main id="main"><div class="wrap">
 
-<h1>MCP 服务器 — <code>pmd-mcp</code></h1>
+<h1>MCP 服务器 — <code>pmd mcp</code></h1>
 <p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 个工具</span> <span class="badge">14 个资源</span></p>
-<p><code>pmd-mcp</code> 是一个零依赖的 stdio MCP 服务器，可直接接入 AI 智能体客户端（Claude Code、Cursor、兼容 MCP 的工具链）。智能体无需离开对话即可组装、验证、测试、自动调优与编译 <code>.pd</code> 程序——每次操作都经过与 CLI 相同的 O(N) 验证器。服务器清单发布于 <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+<p><code>pmd mcp</code> 是一个零依赖的 stdio MCP 服务器，可直接接入 AI 智能体客户端（Claude Code、Cursor、兼容 MCP 的工具链）。智能体无需离开对话即可组装、验证、测试、自动调优与编译 <code>.pd</code> 程序——每次操作都经过与 CLI 相同的 O(N) 验证器。服务器清单发布于 <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>配置</h2>
 <pre><code>{
   "mcpServers": {
     "pmd": {
-      "command": "pmd-mcp",
+      "command": "pmd mcp",
       "args": [],
       "transport": "stdio"
     }
   }
 }</code></pre>
-<div class="notice"><b>注意：</b> <code>pmd-mcp</code> 没有 <code>--help</code> 标志——它是一个 stdio 服务器，会阻塞等待 stdin。请在 MCP 客户端中配置它；不要直接在终端中运行。</div>
+<div class="notice"><b>注意：</b> <code>pmd mcp</code> 没有 <code>--help</code> 标志——它是一个 stdio 服务器，会阻塞等待 stdin。请在 MCP 客户端中配置它；不要直接在终端中运行。</div>
 <h2>11 个工具</h2>
 <table>
 <tr><th>工具</th><th>功能</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>读取内嵌的 105 条操作码 ISA 卡，按主题或操作码名称筛选，或查看 11 个标准库模块中的任意一个，附可直接粘贴的调用模板。</td></tr>
+<tr><td><code>pmd_isa_reference</code></td><td>读取内嵌的 112 条操作码 ISA 卡，按主题或操作码名称筛选，或查看 11 个标准库模块中的任意一个，附可直接粘贴的调用模板。</td></tr>
 <tr><td><code>pmd_assemble_and_verify</code></td><td>组装 <code>.pds</code> 文本为 <code>.pd</code> 二进制文件并运行 O(N) 验证器（&lt; 0.1 毫秒）。模式：executable / module；文本 / JSON 输出。</td></tr>
 <tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>返回确定性 JSON 诊断，包含稳定的 <code>PMD-E*</code> 代码、预期/实际上下文、修复提示与具体的 <code>.pds</code> 示例修复。</td></tr>
 <tr><td><code>pmd_link_modules</code></td><td>验证并确定性链接 1–32 个 <code>.pds</code> 模块（标准库可前置），强制零能力提升；支持共享库（<code>PDFX</code>）链接与 <code>.pd</code> 文件输出。</td></tr>
@@ -101,7 +101,7 @@
 </table>
 <h2>内嵌资源（14）</h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> ——完整的 105 条操作码 ISA 卡。</li>
+<li><code>pmd://spec/isa-card</code> ——完整的 112 条操作码 ISA 卡。</li>
 <li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> 诊断指南与修复循环。</li>
 <li><code>pmd://stdlib/catalog</code> ——全部 11 个标准库模块的摘要。</li>
 <li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> ——逐字 <code>.pds</code> 源代码。</li>
@@ -121,6 +121,6 @@
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

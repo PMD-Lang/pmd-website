@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/">Spec</a>
@@ -71,7 +71,16 @@
 <main id="main"><div class="wrap">
 
 <h1>Benchmarks</h1>
-<div class="notice"><b>Honesty note:</b> every figure on this page is a <strong>reference measurement</strong> published with Pmd 0.1.0. <strong>None of it has been independently re-run for this release yet.</strong> Treat the numbers as reference results, not as independently verified Pmd results. Re-measurement on neutral hardware is tracked on the <a href="/roadmap/">roadmap</a>.</div>
+<section class="card"><h2>Pmd 0.9.0 — measured native AOT vs interpreter</h2>
+<p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU, release build, best of 5 runs including process start). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64).</p>
+<table><thead><tr><th>Program</th><th>Interpreter</th><th>AOT native</th><th>Speedup</th></tr></thead><tbody>
+<tr><td>Vector (arena 1M, 10 passes)</td><td>146.5 ms</td><td>46.4 ms</td><td>3.2x</td></tr>
+<tr><td>fib(27) recursion</td><td>435.6 ms</td><td>15.0 ms</td><td>29.0x</td></tr>
+<tr><td>JSON parse/get/stringify x200k</td><td>501.6 ms</td><td>180.4 ms</td><td>2.8x</td></tr>
+<tr><td>String concat/slice x200k</td><td>105.1 ms</td><td>9.8 ms</td><td>10.7x</td></tr>
+</tbody></table></section>
+
+<div class="notice"><b>Honesty note:</b> every figure on this page is a <strong>reference measurement</strong> published with Pmd 0.9.0. <strong>None of it has been independently re-run for this release yet.</strong> Treat the numbers as reference results, not as independently verified Pmd results. Re-measurement on neutral hardware is tracked on the <a href="/roadmap/">roadmap</a>.</div>
 <h2>Filter–square–sum: one byte, 4.72×</h2>
 <p>Workload: 10,000,000 f64 values (80 MB) — filter &gt; 1000.0, square, sum. Changing only byte 2 (<code>schedule_hint</code>) of the multiply node:</p>
 <table>
@@ -93,17 +102,17 @@
 <p>64-program cross-architecture suite (50 Pmd-50 tasks + 14 exit programs: brainfuck, fib, quicksort, sieve, sha256, json_parser, kv_store, wc/grep/cat, csv_agg, http_kv_server, sqlite_service) — every program round-trips through <code>.pd</code>, cross-compiles to both x86_64 and AArch64 Linux, and executes natively matching Tier 0. Verify/codegen scales linearly (≤ 50 ns/node at 60k nodes).</p>
 <h2>How to reproduce</h2>
 <pre><code>cargo test --release --lib        # conformance + differential suites
-pmd-bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
-pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
+pmd bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
+pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 <p>Methodology, hardware and full result tables will be published with the re-measurement run. If you re-run any of this, please share the numbers — mail <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
-<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.0</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li></ul></div>
+<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark figures on this site are reference measurements, not yet independently re-run for this release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Benchmark figures for Pmd 0.9.0 were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

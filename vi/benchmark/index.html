@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -71,7 +71,16 @@
 <main id="main"><div class="wrap">
 
 <h1>Benchmark</h1>
-<div class="notice"><b>Lưu ý trung thực:</b> mọi con số trên trang này đều là <strong>số liệu tham chiếu</strong> được công bố cùng Pmd 0.1.0. <strong>Chưa có con số nào được chạy lại độc lập cho bản phát hành này.</strong> Hãy xem các con số là kết quả tham chiếu, không phải kết quả Pmd đã xác minh độc lập. Việc đo lại trên phần cứng trung lập được theo dõi trên <a href="/vi/roadmap/">lộ trình</a>.</div>
+<section class="card"><h2>Pmd 0.9.0 — measured native AOT vs interpreter</h2>
+<p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU, release build, best of 5 runs including process start). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64).</p>
+<table><thead><tr><th>Program</th><th>Interpreter</th><th>AOT native</th><th>Speedup</th></tr></thead><tbody>
+<tr><td>Vector (arena 1M, 10 passes)</td><td>146.5 ms</td><td>46.4 ms</td><td>3.2x</td></tr>
+<tr><td>fib(27) recursion</td><td>435.6 ms</td><td>15.0 ms</td><td>29.0x</td></tr>
+<tr><td>JSON parse/get/stringify x200k</td><td>501.6 ms</td><td>180.4 ms</td><td>2.8x</td></tr>
+<tr><td>String concat/slice x200k</td><td>105.1 ms</td><td>9.8 ms</td><td>10.7x</td></tr>
+</tbody></table></section>
+
+<div class="notice"><b>Lưu ý trung thực:</b> mọi con số trên trang này đều là <strong>số liệu tham chiếu</strong> được công bố cùng Pmd 0.9.0. <strong>Chưa có con số nào được chạy lại độc lập cho bản phát hành này.</strong> Hãy xem các con số là kết quả tham chiếu, không phải kết quả Pmd đã xác minh độc lập. Việc đo lại trên phần cứng trung lập được theo dõi trên <a href="/vi/roadmap/">lộ trình</a>.</div>
 <h2>Lọc–bình phương–cộng tổng: một byte, 4,72×</h2>
 <p>Workload: 10.000.000 giá trị f64 (80 MB) — lọc &gt; 1000.0, bình phương, cộng tổng. Chỉ cần đổi byte 2 (<code>schedule_hint</code>) của node nhân:</p>
 <table>
@@ -93,8 +102,8 @@
 <p>Bộ 64 chương trình đa kiến trúc (50 task Pmd-50 + 14 chương trình exit: brainfuck, fib, quicksort, sieve, sha256, json_parser, kv_store, wc/grep/cat, csv_agg, http_kv_server, sqlite_service) — mọi chương trình đều round-trip qua <code>.pd</code>, cross-compile sang cả Linux x86_64 và AArch64, và thực thi native khớp Tier 0. Verify/codegen mở rộng tuyến tính (≤ 50 ns/node ở 60k node).</p>
 <h2>Cách tái tạo</h2>
 <pre><code>cargo test --release --lib        # conformance + differential suites
-pmd-bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
-pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
+pmd bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
+pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 <p>Phương pháp, phần cứng và bảng kết quả đầy đủ sẽ được công bố cùng đợt đo lại. Nếu bạn chạy lại bất kỳ phần nào, xin hãy chia sẻ các con số — gửi mail tới <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
 
 </div></main>
@@ -104,6 +113,6 @@ pmd-bench                         # Pmd-50 + service benchmarks</code></pre>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

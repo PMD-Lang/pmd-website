@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISA 레퍼런스 카드 — 105개 동결 옵코드 — Pmd (.pd)</title>
-<meta name="description" content="Pmd (.pd)용 완전한 105개 옵코드 동결 v1.0 ISA 레퍼런스 카드: 데이터, 산술, 제어 흐름, 리전, 시스템 콜, 소켓, 채널, FFI.">
+<title>ISA 레퍼런스 카드 — 112개 동결 옵코드 — Pmd (.pd)</title>
+<meta name="description" content="Pmd (.pd)용 완전한 112개 옵코드 동결 v1.0 ISA 레퍼런스 카드: 데이터, 산술, 제어 흐름, 리전, 시스템 콜, 소켓, 채널, FFI.">
 <link rel="canonical" href="https://pmdlang.com/isa/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/isa/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/isa/">
@@ -38,8 +38,8 @@
 <meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
-<meta property="og:title" content="ISA 레퍼런스 카드 — 105개 동결 옵코드 — Pmd (.pd)">
-<meta property="og:description" content="Pmd (.pd)용 완전한 105개 옵코드 동결 v1.0 ISA 레퍼런스 카드: 데이터, 산술, 제어 흐름, 리전, 시스템 콜, 소켓, 채널, FFI.">
+<meta property="og:title" content="ISA 레퍼런스 카드 — 112개 동결 옵코드 — Pmd (.pd)">
+<meta property="og:description" content="Pmd (.pd)용 완전한 112개 옵코드 동결 v1.0 ISA 레퍼런스 카드: 데이터, 산술, 제어 흐름, 리전, 시스템 콜, 소켓, 채널, FFI.">
 <meta property="og:url" content="https://pmdlang.com/isa/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/">홈</a>
 <a href="/ko/spec/">사양</a>
@@ -70,11 +70,11 @@
 </div></header>
 <main id="main"><div class="wrap">
 
-<h1>ISA 레퍼런스 카드 — 105개 동결 옵코드</h1>
-<p><span class="badge green">동결됨 v1.0</span> <span class="badge">0x01–0x92</span> <span class="badge">14개 ProofRuleKind</span></p>
+<h1>ISA 레퍼런스 카드 — 112개 동결 옵코드</h1>
+<p><span class="badge green">동결됨 v1.0</span> <span class="badge">0x01–0xd2</span> <span class="badge">14개 ProofRuleKind</span></p>
 <p>모든 Pmd 프로그램은 고정 16바이트 <code>NodeFrame</code> 명령어입니다. 모든 피연산자는 엄격히 이전 노드(또는 <code>Func</code>..<code>End</code>). 아래 표를 권위 있는 빠른 참조로 사용하세요. 규범 텍스트는 <a href="/ko/spec/">v1.0 사양</a>.</p>
 <div class="toc"><strong>옵코드 그룹</strong><ul>
-<li><a href="#g-data">데이터, 상수 및 로컬 — 0x01–0x09(9개)</a></li>
+<li><a href="#g-data">데이터, 상수 및 로컬 — 0x01–0xd2(9개)</a></li>
 <li><a href="#g-arith">산술, 수학, 리덕션 및 비트 연산 — 0x10–0x2F, 0x38–0x39(34개)</a></li>
 <li><a href="#g-io">하드웨어 I/O 및 계약 — 0x30, 0x40(2개)</a></li>
 <li><a href="#g-control">제어 흐름, 함수 및 디스패치 — 0x50–0x5C(13개)</a></li>
@@ -85,7 +85,7 @@
 <li><a href="#g-ffi">C-ABI FFI — 0x91–0x92(2개)</a></li>
 </ul></div>
 <p><label>옵코드 필터: <input id="isa-filter" type="search" placeholder="예: RegionLoad, 0x63, epoll…" style="background:#111827;border:1px solid #1e293b;color:#f8fafc;border-radius:8px;padding:7px 10px;width:280px"></label></p>
-<h2 id="g-data">데이터, 상수 및 로컬 — 0x01–0x09(9개)</h2><table class="opcodes"><tr><th>옵코드</th><th>이름</th><th>설명</th></tr><tr><td><code>0x01</code></td><td><code>ArenaInput</code></td><td>아레나에서 컬럼형 f64 슬라이스를 로드합니다.</td></tr><tr><td><code>0x02</code></td><td><code>ConstF64</code></td><td>64비트 IEEE-754 부동소수점 상수.</td></tr><tr><td><code>0x03</code></td><td><code>ArenaSlice</code></td><td>SliceBounds 증명으로 보증된 제로카피 서브슬라이스.</td></tr><tr><td><code>0x04</code></td><td><code>ArenaMutate</code></td><td>제자리 선형 변경. AffineToken을 소비하고 버전을 +1 올립니다.</td></tr><tr><td><code>0x05</code></td><td><code>ConstI64</code></td><td>64비트 2의 보수 정수 상수.</td></tr><tr><td><code>0x06</code></td><td><code>LocalGet</code></td><td>확실히 초기화된 스칼라 로컬 슬롯을 읽습니다.</td></tr><tr><td><code>0x07</code></td><td><code>LocalSet</code></td><td>스칼라 값을 로컬 슬롯에 씁니다.</td></tr><tr><td><code>0x08</code></td><td><code>ConstDataLen</code></td><td>const_data 세그먼트의 바이트 길이.</td></tr><tr><td><code>0x09</code></td><td><code>ConstDataLoad</code></td><td>const_data 세그먼트에서 u8 또는 리틀엔디안 i64를 로드합니다.</td></tr></table>
+<h2 id="g-data">데이터, 상수 및 로컬 — 0x01–0xd2(9개)</h2><table class="opcodes"><tr><th>옵코드</th><th>이름</th><th>설명</th></tr><tr><td><code>0x01</code></td><td><code>ArenaInput</code></td><td>아레나에서 컬럼형 f64 슬라이스를 로드합니다.</td></tr><tr><td><code>0x02</code></td><td><code>ConstF64</code></td><td>64비트 IEEE-754 부동소수점 상수.</td></tr><tr><td><code>0x03</code></td><td><code>ArenaSlice</code></td><td>SliceBounds 증명으로 보증된 제로카피 서브슬라이스.</td></tr><tr><td><code>0x04</code></td><td><code>ArenaMutate</code></td><td>제자리 선형 변경. AffineToken을 소비하고 버전을 +1 올립니다.</td></tr><tr><td><code>0x05</code></td><td><code>ConstI64</code></td><td>64비트 2의 보수 정수 상수.</td></tr><tr><td><code>0x06</code></td><td><code>LocalGet</code></td><td>확실히 초기화된 스칼라 로컬 슬롯을 읽습니다.</td></tr><tr><td><code>0x07</code></td><td><code>LocalSet</code></td><td>스칼라 값을 로컬 슬롯에 씁니다.</td></tr><tr><td><code>0x08</code></td><td><code>ConstDataLen</code></td><td>const_data 세그먼트의 바이트 길이.</td></tr><tr><td><code>0x09</code></td><td><code>ConstDataLoad</code></td><td>const_data 세그먼트에서 u8 또는 리틀엔디안 i64를 로드합니다.</td></tr></table>
 <h2 id="g-arith">산술, 수학, 리덕션 및 비트 연산 — 0x10–0x2F, 0x38–0x39(34개)</h2><table class="opcodes"><tr><th>옵코드</th><th>이름</th><th>설명</th></tr><tr><td><code>0x10</code></td><td><code>Add</code></td><td>요소별 / 스칼라 덧셈.</td></tr><tr><td><code>0x11</code></td><td><code>Sub</code></td><td>요소별 / 스칼라 뺄셈.</td></tr><tr><td><code>0x12</code></td><td><code>Mul</code></td><td>요소별 / 스칼라 곱셈.</td></tr><tr><td><code>0x13</code></td><td><code>Div</code></td><td>F64 나눗셈 또는 검사된 스칼라 I64/U8 나눗셈(트랩 72).</td></tr><tr><td><code>0x14</code></td><td><code>CmpGt</code></td><td>분기 없는 초과 술어.</td></tr><tr><td><code>0x15</code></td><td><code>SelectZero</code></td><td>분기 없는 선택: mask ? value : 0.</td></tr><tr><td><code>0x16</code></td><td><code>Min</code></td><td>분기 없는 요소별 최솟값.</td></tr><tr><td><code>0x17</code></td><td><code>Max</code></td><td>분기 없는 요소별 최댓값.</td></tr><tr><td><code>0x18</code></td><td><code>CmpLt</code></td><td>분기 없는 미만 술어.</td></tr><tr><td><code>0x19</code></td><td><code>CmpEq</code></td><td>분기 없는 동등 술어.</td></tr><tr><td><code>0x1A</code></td><td><code>Abs</code></td><td>IEEE-754 절댓값.</td></tr><tr><td><code>0x1B</code></td><td><code>Sqrt</code></td><td>IEEE-754 제곱근.</td></tr><tr><td><code>0x1C</code></td><td><code>Floor</code></td><td>-무한대 방향으로 반올림합니다.</td></tr><tr><td><code>0x1D</code></td><td><code>Ceil</code></td><td>+무한대 방향으로 반올림합니다.</td></tr><tr><td><code>0x1E</code></td><td><code>Ln</code></td><td>요소별 자연 로그.</td></tr><tr><td><code>0x1F</code></td><td><code>Exp</code></td><td>요소별 자연 지수.</td></tr><tr><td><code>0x20</code></td><td><code>FilterCompact</code></td><td>마스크가 참인 요소만 유지하는 스트림 압축.</td></tr><tr><td><code>0x21</code></td><td><code>ReduceSum</code></td><td>수평 합. 표준 왼쪽 쌍 8레인 폴드, 모든 곳에서 비트 동일.</td></tr><tr><td><code>0x22</code></td><td><code>ReduceMax</code></td><td>수평 최댓값 리덕션.</td></tr><tr><td><code>0x23</code></td><td><code>Gather</code></td><td>간접 인덱스 gather, GatherIndexInBounds로 보증됨.</td></tr><tr><td><code>0x24</code></td><td><code>ReduceMin</code></td><td>수평 최솟값 리덕션.</td></tr><tr><td><code>0x25</code></td><td><code>MaskAnd</code></td><td>불리언 마스크 논리곱.</td></tr><tr><td><code>0x26</code></td><td><code>MaskOr</code></td><td>불리언 마스크 논리합.</td></tr><tr><td><code>0x27</code></td><td><code>Fma</code></td><td>단일 반올림 융합 곱셈-덧셈 x*y+z.</td></tr><tr><td><code>0x28</code></td><td><code>MaskNot</code></td><td>스칼라 불리언 마스크 부정.</td></tr><tr><td><code>0x29</code></td><td><code>Cast</code></td><td>명시적 스칼라 캐스트. 잘못된 float-to-int는 트랩(exit 73).</td></tr><tr><td><code>0x2A</code></td><td><code>BitAnd</code></td><td>스칼라 I64/U8 비트 AND.</td></tr><tr><td><code>0x2B</code></td><td><code>BitOr</code></td><td>스칼라 I64/U8 비트 OR.</td></tr><tr><td><code>0x2C</code></td><td><code>BitXor</code></td><td>스칼라 I64/U8 비트 XOR.</td></tr><tr><td><code>0x2D</code></td><td><code>Shl</code></td><td>스칼라 왼쪽 시프트.</td></tr><tr><td><code>0x2E</code></td><td><code>ShrU</code></td><td>스칼라 논리 오른쪽 시프트.</td></tr><tr><td><code>0x2F</code></td><td><code>Rem</code></td><td>검사된 스칼라 나머지(트랩 72).</td></tr><tr><td><code>0x38</code></td><td><code>ShrS</code></td><td>스칼라 I64 산술 오른쪽 시프트.</td></tr><tr><td><code>0x39</code></td><td><code>CmpLtU</code></td><td>스칼라 I64 부호 없는 미만 비교.</td></tr></table>
 <h2 id="g-io">하드웨어 I/O 및 계약 — 0x30, 0x40(2개)</h2><table class="opcodes"><tr><th>옵코드</th><th>이름</th><th>설명</th></tr><tr><td><code>0x30</code></td><td><code>RingEnqueue</code></td><td>하드웨어 링 버퍼에 출력을 큐에 넣습니다(cap NET_RING).</td></tr><tr><td><code>0x40</code></td><td><code>AssertContract</code></td><td>유한하고 NaN이 아닌 스칼라 출력을 단언합니다(트랩 70).</td></tr></table>
 <h2 id="g-control">제어 흐름, 함수 및 디스패치 — 0x50–0x5C(13개)</h2><table class="opcodes"><tr><th>옵코드</th><th>이름</th><th>설명</th></tr><tr><td><code>0x50</code></td><td><code>Block</code></td><td>구조적 순방향 종료 블록 헤더.</td></tr><tr><td><code>0x51</code></td><td><code>Loop</code></td><td>구조적 역방향 분기 루프 헤더(DIVERGE가 없는 경우 LoopBound 필요).</td></tr><tr><td><code>0x52</code></td><td><code>If</code></td><td>구조적 조건 헤더.</td></tr><tr><td><code>0x53</code></td><td><code>Else</code></td><td>상위 If의 대체 분기 구분자.</td></tr><tr><td><code>0x54</code></td><td><code>End</code></td><td>Func, Block, Loop 또는 If의 종료자.</td></tr><tr><td><code>0x55</code></td><td><code>Br</code></td><td>무조건 상대 구조적 분기.</td></tr><tr><td><code>0x56</code></td><td><code>BrIf</code></td><td>조건부 상대 구조적 분기.</td></tr><tr><td><code>0x57</code></td><td><code>Func</code></td><td>함수 범위 헤더.</td></tr><tr><td><code>0x58</code></td><td><code>Return</code></td><td>상위 함수에서 반환합니다.</td></tr><tr><td><code>0x59</code></td><td><code>Call</code></td><td>직접 함수 호출.</td></tr><tr><td><code>0x5A</code></td><td><code>CallArg</code></td><td>Call / CallIndirect / TaskSpawn / FfiCall 앞에 오는 추가 인수.</td></tr><tr><td><code>0x5B</code></td><td><code>BrTable</code></td><td>조밀한 다방향 구조적 스위치.</td></tr><tr><td><code>0x5C</code></td><td><code>CallIndirect</code></td><td>CallTable을 통한 타입 간접 호출(범위 초과 시 트랩 76).</td></tr></table>
@@ -167,6 +167,6 @@ r.style.display=(!q||r.textContent.toLowerCase().indexOf(q)>=0)?"":"none";});});
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

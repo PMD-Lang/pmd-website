@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>変更履歴 — Pmd (.pd)</title>
-<meta name="description" content="Pmd 変更履歴：0.1.0 初の公開リリース。">
+<meta name="description" content="Pmd 変更履歴：0.9.0 初の公開リリース。">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="変更履歴 — Pmd (.pd)">
-<meta property="og:description" content="Pmd 変更履歴：0.1.0 初の公開リリース。">
+<meta property="og:description" content="Pmd 変更履歴：0.9.0 初の公開リリース。">
 <meta property="og:url" content="https://pmdlang.com/ja/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -71,13 +71,21 @@
 <main id="main"><div class="wrap">
 
 <h1>変更履歴</h1>
-<p>Pmd バイナリ形式、検証器、実行エンジン、ネイティブ AOT コンパイラのすべての注目すべき変更。Pmd 0.1.0 は初の公開リリースである。</p>
-<h2>[0.1.0] — 2026-12-11 — 初の公開リリース</h2>
+<section class="card"><h2>[0.9.0] — 2026-12-12 — Clean-room core</h2>
+<ul><li>112 opcodes; .pd binary format v1.2 (v1.0/v1.1 files still decode).</li>
+<li>Full native AOT compiler: all 112 opcodes on x86_64 and AArch64, SIMD vector codegen (SSE2/NEON).</li>
+<li>Closures, module globals/constants, result_i64, capability-gated C-ABI FFI.</li>
+<li>Pmd Web: HTTP keep-alive, custom headers, chunked bodies, gzip.</li>
+<li>Package manager with path/registry/git dependencies and checksum lockfile; MCP resources/prompts; LSP completion/hover/definition; frame debugger; AWS Lambda runtime.</li>
+<li>Release packages: .deb and Linux tarballs for x86_64 and AArch64 via GitHub Releases, plus install.sh.</li></ul></section>
+
+<p>Pmd バイナリ形式、検証器、実行エンジン、ネイティブ AOT コンパイラのすべての注目すべき変更。Pmd 0.9.0 は初の公開リリースである。</p>
+<h2>[0.9.0] — 2026-12-11 — 初の公開リリース</h2>
 <ul>
-<li><strong>凍結済み v1.0 バイナリ形式</strong>：105 オペコード（0x01–0x92）、14 の ProofRuleKind、 <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> ファイル、セクション 5a〜5d（<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
-<li><strong>ツールチェーン</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd-mcp</code> サーバー（11 ツール、14 リソース）、 <code>pmd-bench</code> （ベンチマーク + ファジング）。</li>
+<li><strong>凍結済み v1.0 バイナリ形式</strong>：112 オペコード（0x01–0xd2）、14 の ProofRuleKind、 <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> ファイル、セクション 5a〜5d（<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
+<li><strong>ツールチェーン</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> サーバー（11 ツール、14 リソース）、 <code>pmd bench</code> （ベンチマーク + ファジング）。</li>
 <li><strong>言語</strong>：構造化制御フロー、関数と再帰、型付きローカル、所有権型状態を持つ拡張可能リージョン、検証済みモジュールリンク、ケーパビリティで制御される OS I/O、チャネルと 1:1 ワーカータスク、C-ABI FFI と共有ライブラリ。</li>
-<li><strong>バックエンド</strong>：LLVM 不要のネイティブ AOT ターゲット 4 種——Linux ELF64 x86_64 + AArch64、macOS Mach-O 64 ARM64、Windows PE32+ x86_64——オペコード対応 105/105。</li>
+<li><strong>バックエンド</strong>：LLVM 不要のネイティブ AOT ターゲット 4 種——Linux ELF64 x86_64 + AArch64、macOS Mach-O 64 ARM64、Windows PE32+ x86_64——オペコード対応 112/112。</li>
 <li><strong>Stdlib</strong>：新規オペコードなしの 11 モジュール（<code>vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls</code>).</li>
 <li><strong>検証</strong>：単一パス O(N) 検証器、 <code>PMD-E001..PMD-E093</code> 構造化診断、Kani 有界モデル検査証明、決定的な敵対的/差分ファジング、64 プログラムのクロスアーキテクチャ適合スイート。</li>
 <li><strong>ベンチマーク</strong>：Pmd-50 参考結果 pass@1 = 96%（48/50）、pass@2 = 98%（49/50）。HTTP KV サーバーの参考値は Go の <code>net/http</code>.</li>
@@ -93,6 +101,6 @@
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

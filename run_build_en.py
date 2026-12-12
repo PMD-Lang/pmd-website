@@ -7,7 +7,7 @@ from build_en_pages1 import HOME, SPEC
 from build_en_pages2 import ISA, CLI, MCP, STDLIB, INSTALL, BENCHMARK, ROADMAP, CHANGELOG, WHITEPAPER, ABOUT
 
 GROUP_LABELS = [
-    ("data", "Data, constants & locals", "0x01–0x09", 9),
+    ("data", "Data, constants & locals", "0x01–0xd2", 9),
     ("arith", "Arithmetic, math, reductions & bitwise", "0x10–0x2F, 0x38–0x39", 34),
     ("io", "Hardware I/O & contract", "0x30, 0x40", 2),
     ("control", "Control flow, functions & dispatch", "0x50–0x5C", 13),
@@ -38,17 +38,17 @@ def main():
           "Pmd (.pd) is a 128-bit binary programming language for AI agents: fixed 16-byte instructions carrying algorithm, CPU schedule and memory-safety proof.",
           HOME, "pmd binary language ai agents 128-bit opcode verifier")
     B.add("en", "spec", "Pmd Binary Specification v1.0 (Frozen)",
-          "Normative summary of the frozen .pd v1.0 binary format: PmdHeader, NodeFrame layout, ProofEntry kinds, sections 5a/5b/5c, verification and compatibility contract.",
+          "Normative summary of the .pd format v1.2 binary format: PmdHeader, NodeFrame layout, ProofEntry kinds, sections 5a/5b/5c, verification and compatibility contract.",
           SPEC, "spec binary format PmdHeader NodeFrame ProofEntry")
-    B.add("en", "isa", "ISA Reference Card — 105 Frozen Opcodes",
-          "Complete 105-opcode frozen v1.0 ISA reference card for Pmd (.pd): data, arithmetic, control flow, regions, syscalls, sockets, channels, FFI.",
-          isa, "isa opcode reference card 105")
+    B.add("en", "isa", "ISA Reference Card — 112 Frozen Opcodes",
+          "Complete 112-opcode v1.2 ISA reference card for Pmd (.pd): data, arithmetic, control flow, regions, syscalls, sockets, channels, FFI.",
+          isa, "isa opcode reference card 112")
     B.add("en", "cli", "CLI Reference — pmd",
           "Complete reference for the pmd command line: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
           CLI, "cli pmd new check build run trace")
-    B.add("en", "mcp", "MCP Server — pmd-mcp",
-          "pmd-mcp: a stdio JSON-RPC 2.0 MCP server with 11 tools and 14 embedded resources for AI agents.",
-          MCP, "mcp server pmd-mcp tools json-rpc")
+    B.add("en", "mcp", "MCP Server — pmd mcp",
+          "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 11 tools and 14 embedded resources for AI agents.",
+          MCP, "mcp server pmd mcp tools json-rpc")
     B.add("en", "stdlib", "Standard Library — 11 Modules",
           "The Pmd standard library: 11 zero-new-opcode modules (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
           STDLIB, "stdlib vec string hashmap http sqlite tls")
@@ -59,10 +59,10 @@ def main():
           "Pmd benchmarks: reference measurements (filter-square-sum 51.53 GB/s, HTTP KV server, Pmd-50 96% pass@1) — not yet independently re-run for this release.",
           BENCHMARK, "benchmark performance GB/s Pmd-50")
     B.add("en", "roadmap", "Roadmap",
-          "Pmd roadmap: features shipped in 0.1.0, and Pmd phases 1–5 (publish, packaging, stdlib, tooling, proof).",
+          "Pmd roadmap: features shipped in 0.9.0, and Pmd phases 1–5 (publish, packaging, stdlib, tooling, proof).",
           ROADMAP, "roadmap milestones phases")
     B.add("en", "changelog", "Changelog",
-          "Pmd changelog: 0.1.0 first public release.",
+          "Pmd changelog: 0.9.0 first public release.",
           CHANGELOG, "changelog release history")
     B.add("en", "whitepaper", "Whitepaper — First Principles of a Binary Language for AI Agents",
           "Summary of the Pmd whitepaper v0.1: first principles, results and citation. The original Zenodo DOI belongs to the original publication.",
@@ -141,8 +141,8 @@ cargo build --release
 ## Docs
 
 - [Pmd homepage](https://pmdlang.com/)
-- [Binary spec v1.0 (frozen)](https://pmdlang.com/spec/)
-- [ISA reference card — 105 opcodes](https://pmdlang.com/isa/)
+- [Binary spec v1.2 (frozen)](https://pmdlang.com/spec/)
+- [ISA reference card — 112 opcodes](https://pmdlang.com/isa/)
 - [CLI reference](https://pmdlang.com/cli/)
 - [MCP server](https://pmdlang.com/mcp/)
 - [Standard library](https://pmdlang.com/stdlib/)
@@ -155,10 +155,10 @@ cargo build --release
 - [Whitepaper](https://pmdlang.com/whitepaper/)
 - [About Pmd](https://pmdlang.com/about/)
 
-## MCP server (pmd-mcp)
+## MCP server (pmd mcp)
 
 - Manifest: https://pmdlang.com/.well-known/mcp.json
-- Transport: stdio JSON-RPC 2.0, command `pmd-mcp`
+- Transport: stdio JSON-RPC 2.0, command `pmd mcp`
 - 11 tools: pmd_isa_reference, pmd_assemble_and_verify, pmd_diagnose_and_repair_hint,
   pmd_link_modules, pmd_decompile_and_inspect, pmd_test_differential,
   pmd_autotune_schedule, pmd_compile_standalone, pmd_trace, pmd_cas_intrinsics,
@@ -168,7 +168,7 @@ cargo build --release
 
 ## Key facts
 
-- 105 frozen opcodes (0x01..=0x92), 14 ProofRuleKinds, PD_MAGIC = b"PMD\\x00\\x01\\x00\\x00\\x00"
+- 112 frozen opcodes (0x01..=0x92), 14 ProofRuleKinds, PD_MAGIC = b"PMD\\x00\\x01\\x00\\x00\\x00"
 - File extensions: .pd (binary), .pds (symbolic text)
 - CLI: pmd new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version
 - AOT targets (zero LLVM): Linux x86_64 + AArch64 ELF64, macOS AArch64 Mach-O 64, Windows x86_64 PE32+
@@ -187,7 +187,7 @@ cargo build --release
   ffi_meta (PDFF v1/v2)
 - NodeFrame (16 B): opcode u8 | type_lane u8 | schedule_hint u8 | proof_idx u8 |
   token_op u32 [mode:2b|id:14b|ver:16b] | in_a u32 | in_b u32
-- 105 opcodes 0x01..=0x92. 14 ProofRuleKinds. CapabilityMask: NONE 0x00,
+- 112 opcodes 0x01..=0x92. 14 ProofRuleKinds. CapabilityMask: NONE 0x00,
   NET_RING 0x01, STORAGE_DMA 0x02, GPU_DISPATCH 0x04, DIVERGE 0x08, FS_READ 0x10,
   FS_WRITE 0x20, NET 0x40, CLOCK 0x80, STDIO 0x100, TASK 0x200, FFI 0x400.
 - Trap exits (disjoint from SysExit 0..63): 70 contract/loop, 71 bounds,
@@ -220,16 +220,16 @@ Contact: thuong@pmdlang.com — Repository: https://github.com/PMD-Lang/pmd
     # .well-known/mcp.json
     mcp = {
         "schemaVersion": "1.0",
-        "name": "pmd-mcp",
-        "version": "0.1.0",
+        "name": "pmd mcp",
+        "version": "0.9.0",
         "description": "Pmd (.pd) MCP server — 11 tools for AI agents to assemble, verify, test, autotune and compile .pd programs. Pmd MCP server.",
-        "transport": {"type": "stdio", "command": "pmd-mcp"},
-        "installCommand": "cargo install --git https://github.com/PMD-Lang/pmd.git pmd-mcp",
+        "transport": {"type": "stdio", "command": "pmd mcp"},
+        "installCommand": "cargo install --git https://github.com/PMD-Lang/pmd.git pmd mcp",
         "homepage": "https://pmdlang.com/mcp/",
         "repository": "https://github.com/PMD-Lang/pmd",
         "contact": "thuong@pmdlang.com",
         "tools": [
-            {"name": "pmd_isa_reference", "description": "Read the embedded Pmd v1.0 105-opcode ISA Reference Card or inspect a stdlib module."},
+            {"name": "pmd_isa_reference", "description": "Read the embedded Pmd v1.0 112-opcode ISA Reference Card or inspect a stdlib module."},
             {"name": "pmd_assemble_and_verify", "description": "Assemble .pds text into a .pd binary and run the O(N) linear verifier."},
             {"name": "pmd_diagnose_and_repair_hint", "description": "Return a structured PMD-E* diagnostic with repair hint and example fix."},
             {"name": "pmd_link_modules", "description": "Verify and deterministically link 1-32 .pds modules (stdlib prependable)."},

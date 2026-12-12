@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISAリファレンスカード — 105 凍結オペコード — Pmd (.pd)</title>
-<meta name="description" content="Pmd（.pd）の完全な 105 オペコード凍結 v1.0 ISA リファレンスカード：データ、算術、制御フロー、リージョン、syscall、ソケット、チャネル、FFI。">
+<title>ISAリファレンスカード — 112 凍結オペコード — Pmd (.pd)</title>
+<meta name="description" content="Pmd（.pd）の完全な 112 オペコード凍結 v1.0 ISA リファレンスカード：データ、算術、制御フロー、リージョン、syscall、ソケット、チャネル、FFI。">
 <link rel="canonical" href="https://pmdlang.com/isa/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/isa/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/isa/">
@@ -38,8 +38,8 @@
 <meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
-<meta property="og:title" content="ISAリファレンスカード — 105 凍結オペコード — Pmd (.pd)">
-<meta property="og:description" content="Pmd（.pd）の完全な 105 オペコード凍結 v1.0 ISA リファレンスカード：データ、算術、制御フロー、リージョン、syscall、ソケット、チャネル、FFI。">
+<meta property="og:title" content="ISAリファレンスカード — 112 凍結オペコード — Pmd (.pd)">
+<meta property="og:description" content="Pmd（.pd）の完全な 112 オペコード凍結 v1.0 ISA リファレンスカード：データ、算術、制御フロー、リージョン、syscall、ソケット、チャネル、FFI。">
 <meta property="og:url" content="https://pmdlang.com/ja/isa/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -70,11 +70,11 @@
 </div></header>
 <main id="main"><div class="wrap">
 
-<h1>ISAリファレンスカード — 105 凍結オペコード</h1>
-<p><span class="badge green">凍結済み v1.0</span> <span class="badge">0x01–0x92</span> <span class="badge">14 ProofRuleKinds</span></p>
+<h1>ISAリファレンスカード — 112 凍結オペコード</h1>
+<p><span class="badge green">凍結済み v1.0</span> <span class="badge">0x01–0xd2</span> <span class="badge">14 ProofRuleKinds</span></p>
 <p>すべての Pmd プログラムは、固定 16 バイトの <code>NodeFrame</code> 命令からなるフラットな単一パス前方 SSA グラフである。すべてのオペランドは、厳密に先行するノード（または関数内の相対ノードで、 <code>Func</code>..<code>End</code>）。下の表を公式のクイックリファレンスとして使うこと。規範テキストは <a href="/ja/spec/">v1.0 仕様</a>.</p>
 <div class="toc"><strong>オペコードグループ</strong><ul>
-<li><a href="#g-data">データ、定数 &amp; ローカル — 0x01–0x09（9）</a></li>
+<li><a href="#g-data">データ、定数 &amp; ローカル — 0x01–0xd2（9）</a></li>
 <li><a href="#g-arith">算術、数学、リダクション &amp; ビット演算 — 0x10–0x2F、0x38–0x39（34）</a></li>
 <li><a href="#g-io">ハードウェア I/O &amp; コントラクト — 0x30、0x40（2）</a></li>
 <li><a href="#g-control">制御フロー、関数 &amp; ディスパッチ — 0x50–0x5C（13）</a></li>
@@ -85,7 +85,7 @@
 <li><a href="#g-ffi">C-ABI FFI — 0x91–0x92 (2)</a></li>
 </ul></div>
 <p><label>オペコードを絞り込む： <input id="isa-filter" type="search" placeholder="例：RegionLoad、0x63、epoll…" style="background:#111827;border:1px solid #1e293b;color:#f8fafc;border-radius:8px;padding:7px 10px;width:280px"></label></p>
-<h2 id="g-data">データ、定数 & ローカル — 0x01–0x09（9）</h2><table class="opcodes"><tr><th>オペコード</th><th>名前</th><th>説明</th></tr><tr><td><code>0x01</code></td><td><code>ArenaInput</code></td><td>arena から列指向 f64 スライスを読み込む。</td></tr><tr><td><code>0x02</code></td><td><code>ConstF64</code></td><td>64ビット IEEE-754 浮動小数点定数。</td></tr><tr><td><code>0x03</code></td><td><code>ArenaSlice</code></td><td>SliceBounds 証明で認証されたゼロコピー・サブスライス。</td></tr><tr><td><code>0x04</code></td><td><code>ArenaMutate</code></td><td>インプレースの線形変更。AffineToken を消費し、バージョンを +1 する。</td></tr><tr><td><code>0x05</code></td><td><code>ConstI64</code></td><td>64ビット2の補数整数定数。</td></tr><tr><td><code>0x06</code></td><td><code>LocalGet</code></td><td>確実に初期化済みのスカラーローカルスロットを読む。</td></tr><tr><td><code>0x07</code></td><td><code>LocalSet</code></td><td>スカラー値をローカルスロットに書き込む。</td></tr><tr><td><code>0x08</code></td><td><code>ConstDataLen</code></td><td>const_data セグメントのバイト長。</td></tr><tr><td><code>0x09</code></td><td><code>ConstDataLoad</code></td><td>const_data セグメントから u8 またはリトルエンディアン i64 を読み込む。</td></tr></table>
+<h2 id="g-data">データ、定数 & ローカル — 0x01–0xd2（9）</h2><table class="opcodes"><tr><th>オペコード</th><th>名前</th><th>説明</th></tr><tr><td><code>0x01</code></td><td><code>ArenaInput</code></td><td>arena から列指向 f64 スライスを読み込む。</td></tr><tr><td><code>0x02</code></td><td><code>ConstF64</code></td><td>64ビット IEEE-754 浮動小数点定数。</td></tr><tr><td><code>0x03</code></td><td><code>ArenaSlice</code></td><td>SliceBounds 証明で認証されたゼロコピー・サブスライス。</td></tr><tr><td><code>0x04</code></td><td><code>ArenaMutate</code></td><td>インプレースの線形変更。AffineToken を消費し、バージョンを +1 する。</td></tr><tr><td><code>0x05</code></td><td><code>ConstI64</code></td><td>64ビット2の補数整数定数。</td></tr><tr><td><code>0x06</code></td><td><code>LocalGet</code></td><td>確実に初期化済みのスカラーローカルスロットを読む。</td></tr><tr><td><code>0x07</code></td><td><code>LocalSet</code></td><td>スカラー値をローカルスロットに書き込む。</td></tr><tr><td><code>0x08</code></td><td><code>ConstDataLen</code></td><td>const_data セグメントのバイト長。</td></tr><tr><td><code>0x09</code></td><td><code>ConstDataLoad</code></td><td>const_data セグメントから u8 またはリトルエンディアン i64 を読み込む。</td></tr></table>
 <h2 id="g-arith">算術、数学、リダクション & ビット演算 — 0x10–0x2F、0x38–0x39（34）</h2><table class="opcodes"><tr><th>オペコード</th><th>名前</th><th>説明</th></tr><tr><td><code>0x10</code></td><td><code>Add</code></td><td>要素ごと / スカラー加算。</td></tr><tr><td><code>0x11</code></td><td><code>Sub</code></td><td>要素ごと / スカラー減算。</td></tr><tr><td><code>0x12</code></td><td><code>Mul</code></td><td>要素ごと / スカラー乗算。</td></tr><tr><td><code>0x13</code></td><td><code>Div</code></td><td>F64 除算、またはチェック付きスカラー I64/U8 除算（トラップ 72）。</td></tr><tr><td><code>0x14</code></td><td><code>CmpGt</code></td><td>分岐なしのより大きい述語。</td></tr><tr><td><code>0x15</code></td><td><code>SelectZero</code></td><td>分岐なしセレクト：mask ? value : 0。</td></tr><tr><td><code>0x16</code></td><td><code>Min</code></td><td>分岐なし要素ごと最小値。</td></tr><tr><td><code>0x17</code></td><td><code>Max</code></td><td>分岐なし要素ごと最大値。</td></tr><tr><td><code>0x18</code></td><td><code>CmpLt</code></td><td>分岐なしのより小さい述語。</td></tr><tr><td><code>0x19</code></td><td><code>CmpEq</code></td><td>分岐なしの等価述語。</td></tr><tr><td><code>0x1A</code></td><td><code>Abs</code></td><td>IEEE-754 絶対値。</td></tr><tr><td><code>0x1B</code></td><td><code>Sqrt</code></td><td>IEEE-754 平方根。</td></tr><tr><td><code>0x1C</code></td><td><code>Floor</code></td><td>-無限大方向へ丸める。</td></tr><tr><td><code>0x1D</code></td><td><code>Ceil</code></td><td>+無限大方向へ丸める。</td></tr><tr><td><code>0x1E</code></td><td><code>Ln</code></td><td>要素ごと自然対数。</td></tr><tr><td><code>0x1F</code></td><td><code>Exp</code></td><td>要素ごと自然指数。</td></tr><tr><td><code>0x20</code></td><td><code>FilterCompact</code></td><td>マスクが真の要素だけを残すストリーム圧縮。</td></tr><tr><td><code>0x21</code></td><td><code>ReduceSum</code></td><td>水平合計。標準の左ペア 8 レーン fold、どこでもビット同一。</td></tr><tr><td><code>0x22</code></td><td><code>ReduceMax</code></td><td>水平最大値リダクション。</td></tr><tr><td><code>0x23</code></td><td><code>Gather</code></td><td>間接インデックス gather。GatherIndexInBounds で認証される。</td></tr><tr><td><code>0x24</code></td><td><code>ReduceMin</code></td><td>水平最小値リダクション。</td></tr><tr><td><code>0x25</code></td><td><code>MaskAnd</code></td><td>ブールマスクの論理積。</td></tr><tr><td><code>0x26</code></td><td><code>MaskOr</code></td><td>ブールマスクの論理和。</td></tr><tr><td><code>0x27</code></td><td><code>Fma</code></td><td>単一丸めの融合積和 x*y+z。</td></tr><tr><td><code>0x28</code></td><td><code>MaskNot</code></td><td>スカラーブールマスクの否定。</td></tr><tr><td><code>0x29</code></td><td><code>Cast</code></td><td>明示的スカラーキャスト。不正な float-to-int はトラップする（終了 73）。</td></tr><tr><td><code>0x2A</code></td><td><code>BitAnd</code></td><td>スカラー I64/U8 ビット AND。</td></tr><tr><td><code>0x2B</code></td><td><code>BitOr</code></td><td>スカラー I64/U8 ビット OR。</td></tr><tr><td><code>0x2C</code></td><td><code>BitXor</code></td><td>スカラー I64/U8 ビット XOR。</td></tr><tr><td><code>0x2D</code></td><td><code>Shl</code></td><td>スカラー左シフト。</td></tr><tr><td><code>0x2E</code></td><td><code>ShrU</code></td><td>スカラー論理右シフト。</td></tr><tr><td><code>0x2F</code></td><td><code>Rem</code></td><td>チェック付きスカラー剰余（トラップ 72）。</td></tr><tr><td><code>0x38</code></td><td><code>ShrS</code></td><td>スカラー I64 算術右シフト。</td></tr><tr><td><code>0x39</code></td><td><code>CmpLtU</code></td><td>スカラー I64 符号なし小なり比較。</td></tr></table>
 <h2 id="g-io">ハードウェア I/O & コントラクト — 0x30、0x40（2）</h2><table class="opcodes"><tr><th>オペコード</th><th>名前</th><th>説明</th></tr><tr><td><code>0x30</code></td><td><code>RingEnqueue</code></td><td>出力をハードウェアリングバッファにエンキューする（cap NET_RING）。</td></tr><tr><td><code>0x40</code></td><td><code>AssertContract</code></td><td>スカラー出力が有限かつ非 NaN であることを表明する（トラップ 70）。</td></tr></table>
 <h2 id="g-control">制御フロー、関数 & ディスパッチ — 0x50–0x5C（13）</h2><table class="opcodes"><tr><th>オペコード</th><th>名前</th><th>説明</th></tr><tr><td><code>0x50</code></td><td><code>Block</code></td><td>構造化前方終了ブロックのヘッダ。</td></tr><tr><td><code>0x51</code></td><td><code>Loop</code></td><td>構造化後方分岐ループのヘッダ（DIVERGE でない限り LoopBound が必要）。</td></tr><tr><td><code>0x52</code></td><td><code>If</code></td><td>構造化条件ヘッダ。</td></tr><tr><td><code>0x53</code></td><td><code>Else</code></td><td>囲む If の代替分岐デリミタ。</td></tr><tr><td><code>0x54</code></td><td><code>End</code></td><td>Func、Block、Loop、If の終端子。</td></tr><tr><td><code>0x55</code></td><td><code>Br</code></td><td>無条件相対構造化分岐。</td></tr><tr><td><code>0x56</code></td><td><code>BrIf</code></td><td>条件付き相対構造化分岐。</td></tr><tr><td><code>0x57</code></td><td><code>Func</code></td><td>関数スコープヘッダ。</td></tr><tr><td><code>0x58</code></td><td><code>Return</code></td><td>囲む関数から戻る。</td></tr><tr><td><code>0x59</code></td><td><code>Call</code></td><td>直接関数呼び出し。</td></tr><tr><td><code>0x5A</code></td><td><code>CallArg</code></td><td>Call / CallIndirect / TaskSpawn / FfiCall の前に置く追加引数。</td></tr><tr><td><code>0x5B</code></td><td><code>BrTable</code></td><td>密な多方向構造化 switch。</td></tr><tr><td><code>0x5C</code></td><td><code>CallIndirect</code></td><td>CallTable 経由の型付き間接呼び出し（範囲外ならトラップ 76）。</td></tr></table>
@@ -167,6 +167,6 @@ r.style.display=(!q||r.textContent.toLowerCase().indexOf(q)>=0)?"":"none";});});
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

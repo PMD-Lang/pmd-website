@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/">Spec</a>
@@ -70,7 +70,7 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd Cloud</h1>
-<p><span class="badge green">New in Pmd 0.1.0</span></p>
+<p><span class="badge green">New in Pmd 0.9.0</span></p>
 <p>A Pmd program is a standalone native binary with no external runtime, so it fits AWS naturally: the same binary runs as a Lambda custom runtime, in a container on ECS Fargate or App Runner, or directly on an EC2 instance — including Graviton (ARM64).</p>
 <div class="notice"><b>Status:</b> the Lambda scaffold, container setup and <code>deploy/aws/</code> templates are new in this release line and have not yet been run end-to-end against a live AWS account by the project. Test them in a sandbox account first, and review IAM roles and security groups before real traffic.</div>
 <h2>1. Lambda custom runtime</h2>
@@ -107,15 +107,15 @@ terraform apply</code></pre>
 <h2>6. Cloud programs: AWS Activate and NVIDIA Inception</h2>
 <p>We are preparing applications to AWS Activate and NVIDIA Inception — to validate the deployment paths above on real cloud accounts, benchmark AI code-generation tooling, and explore a future GPU schedule-hint design. This is a plan, not a membership: Pmd is not currently a member or partner of AWS or NVIDIA, and neither company endorses Pmd. GPU support is likewise a future roadmap item — Pmd does not support GPU or CUDA today.</p>
 <h2>Honest limits</h2>
-<ul><li>The Pmd Web server is single-threaded and blocking today: scale out with Lambda concurrency, Fargate tasks or instances.</li><li>No TLS, keep-alive or path parameters in Pmd itself; API routes match exactly.</li><li>Start small, set an AWS Budgets alert before deploying, and verify current AWS pricing — prices vary by region.</li></ul>
+<ul><li>Thread-per-connection HTTP/1.1 with keep-alive, chunked bodies, custom headers and gzip responses.</li><li>No TLS, keep-alive or path parameters in Pmd itself; API routes match exactly.</li><li>Start small, set an AWS Budgets alert before deploying, and verify current AWS pricing — prices vary by region.</li></ul>
 <p>Full step-by-step instructions, including cost and credit notes, are in the AWS guide in the repository documentation (<code>docs/i18n/&lt;lang&gt;/aws.md</code>). Questions? Mail <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
-<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.0</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li><li><a href="/web/">Pmd Web</a></li><li><a href="/cloud/">Pmd Cloud</a></li></ul></div>
+<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li><li><a href="/web/">Pmd Web</a></li><li><a href="/cloud/">Pmd Cloud</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Benchmark figures on this site are reference measurements, not yet independently re-run for this release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Benchmark figures for Pmd 0.9.0 were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

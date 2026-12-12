@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/" class="active">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -72,14 +72,14 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 0.1.0</span> <span class="badge green">首个公开版本</span> <span class="badge">105 条操作码 ISA · 已冻结的 .pd v1.0</span></p>
+<p><span class="badge">Pmd 0.9.0</span> <span class="badge green">首个公开版本</span> <span class="badge">112 条操作码 ISA · 已冻结的 .pd v1.0</span></p>
 <h1>Pmd (.pd) — 面向 AI 智能体的 128 位二进制编程语言</h1>
 <p class="tagline">AI 以数字思考，CPU 以二进制运行——然而 C、Go 和 Rust 仍让 AI 敲出人类文本，再等上数秒，让编译器去猜它的意思。Pmd 砍掉了文本这个中间商：AI 直接发出固定的 16 字节二进制指令，指令本身已携带算法、CPU 调度方案和内存安全证明。</p>
-<div class="cta"><a class="btn" href="/zh/install/">安装 Pmd</a><a class="btn ghost" href="/zh/spec/">阅读 v1.0 规范</a><a class="btn ghost" href="/zh/isa/">105 条操作码 ISA</a></div>
+<div class="cta"><a class="btn" href="/zh/install/">安装 Pmd</a><a class="btn ghost" href="/zh/spec/">阅读 v1.0 规范</a><a class="btn ghost" href="/zh/isa/">112 条操作码 ISA</a></div>
 <div class="stats">
 <div class="stat"><b>~5.8 ns</b><span>每条指令的验证时间（参考测量值）</span></div>
 <div class="stat"><b>16 bytes</b><span>一条定长指令 = 算法 + 调度 + 证明</span></div>
-<div class="stat"><b>105</b><span>已冻结的操作码，0x01–0x92</span></div>
+<div class="stat"><b>112</b><span>已冻结的操作码，0x01–0xd2</span></div>
 <div class="stat"><b>4</b><span>零 LLVM 原生目标：Linux x86_64 / AArch64、macOS ARM64、Windows x86_64</span></div>
 <div class="stat"><b>11</b><span>标准库模块，零新增操作码</span></div>
 <div class="stat"><b>11</b><span>面向 AI 智能体的 MCP 工具</span></div>
@@ -159,13 +159,13 @@ $ pmd run
 </section>
 
 <section>
-<h2>内置 MCP 服务器（<code>pmd-mcp</code>)</h2>
+<h2>内置 MCP 服务器（<code>pmd mcp</code>)</h2>
 <p>一个零依赖的 stdio JSON-RPC 2.0 服务器，为自主 AI 智能体提供 11 个原生工具——组装与验证、差分测试、自动调优、AOT 编译、追踪、模块链接、带修复提示的诊断、反编译/检查、CAS 内在函数与需确认的问题上报器——以及 14 个内嵌资源（<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>）。见 <a href="/zh/mcp/">MCP 页面</a> 与 <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
 </section>
 
 <section>
 <h2>从列式引擎到通用语言</h2>
-<p>Pmd 0.1.0 已具备完整功能集：105 条操作码的冻结 ISA、结构化控制流与函数、区域所有权、已验证的模块链接、受能力门控的操作系统 I/O、通道与工作任务、C-ABI FFI 与共享库、11 个标准库模块、四个零 LLVM 原生后端以及 MCP 服务器。要真正取代 Rust/Go 仍缺的东西——包管理器、WASI、更宽的函数元数、更厚的标准库、LSP/调试器工具与独立复测的基准——都在 <a href="/zh/roadmap/">路线图</a>.</p>
+<p>Pmd 0.9.0 已具备完整功能集：112 条操作码的冻结 ISA、结构化控制流与函数、区域所有权、已验证的模块链接、受能力门控的操作系统 I/O、通道与工作任务、C-ABI FFI 与共享库、11 个标准库模块、四个零 LLVM 原生后端以及 MCP 服务器。要真正取代 Rust/Go 仍缺的东西——包管理器、WASI、更宽的函数元数、更厚的标准库、LSP/调试器工具与独立复测的基准——都在 <a href="/zh/roadmap/">路线图</a>.</p>
 <div class="cta"><a class="btn" href="/zh/roadmap/">查看路线图</a><a class="btn ghost" href="/zh/about/">关于 Pmd</a></div>
 </section>
 
@@ -175,8 +175,8 @@ $ pmd run
 <details><summary>Pmd 如何在每条指令约 5.8 纳秒内验证 Rust 级别的内存安全？</summary><p>每个 arena 都带有一张版本票据。共享读取使用 <code>ReadLease</code>；原地修改需要 <code>AffineConsume</code>，它会提升版本号。之后持有过期票据的指令会在一次前向遍历中以 O(1) 被拒绝——无需运行数秒的借用检查器求解器。（参考测量值。）</p></details>
 <details><summary>如果人类不手写 .pd，团队如何调试 Pmd 系统？</summary><p>人类预先定好规则——数据模式（<code>ArenaDescriptor</code>）、权限开关（<code>CapabilityMask</code>）与验收检查（<code>AssertContract</code>）——而 AI 重新生成已验证的二进制文件。 <code>pmd decompile</code> 可把任意 <code>.pd</code> 文件还原为可读的 <code>.pds</code> 文本，而 <code>pmd trace</code> 在每一步打印精确的最小值、最大值、总和与 NaN 数量。</p></details>
 <details><summary>如果 Pmd 旨在取代文本语言，为什么 Pmd 工具链用 Rust 编写？</summary><p>每种新语言都需要一个宿主语言来引导——第一个 C 编译器用汇编写成，第一个 Rust 编译器用 OCaml 写成。Pmd 的验证器、引擎与 ELF64 编译器是零依赖的 Rust，遵循 <code>#![forbid(unsafe_code)]</code>。一旦独立的 <code>pmd</code> 二进制文件安装完毕，用户与智能体即可构建并运行 <code>.pd</code> 程序，无需 rustc、Cargo 或 LLVM。</p></details>
-<details><summary>Pmd 能否取代 Rust 和 Go，用于后端与系统软件？</summary><p>这正是既定目标，0.1.0 的基础已覆盖控制流、所有权、操作系统 I/O、并发、FFI 与四个原生后端。诚实的差距——包管理、WASI、元数 &gt; 4、标准库广度、编辑器工具与独立复测的基准——都列在 <a href="/zh/roadmap/">路线图</a>上。Pmd 0.1.0 尚未宣称与之对等。</p></details>
-<details><summary>.pd 格式在不同 Pmd 版本之间稳定吗？</summary><p>是的。v1.0 格式——魔数、头部、帧布局、全部 105 条操作码、能力位与陷阱码——对每一个 v1.x 版本都是永久冻结的。次要版本只能添加此前未分配的操作码、证明类型或能力位，并且必须递增次要版本号。任何不兼容的变更都需要主版本 2。</p></details>
+<details><summary>Pmd 能否取代 Rust 和 Go，用于后端与系统软件？</summary><p>这正是既定目标，0.9.0 的基础已覆盖控制流、所有权、操作系统 I/O、并发、FFI 与四个原生后端。诚实的差距——包管理、WASI、元数 &gt; 4、标准库广度、编辑器工具与独立复测的基准——都列在 <a href="/zh/roadmap/">路线图</a>上。Pmd 0.9.0 尚未宣称与之对等。</p></details>
+<details><summary>.pd 格式在不同 Pmd 版本之间稳定吗？</summary><p>是的。v1.0 格式——魔数、头部、帧布局、全部 112 条操作码、能力位与陷阱码——对每一个 v1.x 版本都是永久冻结的。次要版本只能添加此前未分配的操作码、证明类型或能力位，并且必须递增次要版本号。任何不兼容的变更都需要主版本 2。</p></details>
 </section>
 
 </div></main>
@@ -186,6 +186,6 @@ $ pmd run
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

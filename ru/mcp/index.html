@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCP-сервер — pmd-mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd-mcp: stdio JSON-RPC 2.0 MCP-сервер с 11 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
+<title>MCP-сервер — pmd mcp — Pmd (.pd)</title>
+<meta name="description" content="pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 11 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -38,8 +38,8 @@
 <meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
-<meta property="og:title" content="MCP-сервер — pmd-mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd-mcp: stdio JSON-RPC 2.0 MCP-сервер с 11 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
+<meta property="og:title" content="MCP-сервер — pmd mcp — Pmd (.pd)">
+<meta property="og:description" content="pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 11 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
 <meta property="og:url" content="https://pmdlang.com/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -70,24 +70,24 @@
 </div></header>
 <main id="main"><div class="wrap">
 
-<h1>MCP-сервер — <code>pmd-mcp</code></h1>
+<h1>MCP-сервер — <code>pmd mcp</code></h1>
 <p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 инструментов</span> <span class="badge">14 ресурсов</span></p>
-<p><code>pmd-mcp</code> — это stdio MCP-сервер без зависимостей, который подключается напрямую к клиентам ИИ-агентов (Claude Code, Cursor, MCP-совместимые среды). Агенты собирают, проверяют, тестируют, автонастраивают и компилируют <code>.pd</code> программы, не покидая разговор, — и каждая операция проходит через тот же верификатор O(N), что и CLI. Манифест сервера опубликован по адресу <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+<p><code>pmd mcp</code> — это stdio MCP-сервер без зависимостей, который подключается напрямую к клиентам ИИ-агентов (Claude Code, Cursor, MCP-совместимые среды). Агенты собирают, проверяют, тестируют, автонастраивают и компилируют <code>.pd</code> программы, не покидая разговор, — и каждая операция проходит через тот же верификатор O(N), что и CLI. Манифест сервера опубликован по адресу <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Конфигурация</h2>
 <pre><code>{
   "mcpServers": {
     "pmd": {
-      "command": "pmd-mcp",
+      "command": "pmd mcp",
       "args": [],
       "transport": "stdio"
     }
   }
 }</code></pre>
-<div class="notice"><b>Примечание:</b> <code>pmd-mcp</code> не имеет <code>--help</code> флаг — это stdio-сервер, блокирующийся в ожидании stdin. Настройте его в MCP-клиенте; не запускайте его напрямую в терминале.</div>
+<div class="notice"><b>Примечание:</b> <code>pmd mcp</code> не имеет <code>--help</code> флаг — это stdio-сервер, блокирующийся в ожидании stdin. Настройте его в MCP-клиенте; не запускайте его напрямую в терминале.</div>
 <h2>11 инструментов</h2>
 <table>
 <tr><th>Инструмент</th><th>Что делает</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>Читайте встроенную карту ISA из 105 опкодов, фильтруйте по теме или имени опкода или проверяйте любой из 11 модулей стандартной библиотеки с готовыми шаблонами вызывающего кода.</td></tr>
+<tr><td><code>pmd_isa_reference</code></td><td>Читайте встроенную карту ISA из 112 опкодов, фильтруйте по теме или имени опкода или проверяйте любой из 11 модулей стандартной библиотеки с готовыми шаблонами вызывающего кода.</td></tr>
 <tr><td><code>pmd_assemble_and_verify</code></td><td>Собирает <code>.pds</code> текст в <code>.pd</code> бинарник и запускает верификатор O(N) (&lt; 0,1 мс). Режимы: executable / module; вывод text / JSON.</td></tr>
 <tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>Возвращает детерминированную JSON-диагностику со стабильным <code>PMD-E*</code> код, ожидаемый/фактический контекст, подсказка по исправлению и конкретный <code>.pds</code> пример исправления.</td></tr>
 <tr><td><code>pmd_link_modules</code></td><td>Проверяет и детерминированно линкует 1–32 <code>.pds</code> модулей (stdlib можно подставить в начало), с запретом повышения возможностей; поддерживает линковку разделяемых библиотек (<code>PDFX</code>) линковка и <code>.pd</code> вывод в файл.</td></tr>
@@ -101,7 +101,7 @@
 </table>
 <h2>Встроенные ресурсы (14)</h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> — полная карта ISA из 105 опкодов.</li>
+<li><code>pmd://spec/isa-card</code> — полная карта ISA из 112 опкодов.</li>
 <li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> руководство по диагностике и цикл исправления.</li>
 <li><code>pmd://stdlib/catalog</code> — резюме всех 11 модулей стандартной библиотеки.</li>
 <li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — дословно <code>.pds</code> исходник каждого модуля.</li>
@@ -121,6 +121,6 @@
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

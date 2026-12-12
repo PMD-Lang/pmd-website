@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -70,7 +70,7 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd Cloud</h1>
-<p><span class="badge green">Tính năng mới của Pmd 0.1.0</span></p>
+<p><span class="badge green">Tính năng mới của Pmd 0.9.0</span></p>
 <p>Chương trình Pmd là binary native độc lập, không cần runtime ngoài, nên rất hợp với AWS: cùng một binary chạy dạng Lambda custom runtime, trong container trên ECS Fargate hoặc App Runner, hoặc trực tiếp trên EC2 — kể cả Graviton (ARM64).</p>
 <div class="notice"><b>Trạng thái:</b> scaffold Lambda, cấu hình container và template <code>deploy/aws/</code> là tính năng mới trong dòng phát hành này và dự án chưa chạy kiểm chứng đầu-cuối trên tài khoản AWS thật. Hãy test trong tài khoản sandbox trước, và rà soát IAM role cùng security group trước khi đón lưu lượng thật.</div>
 <h2>1. Lambda custom runtime</h2>
@@ -107,7 +107,7 @@ terraform apply</code></pre>
 <h2>6. Chương trình cloud: AWS Activate và NVIDIA Inception</h2>
 <p>Chúng tôi đang chuẩn bị hồ sơ AWS Activate và NVIDIA Inception — để kiểm chứng các đường triển khai ở trên trên tài khoản cloud thật, benchmark công cụ sinh code bằng AI, và nghiên cứu thiết kế GPU schedule hint trong tương lai. Đây là kế hoạch, không phải tư cách thành viên: Pmd hiện không phải thành viên hay đối tác của AWS hoặc NVIDIA, và không công ty nào trong hai công ty bảo chứng cho Pmd. Hỗ trợ GPU cũng là lộ trình tương lai — Pmd hiện không hỗ trợ GPU hay CUDA.</p>
 <h2>Giới hạn trung thực</h2>
-<ul><li>Web server Pmd hiện single-thread và blocking: hãy scale out bằng concurrency Lambda, task Fargate hoặc instance.</li><li>Pmd chưa có TLS, keep-alive hay path param; route API khớp chính xác.</li><li>Bắt đầu nhỏ, đặt cảnh báo AWS Budgets trước khi deploy, và kiểm tra giá AWS hiện tại — giá khác nhau theo region.</li></ul>
+<ul><li>Thread-per-connection HTTP/1.1 with keep-alive, chunked bodies, custom headers and gzip responses.</li><li>Pmd chưa có TLS, keep-alive hay path param; route API khớp chính xác.</li><li>Bắt đầu nhỏ, đặt cảnh báo AWS Budgets trước khi deploy, và kiểm tra giá AWS hiện tại — giá khác nhau theo region.</li></ul>
 <p>Hướng dẫn từng bước đầy đủ, gồm lưu ý chi phí và credit, nằm trong tài liệu AWS của repo (<code>docs/i18n/&lt;lang&gt;/aws.md</code>). Có câu hỏi? Gửi email <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -116,6 +116,6 @@ terraform apply</code></pre>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

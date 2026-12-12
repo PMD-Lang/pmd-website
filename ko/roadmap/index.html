@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>로드맵 — Pmd (.pd)</title>
-<meta name="description" content="Pmd 로드맵: 0.1.0에 포함된 기능과 Pmd 1–5단계(공개, 패키징, 표준 라이브러리, 툴링, 증명).">
+<meta name="description" content="Pmd 로드맵: 0.9.0에 포함된 기능과 Pmd 1–5단계(공개, 패키징, 표준 라이브러리, 툴링, 증명).">
 <link rel="canonical" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="로드맵 — Pmd (.pd)">
-<meta property="og:description" content="Pmd 로드맵: 0.1.0에 포함된 기능과 Pmd 1–5단계(공개, 패키징, 표준 라이브러리, 툴링, 증명).">
+<meta property="og:description" content="Pmd 로드맵: 0.9.0에 포함된 기능과 Pmd 1–5단계(공개, 패키징, 표준 라이브러리, 툴링, 증명).">
 <meta property="og:url" content="https://pmdlang.com/roadmap/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/">홈</a>
 <a href="/ko/spec/">사양</a>
@@ -71,11 +71,11 @@
 <main id="main"><div class="wrap">
 
 <h1>로드맵</h1>
-<p>Pmd 0.1.0은 아래의 전체 기능 집합과 함께 제공됩니다. 앞으로의 작업은 패키징, 표준 라이브러리 심화, 툴링, 증명입니다.</p>
-<h2>0.1.0에 포함됨</h2>
+<p>Pmd 0.9.0은 아래의 전체 기능 집합과 함께 제공됩니다. 앞으로의 작업은 패키징, 표준 라이브러리 심화, 툴링, 증명입니다.</p>
+<h2>0.9.0에 포함됨</h2>
 <table>
 <tr><th>영역</th><th>제공 내용</th></tr>
-<tr><td>코어 ISA</td><td>105개 옵코드 동결 v1.0 ISA, 단일 패스 O(N) 검증기, 14개 ProofRuleKind.</td></tr>
+<tr><td>코어 ISA</td><td>112개 옵코드 동결 v1.0 ISA, 단일 패스 O(N) 검증기, 14개 ProofRuleKind.</td></tr>
 <tr><td>제어 흐름 및 데이터</td><td>구조적 제어 흐름, 함수, 타입 로컬, 확장 가능 리전, 리전 소유권 타입 상태.</td></tr>
 <tr><td>시스템 I/O</td><td>권한으로 제어되는 OS 시스템 콜, TCP/UDP 소켓, epoll/kqueue/WSAPoll, 채널 및 워커 태스크.</td></tr>
 <tr><td>서비스</td><td>HTTP KV 서버, SQLite 서비스, C-ABI FFI와 공유 라이브러리.</td></tr>
@@ -85,7 +85,7 @@
 <h2>Pmd 단계</h2>
 <table>
 <tr><th>단계</th><th>버전</th><th>작업</th></tr>
-<tr><td>0 — 완료</td><td>0.1.0</td><td>첫 공개 릴리스: 빌드, 스모크 테스트, 이 웹사이트.</td></tr>
+<tr><td>0 — 완료</td><td>0.9.0</td><td>첫 공개 릴리스: 빌드, 스모크 테스트, 이 웹사이트.</td></tr>
 <tr><td>1 — 공개</td><td>0.1.x</td><td>생성하고 <code>PMD-Lang/pmd</code> GitHub에서 CI를 활성화하고, 일반 러너에서 전체 테스트 스위트를 완료하고, 첫 릴리스 타볼을 만들고, <code>install.sh</code>.</td></tr>
 <tr><td>2 — 패키징</td><td>0.2.0</td><td><code>pmd.toml</code> 의존성 + lockfile + 레지스트리 인덱스; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
 <tr><td>3 — 표준 라이브러리</td><td>0.3.0</td><td>Regex, time, rand, crypto, env/process, 더 풍부한 FS. arity &gt; 4 방안을 결정합니다(struct 인수 vs 버전 관리 형식 변경 — 절대 조용히 처리하지 않음).</td></tr>
@@ -108,6 +108,6 @@
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.1.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 0.9.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

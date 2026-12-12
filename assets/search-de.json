@@ -12,10 +12,10 @@
   "k": "spec binary format PmdHeader NodeFrame ProofEntry"
  },
  {
-  "t": "ISA-Referenzkarte — 105 eingefrorene Opcodes",
-  "d": "Vollständige Referenzkarte der eingefrorenen v1.0-ISA mit 105 Opcodes für Pmd (.pd): Daten, Arithmetik, Kontrollfluss, Regionen, Syscalls, Sockets, Channels, FFI.",
+  "t": "ISA-Referenzkarte — 112 eingefrorene Opcodes",
+  "d": "Vollständige Referenzkarte der eingefrorenen v1.0-ISA mit 112 Opcodes für Pmd (.pd): Daten, Arithmetik, Kontrollfluss, Regionen, Syscalls, Sockets, Channels, FFI.",
   "u": "/de/isa/",
-  "k": "isa opcode reference card 105"
+  "k": "isa opcode reference card 112"
  },
  {
   "t": "CLI-Referenz — pmd",
@@ -24,10 +24,10 @@
   "k": "cli pmd new check build run trace"
  },
  {
-  "t": "MCP-Server — pmd-mcp",
-  "d": "pmd-mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 11 Tools und 14 eingebetteten Ressourcen für KI-Agenten.",
+  "t": "MCP-Server — pmd mcp",
+  "d": "pmd mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 11 Tools und 14 eingebetteten Ressourcen für KI-Agenten.",
   "u": "/de/mcp/",
-  "k": "mcp server pmd-mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc"
  },
  {
   "t": "Standardbibliothek — 11 Module",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Pmd installieren",
-  "d": "Installieren Sie Pmd 0.1.0 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.",
+  "d": "Installieren Sie Pmd 0.9.0 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.",
   "u": "/de/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Roadmap",
-  "d": "Pmd-Roadmap: Funktionen in 0.1.0 und Pmd-Phasen 1–5 (Veröffentlichung, Packaging, Standardbibliothek, Tooling, Beweis).",
+  "d": "Pmd-Roadmap: Funktionen in 0.9.0 und Pmd-Phasen 1–5 (Veröffentlichung, Packaging, Standardbibliothek, Tooling, Beweis).",
   "u": "/de/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "Änderungsprotokoll",
-  "d": "Pmd-Änderungsprotokoll: 0.1.0, erste öffentliche Version.",
+  "d": "Pmd-Änderungsprotokoll: 0.9.0, erste öffentliche Version.",
   "u": "/de/changelog/",
   "k": "changelog release history"
  },
