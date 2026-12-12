@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.7</span></a>
+<a class="brand" href="/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.8</span></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a><a href="/spec/">Spec</a><a href="/isa/">ISA</a><a href="/cli/">CLI</a><a href="/mcp/">MCP</a><a href="/install/" class="active">Install</a><a href="/benchmark/">Benchmark</a><a href="/changelog/">Changelog</a><span class="nav-more"><button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false">More ▾</button><span class="nav-more-menu" role="menu"><a href="/stdlib/">Stdlib</a><a href="/web/">Web</a><a href="/cloud/">Cloud</a><a href="/roadmap/">Roadmap</a><a href="/whitepaper/">Whitepaper</a><a href="/about/">About</a></span></span></nav>
 <div class="nav-actions"><div class="searchbox"><input id="site-search" data-index="/assets/search-en.json" type="search" placeholder="Search…" aria-label="Search"><div class="search-results" id="search-results"></div></div>
@@ -60,21 +60,21 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Install Pmd</h1>
-<p><b>Pmd 1.0.7 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.7_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.7-linux-x86_64.tar.gz</code>, <code>pmd-1.0.7-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
+<p><b>Pmd 1.0.8 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.8_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.8-linux-x86_64.tar.gz</code>, <code>pmd-1.0.8-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
 
 <p><span class="badge amber">Ubuntu .deb + Linux tarball ready for 1.0.7</span></p>
-<div class="notice"><b>Status — read before installing:</b> The Pmd 1.0.7 packages are built: a Debian/Ubuntu package (<code>pmd_1.0.7_amd64.deb</code>) and a Linux tarball (<code>pmd-1.0.7-linux-x86_64.tar.gz</code>). Public downloads will be published on GitHub Releases at <code>github.com/PMD-Lang/pmd</code>; until that repository and the first release are public, the download and the one-line installer below will not work yet. Pmd is <strong>not</strong> in the official Ubuntu archive yet — see the apt roadmap at the bottom of this page. Building from source works today if you already have the source tree.</div>
+<div class="notice"><b>Status — read before installing:</b> The Pmd 1.0.7 packages are built: a Debian/Ubuntu package (<code>pmd_1.0.8_amd64.deb</code>) and a Linux tarball (<code>pmd-1.0.8-linux-x86_64.tar.gz</code>). Public downloads will be published on GitHub Releases at <code>github.com/PMD-Lang/pmd</code>; until that repository and the first release are public, the download and the one-line installer below will not work yet. Pmd is <strong>not</strong> in the official Ubuntu archive yet — see the apt roadmap at the bottom of this page. Building from source works today if you already have the source tree.</div>
 <h2>Option A — Ubuntu / Debian .deb (recommended for a VPS)</h2>
-<p>Download <code>pmd_1.0.7_amd64.deb</code> from the GitHub Releases page, copy it to your Ubuntu or Debian server (amd64), then install it with apt so dependencies are resolved automatically:</p>
+<p>Download <code>pmd_1.0.8_amd64.deb</code> from the GitHub Releases page, copy it to your Ubuntu or Debian server (amd64), then install it with apt so dependencies are resolved automatically:</p>
 <pre><code>sudo apt update
-sudo apt install ./pmd_1.0.7_amd64.deb
+sudo apt install ./pmd_1.0.8_amd64.deb
 pmd --version   # pmd 1.0.7
 which pmd       # /usr/bin/pmd</code></pre>
 <p>The package installs <code>pmd</code>, <code>pmd mcp</code> and <code>pmd bench</code> into <code>/usr/bin</code>, so <code>pmd</code> is on the PATH for every user. To remove it later: <code>sudo apt remove pmd</code>.</p>
 <h2>Option B — Linux tarball (x86_64)</h2>
-<p>If you prefer not to use a system package, download <code>pmd-1.0.7-linux-x86_64.tar.gz</code> from GitHub Releases, extract it, and put the binaries on your PATH:</p>
-<pre><code>tar -xzf pmd-1.0.7-linux-x86_64.tar.gz
-sudo install -m 0755 pmd-1.0.7-linux-x86_64/pmd /usr/local/bin/pmd
+<p>If you prefer not to use a system package, download <code>pmd-1.0.8-linux-x86_64.tar.gz</code> from GitHub Releases, extract it, and put the binaries on your PATH:</p>
+<pre><code>tar -xzf pmd-1.0.8-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-1.0.8-linux-x86_64/pmd /usr/local/bin/pmd
 pmd --version   # pmd 1.0.7</code></pre>
 <h2>Option C — one-line installer install.sh</h2>
 <p>This one-liner downloads and installs the right Pmd 1.0.7 build for your machine from GitHub Releases:</p>
@@ -130,7 +130,7 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
 <div class="foot-brand">
-<a class="brand" href="/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.7</span></a>
+<a class="brand" href="/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.8</span></a>
 <p>A 128-bit binary programming language for AI agents.</p>
 <p class="foot-magic"><code>magic = b"PMDC"</code> · binary format 1.2 · 128-bit frames</p>
 <p><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
@@ -140,7 +140,7 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <ul><li><a href="/web/">Web</a></li><li><a href="/cloud/">Cloud</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/about/">About Pmd</a></li></ul></div>
 <div><h4>GitHub</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="https://github.com/PMD-Lang/pmd-website">github.com/PMD-Lang/pmd-website</a></li></ul></div>
 </div>
-<hr><p class="foot-note">Pmd 1.0.7 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
+<hr><p class="foot-note">Pmd 1.0.8 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
 </div></footer>
 </body>
 </html>

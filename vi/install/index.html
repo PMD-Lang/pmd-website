@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.7</span></a>
+<a class="brand" href="/vi/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.8</span></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a><a href="/vi/spec/">Đặc tả</a><a href="/vi/isa/">ISA</a><a href="/vi/cli/">CLI</a><a href="/vi/mcp/">MCP</a><a href="/vi/install/" class="active">Cài đặt</a><a href="/vi/benchmark/">Benchmark</a><a href="/vi/changelog/">Thay đổi</a><span class="nav-more"><button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false">Thêm ▾</button><span class="nav-more-menu" role="menu"><a href="/vi/stdlib/">Stdlib</a><a href="/vi/web/">Web</a><a href="/vi/cloud/">Cloud</a><a href="/vi/roadmap/">Lộ trình</a><a href="/vi/whitepaper/">Sách trắng</a><a href="/vi/about/">Giới thiệu</a></span></span></nav>
 <div class="nav-actions"><div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
@@ -60,21 +60,21 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Cài đặt Pmd</h1>
-<p><b>Pmd 1.0.7 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.7_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.7-linux-x86_64.tar.gz</code>, <code>pmd-1.0.7-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
+<p><b>Pmd 1.0.8 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.8_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.8-linux-x86_64.tar.gz</code>, <code>pmd-1.0.8-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
 
 <p><span class="badge amber">Đã có gói .deb cho Ubuntu + tarball Linux cho 1.0.7</span></p>
-<div class="notice"><b>Trạng thái — đọc trước khi cài đặt:</b> Các gói Pmd 1.0.7 đã build xong: gói Debian/Ubuntu (<code>pmd_1.0.7_amd64.deb</code>) và tarball Linux (<code>pmd-1.0.7-linux-x86_64.tar.gz</code>). Bản tải công khai sẽ được đăng trên GitHub Releases tại <code>github.com/PMD-Lang/pmd</code>; cho tới khi repository đó và bản phát hành đầu tiên được công khai, link tải và trình cài đặt một dòng bên dưới chưa hoạt động. Pmd <strong>chưa</strong> có trong kho apt chính thức của Ubuntu — xem lộ trình apt ở cuối trang này. Build từ source hoạt động ngay hôm nay nếu bạn đã có cây source.</div>
+<div class="notice"><b>Trạng thái — đọc trước khi cài đặt:</b> Các gói Pmd 1.0.7 đã build xong: gói Debian/Ubuntu (<code>pmd_1.0.8_amd64.deb</code>) và tarball Linux (<code>pmd-1.0.8-linux-x86_64.tar.gz</code>). Bản tải công khai sẽ được đăng trên GitHub Releases tại <code>github.com/PMD-Lang/pmd</code>; cho tới khi repository đó và bản phát hành đầu tiên được công khai, link tải và trình cài đặt một dòng bên dưới chưa hoạt động. Pmd <strong>chưa</strong> có trong kho apt chính thức của Ubuntu — xem lộ trình apt ở cuối trang này. Build từ source hoạt động ngay hôm nay nếu bạn đã có cây source.</div>
 <h2>Lựa chọn A — gói .deb cho Ubuntu / Debian (khuyên dùng cho VPS)</h2>
-<p>Tải <code>pmd_1.0.7_amd64.deb</code> từ trang GitHub Releases, chép lên server Ubuntu hoặc Debian (amd64) của bạn, rồi cài bằng apt để các phụ thuộc được xử lý tự động:</p>
+<p>Tải <code>pmd_1.0.8_amd64.deb</code> từ trang GitHub Releases, chép lên server Ubuntu hoặc Debian (amd64) của bạn, rồi cài bằng apt để các phụ thuộc được xử lý tự động:</p>
 <pre><code>sudo apt update
-sudo apt install ./pmd_1.0.7_amd64.deb
+sudo apt install ./pmd_1.0.8_amd64.deb
 pmd --version   # pmd 1.0.7
 which pmd       # /usr/bin/pmd</code></pre>
 <p>Gói này cài <code>pmd</code>, <code>pmd mcp</code> và <code>pmd bench</code> vào <code>/usr/bin</code>, nên <code>pmd</code> nằm trên PATH cho mọi user. Muốn gỡ sau này: <code>sudo apt remove pmd</code>.</p>
 <h2>Lựa chọn B — tarball Linux (x86_64)</h2>
-<p>Nếu bạn không muốn dùng gói hệ thống, hãy tải <code>pmd-1.0.7-linux-x86_64.tar.gz</code> từ GitHub Releases, giải nén, rồi đưa các binary vào PATH:</p>
-<pre><code>tar -xzf pmd-1.0.7-linux-x86_64.tar.gz
-sudo install -m 0755 pmd-1.0.7-linux-x86_64/pmd /usr/local/bin/pmd
+<p>Nếu bạn không muốn dùng gói hệ thống, hãy tải <code>pmd-1.0.8-linux-x86_64.tar.gz</code> từ GitHub Releases, giải nén, rồi đưa các binary vào PATH:</p>
+<pre><code>tar -xzf pmd-1.0.8-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-1.0.8-linux-x86_64/pmd /usr/local/bin/pmd
 pmd --version   # pmd 1.0.7</code></pre>
 <h2>Lựa chọn C — trình cài đặt một dòng install.sh</h2>
 <p>Khi repository và bản GitHub Release đầu tiên đã tồn tại, lệnh một dòng này sẽ tải và cài bản build phù hợp cho máy của bạn. Trước thời điểm đó nó sẽ lỗi, vì chưa có gì để tải:</p>
@@ -130,7 +130,7 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
 <div class="foot-brand">
-<a class="brand" href="/vi/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.7</span></a>
+<a class="brand" href="/vi/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.8</span></a>
 <p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p>
 <p class="foot-magic"><code>magic = b"PMDC"</code> · binary format 1.2 · 128-bit frames</p>
 <p><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
@@ -140,7 +140,7 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <ul><li><a href="/vi/web/">Web</a></li><li><a href="/vi/cloud/">Cloud</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/about/">Giới thiệu về Pmd</a></li></ul></div>
 <div><h4>GitHub</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="https://github.com/PMD-Lang/pmd-website">github.com/PMD-Lang/pmd-website</a></li></ul></div>
 </div>
-<hr><p class="foot-note">Pmd 1.0.7 — Pmd Language. Số liệu benchmark đo ngày 12/12/2026; xem trang Benchmark. <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
+<hr><p class="foot-note">Pmd 1.0.8 — Pmd Language. Số liệu benchmark đo ngày 12/12/2026; xem trang Benchmark. <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
 </div></footer>
 </body>
 </html>

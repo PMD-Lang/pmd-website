@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.7</span></a>
+<a class="brand" href="/nl/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.8</span></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a><a href="/nl/spec/">Spec</a><a href="/nl/isa/">ISA</a><a href="/nl/cli/">CLI</a><a href="/nl/mcp/">MCP</a><a href="/nl/install/" class="active">Installeren</a><a href="/nl/benchmark/">Benchmarks</a><a href="/nl/changelog/">Changelog</a><span class="nav-more"><button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false">Meer ▾</button><span class="nav-more-menu" role="menu"><a href="/nl/stdlib/">Stdlib</a><a href="/nl/web/">Web</a><a href="/nl/cloud/">Cloud</a><a href="/nl/roadmap/">Roadmap</a><a href="/nl/whitepaper/">Whitepaper</a><a href="/nl/about/">Over</a></span></span></nav>
 <div class="nav-actions"><div class="searchbox"><input id="site-search" data-index="/assets/search-nl.json" type="search" placeholder="Zoeken…" aria-label="Zoeken"><div class="search-results" id="search-results"></div></div>
@@ -60,21 +60,21 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Installeer Pmd</h1>
-<p><b>Pmd 1.0.7 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.7_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.7-linux-x86_64.tar.gz</code>, <code>pmd-1.0.7-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
+<p><b>Pmd 1.0.8 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.8_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.8-linux-x86_64.tar.gz</code>, <code>pmd-1.0.8-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
 
 <p><span class="badge amber">Ubuntu-.deb + Linux-tarball klaar voor 1.0.7</span></p>
-<div class="notice"><b>Status — lees dit vóór het installeren:</b> De Pmd 1.0.7-pakketten zijn gebouwd: een Debian/Ubuntu-pakket (<code>pmd_1.0.7_amd64.deb</code>) en een Linux-tarball (<code>pmd-1.0.7-linux-x86_64.tar.gz</code>). Openbare downloads worden gepubliceerd op GitHub Releases bij <code>github.com/PMD-Lang/pmd</code>; tot die repository en de eerste release openbaar zijn, werken de download en de one-line-installer hieronder nog niet. Pmd zit nog <strong>niet</strong> in het officiële Ubuntu-archief — zie de apt-roadmap onderaan deze pagina. Bouwen uit broncode werkt vandaag als je de bronboom al hebt.</div>
+<div class="notice"><b>Status — lees dit vóór het installeren:</b> De Pmd 1.0.7-pakketten zijn gebouwd: een Debian/Ubuntu-pakket (<code>pmd_1.0.8_amd64.deb</code>) en een Linux-tarball (<code>pmd-1.0.8-linux-x86_64.tar.gz</code>). Openbare downloads worden gepubliceerd op GitHub Releases bij <code>github.com/PMD-Lang/pmd</code>; tot die repository en de eerste release openbaar zijn, werken de download en de one-line-installer hieronder nog niet. Pmd zit nog <strong>niet</strong> in het officiële Ubuntu-archief — zie de apt-roadmap onderaan deze pagina. Bouwen uit broncode werkt vandaag als je de bronboom al hebt.</div>
 <h2>Optie A — Ubuntu-/Debian-.deb (aanbevolen voor een VPS)</h2>
-<p>Download <code>pmd_1.0.7_amd64.deb</code> van de GitHub Releases-pagina, kopieer het naar je Ubuntu- of Debian-server (amd64) en installeer het met apt, zodat afhankelijkheden automatisch worden opgelost:</p>
+<p>Download <code>pmd_1.0.8_amd64.deb</code> van de GitHub Releases-pagina, kopieer het naar je Ubuntu- of Debian-server (amd64) en installeer het met apt, zodat afhankelijkheden automatisch worden opgelost:</p>
 <pre><code>sudo apt update
-sudo apt install ./pmd_1.0.7_amd64.deb
+sudo apt install ./pmd_1.0.8_amd64.deb
 pmd --version   # pmd 1.0.7
 which pmd       # /usr/bin/pmd</code></pre>
 <p>Het pakket installeert <code>pmd</code>, <code>pmd mcp</code> en <code>pmd bench</code> in <code>/usr/bin</code>, dus <code>pmd</code> staat in de PATH van elke gebruiker. Later verwijderen: <code>sudo apt remove pmd</code>.</p>
 <h2>Optie B — Linux-tarball (x86_64)</h2>
-<p>Wil je liever geen systeempakket gebruiken, download dan <code>pmd-1.0.7-linux-x86_64.tar.gz</code> van GitHub Releases, pak het uit en zet de binaries in je PATH:</p>
-<pre><code>tar -xzf pmd-1.0.7-linux-x86_64.tar.gz
-sudo install -m 0755 pmd-1.0.7-linux-x86_64/pmd /usr/local/bin/pmd
+<p>Wil je liever geen systeempakket gebruiken, download dan <code>pmd-1.0.8-linux-x86_64.tar.gz</code> van GitHub Releases, pak het uit en zet de binaries in je PATH:</p>
+<pre><code>tar -xzf pmd-1.0.8-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-1.0.8-linux-x86_64/pmd /usr/local/bin/pmd
 pmd --version   # pmd 1.0.7</code></pre>
 <h2>Optie C — one-line-installer install.sh</h2>
 <p>Zodra de repository en de eerste GitHub Release bestaan, downloadt en installeert deze ene regel de juiste build voor je machine. Tot dan mislukt hij, omdat er nog niets te downloaden valt:</p>
@@ -130,7 +130,7 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
 <div class="foot-brand">
-<a class="brand" href="/nl/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.7</span></a>
+<a class="brand" href="/nl/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span><span class="ver-pill"><span class="ver-dot" aria-hidden="true"></span>v1.0.8</span></a>
 <p>Een binaire programmeertaal van 128 bit voor AI-agents.</p>
 <p class="foot-magic"><code>magic = b"PMDC"</code> · binary format 1.2 · 128-bit frames</p>
 <p><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
@@ -140,7 +140,7 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <ul><li><a href="/nl/web/">Web</a></li><li><a href="/nl/cloud/">Cloud</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/about/">Over Pmd</a></li></ul></div>
 <div><h4>GitHub</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="https://github.com/PMD-Lang/pmd-website">github.com/PMD-Lang/pmd-website</a></li></ul></div>
 </div>
-<hr><p class="foot-note">Pmd 1.0.7 — Pmd Language. Benchmarkcijfers gemeten op 2026-12-12; zie de Benchmark-pagina. <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
+<hr><p class="foot-note">Pmd 1.0.8 — Pmd Language. Benchmarkcijfers gemeten op 2026-12-12; zie de Benchmark-pagina. <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>
 </div></footer>
 </body>
 </html>

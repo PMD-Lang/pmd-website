@@ -290,12 +290,12 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ### Ubuntu / Debian (gói `.deb`)
 
-Tải `pmd_1.0.7_amd64.deb` từ trang phát hành tại
+Tải `pmd_1.0.8_amd64.deb` từ trang phát hành tại
 <https://github.com/PMD-Lang/pmd/releases> (hoặc từ <https://pmdlang.com>),
 rồi cài bằng APT để phụ thuộc được xử lý tự động:
 
 ```bash
-sudo apt install ./pmd_1.0.7_amd64.deb
+sudo apt install ./pmd_1.0.8_amd64.deb
 pmd --version
 ```
 
@@ -305,14 +305,14 @@ việc hoặc VPS.
 ### Tarball Linux
 
 Tarball phát hành có cho `x86_64` và `AArch64`
-(`pmd-1.0.7-linux-x86_64.tar.gz`, `pmd-1.0.7-linux-aarch64.tar.gz`), kèm
+(`pmd-1.0.8-linux-x86_64.tar.gz`, `pmd-1.0.8-linux-aarch64.tar.gz`), kèm
 `SHA256SUMS` để kiểm tra. Archive giải nén thành thư mục con
-`pmd-1.0.7-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
+`pmd-1.0.8-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
 cài đặt:
 
 ```bash
-tar -xzf pmd-1.0.7-linux-x86_64.tar.gz
-cd pmd-1.0.7-linux-x86_64
+tar -xzf pmd-1.0.8-linux-x86_64.tar.gz
+cd pmd-1.0.8-linux-x86_64
 ./install.sh            # mặc định cài vào ~/.local
 pmd --version
 ```
