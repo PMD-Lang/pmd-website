@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/" class="active">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -72,7 +72,7 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 0.9.0</span> <span class="badge green">初の公開リリース</span> <span class="badge">112オペコードISA · 凍結済み.pd v1.0</span></p>
+<p><span class="badge">Pmd 1.0.1</span> <span class="badge green">初の公開リリース</span> <span class="badge">112オペコードISA · 凍結済み.pd v1.0</span></p>
 <h1>Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語</h1>
 <p class="tagline">AIは数で考え、CPUはバイナリで動く——それなのにC、Go、Rustは今もAIに人間のテキストを打たせ、コンパイラが意図を推測するのを数秒待たせる。Pmdはテキストという仲介者を削除する。AIはアルゴリズム、CPUスケジュール、メモリ安全性の証明をすでに内包した固定16バイトのバイナリ命令を直接出す。</p>
 <div class="cta"><a class="btn" href="/ja/install/">Pmdをインストール</a><a class="btn ghost" href="/ja/spec/">v1.0仕様を読む</a><a class="btn ghost" href="/ja/isa/">112オペコードISA</a></div>
@@ -165,7 +165,7 @@ $ pmd run
 
 <section>
 <h2>列指向エンジンから汎用言語へ</h2>
-<p>Pmd 0.9.0は完全な機能セットを備える。112オペコードの凍結ISA、構造化制御フローと関数、リージョン所有権、検証済みモジュールリンク、ケーパビリティで制御されるOS I/O、チャネルとワーカータスク、C-ABI FFIと共有ライブラリ、11のstdlibモジュール、LLVM不要のネイティブバックエンド4種、MCPサーバーである。Rust/Goを本気で置き換えるためにまだ足りないもの——パッケージマネージャ、WASI、より広い関数アリティ、より厚いstdlib、LSP/デバッガツール、独立に再測定されたベンチマーク——は <a href="/ja/roadmap/">ロードマップ</a>.</p>
+<p>Pmd 1.0.1は完全な機能セットを備える。112オペコードの凍結ISA、構造化制御フローと関数、リージョン所有権、検証済みモジュールリンク、ケーパビリティで制御されるOS I/O、チャネルとワーカータスク、C-ABI FFIと共有ライブラリ、11のstdlibモジュール、LLVM不要のネイティブバックエンド4種、MCPサーバーである。Rust/Goを本気で置き換えるためにまだ足りないもの——パッケージマネージャ、WASI、より広い関数アリティ、より厚いstdlib、LSP/デバッガツール、独立に再測定されたベンチマーク——は <a href="/ja/roadmap/">ロードマップ</a>.</p>
 <div class="cta"><a class="btn" href="/ja/roadmap/">ロードマップを見る</a><a class="btn ghost" href="/ja/about/">Pmdについて</a></div>
 </section>
 
@@ -175,7 +175,7 @@ $ pmd run
 <details><summary>Pmdはどのように1命令あたり約5.8 nsでRust級のメモリ安全性を検証するのか？</summary><p>各arenaはバージョンチケットを持つ。共有読み取りには <code>ReadLease</code>を使い、インプレースの変更には <code>AffineConsume</code>が必要で、バージョンが上がる。古いチケットを持つ後の命令は、1回のフォワードパスでO(1)却下される——数秒かかる借用チェッカーのソルバーは不要。（参考測定値。）</p></details>
 <details><summary>人間が.pdを手書きしないなら、チームはPmdシステムをどうデバッグするのか？</summary><p>人間は最初にルールを定める——データスキーマ（<code>ArenaDescriptor</code>）、権限スイッチ（<code>CapabilityMask</code>）、受け入れチェック（<code>AssertContract</code>）——その間、AIが検証済みバイナリを再生成する。 <code>pmd decompile</code> は任意の <code>.pd</code> ファイルを可読な <code>.pds</code> テキストに戻し、 <code>pmd trace</code> 各ステップで正確な最小値、最大値、合計、NaN件数を表示する。</p></details>
 <details><summary>Pmdがテキスト言語を置き換えるためのものなら、なぜPmdツールチェーンはRustで書かれているのか？</summary><p>新しい言語にはどれもブートストラップ用のホスト言語が必要だ——最初のCコンパイラはアセンブリで、最初のRustコンパイラはOCamlで書かれた。Pmdの検証器、エンジン、ELF64コンパイラは依存関係ゼロのRustで、 <code>#![forbid(unsafe_code)]</code>の下にある。独立した <code>pmd</code> バイナリをインストールすれば、ユーザーとエージェントは <code>.pd</code> プログラムをrustc、Cargo、LLVMなしでビルド・実行できる。</p></details>
-<details><summary>PmdはバックエンドやシステムソフトウェアでRustやGoを置き換えられるか？</summary><p>それが掲げる目標であり、0.9.0の基盤はすでに制御フロー、所有権、OS I/O、並行性、FFI、4つのネイティブバックエンドをカバーしている。正直なギャップ——パッケージ管理、WASI、アリティ &gt; 4、stdlibの幅、エディタツール、独立に再測定されたベンチマーク——は <a href="/ja/roadmap/">ロードマップ</a>に載っている。Pmd 0.9.0はまだ同等とは主張しない。</p></details>
+<details><summary>PmdはバックエンドやシステムソフトウェアでRustやGoを置き換えられるか？</summary><p>それが掲げる目標であり、1.0.1の基盤はすでに制御フロー、所有権、OS I/O、並行性、FFI、4つのネイティブバックエンドをカバーしている。正直なギャップ——パッケージ管理、WASI、アリティ &gt; 4、stdlibの幅、エディタツール、独立に再測定されたベンチマーク——は <a href="/ja/roadmap/">ロードマップ</a>に載っている。Pmd 1.0.1はまだ同等とは主張しない。</p></details>
 <details><summary>.pd形式はPmdのバージョン間で安定しているか？</summary><p>はい。v1.0形式——マジック、ヘッダ、フレームレイアウト、全112オペコード、ケーパビリティビット、トラップコード——はすべてのv1.xリリースで永久に凍結されている。マイナーリリースで追加できるのは未割り当てのオペコード、証明種別、ケーパビリティビットのみで、マイナーバージョンのバイトを上げる必要がある。互換性のない変更にはメジャーバージョン2が必要だ。</p></details>
 </section>
 
@@ -186,6 +186,6 @@ $ pmd run
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.9.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.1 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

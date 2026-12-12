@@ -37,7 +37,7 @@
  },
  {
   "t": "Pmd 설치",
-  "d": "Ubuntu/Debian에 .deb 패키지, Linux tarball, install.sh 또는 cargo로 Pmd 0.9.0을 설치하세요. 웹 서버 예제와 apt 저장소 로드맵 포함.",
+  "d": "Ubuntu/Debian에 .deb 패키지, Linux tarball, install.sh 또는 cargo로 Pmd 1.0.1을 설치하세요. 웹 서버 예제와 apt 저장소 로드맵 포함.",
   "u": "/ko/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "로드맵",
-  "d": "Pmd 로드맵: 0.9.0에 포함된 기능과 Pmd 1–5단계(공개, 패키징, 표준 라이브러리, 툴링, 증명).",
+  "d": "Pmd 로드맵: 1.0.1에 포함된 기능과 Pmd 1–5단계(공개, 패키징, 표준 라이브러리, 툴링, 증명).",
   "u": "/ko/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "변경 로그",
-  "d": "Pmd 변경 로그: 0.9.0 첫 공개 릴리스.",
+  "d": "Pmd 변경 로그: 1.0.1 첫 공개 릴리스.",
   "u": "/ko/changelog/",
   "k": "changelog release history"
  },

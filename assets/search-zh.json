@@ -37,7 +37,7 @@
  },
  {
   "t": "安装 Pmd",
-  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 0.9.0——附 Web 服务器示例和 apt 仓库路线图。",
+  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.1——附 Web 服务器示例和 apt 仓库路线图。",
   "u": "/zh/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "路线图",
-  "d": "Pmd 路线图：0.9.0 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。",
+  "d": "Pmd 路线图：1.0.1 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。",
   "u": "/zh/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "更新日志",
-  "d": "Pmd 更新日志：0.9.0 首个公开版本。",
+  "d": "Pmd 更新日志：1.0.1 首个公开版本。",
   "u": "/zh/changelog/",
   "k": "changelog release history"
  },

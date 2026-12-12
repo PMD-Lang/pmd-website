@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -71,7 +71,7 @@
 <main id="main"><div class="wrap">
 
 <h1>ベンチマーク</h1>
-<section class="card"><h2>Pmd 0.9.0 — measured native AOT vs interpreter</h2>
+<section class="card"><h2>Pmd 1.0.1 — measured native AOT vs interpreter</h2>
 <p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU, release build, best of 5 runs including process start). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64).</p>
 <table><thead><tr><th>Program</th><th>Interpreter</th><th>AOT native</th><th>Speedup</th></tr></thead><tbody>
 <tr><td>Vector (arena 1M, 10 passes)</td><td>146.5 ms</td><td>46.4 ms</td><td>3.2x</td></tr>
@@ -80,7 +80,7 @@
 <tr><td>String concat/slice x200k</td><td>105.1 ms</td><td>9.8 ms</td><td>10.7x</td></tr>
 </tbody></table></section>
 
-<div class="notice"><b>正直な注記：</b> このページのすべての数値は <strong>参考測定値</strong> であり、Pmd 0.9.0 とともに公開されたものである。 <strong>このリリースではまだいずれも独立に再測定されていない。</strong> 数値は参考結果として扱うこと。独立に検証された Pmd の結果ではない。中立ハードウェアでの再測定は <a href="/ja/roadmap/">ロードマップ</a>.</div>
+<div class="notice"><b>正直な注記：</b> このページのすべての数値は <strong>参考測定値</strong> であり、Pmd 1.0.1 とともに公開されたものである。 <strong>このリリースではまだいずれも独立に再測定されていない。</strong> 数値は参考結果として扱うこと。独立に検証された Pmd の結果ではない。中立ハードウェアでの再測定は <a href="/ja/roadmap/">ロードマップ</a>.</div>
 <h2>フィルタ–二乗–合計：1バイトで 4.72 倍</h2>
 <p>ワークロード：1000 万個の f64 値（80 MB）—— &gt; 1000.0 でフィルタ、二乗、合計。バイト 2（<code>schedule_hint</code>）だけを変えると：</p>
 <table>
@@ -113,6 +113,6 @@ pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.9.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.1 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

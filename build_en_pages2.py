@@ -164,7 +164,7 @@ $ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
 
 <h2 id="version">pmd version</h2>
 <pre><code>$ pmd --version
-pmd 0.9.0 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+pmd 1.0.1 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <p>Companion binaries: <code>pmd mcp</code> (MCP server — see <a href="/mcp/">MCP</a>) and <code>pmd bench</code> (benchmarks and fuzzing, including <code>--fuzz</code>).</p>
 """
 
@@ -243,7 +243,7 @@ pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::m
 INSTALL = """
 <h1>Install Pmd</h1>
 <p><span class="badge amber">Release pipeline in progress</span></p>
-<div class="notice"><b>Status — read before installing:</b> the Pmd 0.9.0 release pipeline is not published yet. The GitHub repository <code>github.com/PMD-Lang/pmd</code> and the domain <code>pmdlang.com</code> are being set up; prebuilt release tarballs do not exist yet, so the one-line installer below will fail until the first release is cut. The source build below works today.</div>
+<div class="notice"><b>Status — read before installing:</b> the Pmd 1.0.1 release pipeline is not published yet. The GitHub repository <code>github.com/PMD-Lang/pmd</code> and the domain <code>pmdlang.com</code> are being set up; prebuilt release tarballs do not exist yet, so the one-line installer below will fail until the first release is cut. The source build below works today.</div>
 <h2>Option A — build from source (works today)</h2>
 <pre><code># 1. Install Rust (stable)
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
@@ -255,7 +255,7 @@ cd pmd
 
 # 3. Build and check
 cargo build --release
-./target/release/pmd --version   # pmd 0.9.0
+./target/release/pmd --version   # pmd 1.0.1
 
 # 4. Optional: install to ~/.cargo/bin
 cargo install --path .</code></pre>
@@ -279,7 +279,7 @@ pmd run        # Output=77999800.000000</code></pre>
 
 BENCHMARK = """
 <h1>Benchmarks</h1>
-<div class="notice"><b>Honesty note:</b> every figure on this page is a <strong>reference measurement</strong> published with Pmd 0.9.0. <strong>None of it has been independently re-run for this release yet.</strong> Treat the numbers as reference results, not as independently verified Pmd results. Re-measurement on neutral hardware is tracked on the <a href="/roadmap/">roadmap</a>.</div>
+<div class="notice"><b>Honesty note:</b> every figure on this page is a <strong>reference measurement</strong> published with Pmd 1.0.1. <strong>None of it has been independently re-run for this release yet.</strong> Treat the numbers as reference results, not as independently verified Pmd results. Re-measurement on neutral hardware is tracked on the <a href="/roadmap/">roadmap</a>.</div>
 <h2>Filter–square–sum: one byte, 4.72×</h2>
 <p>Workload: 10,000,000 f64 values (80 MB) — filter &gt; 1000.0, square, sum. Changing only byte 2 (<code>schedule_hint</code>) of the multiply node:</p>
 <table>
@@ -308,8 +308,8 @@ pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 
 ROADMAP = """
 <h1>Roadmap</h1>
-<p>Pmd 0.9.0 ships with the full feature set below. The work ahead is packaging, stdlib depth, tooling and proof.</p>
-<h2>Shipped in 0.9.0</h2>
+<p>Pmd 1.0.1 ships with the full feature set below. The work ahead is packaging, stdlib depth, tooling and proof.</p>
+<h2>Shipped in 1.0.1</h2>
 <table>
 <tr><th>Area</th><th>Delivered</th></tr>
 <tr><td>Core ISA</td><td>112-opcode v1.2 ISA, single-pass O(N) verifier, 14 ProofRuleKinds.</td></tr>
@@ -322,7 +322,7 @@ ROADMAP = """
 <h2>Pmd phases</h2>
 <table>
 <tr><th>Phase</th><th>Version</th><th>Work</th></tr>
-<tr><td>0 — done</td><td>0.9.0</td><td>First public release: build, smoke test, this website.</td></tr>
+<tr><td>0 — done</td><td>1.0.1</td><td>First public release: build, smoke test, this website.</td></tr>
 <tr><td>1 — publish</td><td>0.1.x</td><td>Create <code>PMD-Lang/pmd</code> on GitHub, enable CI, finish the full test suite on a normal runner, cut the first release tarball, fix <code>install.sh</code>.</td></tr>
 <tr><td>2 — packaging</td><td>0.2.0</td><td><code>pmd.toml</code> dependencies + lockfile + registry index; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
 <tr><td>3 — stdlib</td><td>0.3.0</td><td>Regex, time, rand, crypto, env/process, fuller FS; decide the arity &gt; 4 story (struct args vs a versioned format bump — never silent).</td></tr>
@@ -341,8 +341,8 @@ ROADMAP = """
 
 CHANGELOG = """
 <h1>Changelog</h1>
-<p>All notable changes to the Pmd binary format, verifier, execution engine and native AOT compilers. Pmd 0.9.0 is the first public release.</p>
-<h2>[0.9.0] — 2026-12-11 — First public release</h2>
+<p>All notable changes to the Pmd binary format, verifier, execution engine and native AOT compilers. Pmd 1.0.1 is the first public release.</p>
+<h2>[1.0.1] — 2026-12-11 — First public release</h2>
 <ul>
 <li><strong>Frozen v1.0 binary format</strong>: 112 opcodes (0x01–0xd2), 14 ProofRuleKinds, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> files, sections 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
 <li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> server (11 tools, 14 resources), <code>pmd bench</code> (benchmarks + fuzzing).</li>
@@ -385,9 +385,9 @@ WHITEPAPER = """
 
 ABOUT = """
 <h1>About Pmd</h1>
-<p>Pmd (.pd) is a 128-bit binary programming language for AI agents: instead of typing human text, an agent emits fixed 16-byte instructions that already carry the algorithm, the CPU schedule and the memory-safety proof. It is designed to replace Rust and Go for AI-generated systems software — with the honesty that version 0.9.0 is the start of that road, not the finish line.</p>
+<p>Pmd (.pd) is a 128-bit binary programming language for AI agents: instead of typing human text, an agent emits fixed 16-byte instructions that already carry the algorithm, the CPU schedule and the memory-safety proof. It is designed to replace Rust and Go for AI-generated systems software — with the honesty that version 1.0.1 is the start of that road, not the finish line.</p>
 <h2>History</h2>
-<div class="callout"><p><strong>Pmd 0.9.0 is the first public release</strong> (2026-12-11) of Pmd Language. It ships the v1.2 binary format, the 112-opcode ISA, the O(N) verifier, four zero-LLVM native backends, 11 stdlib modules and the MCP server — a complete foundation for AI-generated systems software, with packaging, WASI, a thicker stdlib and editor tooling still to come (see the <a href="/roadmap/">roadmap</a>).</p></div>
+<div class="callout"><p><strong>Pmd 1.0.1 is the first public release</strong> (2026-12-11) of Pmd Language. It ships the v1.2 binary format, the 112-opcode ISA, the O(N) verifier, four zero-LLVM native backends, 11 stdlib modules and the MCP server — a complete foundation for AI-generated systems software, with packaging, WASI, a thicker stdlib and editor tooling still to come (see the <a href="/roadmap/">roadmap</a>).</p></div>
 <h2>What Pmd is (and is not)</h2>
 <ul>
 <li><strong>Is:</strong> a binary-first ISA with a v1.2 format, an O(N) verifier, four zero-LLVM native backends, 11 stdlib modules and an MCP server for agents.</li>

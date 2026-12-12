@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installer Pmd — Pmd (.pd)</title>
-<meta name="description" content="Installez Pmd 0.9.0 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.">
+<meta name="description" content="Installez Pmd 1.0.1 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.">
 <link rel="canonical" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/install/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Install Pmd — Pmd (.pd)">
-<meta property="og:description" content="Installez Pmd 0.9.0 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.">
+<meta property="og:description" content="Installez Pmd 1.0.1 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.">
 <meta property="og:url" content="https://pmdlang.com/install/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
+<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/fr/">Accueil</a>
 <a href="/fr/spec/">Spéc.</a>
@@ -70,22 +70,22 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Installer Pmd</h1>
-<p><b>Pmd 0.9.0 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_0.9.0_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-0.9.0-linux-x86_64.tar.gz</code>, <code>pmd-0.9.0-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
+<p><b>Pmd 1.0.1 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.1_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.1-linux-x86_64.tar.gz</code>, <code>pmd-1.0.1-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
 
-<p><span class="badge amber">.deb Ubuntu + tarball Linux prêts pour 0.9.0</span></p>
-<div class="notice"><b>État — à lire avant d'installer :</b> Les paquets Pmd 0.9.0 sont construits : un paquet Debian/Ubuntu (<code>pmd_0.9.0_amd64.deb</code>) et un tarball Linux (<code>pmd-0.9.0-linux-x86_64.tar.gz</code>). Les téléchargements publics seront publiés sur GitHub Releases à <code>github.com/PMD-Lang/pmd</code> ; tant que ce dépôt et la première version ne sont pas publics, le téléchargement et l'installateur en une ligne ci-dessous ne fonctionneront pas encore. Pmd n'est <strong>pas encore</strong> dans l'archive officielle d'Ubuntu — voir la feuille de route apt en bas de cette page. La compilation depuis les sources fonctionne dès aujourd'hui si vous avez déjà l'arborescence des sources.</div>
+<p><span class="badge amber">.deb Ubuntu + tarball Linux prêts pour 1.0.1</span></p>
+<div class="notice"><b>État — à lire avant d'installer :</b> Les paquets Pmd 1.0.1 sont construits : un paquet Debian/Ubuntu (<code>pmd_1.0.1_amd64.deb</code>) et un tarball Linux (<code>pmd-1.0.1-linux-x86_64.tar.gz</code>). Les téléchargements publics seront publiés sur GitHub Releases à <code>github.com/PMD-Lang/pmd</code> ; tant que ce dépôt et la première version ne sont pas publics, le téléchargement et l'installateur en une ligne ci-dessous ne fonctionneront pas encore. Pmd n'est <strong>pas encore</strong> dans l'archive officielle d'Ubuntu — voir la feuille de route apt en bas de cette page. La compilation depuis les sources fonctionne dès aujourd'hui si vous avez déjà l'arborescence des sources.</div>
 <h2>Option A — .deb Ubuntu / Debian (recommandé pour un VPS)</h2>
-<p>Téléchargez <code>pmd_0.9.0_amd64.deb</code> depuis la page GitHub Releases, copiez-le sur votre serveur Ubuntu ou Debian (amd64), puis installez-le avec apt pour que les dépendances soient résolues automatiquement :</p>
+<p>Téléchargez <code>pmd_1.0.1_amd64.deb</code> depuis la page GitHub Releases, copiez-le sur votre serveur Ubuntu ou Debian (amd64), puis installez-le avec apt pour que les dépendances soient résolues automatiquement :</p>
 <pre><code>sudo apt update
-sudo apt install ./pmd_0.9.0_amd64.deb
-pmd --version   # pmd 0.9.0
+sudo apt install ./pmd_1.0.1_amd64.deb
+pmd --version   # pmd 1.0.1
 which pmd       # /usr/bin/pmd</code></pre>
 <p>Le paquet installe <code>pmd</code>, <code>pmd mcp</code> et <code>pmd bench</code> dans <code>/usr/bin</code>, donc <code>pmd</code> est dans le PATH de chaque utilisateur. Pour le retirer plus tard : <code>sudo apt remove pmd</code>.</p>
 <h2>Option B — tarball Linux (x86_64)</h2>
-<p>Si vous préférez ne pas utiliser de paquet système, téléchargez <code>pmd-0.9.0-linux-x86_64.tar.gz</code> depuis GitHub Releases, extrayez-le et placez les binaires dans votre PATH :</p>
-<pre><code>tar -xzf pmd-0.9.0-linux-x86_64.tar.gz
-sudo install -m 0755 pmd-0.9.0-linux-x86_64/pmd /usr/local/bin/pmd
-pmd --version   # pmd 0.9.0</code></pre>
+<p>Si vous préférez ne pas utiliser de paquet système, téléchargez <code>pmd-1.0.1-linux-x86_64.tar.gz</code> depuis GitHub Releases, extrayez-le et placez les binaires dans votre PATH :</p>
+<pre><code>tar -xzf pmd-1.0.1-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-1.0.1-linux-x86_64/pmd /usr/local/bin/pmd
+pmd --version   # pmd 1.0.1</code></pre>
 <h2>Option C — installateur en une ligne install.sh</h2>
 <p>Une fois le dépôt et la première GitHub Release en place, cette ligne unique téléchargera et installera la build adaptée à votre machine. D'ici là, elle échouera, car il n'y a encore rien à télécharger :</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PMD-Lang/pmd/main/install.sh | sh
@@ -102,7 +102,7 @@ cd pmd
 
 # 3. Build and check
 cargo build --release
-./target/release/pmd --version   # pmd 0.9.0
+./target/release/pmd --version   # pmd 1.0.1
 
 # 4. Optional: install to ~/.cargo/bin
 cargo install --path .</code></pre>
@@ -143,6 +143,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>Projet</h4><ul><li><a href="/fr/roadmap/">Feuille de route</a></li><li><a href="/fr/changelog/">Changelog</a></li><li><a href="/fr/benchmark/">Benchmarks</a></li><li><a href="/fr/whitepaper/">Livre blanc</a></li><li><a href="/fr/about/">Licence et attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.9.0 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.1 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

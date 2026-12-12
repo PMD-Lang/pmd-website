@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/" class="active">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -72,7 +72,7 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 0.9.0</span> <span class="badge green">Bản phát hành công khai đầu tiên</span> <span class="badge">ISA 112 opcode · .pd v1.0 đã đóng băng</span></p>
+<p><span class="badge">Pmd 1.0.1</span> <span class="badge green">Bản phát hành công khai đầu tiên</span> <span class="badge">ISA 112 opcode · .pd v1.0 đã đóng băng</span></p>
 <h1>Pmd (.pd) — ngôn ngữ lập trình nhị phân 128-bit cho AI agent</h1>
 <p class="tagline">AI tư duy bằng số và CPU chạy mã nhị phân — vậy mà C, Go và Rust vẫn bắt AI gõ văn bản của con người rồi chờ hàng giây để trình biên dịch đoán ý nó. Pmd bỏ qua khâu trung gian văn bản: AI phát ra trực tiếp các lệnh nhị phân 16 byte, vốn đã mang sẵn thuật toán, lịch trình CPU và chứng minh an toàn bộ nhớ.</p>
 <div class="cta"><a class="btn" href="/vi/install/">Cài đặt Pmd</a><a class="btn ghost" href="/vi/spec/">Đọc đặc tả v1.0</a><a class="btn ghost" href="/vi/isa/">ISA 112 opcode</a></div>
@@ -165,7 +165,7 @@ $ pmd run
 
 <section>
 <h2>Từ engine dạng cột tới ngôn ngữ đa dụng</h2>
-<p>Pmd 0.9.0 mang đầy đủ tính năng: ISA đóng băng 112 opcode, control flow và hàm có cấu trúc, sở hữu region, liên kết module đã xác minh, I/O hệ điều hành có giới hạn capability, channel và worker task, FFI C-ABI và shared library, 11 module stdlib, bốn backend native không LLVM và máy chủ MCP. Những gì còn thiếu để thay thế Rust/Go một cách thuyết phục — package manager, WASI, arity hàm rộng hơn, stdlib dày hơn, công cụ LSP/debugger và benchmark chạy lại độc lập — được theo dõi công khai trên <a href="/vi/roadmap/">lộ trình</a>.</p>
+<p>Pmd 1.0.1 mang đầy đủ tính năng: ISA đóng băng 112 opcode, control flow và hàm có cấu trúc, sở hữu region, liên kết module đã xác minh, I/O hệ điều hành có giới hạn capability, channel và worker task, FFI C-ABI và shared library, 11 module stdlib, bốn backend native không LLVM và máy chủ MCP. Những gì còn thiếu để thay thế Rust/Go một cách thuyết phục — package manager, WASI, arity hàm rộng hơn, stdlib dày hơn, công cụ LSP/debugger và benchmark chạy lại độc lập — được theo dõi công khai trên <a href="/vi/roadmap/">lộ trình</a>.</p>
 <div class="cta"><a class="btn" href="/vi/roadmap/">Xem lộ trình</a><a class="btn ghost" href="/vi/about/">Giới thiệu về Pmd</a></div>
 </section>
 
@@ -175,7 +175,7 @@ $ pmd run
 <details><summary>Pmd xác minh an toàn bộ nhớ ngang Rust trong ~5,8 ns mỗi lệnh bằng cách nào?</summary><p>Mỗi arena mang một vé phiên bản. Đọc chia sẻ dùng <code>ReadLease</code>; muốn sửa đổi tại chỗ cần <code>AffineConsume</code>, lệnh này nâng phiên bản lên. Một lệnh sau đó cầm vé đã cũ sẽ bị từ chối trong O(1) chỉ sau một lần duyệt xuôi — không cần bộ giải borrow-checker chạy nhiều giây. (Số liệu tham chiếu.)</p></details>
 <details><summary>Nếu con người không viết .pd bằng tay, đội ngũ debug hệ thống Pmd ra sao?</summary><p>Con người đặt luật ngay từ đầu — schema dữ liệu (<code>ArenaDescriptor</code>), công tắc quyền (<code>CapabilityMask</code>) và kiểm tra nghiệm thu (<code>AssertContract</code>) — trong khi AI tái tạo lại file nhị phân đã xác minh. <code>pmd decompile</code> biến mọi file <code>.pd</code> trở lại thành văn bản <code>.pds</code> đọc được, và <code>pmd trace</code> in chính xác min, max, tổng và số lượng NaN ở từng bước.</p></details>
 <details><summary>Vì sao toolchain Pmd viết bằng Rust nếu Pmd sinh ra để thay thế ngôn ngữ văn bản?</summary><p>Mọi ngôn ngữ mới đều cần một ngôn ngữ chủ để bootstrap — trình biên dịch C đầu tiên viết bằng assembly, trình biên dịch Rust đầu tiên viết bằng OCaml. Verifier, engine và trình biên dịch ELF64 của Pmd là Rust không phụ thuộc, đặt dưới <code>#![forbid(unsafe_code)]</code>. Một khi file <code>pmd</code> độc lập đã được cài đặt, người dùng và agent build và chạy chương trình <code>.pd</code> mà không cần rustc, Cargo hay LLVM.</p></details>
-<details><summary>Pmd có thể thay thế Rust và Go cho phần mềm backend và hệ thống không?</summary><p>Đó là mục tiêu đã tuyên bố, và nền tảng 0.9.0 đã bao phủ control flow, ownership, I/O hệ điều hành, concurrency, FFI và bốn backend native. Những khoảng trống thực sự — quản lý package, WASI, arity &gt; 4, độ rộng stdlib, công cụ editor và benchmark đo lại độc lập — được liệt kê trên <a href="/vi/roadmap/">lộ trình</a>. Pmd 0.9.0 chưa tuyên bố ngang hàng.</p></details>
+<details><summary>Pmd có thể thay thế Rust và Go cho phần mềm backend và hệ thống không?</summary><p>Đó là mục tiêu đã tuyên bố, và nền tảng 1.0.1 đã bao phủ control flow, ownership, I/O hệ điều hành, concurrency, FFI và bốn backend native. Những khoảng trống thực sự — quản lý package, WASI, arity &gt; 4, độ rộng stdlib, công cụ editor và benchmark đo lại độc lập — được liệt kê trên <a href="/vi/roadmap/">lộ trình</a>. Pmd 1.0.1 chưa tuyên bố ngang hàng.</p></details>
 <details><summary>Định dạng .pd có ổn định qua các phiên bản Pmd không?</summary><p>Có. Định dạng v1.0 — magic, header, bố cục frame, toàn bộ 112 opcode, capability bit và trap code — được đóng băng vĩnh viễn cho mọi bản v1.x. Bản minor chỉ được thêm opcode, proof kind hoặc capability bit chưa từng được gán, và phải tăng byte minor version. Mọi thay đổi không tương thích đều cần major version 2.</p></details>
 </section>
 
@@ -186,6 +186,6 @@ $ pmd run
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.9.0 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.1 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

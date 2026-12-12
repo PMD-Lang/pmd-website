@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pmd Web — Creare e distribuire siti web con Pmd (.pd)</title>
-<meta name="description" content="Pmd Web in Pmd 0.9.0: pmd new --web genera un progetto web, pmd serve/dev esegue un mini framework .pds con file statici, /health e API JSON — più distribuzione su VPS e limiti onesti.">
+<meta name="description" content="Pmd Web in Pmd 1.0.1: pmd new --web genera un progetto web, pmd serve/dev esegue un mini framework .pds con file statici, /health e API JSON — più distribuzione su VPS e limiti onesti.">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — Creare e distribuire siti web con Pmd (.pd)">
-<meta property="og:description" content="Pmd Web in Pmd 0.9.0: pmd new --web genera un progetto web, pmd serve/dev esegue un mini framework .pds con file statici, /health e API JSON — più distribuzione su VPS e limiti onesti.">
+<meta property="og:description" content="Pmd Web in Pmd 1.0.1: pmd new --web genera un progetto web, pmd serve/dev esegue un mini framework .pds con file statici, /health e API JSON — più distribuzione su VPS e limiti onesti.">
 <meta property="og:url" content="https://pmdlang.com/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
+<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principale"><a href="/it/">Home</a>
 <a href="/it/spec/">Spec</a>
@@ -70,9 +70,9 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd Web</h1>
-<p><span class="badge green">Novità in Pmd 0.9.0</span></p>
+<p><span class="badge green">Novità in Pmd 1.0.1</span></p>
 <p>Pmd Web rende Pmd un modo pratico per creare e servire un sito web: un comando genera il progetto e un piccolo framework scritto in <code>.pds</code> serve file statici e un'API JSON. Non serve installare uno stack web separato: lo stesso binario <code>pmd</code> che compila i tuoi programmi esegue il server.</p>
-<div class="notice"><b>Stato:</b> Pmd Web è una nuova funzionalità di Pmd 0.9.0, verificata con curl su <code>/</code>, <code>/health</code>, <code>/api/hello</code>, file statici e risposta 404. Il pacchetto <code>.deb</code> e il tarball Linux sono pronti all'uso tramite GitHub Releases quando il repository sarà pubblico; Pmd non è ancora nell'archivio apt ufficiale di Ubuntu — vedi la pagina <a href="/it/install/">Installa</a>.</div>
+<div class="notice"><b>Stato:</b> Pmd Web è una nuova funzionalità di Pmd 1.0.1, verificata con curl su <code>/</code>, <code>/health</code>, <code>/api/hello</code>, file statici e risposta 404. Il pacchetto <code>.deb</code> e il tarball Linux sono pronti all'uso tramite GitHub Releases quando il repository sarà pubblico; Pmd non è ancora nell'archivio apt ufficiale di Ubuntu — vedi la pagina <a href="/it/install/">Installa</a>.</div>
 <h2>1. Creare un progetto web</h2>
 <pre><code>pmd new --web my_site
 cd my_site
@@ -117,12 +117,12 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>Mantienilo attivo con systemd usando l'unità <code>pmd-website.service</code> inclusa, oppure metti Nginx davanti come reverse proxy verso <code>127.0.0.1:8080</code>.</li>
 <li>Verifica con curl: <code>/</code>, <code>/health</code> e <code>/api/hello</code>.</li>
 </ol>
-<pre><code>sudo apt install ./pmd_0.9.0_amd64.deb
-pmd --version   # pmd 0.9.0
+<pre><code>sudo apt install ./pmd_1.0.1_amd64.deb
+pmd --version   # pmd 1.0.1
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>Il binding diretto alla porta 80 richiede la capability <code>CAP_NET_BIND_SERVICE</code>; la configurazione più semplice lascia a Nginx le porte 80/443 (e TLS) e fa reverse proxy verso Pmd sulla 8080.</p>
 <h2>6. Limiti onesti</h2>
-<p>Pmd Web 0.9.0 è un mini framework, non una piattaforma web completa. Conosci questi limiti prima di farci affidamento:</p>
+<p>Pmd Web 1.0.1 è un mini framework, non una piattaforma web completa. Conosci questi limiti prima di farci affidamento:</p>
 <ul>
 <li>Thread-per-connection HTTP/1.1 with keep-alive, chunked bodies, custom headers and gzip responses.</li>
 <li>Nessun TLS — termina HTTPS su Nginx o un altro reverse proxy.</li>
@@ -142,6 +142,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.9.0 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.1 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

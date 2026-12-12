@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
+<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/">홈</a>
 <a href="/ko/spec/">사양</a>
@@ -71,7 +71,7 @@
 <main id="main"><div class="wrap">
 
 <h1>벤치마크</h1>
-<section class="card"><h2>Pmd 0.9.0 — measured native AOT vs interpreter</h2>
+<section class="card"><h2>Pmd 1.0.1 — measured native AOT vs interpreter</h2>
 <p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU, release build, best of 5 runs including process start). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64).</p>
 <table><thead><tr><th>Program</th><th>Interpreter</th><th>AOT native</th><th>Speedup</th></tr></thead><tbody>
 <tr><td>Vector (arena 1M, 10 passes)</td><td>146.5 ms</td><td>46.4 ms</td><td>3.2x</td></tr>
@@ -80,7 +80,7 @@
 <tr><td>String concat/slice x200k</td><td>105.1 ms</td><td>9.8 ms</td><td>10.7x</td></tr>
 </tbody></table></section>
 
-<div class="notice"><b>솔직한 안내:</b> 이 페이지의 모든 수치는 <strong>참조 측정값</strong> Pmd 0.9.0과 함께 게시됩니다. <strong>이 중 어느 것도 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다.</strong> 이 수치는 참조 결과로 받아들이고, 독립적으로 검증된 Pmd 결과가 아니라는 점을 유의하세요. 중립 하드웨어에서의 재측정은 다음에서 추적합니다: <a href="/ko/roadmap/">로드맵</a>.</div>
+<div class="notice"><b>솔직한 안내:</b> 이 페이지의 모든 수치는 <strong>참조 측정값</strong> Pmd 1.0.1과 함께 게시됩니다. <strong>이 중 어느 것도 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다.</strong> 이 수치는 참조 결과로 받아들이고, 독립적으로 검증된 Pmd 결과가 아니라는 점을 유의하세요. 중립 하드웨어에서의 재측정은 다음에서 추적합니다: <a href="/ko/roadmap/">로드맵</a>.</div>
 <h2>필터-제곱-합: 1바이트, 4.72×</h2>
 <p>워크로드: 10,000,000개 f64 값(80MB) — filter &gt; 1000.0, square, sum. 바이트 2만 바꾸면(<code>schedule_hint</code>)의 경우:</p>
 <table>
@@ -113,6 +113,6 @@ pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.9.0 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.1 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

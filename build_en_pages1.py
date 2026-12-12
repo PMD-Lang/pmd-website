@@ -1,7 +1,7 @@
 """English page bodies, part 1: home, spec, isa, cli. Imported by build_en.py."""
 HOME = """
 <section class="hero">
-<p><span class="badge">Pmd 0.9.0</span> <span class="badge green">First public release</span> <span class="badge">112-opcode ISA · .pd format v1.2</span></p>
+<p><span class="badge">Pmd 1.0.1</span> <span class="badge green">First public release</span> <span class="badge">112-opcode ISA · .pd format v1.2</span></p>
 <h1>Pmd (.pd) — a 128-bit binary programming language for AI agents</h1>
 <p class="tagline">AI thinks in numbers and CPUs run binary — yet C, Go and Rust still make AI type human text and wait seconds for a compiler to guess what it meant. Pmd deletes the text middleman: AI emits fixed 16-byte binary instructions that already carry the algorithm, the CPU schedule and the memory-safety proof.</p>
 <div class="cta"><a class="btn" href="/install/">Install Pmd</a><a class="btn ghost" href="/spec/">Read the v1.0 spec</a><a class="btn ghost" href="/isa/">112-opcode ISA</a></div>
@@ -94,7 +94,7 @@ $ pmd run
 
 <section>
 <h2>From columnar engine to general-purpose language</h2>
-<p>Pmd 0.9.0 ships the complete feature set: the 112-opcode frozen ISA, structured control flow and functions, region ownership, verified module linking, capability-gated OS I/O, channels and worker tasks, C-ABI FFI and shared libraries, 11 stdlib modules, four zero-LLVM native backends and the MCP server. What is still missing to credibly replace Rust/Go — a package manager, WASI, wider function arity, a thicker stdlib, LSP/debugger tooling and independently re-run benchmarks — is tracked openly on the <a href="/roadmap/">roadmap</a>.</p>
+<p>Pmd 1.0.1 ships the complete feature set: the 112-opcode frozen ISA, structured control flow and functions, region ownership, verified module linking, capability-gated OS I/O, channels and worker tasks, C-ABI FFI and shared libraries, 11 stdlib modules, four zero-LLVM native backends and the MCP server. What is still missing to credibly replace Rust/Go — a package manager, WASI, wider function arity, a thicker stdlib, LSP/debugger tooling and independently re-run benchmarks — is tracked openly on the <a href="/roadmap/">roadmap</a>.</p>
 <div class="cta"><a class="btn" href="/roadmap/">See the roadmap</a><a class="btn ghost" href="/about/">About Pmd</a></div>
 </section>
 
@@ -104,7 +104,7 @@ $ pmd run
 <details><summary>How does Pmd verify Rust-grade memory safety in ~5.8 ns per instruction?</summary><p>Each arena carries a version ticket. Shared reads use <code>ReadLease</code>; an in-place mutation needs <code>AffineConsume</code>, which bumps the version. A later instruction holding a stale ticket is rejected in O(1) during a single forward pass — no multi-second borrow-checker solver. (Reference measurement.)</p></details>
 <details><summary>If humans don't write .pd by hand, how do teams debug Pmd systems?</summary><p>Humans set the rules up front — data schemas (<code>ArenaDescriptor</code>), permission switches (<code>CapabilityMask</code>) and acceptance checks (<code>AssertContract</code>) — while AI regenerates the verified binary. <code>pmd decompile</code> turns any <code>.pd</code> file back into readable <code>.pds</code> text, and <code>pmd trace</code> prints exact min, max, sum and NaN counts at every step.</p></details>
 <details><summary>Why is the Pmd toolchain written in Rust if Pmd is meant to replace text languages?</summary><p>Every new language needs a bootstrap host language — the first C compiler was written in assembly, the first Rust compiler in OCaml. The Pmd verifier, engine and ELF64 compiler are dependency-free Rust under <code>#![forbid(unsafe_code)]</code>. Once the standalone <code>pmd</code> binary is installed, users and agents build and run <code>.pd</code> programs without rustc, Cargo or LLVM.</p></details>
-<details><summary>Can Pmd replace Rust and Go for backend and systems software?</summary><p>That is the stated goal, and the 0.9.0 base already covers control flow, ownership, OS I/O, concurrency, FFI and four native backends. The honest gaps — package management, WASI, arity &gt; 4, stdlib breadth, editor tooling and independently re-measured benchmarks — are listed on the <a href="/roadmap/">roadmap</a>. Pmd 0.9.0 does not claim parity yet.</p></details>
+<details><summary>Can Pmd replace Rust and Go for backend and systems software?</summary><p>That is the stated goal, and the 1.0.1 base already covers control flow, ownership, OS I/O, concurrency, FFI and four native backends. The honest gaps — package management, WASI, arity &gt; 4, stdlib breadth, editor tooling and independently re-measured benchmarks — are listed on the <a href="/roadmap/">roadmap</a>. Pmd 1.0.1 does not claim parity yet.</p></details>
 <details><summary>Is the .pd format stable across Pmd versions?</summary><p>Yes. The v1.0 format — magic, header, frame layouts, all 112 opcodes, capability bits and trap codes — is permanently frozen for every v1.x release. Minor releases may only add previously unassigned opcodes, proof kinds or capability bits, and must bump the minor version byte. Any incompatible change requires major version 2.</p></details>
 </section>
 """
@@ -112,7 +112,7 @@ $ pmd run
 SPEC = """
 <h1>Pmd binary specification v1.0 (frozen)</h1>
 <p><span class="badge green">FROZEN</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>This is the normative summary of the frozen <code>.pd</code> v1.0 binary format (<code>PD_MAGIC = b"PMD\\x00\\x01\\x00\\x00\\x00"</code>, major 1, minor 0), shipped with Pmd 0.9.0. The full text lives in the repository as <code>docs/pmd_spec_v1.md</code> (and the pre-freeze history in <code>docs/pmd_spec_v0.md</code>). Core equation: <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<p>This is the normative summary of the frozen <code>.pd</code> v1.0 binary format (<code>PD_MAGIC = b"PMD\\x00\\x01\\x00\\x00\\x00"</code>, major 1, minor 0), shipped with Pmd 1.0.1. The full text lives in the repository as <code>docs/pmd_spec_v1.md</code> (and the pre-freeze history in <code>docs/pmd_spec_v0.md</code>). Core equation: <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
 <div class="toc"><strong>On this page</strong><ul><li><a href="#layout">Container layout</a></li><li><a href="#header">PmdHeader (64 bytes)</a></li><li><a href="#frame">128-bit NodeFrame layout</a></li><li><a href="#proofs">ProofEntry kinds</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">Verification &amp; linking</a></li><li><a href="#compat">Compatibility contract</a></li></ul></div>
 <h2 id="layout">Container layout</h2>
 <p>A <code>.pd</code> image is 4 mandatory sections followed by 3 optional trailing sections:</p>

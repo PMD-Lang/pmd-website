@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/" class="active">仕様</a>
@@ -72,7 +72,7 @@
 
 <h1>Pmdバイナリ仕様 v1.0（凍結済み）</h1>
 <p><span class="badge green">凍結済み</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>これは凍結された <code>.pd</code> v1.0 バイナリ形式（<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>、メジャー1、マイナー0）、Pmd 0.9.0 とともに提供される。全文はリポジトリに <code>docs/pmd_spec_v1.md</code> （凍結前の履歴は <code>docs/pmd_spec_v0.md</code>）。核心となる等式： <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<p>これは凍結された <code>.pd</code> v1.0 バイナリ形式（<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>、メジャー1、マイナー0）、Pmd 1.0.1 とともに提供される。全文はリポジトリに <code>docs/pmd_spec_v1.md</code> （凍結前の履歴は <code>docs/pmd_spec_v0.md</code>）。核心となる等式： <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
 <div class="toc"><strong>このページ</strong><ul><li><a href="#layout">コンテナレイアウト</a></li><li><a href="#header">PmdHeader（64バイト）</a></li><li><a href="#frame">128ビット NodeFrameレイアウト</a></li><li><a href="#proofs">ProofEntryの種類</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">検証 &amp; リンク</a></li><li><a href="#compat">互換性契約</a></li></ul></div>
 <h2 id="layout">コンテナレイアウト</h2>
 <p>1つの <code>.pd</code> イメージは4つの必須セクションと3つの任意の末尾セクションからなる：</p>
@@ -177,6 +177,6 @@
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.9.0 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.1 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

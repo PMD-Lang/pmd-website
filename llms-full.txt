@@ -81,7 +81,7 @@ node $n6 = AssertContract f64x1 fg=1 pol=simd proof=0 tok=pure a=$n5 b=0
 output $n6
 ```
 
-## Pmd Web (new in 0.9.0)
+## Pmd Web (new in 1.0.1)
 
 - `pmd new --web <dir>` scaffolds a web project: src/main.pds, public/,
   pmd.toml, pmd-website.service, README in 12 languages.
@@ -98,7 +98,7 @@ output $n6
   percent-decoding/path parameters; API routes match exactly.
 - Page: https://pmdlang.com/web/ (12 languages)
 
-## Pmd Cloud — AWS deployment (new in 0.9.0)
+## Pmd Cloud — AWS deployment (new in 1.0.1)
 
 - Lambda custom runtime: `pmd new --lambda <dir>` scaffolds a function whose
   `bootstrap` executable polls the Lambda Runtime API (provided.al2023,

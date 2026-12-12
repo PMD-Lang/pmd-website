@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v0.9.0</small></a>
+<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -71,7 +71,7 @@
 <main id="main"><div class="wrap">
 
 <h1>Benchmarks</h1>
-<section class="card"><h2>Pmd 0.9.0 — measured native AOT vs interpreter</h2>
+<section class="card"><h2>Pmd 1.0.1 — measured native AOT vs interpreter</h2>
 <p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU, release build, best of 5 runs including process start). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64).</p>
 <table><thead><tr><th>Program</th><th>Interpreter</th><th>AOT native</th><th>Speedup</th></tr></thead><tbody>
 <tr><td>Vector (arena 1M, 10 passes)</td><td>146.5 ms</td><td>46.4 ms</td><td>3.2x</td></tr>
@@ -80,7 +80,7 @@
 <tr><td>String concat/slice x200k</td><td>105.1 ms</td><td>9.8 ms</td><td>10.7x</td></tr>
 </tbody></table></section>
 
-<div class="notice"><b>Eerlijkheidsopmerking:</b> elk cijfer op deze pagina is een <strong>referentiemeting</strong> gepubliceerd met Pmd 0.9.0. <strong>Niets ervan is voor deze release nog onafhankelijk opnieuw uitgevoerd.</strong> Behandel de cijfers als referentieresultaten, niet als onafhankelijk geverifieerde Pmd-resultaten. Opnieuw meten op neutrale hardware wordt bijgehouden op de <a href="/nl/roadmap/">roadmap</a>.</div>
+<div class="notice"><b>Eerlijkheidsopmerking:</b> elk cijfer op deze pagina is een <strong>referentiemeting</strong> gepubliceerd met Pmd 1.0.1. <strong>Niets ervan is voor deze release nog onafhankelijk opnieuw uitgevoerd.</strong> Behandel de cijfers als referentieresultaten, niet als onafhankelijk geverifieerde Pmd-resultaten. Opnieuw meten op neutrale hardware wordt bijgehouden op de <a href="/nl/roadmap/">roadmap</a>.</div>
 <h2>Filter–kwadraat–som: één byte, 4,72×</h2>
 <p>Werklast: 10.000.000 f64-waarden (80 MB) — filter &gt; 1000.0, kwadraat, som. Alleen byte 2 (<code>schedule_hint</code>) van de vermenigvuldigingsnode wijzigen:</p>
 <table>
@@ -113,6 +113,6 @@ pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 0.9.0 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.1 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>
