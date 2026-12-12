@@ -131,7 +131,7 @@
   var detail=document.getElementById("wb-detail"), name=document.getElementById("wb-sel-name"), hex=document.getElementById("wb-sel-hex");
   var rows=[].slice.call(document.querySelectorAll(".frame-row,.duo-row"));
   var byteBoxes=[].slice.call(document.querySelectorAll(".byte-grid .byte"));
-  var cur=8, curByte=-1;
+  var cur=8, curByte=-1, previewByte=-1;
   function lane(n){return ["void","i64","f64","bool","str","bytes","array","json"][n]||("lane "+n);}
   function fieldOf(b){return b<1?"opcode":b<2?"lane":b<3?"flags":b<4?"reserved":b<8?"src A":b<12?"src B":"immediate";}
   function fieldVal(f,b){
@@ -172,6 +172,7 @@
       var val=box.querySelector("[data-byte]");
       if(val)val.textContent=f.bytes[b].toString(16).padStart(2,"0");
       box.classList.toggle("sel",b===curByte);
+      box.classList.toggle("preview",b===previewByte&&b!==curByte);
       box.setAttribute("aria-pressed",b===curByte?"true":"false");
     });
     if(name) name.textContent="#"+cur+" "+f.op;
@@ -180,8 +181,9 @@
       var t="#"+cur+" "+f.op+" ("+f.hex+") · lane "+lane(f.lane)+" · flags "+f.flags+"\n"+
         "src A = "+f.a+" · src B = "+f.b+" · immediate = "+f.imm+"\n"+
         f.asm+"\n"+f.trace;
-      if(curByte>=0)t+="\nB"+curByte+" · "+fieldOf(curByte)+" = 0x"+
-        f.bytes[curByte].toString(16).padStart(2,"0")+" ("+f.bytes[curByte]+") → "+fieldVal(f,curByte);
+      var showByte=previewByte>=0?previewByte:curByte;
+      if(showByte>=0)t+="\nB"+showByte+" · "+fieldOf(showByte)+" = 0x"+
+        f.bytes[showByte].toString(16).padStart(2,"0")+" ("+f.bytes[showByte]+") → "+fieldVal(f,showByte);
       detail.textContent=t;
     }
   }
@@ -194,7 +196,7 @@
     rows.forEach(function(r){
       if(+r.getAttribute("data-line")===i&&i!==cur)r.classList.toggle("preview",on);
     });
-    byteBoxes.forEach(function(box){box.classList.toggle("preview",on&&i!==cur);});
+    if(previewByte<0)byteBoxes.forEach(function(box){box.classList.toggle("preview",on&&i!==cur);});
   }
   rows.forEach(function(r){
     if(!r.hasAttribute("tabindex"))r.setAttribute("tabindex","0");
@@ -224,7 +226,13 @@
     box.setAttribute("tabindex","0");
     box.setAttribute("role","button");
     box.setAttribute("aria-label","B"+b+" "+(field?field.textContent:fieldOf(b)));
-    function pick(){curByte=(curByte===b?-1:b);render(false);}
+    function pick(){curByte=(curByte===b?-1:b);previewByte=-1;render(false);}
+    /* Hover/focus previews the decode instantly; leaving restores the
+       committed selection; only click/Enter commits. No page scroll. */
+    box.addEventListener("mouseenter",function(){previewByte=b;render(false);});
+    box.addEventListener("mouseleave",function(){previewByte=-1;render(false);});
+    box.addEventListener("focus",function(){previewByte=b;render(false);});
+    box.addEventListener("blur",function(){previewByte=-1;render(false);});
     box.addEventListener("mousedown",function(e){e.preventDefault();});
     box.addEventListener("click",function(e){e.preventDefault();pick();});
     box.addEventListener("keydown",function(e){

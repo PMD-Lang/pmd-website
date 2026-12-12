@@ -463,3 +463,7 @@ main ul,main ol{max-width:76ch;padding-left:1.35em}
 .dense-list li{margin:.5em 0}
 .dense-list li::marker{color:var(--accent)}
 @media(max-width:640px){main p,main li{line-height:1.7}.dense-list{padding:12px 14px 12px 32px}}
+
+/* Byte hover preview: instant decode, stable decoder height, no layout jump */
+.byte.preview{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-ring) inset,0 4px 14px var(--accent-ring);transform:translateY(-2px)}
+.wb-detail{min-height:7.2em}
