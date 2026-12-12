@@ -122,33 +122,85 @@
   var y=doc.getElementById("year");if(y){y.textContent=new Date().getFullYear();}
 })();
 
-/* Duo panels: sync selected line between assembly and tracer */
-(function(){var rows=document.querySelectorAll(".duo-row");rows.forEach(function(r){r.addEventListener("click",function(){var n=r.getAttribute("data-line");rows.forEach(function(x){x.classList.toggle("sel",x.getAttribute("data-line")===n);});});});})();
-
-/* Interactive frame workbench: hero rows + byte decoder + assembly/tracer sync */
+/* Interactive frame workbench: hero rows + byte decoder + assembly/tracer sync.
+   Every frame row, assembly line, tracer line and byte box is clickable and
+   keyboard-operable; selection syncs highlight + decoder across all panels. */
 (function(){
   var el=document.getElementById("wb-frames"); if(!el) return;
   var frames; try{frames=JSON.parse(el.textContent);}catch(e){return;}
   var detail=document.getElementById("wb-detail"), name=document.getElementById("wb-sel-name"), hex=document.getElementById("wb-sel-hex");
+  var rows=[].slice.call(document.querySelectorAll(".frame-row,.duo-row"));
+  var byteBoxes=[].slice.call(document.querySelectorAll(".byte-grid .byte"));
+  var cur=8, curByte=-1;
   function lane(n){return ["void","i64","f64","bool","str","bytes","array","json"][n]||("lane "+n);}
-  function select(i){
-    var f=frames[i]; if(!f) return;
-    document.querySelectorAll(".frame-row,.duo-row").forEach(function(r){
-      r.classList.toggle("sel", +r.getAttribute("data-line")===i);});
-    document.querySelectorAll("[data-byte]").forEach(function(c){
-      c.textContent=f.bytes[+c.getAttribute("data-byte")].toString(16).padStart(2,"0");});
-    if(name) name.textContent="#"+i+" "+f.op;
-    if(hex) hex.textContent=f.hex;
-    if(detail) detail.textContent=
-      "#"+i+" "+f.op+" ("+f.hex+") · lane "+lane(f.lane)+" · flags "+f.flags+"\n"+
-      "src A = "+f.a+" · src B = "+f.b+" · immediate = "+f.imm+"\n"+
-      f.asm+"\n"+f.trace;
+  function fieldOf(b){return b<1?"opcode":b<2?"lane":b<3?"flags":b<4?"reserved":b<8?"src A":b<12?"src B":"immediate";}
+  function fieldVal(f,b){
+    if(b===0)return f.op+" ("+f.hex+")";
+    if(b===1)return lane(f.lane);
+    if(b===2)return String(f.flags);
+    if(b===3)return "0";
+    if(b<8)return String(f.a);
+    if(b<12)return String(f.b);
+    return String(f.imm);
   }
-  document.querySelectorAll(".frame-row,.duo-row").forEach(function(r){
-    r.addEventListener("click",function(){select(+r.getAttribute("data-line"));});
-    r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();select(+r.getAttribute("data-line"));}});
+  function render(scroll){
+    var f=frames[cur]; if(!f) return;
+    rows.forEach(function(r){
+      var on=+r.getAttribute("data-line")===cur;
+      r.classList.toggle("sel",on);
+      r.setAttribute("aria-pressed",on?"true":"false");
+      if(on&&scroll&&r.scrollIntoView)r.scrollIntoView({block:"nearest"});
+    });
+    byteBoxes.forEach(function(box,b){
+      var val=box.querySelector("[data-byte]");
+      if(val)val.textContent=f.bytes[b].toString(16).padStart(2,"0");
+      box.classList.toggle("sel",b===curByte);
+      box.setAttribute("aria-pressed",b===curByte?"true":"false");
+    });
+    if(name) name.textContent="#"+cur+" "+f.op;
+    if(hex) hex.textContent=f.hex;
+    if(detail){
+      var t="#"+cur+" "+f.op+" ("+f.hex+") · lane "+lane(f.lane)+" · flags "+f.flags+"\n"+
+        "src A = "+f.a+" · src B = "+f.b+" · immediate = "+f.imm+"\n"+
+        f.asm+"\n"+f.trace;
+      if(curByte>=0)t+="\nB"+curByte+" · "+fieldOf(curByte)+" = 0x"+
+        f.bytes[curByte].toString(16).padStart(2,"0")+" ("+f.bytes[curByte]+") → "+fieldVal(f,curByte);
+      detail.textContent=t;
+    }
+  }
+  function select(i,scroll){ if(frames[i]){cur=i;render(scroll);} }
+  rows.forEach(function(r){
+    if(!r.hasAttribute("tabindex"))r.setAttribute("tabindex","0");
+    r.addEventListener("click",function(){select(+r.getAttribute("data-line"),true);});
+    r.addEventListener("keydown",function(e){
+      var i=+r.getAttribute("data-line");
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();select(i,true);}
+      else if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+        e.preventDefault();
+        var n=i+(e.key==="ArrowDown"?1:-1);
+        if(frames[n]){select(n,true);
+          var same=rows.filter(function(x){return x.className===r.className&&+x.getAttribute("data-line")===n;})[0];
+          if(same&&same.focus)same.focus();}
+      }
+    });
   });
-  select(8);
+  byteBoxes.forEach(function(box,b){
+    var field=box.querySelector(".byte-field");
+    box.setAttribute("tabindex","0");
+    box.setAttribute("role","button");
+    box.setAttribute("aria-label","B"+b+" "+(field?field.textContent:fieldOf(b)));
+    function pick(){curByte=(curByte===b?-1:b);render(false);}
+    box.addEventListener("click",pick);
+    box.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}
+      else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        e.preventDefault();
+        var n=b+(e.key==="ArrowRight"?1:-1);
+        if(byteBoxes[n]){curByte=n;render(false);byteBoxes[n].focus();}
+      }
+    });
+  });
+  render(false);
 })();
 
 /* Nav More dropdown */

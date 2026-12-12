@@ -122,9 +122,9 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <meta property="og:image" content="{SITE}/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
 <style>{CRITICAL_CSS}</style>
-<link rel="preload" href="/assets/style.css?v=20261212o" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="/assets/style.css?v=20261212o"></noscript>
-<script src="/assets/site.js?v=20261212k" defer></script>
+<link rel="preload" href="/assets/style.css?v=20261212p" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/style.css?v=20261212p"></noscript>
+<script src="/assets/site.js?v=20261212l" defer></script>
 {json_ld(lang, slug, title, desc, body)}
 </head>
 <body>
