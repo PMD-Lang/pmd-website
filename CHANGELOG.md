@@ -23,7 +23,7 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 - **Accessibility + performance**: GitHub header button (`a.gh-btn`, icon-only on mobile) now has a localized `aria-label` in all 12 languages on all 169 pages; ISA filter inputs gained `label for=` association and localized `aria-label`; footer column headings changed h4→h3 so heading order no longer skips (verified: exactly one h1 per page, no heading-level skips, every icon-only link/button labelled, every input labelled, every image has alt). Performance: critical CSS (theme variables for light/dark, header/nav, hero, buttons; ~11.4 KB raw / ~3.0 KB gzip) is inlined in `<head>`, the full stylesheet loads asynchronously via `rel=preload` + onload swap with a `<noscript>` fallback (CSS cache-bust `v=20261212o`), and `site.js` stays `defer` — no render-blocking stylesheet remains in the HTML. Cloudflare Web Analytics beacon and email-decode scripts are injected by Cloudflare at the edge and are outside this repo's code; removing them requires Cloudflare dashboard settings, not a code change. Build template (`build_en.py`) synced.
 
-- **FAQ accordion + schema.org knowledge graph**: homepage FAQ rebuilt in 12 languages (mono section label, large heading, Q01–Q08 accordion with smooth open/close, diamond toggle, light/dark/mobile; 8 truthful Q&As covering binary format, verifier scope, Rust/Go position, platform targets incl. Windows/macOS core subset, MCP usage, capabilities/audit/certificates, honest 1.0.6 benchmark wins/losses, install/license). JSON-LD added to all 169 pages: Organization, WebSite, ComputerLanguage (Pmd as a programming language), SoftwareApplication (1.0.9, downloadUrl, MIT OR Apache-2.0), SoftwareSourceCode, WebPage and BreadcrumbList with consistent @id/sameAs/inLanguage, plus FAQPage matching the visible FAQ on the 12 homepages. No invented Wikidata/DOI/ratings. Also fixed canonical URLs on 154 localized pages (they previously pointed at the English URL). CSS cache-bust `v=20261212n`, JS `v=20261212k`; build template (`build_en.py`/`build_en_pages1.py`) synced.
+- **FAQ accordion + schema.org knowledge graph**: homepage FAQ rebuilt in 12 languages (mono section label, large heading, Q01–Q08 accordion with smooth open/close, diamond toggle, light/dark/mobile; 8 truthful Q&As covering binary format, verifier scope, Rust/Go position, platform targets incl. Windows/macOS core subset, MCP usage, capabilities/audit/certificates, honest 1.0.6 benchmark wins/losses, install/license). JSON-LD added to all 169 pages: Organization, WebSite, ComputerLanguage (Pmd as a programming language), SoftwareApplication (1.0.10, downloadUrl, MIT OR Apache-2.0), SoftwareSourceCode, WebPage and BreadcrumbList with consistent @id/sameAs/inLanguage, plus FAQPage matching the visible FAQ on the 12 homepages. No invented Wikidata/DOI/ratings. Also fixed canonical URLs on 154 localized pages (they previously pointed at the English URL). CSS cache-bust `v=20261212n`, JS `v=20261212k`; build template (`build_en.py`/`build_en_pages1.py`) synced.
 
 - **UI polish**: CTA button groups now use even flex gaps everywhere (homepage Install/MCP/llms.txt/llms-full.txt included, 12 languages), focus-visible outlines, overflow-wrap for long words/code, card-in-grid double margins removed, section heading rules cleaned, stats/frame rows no longer overflow on mobile, footer pill spacing and small-screen CTA stacking fixed; CSS cache-bust `v=20261212m` on all 169 pages.
 
@@ -31,8 +31,20 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 - **Hero + interactive workbench**: magic/release pills, two-color headline, live .pd binary panel with 15 real factorial frames (368 B, fact(10)=3628800); selecting a frame syncs the byte decoder (B0-B15 values), assembly and execution tracer, in 12 languages, light/dark and mobile stacked. Prepared (not switched) Pmd Web serving config in `deploy/` after verifying `pmd serve` on the real site tree.
 
-- **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.9 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
+- **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.10 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
 - **Layout standardization**: fixed 73 pages whose appended section sat outside the content container (full-bleed width); one consistent 1140px container for nav, content and footer, docs-style font/card polish, byte-box frame diagram and synced assembly/tracer panels on the homepage in 12 languages.
+
+## [1.0.10] - 2026-12-12
+
+- Version sync to Pmd 1.0.10 across all 169 pages and 12 languages
+  (brand/release pill, schema.org JSON-LD, install links, llms files,
+  search indexes, READMEs, `.well-known/mcp.json`, SECURITY, CITATION);
+  homepage "What's new" and changelog updated in 12 languages with the
+  per-platform FFI system-library fix, Windows-path escaping in
+  generated `.pds` source, and multi-platform CI. Footer magic line is
+  now a single pill like the hero (`magic = b"PMDC" · binary format 1.2
+  · 128-bit frames`) on all 169 pages, wrapping cleanly on mobile;
+  CSS cache-bust `v=20261212s`, build templates synced.
 
 ## [1.0.9] - 2026-12-12
 

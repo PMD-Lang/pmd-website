@@ -37,13 +37,13 @@
  },
  {
   "t": "Pmdのインストール",
-  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.9 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
+  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.10 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
   "u": "/ja/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Pmd でウェブサイトを構築・デプロイ",
-  "d": "Pmd 1.0.9 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。",
+  "d": "Pmd 1.0.10 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。",
   "u": "/ja/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "ロードマップ",
-  "d": "Pmd 1.0.9は以下の機能セットを備えます。今後の仕事は深さと広さの順です。測定前に主張しません。",
+  "d": "Pmd 1.0.10は以下の機能セットを備えます。今後の仕事は深さと広さの順です。測定前に主張しません。",
   "u": "/ja/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "変更履歴",
-  "d": "Pmd 変更履歴： 1.0.9; 1.0.8; 1.0.7; 1.0.6 11言語ベンチマークと最適化；1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
+  "d": "Pmd 変更履歴： 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11言語ベンチマークと最適化；1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
   "u": "/ja/changelog/",
   "k": "changelog release history"
  },

@@ -274,9 +274,9 @@ footer.site{background:linear-gradient(180deg,transparent,var(--bg2));padding:44
 .foot-brand .brand{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:700}
 .foot-brand .brand:hover{text-decoration:none}
 .foot-brand p{color:var(--muted);font-size:14.5px;max-width:340px}
-.foot-magic{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;font-family:var(--mono);font-size:12.5px;max-width:none}
-.foot-magic code{white-space:nowrap;overflow-wrap:normal}
-.foot-magic-meta{white-space:nowrap;color:var(--muted)}
+footer.site .foot-magic{max-width:none;margin:0 0 14px}
+.foot-magic .magic-pill{font-size:11px;padding:6px 11px;text-align:center}
+@media(max-width:560px){.foot-magic .magic-pill{font-size:11px;padding:6px 10px}}
 .foot-pills{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
 .foot-pill{font-family:var(--mono);font-size:12px;color:var(--accent2);background:var(--accent-soft);border:1px solid var(--accent-ring);border-radius:999px;padding:5px 11px;white-space:nowrap}
 .foot-pill:hover{text-decoration:none;border-color:var(--accent)}
@@ -290,7 +290,7 @@ footer.site{background:linear-gradient(180deg,transparent,var(--bg2));padding:44
 /* Hero v2 + interactive frame workbench */
 .hero2{padding:44px 0 36px}
 .hero-pills{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:30px}
-.magic-pill{font-family:var(--mono);font-size:12.5px;padding:7px 13px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted)}
+.magic-pill{display:inline-block;max-width:100%;box-sizing:border-box;font-family:var(--mono);font-size:12.5px;line-height:1.5;padding:7px 13px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);overflow-wrap:break-word}
 .release-pill{margin-left:auto;font-family:var(--mono);font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent-ring);color:var(--green);display:inline-flex;gap:8px;align-items:center}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
 .hero2 h1{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.03em;line-height:1.08;margin:0 0 18px}

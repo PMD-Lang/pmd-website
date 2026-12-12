@@ -37,13 +37,13 @@
  },
  {
   "t": "Pmd installieren",
-  "d": "Installieren Sie Pmd 1.0.9 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.",
+  "d": "Installieren Sie Pmd 1.0.10 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.",
   "u": "/de/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Websites mit Pmd bauen und deployen",
-  "d": "Pmd Web in Pmd 1.0.9: pmd new --web erzeugt ein Website-Projekt, pmd serve/dev startet ein Mini-Framework in .pds mit statischen Dateien, /health und JSON-API — plus VPS-Deployment und ehrlichen Grenzen.",
+  "d": "Pmd Web in Pmd 1.0.10: pmd new --web erzeugt ein Website-Projekt, pmd serve/dev startet ein Mini-Framework in .pds mit statischen Dateien, /health und JSON-API — plus VPS-Deployment und ehrlichen Grenzen.",
   "u": "/de/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Roadmap",
-  "d": "Pmd 1.0.9 liefert den Funktionsumfang unten. Die Arbeit voraus ist Tiefe und Reichweite, in dieser Reihenfolge — nichts wird vor der Messung behauptet.",
+  "d": "Pmd 1.0.10 liefert den Funktionsumfang unten. Die Arbeit voraus ist Tiefe und Reichweite, in dieser Reihenfolge — nichts wird vor der Messung behauptet.",
   "u": "/de/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Änderungsprotokoll",
-  "d": "Pmd-Änderungsprotokoll: 1.0.9; 1.0.8; 1.0.7; 1.0.6 Benchmarks in 11 Sprachen + Optimierungen; 1.0.4 Proof-Zertifikate + deterministisches Replay (certify, verify-cert, record, replay; MCP 16 Tools); 1.0.3 Analyse-Tools für Agenten; 1.0.2 Benchmarks + KI-Unterstützung.",
+  "d": "Pmd-Änderungsprotokoll: 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 Benchmarks in 11 Sprachen + Optimierungen; 1.0.4 Proof-Zertifikate + deterministisches Replay (certify, verify-cert, record, replay; MCP 16 Tools); 1.0.3 Analyse-Tools für Agenten; 1.0.2 Benchmarks + KI-Unterstützung.",
   "u": "/de/changelog/",
   "k": "changelog release history"
  },

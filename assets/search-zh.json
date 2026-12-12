@@ -37,13 +37,13 @@
  },
  {
   "t": "安装 Pmd",
-  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.9——附 Web 服务器示例和 apt 仓库路线图。",
+  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.10——附 Web 服务器示例和 apt 仓库路线图。",
   "u": "/zh/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — 用 Pmd 构建和部署网站",
-  "d": "Pmd 1.0.9 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。",
+  "d": "Pmd 1.0.10 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。",
   "u": "/zh/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "路线图",
-  "d": "Pmd 1.0.9 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。",
+  "d": "Pmd 1.0.10 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。",
   "u": "/zh/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "更新日志",
-  "d": "Pmd 更新日志： 1.0.9; 1.0.8; 1.0.7; 1.0.6 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。",
+  "d": "Pmd 更新日志： 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。",
   "u": "/zh/changelog/",
   "k": "changelog release history"
  },

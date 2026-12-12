@@ -37,13 +37,13 @@
  },
  {
   "t": "Instalar o Pmd",
-  "d": "Instale o Pmd 1.0.9 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.",
+  "d": "Instale o Pmd 1.0.10 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.",
   "u": "/pt/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Criar e implantar sites com Pmd",
-  "d": "Pmd Web no Pmd 1.0.9: pmd new --web gera um projeto web, pmd serve/dev executa um mini framework .pds com arquivos estáticos, /health e API JSON — além de implantação em VPS e limites honestos.",
+  "d": "Pmd Web no Pmd 1.0.10: pmd new --web gera um projeto web, pmd serve/dev executa um mini framework .pds com arquivos estáticos, /health e API JSON — além de implantação em VPS e limites honestos.",
   "u": "/pt/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Roteiro",
-  "d": "O Pmd 1.0.9 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.",
+  "d": "O Pmd 1.0.10 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.",
   "u": "/pt/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Changelog do Pmd: 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks em 11 linguagens + otimizações; 1.0.4 certificados de prova + replay determinístico (certify, verify-cert, record, replay; MCP 16 ferramentas); 1.0.3 ferramentas de análise para agentes; 1.0.2 benchmarks + suporte a IA.",
+  "d": "Changelog do Pmd: 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks em 11 linguagens + otimizações; 1.0.4 certificados de prova + replay determinístico (certify, verify-cert, record, replay; MCP 16 ferramentas); 1.0.3 ferramentas de análise para agentes; 1.0.2 benchmarks + suporte a IA.",
   "u": "/pt/changelog/",
   "k": "changelog release history"
  },
