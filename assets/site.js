@@ -186,6 +186,9 @@
     }
   }
   function select(i,scroll){ if(frames[i]){cur=i;render(scroll);} }
+  /* Focus without letting the browser scroll the page to the element. */
+  function focusNoScroll(el){ if(!el||!el.focus)return;
+    try{el.focus({preventScroll:true});}catch(e){el.focus();} }
   /* Hover/focus on any panel previews the same frame in every panel. */
   function preview(i,on){
     rows.forEach(function(r){
@@ -200,7 +203,10 @@
     r.addEventListener("mouseleave",function(){preview(line,false);});
     r.addEventListener("focus",function(){preview(line,true);});
     r.addEventListener("blur",function(){preview(line,false);});
-    r.addEventListener("click",function(){preview(line,false);select(line,true);});
+    /* preventDefault on mousedown stops click-focus from scrolling the page;
+       the click handler still fires and only panels scroll. */
+    r.addEventListener("mousedown",function(e){e.preventDefault();});
+    r.addEventListener("click",function(e){e.preventDefault();preview(line,false);select(line,true);});
     r.addEventListener("keydown",function(e){
       var i=+r.getAttribute("data-line");
       if(e.key==="Enter"||e.key===" "){e.preventDefault();select(i,true);}
@@ -209,7 +215,7 @@
         var n=i+(e.key==="ArrowDown"?1:-1);
         if(frames[n]){select(n,true);
           var same=rows.filter(function(x){return x.className===r.className&&+x.getAttribute("data-line")===n;})[0];
-          if(same&&same.focus)same.focus();}
+          focusNoScroll(same);}
       }
     });
   });
@@ -219,13 +225,14 @@
     box.setAttribute("role","button");
     box.setAttribute("aria-label","B"+b+" "+(field?field.textContent:fieldOf(b)));
     function pick(){curByte=(curByte===b?-1:b);render(false);}
-    box.addEventListener("click",pick);
+    box.addEventListener("mousedown",function(e){e.preventDefault();});
+    box.addEventListener("click",function(e){e.preventDefault();pick();});
     box.addEventListener("keydown",function(e){
       if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}
       else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
         e.preventDefault();
         var n=b+(e.key==="ArrowRight"?1:-1);
-        if(byteBoxes[n]){curByte=n;render(false);byteBoxes[n].focus();}
+        if(byteBoxes[n]){curByte=n;render(false);focusNoScroll(byteBoxes[n]);}
       }
     });
   });

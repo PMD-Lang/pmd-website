@@ -80,7 +80,7 @@ aws lambda create-function \
   --handler bootstrap \
   --zip-file fileb://function.zip</code></pre>
 <h2>2. Контейнеры: ECS Fargate и App Runner</h2>
-<p><code>Dockerfile</code> в репозитории собирает небольшой образ с веб-сервером Pmd на порту 8080. Отправьте его в Amazon ECR и запустите на ECS Fargate (Application Load Balancer спереди, health check целевой группы <code>/health</code>, платформа задачи ARM64 для Graviton) или на App Runner с минимумом эксплуатации (там используйте образ <code>x86_64</code>). TLS завершается на балансировщике или App Runner — сам Pmd TLS не завершает.</p>
+<p><code>Dockerfile</code> в репозитории собирает небольшой образ с веб-сервером Pmd на порту 8080. Отправьте его в Amazon ECR и запустите на ECS Fargate (Application Load Balancer спереди, health check целевой группы <code>/health</code>, платформа задачи ARM64 для Graviton) или на App Runner с минимумом эксплуатации (там используйте образ <code>x86_64</code>).</p><p>TLS завершается на балансировщике или App Runner — сам Pmd TLS не завершает.</p>
 <pre><code>docker build -t pmd-web .
 docker run --rm -p 8080:8080 pmd-web
 curl -i http://127.0.0.1:8080/health
@@ -96,9 +96,9 @@ terraform init
 terraform plan
 terraform apply</code></pre>
 <h2>5. Graviton (ARM64), health и метрики</h2>
-<p>AOT-компилятор Pmd нацелен на Linux AArch64 ELF64, а также на x86_64, поэтому один и тот же исходник <code>.pds</code> собирается для инстансов Graviton, Lambda ARM64 и задач Fargate ARM64; собирайте и тестируйте под архитектуру развёртывания. Pmd Web отвечает на <code>GET /health</code> JSON-ом для health check балансировщика, а на <code>GET /metrics</code> — текстовыми метриками для скрейпинга; логи отправляйте в CloudWatch Logs.</p>
+<p>AOT-компилятор Pmd нацелен на Linux AArch64 ELF64, а также на x86_64, поэтому один и тот же исходник <code>.pds</code> собирается для инстансов Graviton, Lambda ARM64 и задач Fargate ARM64; собирайте и тестируйте под архитектуру развёртывания.</p><p>Pmd Web отвечает на <code>GET /health</code> JSON-ом для health check балансировщика, а на <code>GET /metrics</code> — текстовыми метриками для скрейпинга; логи отправляйте в CloudWatch Logs.</p>
 <h2>6. Облачные программы: AWS Activate и NVIDIA Inception</h2>
-<p>Мы готовим заявки в AWS Activate и NVIDIA Inception — чтобы проверить описанные выше пути развёртывания на реальных облачных аккаунтах, протестировать инструменты генерации кода ИИ и изучить будущий дизайн GPU schedule hint. Это план, а не членство: Pmd сейчас не является участником или партнёром AWS или NVIDIA, и ни одна из компаний не одобряет Pmd. Поддержка GPU — также пункт будущей дорожной карты: сегодня Pmd не поддерживает GPU или CUDA.</p>
+<p>Мы готовим заявки в AWS Activate и NVIDIA Inception — чтобы проверить описанные выше пути развёртывания на реальных облачных аккаунтах, протестировать инструменты генерации кода ИИ и изучить будущий дизайн GPU schedule hint.</p><p>Это план, а не членство: Pmd сейчас не является участником или партнёром AWS или NVIDIA, и ни одна из компаний не одобряет Pmd. Поддержка GPU — также пункт будущей дорожной карты: сегодня Pmd не поддерживает GPU или CUDA.</p>
 <h2>Честные ограничения</h2>
 <ul><li>Веб-сервер Pmd сегодня однопоточный и блокирующий: масштабируйтесь параллельностью Lambda, задачами Fargate или инстансами.</li><li>В самом Pmd нет TLS, keep-alive и параметров пути; маршруты API совпадают точно.</li><li>Начинайте с малого, настройте оповещение AWS Budgets до развёртывания и проверяйте актуальные цены AWS — они различаются по регионам.</li></ul>
 <p>Полные пошаговые инструкции, включая замечания о стоимости и кредитах, — в руководстве по AWS в документации репозитория (<code>docs/i18n/&lt;lang&gt;/aws.md</code>). Вопросы: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>

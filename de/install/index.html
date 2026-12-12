@@ -116,7 +116,7 @@ pmd run        # Output=77999800.000000</code></pre>
 pmd check main.pds
 pmd build main.pds -o web_server
 ./web_server   # Pmd web server listening on http://127.0.0.1:8080/</code></pre>
-<p>Prüfen Sie dann in einem anderen Terminal die beiden Routen: <code>GET /</code> liefert eine HTML-Seite und <code>GET /health</code> das JSON <code>{"status":"ok","server":"pmd"}</code> (andere Pfade liefern 404). Für einen schnellen Lauf ohne separaten Build-Schritt verwenden Sie <code>pmd run main.pds</code>. Mit Strg+C stoppen Sie den Server. Genauso betreiben Sie eine echte Website von einem VPS: .deb installieren, Server bauen, Binärdatei ausführen.</p>
+<p>Prüfen Sie dann in einem anderen Terminal die beiden Routen: <code>GET /</code> liefert eine HTML-Seite und <code>GET /health</code> das JSON <code>{"status":"ok","server":"pmd"}</code> (andere Pfade liefern 404). Für einen schnellen Lauf ohne separaten Build-Schritt verwenden Sie <code>pmd run main.pds</code>. Mit Strg+C stoppen Sie den Server.</p><p>Genauso betreiben Sie eine echte Website von einem VPS: .deb installieren, Server bauen, Binärdatei ausführen.</p>
 <pre><code>curl -i http://127.0.0.1:8080/
 curl -i http://127.0.0.1:8080/health</code></pre>
 <h2>Roadmap: Pmd in apt bringen</h2>

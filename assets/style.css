@@ -453,3 +453,13 @@ img{vertical-align:middle}
   .faq-title{font-size:1.75rem}
 }
 @media(prefers-reduced-motion:reduce){.faq-toggle,.faq-plus,.faq-item{transition:none}}
+
+/* Readability: shorter measure, airier prose, dense lists as cards */
+main p,main li{line-height:1.75}
+main p{max-width:76ch;margin:.85em 0}
+main li{margin:.35em 0}
+main ul,main ol{max-width:76ch;padding-left:1.35em}
+.dense-list{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px 14px 38px;margin:12px 0 20px;box-shadow:0 10px 28px -24px var(--shadow-lg)}
+.dense-list li{margin:.5em 0}
+.dense-list li::marker{color:var(--accent)}
+@media(max-width:640px){main p,main li{line-height:1.7}.dense-list{padding:12px 14px 12px 32px}}

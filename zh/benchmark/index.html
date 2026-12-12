@@ -86,7 +86,7 @@
 <p>验证器：生成的 100k 帧程序在 <strong>171.4 ms</strong> 内检查完成。编译时间：<code>pmd build</code> 用 <strong>2.9 ms</strong> 将 fib 编译为 4,104 字节的二进制文件，相比 rustc 0.15 s、go build 0.11 s、gcc 0.13 s 和 zig 29.63 s。</p>
 <p>注意事项：Rust/C/C++/Java 的 JSON 使用手写的极简解析器（非同等比较）；其他语言使用真正的 JSON 支持。Java 时间包含 JVM 启动和 JIT 预热。文件 I/O 在 tmpfs 上运行。数据来自共享 VM——小差异应视为持平。</p>
 <h3>1.0.6 的优化</h3>
-<p><strong>Pmd 1.0.6 — vector、JSON 与小数组性能：</strong>AVX2 运行时分发（CPUID/OSXSAVE/XCR0）带 SSE2 回退，并融合 binop/binop/cmp/select_zero/reduce_sum 链（单循环、无中间向量；AArch64 用 NEON），同一会话内 vector 原生 220.5 → 7.8 ms，以 7.5 ms 为 11 语言表中最快。JSON 在原生运行时获得零拷贝字符串切片、分块 stringify、整数快速路径和 O(1) 存储深度，解释器获得 Arc 共享值与死源移动（JSON 解释器同一会话 575.8 → ~290 ms）。源可证明已死时数组原地 set，小型非逃逸数组使用 128 字节栈 scratch（arrays 原生同一会话 12.2 → 7.1 ms）。独立 AVX2 cmp/select_zero 尚未单独发出。.pd 二进制格式版本 1.2、112 个 opcode 和 16 个 MCP 工具不变。</p></section>
+<p><strong>Pmd 1.0.6 — vector、JSON 与小数组性能：</strong>AVX2 运行时分发（CPUID/OSXSAVE/XCR0）带 SSE2 回退，并融合 binop/binop/cmp/select_zero/reduce_sum 链（单循环、无中间向量；AArch64 用 NEON），同一会话内 vector 原生 220.5 → 7.8 ms，以 7.5 ms 为 11 语言表中最快。 JSON 在原生运行时获得零拷贝字符串切片、分块 stringify、整数快速路径和 O(1) 存储深度，解释器获得 Arc 共享值与死源移动（JSON 解释器同一会话 575.8 → ~290 ms）。</p><p>源可证明已死时数组原地 set，小型非逃逸数组使用 128 字节栈 scratch（arrays 原生同一会话 12.2 → 7.1 ms）。 独立 AVX2 cmp/select_zero 尚未单独发出。 .pd 二进制格式版本 1.2、112 个 opcode 和 16 个 MCP 工具不变。</p></section>
 <h2>如何复现</h2>
 <p>在仓库中用 <code>python3 benchmarks/bench.py</code> 复现；完整方法、版本与注意事项在 <code>benchmarks/RESULTS.md</code> 并摘要于上。数字来自共享 VM——小差异视为平局，下结论前在自己的硬件上重跑。</p>
 </div></main>

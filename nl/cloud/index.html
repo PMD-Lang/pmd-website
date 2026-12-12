@@ -80,7 +80,7 @@ aws lambda create-function \
   --handler bootstrap \
   --zip-file fileb://function.zip</code></pre>
 <h2>2. Containers: ECS Fargate en App Runner</h2>
-<p>De <code>Dockerfile</code> in de repository bouwt een kleine image met de Pmd-webserver op poort 8080. Push die naar Amazon ECR en draai haar op ECS Fargate (Application Load Balancer ervoor, health check van de target group <code>/health</code>, ARM64-taakplatform voor Graviton) of op App Runner met het minste beheer (daar een <code>x86_64</code>-image). TLS eindigt bij de load balancer of App Runner — Pmd zelf termineert geen TLS.</p>
+<p>De <code>Dockerfile</code> in de repository bouwt een kleine image met de Pmd-webserver op poort 8080. Push die naar Amazon ECR en draai haar op ECS Fargate (Application Load Balancer ervoor, health check van de target group <code>/health</code>, ARM64-taakplatform voor Graviton) of op App Runner met het minste beheer (daar een <code>x86_64</code>-image).</p><p>TLS eindigt bij de load balancer of App Runner — Pmd zelf termineert geen TLS.</p>
 <pre><code>docker build -t pmd-web .
 docker run --rm -p 8080:8080 pmd-web
 curl -i http://127.0.0.1:8080/health
@@ -98,7 +98,7 @@ terraform apply</code></pre>
 <h2>5. Graviton (ARM64), health en metrics</h2>
 <p>De AOT-compiler van Pmd richt zich op Linux AArch64 ELF64 én x86_64, dus dezelfde <code>.pds</code>-bron bouwt voor Graviton-instanties, ARM64 Lambda en ARM64 Fargate-taken; bouw en test voor de doelarchitectuur. Pmd Web beantwoordt <code>GET /health</code> met JSON voor load-balancer-health-checks en <code>GET /metrics</code> met tekstmetrics om te scrapen; stuur logs naar CloudWatch Logs.</p>
 <h2>6. Cloudprogramma&#x27;s: AWS Activate en NVIDIA Inception</h2>
-<p>We bereiden aanvragen voor AWS Activate en NVIDIA Inception voor — om de bovenstaande deploymentroutes op echte cloudaccounts te valideren, AI-codegeneratietools te benchmarken en een toekomstig GPU-schedule-hintontwerp te verkennen. Dit is een plan, geen lidmaatschap: Pmd is momenteel geen lid of partner van AWS of NVIDIA, en geen van beide bedrijven onderschrijft Pmd. GPU-ondersteuning is eveneens een toekomstig roadmapitem — Pmd ondersteunt vandaag geen GPU of CUDA.</p>
+<p>We bereiden aanvragen voor AWS Activate en NVIDIA Inception voor — om de bovenstaande deploymentroutes op echte cloudaccounts te valideren, AI-codegeneratietools te benchmarken en een toekomstig GPU-schedule-hintontwerp te verkennen.</p><p>Dit is een plan, geen lidmaatschap: Pmd is momenteel geen lid of partner van AWS of NVIDIA, en geen van beide bedrijven onderschrijft Pmd. GPU-ondersteuning is eveneens een toekomstig roadmapitem — Pmd ondersteunt vandaag geen GPU of CUDA.</p>
 <h2>Eerlijke grenzen</h2>
 <ul><li>Thread-per-connection HTTP/1.1 with keep-alive, chunked bodies, custom headers and gzip responses.</li><li>Geen TLS, keep-alive of padparameters in Pmd zelf; API-routes matchen exact.</li><li>Begin klein, zet vóór deployment een AWS Budgets-alarm en controleer actuele AWS-prijzen — die verschillen per regio.</li></ul>
 <p>De volledige stap-voor-stapinstructies, inclusief kosten- en creditnotities, staan in de AWS-gids in de repositorydocumentatie (<code>docs/i18n/&lt;lang&gt;/aws.md</code>). Vragen: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>

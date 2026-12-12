@@ -116,7 +116,7 @@ pmd run        # Output=77999800.000000</code></pre>
 pmd check main.pds
 pmd build main.pds -o web_server
 ./web_server   # Pmd web server listening on http://127.0.0.1:8080/</code></pre>
-<p>Затем в другом терминале проверьте два маршрута: <code>GET /</code> возвращает HTML-страницу, а <code>GET /health</code> — JSON <code>{"status":"ok","server":"pmd"}</code> (остальные пути возвращают 404). Для быстрого запуска без отдельного шага сборки используйте <code>pmd run main.pds</code>. Нажмите Ctrl+C, чтобы остановить сервер. Так же обслуживается и настоящий сайт с VPS: установите .deb, соберите свой сервер и запустите бинарник.</p>
+<p>Затем в другом терминале проверьте два маршрута: <code>GET /</code> возвращает HTML-страницу, а <code>GET /health</code> — JSON <code>{"status":"ok","server":"pmd"}</code> (остальные пути возвращают 404). Для быстрого запуска без отдельного шага сборки используйте <code>pmd run main.pds</code>. Нажмите Ctrl+C, чтобы остановить сервер.</p><p>Так же обслуживается и настоящий сайт с VPS: установите .deb, соберите свой сервер и запустите бинарник.</p>
 <pre><code>curl -i http://127.0.0.1:8080/
 curl -i http://127.0.0.1:8080/health</code></pre>
 <h2>Дорожная карта: как Pmd попадёт в apt</h2>

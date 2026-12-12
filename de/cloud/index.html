@@ -67,7 +67,7 @@
 <p>Ein Pmd-Programm ist eine eigenständige native Binärdatei ohne externe Runtime und passt daher natürlich zu AWS: Dieselbe Binärdatei läuft als Lambda Custom Runtime, in einem Container auf ECS Fargate oder App Runner oder direkt auf einer EC2-Instanz — einschließlich Graviton (ARM64).</p>
 <div class="notice"><b>Status:</b> Das Lambda-Scaffold, die Container-Konfiguration und die <code>deploy/aws/</code>-Templates sind neu in dieser Release-Linie und wurden vom Projekt noch nicht Ende-zu-Ende gegen ein echtes AWS-Konto ausgeführt. Testen Sie sie zuerst in einem Sandbox-Konto und prüfen Sie IAM-Rollen und Security Groups vor echtem Traffic.</div>
 <h2>1. Lambda Custom Runtime</h2>
-<p><code>pmd new --lambda</code> erzeugt eine Funktion, die als Custom Runtime (<code>provided.al2023</code>) läuft: Die generierte <code>bootstrap</code>-Datei pollt die Lambda Runtime API und verarbeitet jeweils ein Ereignis. Keine Sprach-Runtime landet im Funktionspaket. Stellen Sie für HTTP ein API Gateway oder eine Lambda Function URL davor und stimmen Sie <code>--architectures</code> (<code>arm64</code> für Graviton oder <code>x86_64</code>) auf die gebaute Binärdatei ab.</p>
+<p><code>pmd new --lambda</code> erzeugt eine Funktion, die als Custom Runtime (<code>provided.al2023</code>) läuft: Die generierte <code>bootstrap</code>-Datei pollt die Lambda Runtime API und verarbeitet jeweils ein Ereignis. Keine Sprach-Runtime landet im Funktionspaket.</p><p>Stellen Sie für HTTP ein API Gateway oder eine Lambda Function URL davor und stimmen Sie <code>--architectures</code> (<code>arm64</code> für Graviton oder <code>x86_64</code>) auf die gebaute Binärdatei ab.</p>
 <pre><code>pmd new --lambda my-function
 cd my-function
 # build the bootstrap executable (see the generated README)
@@ -80,7 +80,7 @@ aws lambda create-function \
   --handler bootstrap \
   --zip-file fileb://function.zip</code></pre>
 <h2>2. Container: ECS Fargate und App Runner</h2>
-<p>Das <code>Dockerfile</code> im Repository baut ein kleines Image mit dem Pmd-Webserver auf Port 8080. Pushen Sie es nach Amazon ECR und führen Sie es auf ECS Fargate aus (Application Load Balancer davor, Health Check der Target Group <code>/health</code>, ARM64-Task-Plattform für Graviton) oder auf App Runner mit dem geringsten Betriebsaufwand (dort ein <code>x86_64</code>-Image). TLS endet am Load Balancer oder App Runner — Pmd selbst terminiert kein TLS.</p>
+<p>Das <code>Dockerfile</code> im Repository baut ein kleines Image mit dem Pmd-Webserver auf Port 8080. Pushen Sie es nach Amazon ECR und führen Sie es auf ECS Fargate aus (Application Load Balancer davor, Health Check der Target Group <code>/health</code>, ARM64-Task-Plattform für Graviton) oder auf App Runner mit dem geringsten Betriebsaufwand (dort ein <code>x86_64</code>-Image).</p><p>TLS endet am Load Balancer oder App Runner — Pmd selbst terminiert kein TLS.</p>
 <pre><code>docker build -t pmd-web .
 docker run --rm -p 8080:8080 pmd-web
 curl -i http://127.0.0.1:8080/health
@@ -98,7 +98,7 @@ terraform apply</code></pre>
 <h2>5. Graviton (ARM64), Health und Metrics</h2>
 <p>Der AOT-Compiler von Pmd zielt auf Linux AArch64 ELF64 ebenso wie auf x86_64, sodass derselbe <code>.pds</code>-Quellcode für Graviton-Instanzen, ARM64-Lambda und ARM64-Fargate-Tasks baut; bauen und testen Sie für die Zielarchitektur. Pmd Web beantwortet <code>GET /health</code> mit JSON für Load-Balancer-Health-Checks und <code>GET /metrics</code> mit Text-Metrics zum Scrapen; senden Sie Logs an CloudWatch Logs.</p>
 <h2>6. Cloud-Programme: AWS Activate und NVIDIA Inception</h2>
-<p>Wir bereiten Anträge für AWS Activate und NVIDIA Inception vor — um die oben genannten Deployment-Wege auf echten Cloud-Konten zu validieren, KI-Codegenerierungswerkzeuge zu benchmarken und ein künftiges GPU-Schedule-Hint-Design zu erkunden. Das ist ein Plan, keine Mitgliedschaft: Pmd ist derzeit kein Mitglied oder Partner von AWS oder NVIDIA, und keines der beiden Unternehmen empfiehlt Pmd. GPU-Support ist ebenfalls ein künftiger Roadmap-Punkt — Pmd unterstützt heute weder GPU noch CUDA.</p>
+<p>Wir bereiten Anträge für AWS Activate und NVIDIA Inception vor — um die oben genannten Deployment-Wege auf echten Cloud-Konten zu validieren, KI-Codegenerierungswerkzeuge zu benchmarken und ein künftiges GPU-Schedule-Hint-Design zu erkunden.</p><p>Das ist ein Plan, keine Mitgliedschaft: Pmd ist derzeit kein Mitglied oder Partner von AWS oder NVIDIA, und keines der beiden Unternehmen empfiehlt Pmd. GPU-Support ist ebenfalls ein künftiger Roadmap-Punkt — Pmd unterstützt heute weder GPU noch CUDA.</p>
 <h2>Ehrliche Grenzen</h2>
 <ul><li>Thread-per-connection HTTP/1.1 with keep-alive, chunked bodies, custom headers and gzip responses.</li><li>Kein TLS, Keep-Alive oder Pfadparameter in Pmd selbst; API-Routen matchen exakt.</li><li>Beginnen Sie klein, setzen Sie vor dem Deployment einen AWS-Budgets-Alarm und prüfen Sie die aktuellen AWS-Preise — sie variieren je nach Region.</li></ul>
 <p>Die vollständige Schritt-für-Schritt-Anleitung einschließlich Kosten- und Credit-Hinweisen steht in der AWS-Anleitung der Repository-Dokumentation (<code>docs/i18n/&lt;lang&gt;/aws.md</code>). Fragen an <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
