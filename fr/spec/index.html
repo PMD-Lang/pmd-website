@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spécification binaire Pmd v1.0 (figée) — Pmd (.pd)</title>
-<meta name="description" content="Résumé normatif du format binaire figé .pd v1.0 : PmdHeader, disposition NodeFrame, types de ProofEntry, sections 5a/5b/5c, vérification et contrat de compatibilité.">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<title>Spécification binaire Pmd — format binaire version 1.2 — Pmd (.pd)</title>
+<meta name="description" content="Résumé de la spécification actuelle de Pmd : magie PMDC, en-tête de 64 octets, trames SSA de 16 octets, voies typées, capabilities, vérificateur, limites, MCP 16 outils, certificats de preuve et rejeu déterministe.">
 <link rel="canonical" href="https://pmdlang.com/spec/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/spec/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/spec/">
@@ -38,18 +39,18 @@
 <meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
-<meta property="og:title" content="Pmd Binary Specification v1.0 (Frozen) — Pmd (.pd)">
-<meta property="og:description" content="Résumé normatif du format binaire figé .pd v1.0 : PmdHeader, disposition NodeFrame, types de ProofEntry, sections 5a/5b/5c, vérification et contrat de compatibilité.">
+<meta property="og:title" content="Spécification binaire Pmd — format binaire version 1.2 — Pmd (.pd)">
+<meta property="og:description" content="Résumé de la spécification actuelle de Pmd : magie PMDC, en-tête de 64 octets, trames SSA de 16 octets, voies typées, capabilities, vérificateur, limites, MCP 16 outils, certificats de preuve et rejeu déterministe.">
 <meta property="og:url" content="https://pmdlang.com/spec/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/fr/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/fr/">Accueil</a>
 <a href="/fr/spec/" class="active">Spéc.</a>
@@ -66,117 +67,65 @@
 <a href="/fr/whitepaper/">Livre blanc</a>
 <a href="/fr/about/">À propos</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-fr.json" type="search" placeholder="Rechercher…" aria-label="Recherche"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Langue">Français <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/spec/">English</a><a href="/vi/spec/">Tiếng Việt</a><a href="/zh/spec/">中文</a><a href="/ja/spec/">日本語</a><a href="/ko/spec/">한국어</a><a href="/ru/spec/">Русский</a><a href="/de/spec/">Deutsch</a><a href="/fr/spec/" class="active" aria-current="true">Français</a><a href="/es/spec/">Español</a><a href="/pt/spec/">Português</a><a href="/it/spec/">Italiano</a><a href="/nl/spec/">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Langue">Français <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/spec/">English</a><a href="/vi/spec/">Tiếng Việt</a><a href="/zh/spec/">中文</a><a href="/ja/spec/">日本語</a><a href="/ko/spec/">한국어</a><a href="/ru/spec/">Русский</a><a href="/de/spec/">Deutsch</a><a href="/fr/spec/" class="active" aria-current="true">Français</a><a href="/es/spec/">Español</a><a href="/pt/spec/">Português</a><a href="/it/spec/">Italiano</a><a href="/nl/spec/">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="Basculer le thème clair/sombre" title="Basculer le thème clair/sombre" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
-
-<h1>Spécification binaire Pmd v1.0 (figée)</h1>
-<p><span class="badge green">FIGÉ</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>Voici le résumé normatif du format binaire figé <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, majeur 1, mineur 0), livré avec Pmd 1.0.4. Le texte intégral se trouve dans le dépôt sous <code>docs/pmd_spec_v1.md</code> (et l'historique pré-figeage dans <code>docs/pmd_spec_v0.md</code>). Équation centrale : <strong>artefact (.pd) = algorithme + planification + preuve</strong> ; compilateur = vérificateur linéaire O(N) + moteur AOT à niveaux O(N).</p>
-<div class="toc"><strong>Sur cette page</strong></div>
-<h2 id="layout">Disposition du conteneur</h2>
-<p>Une image <code>.pd</code> comprend 4 sections obligatoires suivies de 3 sections finales optionnelles :</p>
-<pre><code>+--------------------------------------------------------------+
-| 1. PmdHeader (64 bytes, 64-byte aligned)                    |
-+--------------------------------------------------------------+
-| 2. ArenaDescriptor table (arena_count x 16 bytes)            |
-+--------------------------------------------------------------+
-| 3. ProofEntry sidecar table (proof_count x 16 bytes)         |
-+--------------------------------------------------------------+
-| 4. NodeFrame table (node_count x 16 bytes)                   |
-+--------------------------------------------------------------+
-| 5a. const_data (max 8 MiB)                                   |
-+--------------------------------------------------------------+
-| 5b. link_meta, PDMK v1 (max 2 MiB)                           |
-+--------------------------------------------------------------+
-| 5c. ffi_meta, PDFF v1/v2 (max 2 MiB)                         |
-+--------------------------------------------------------------+</code></pre>
-<p><code>len(.pd) = 64 + 16 · (arena_count + proof_count + node_count) + const_data_bytes + link_meta_bytes + ffi_meta_bytes</code></p>
-<h2 id="header">PmdHeader (64 octets, little-endian)</h2>
-<table>
-<tr><th>Octets</th><th>Champ</th><th>Description</th></tr>
-<tr><td>0–8</td><td><code>magic</code></td><td><code>b"PMD\x00\x01\x00\x00\x00"</code> — préfixe <code>"PMD\x00"</code>, majeur 1, mineur 0. Tout le reste échoue en mode fermé avec <code>BadMagic</code>.</td></tr>
-<tr><td>8–16</td><td><code>graph_hash</code></td><td>Hachage FNV-1a 64 bits (décalage <code>0xcbf29ce484222325</code>, premier <code>0x0100000001b3</code>) sur les sections 2–4, avec pliage à domaines séparés (<code>0xD5/0xD6/0xD7</code>) pour les sections finales non vides. Toute divergence échoue en mode fermé avec <code>HashMismatch</code>.</td></tr>
-<tr><td>16–24</td><td><code>capability_mask</code></td><td>Masque de bits de capacités matérielles et OS (voir ci-dessous).</td></tr>
-<tr><td>24–28</td><td><code>arena_count</code></td><td>Nombre d'entrées ArenaDescriptor (≤ 1 000 000).</td></tr>
-<tr><td>28–32</td><td><code>proof_count</code></td><td>Nombre d'enregistrements ProofEntry (≤ 1 000 000).</td></tr>
-<tr><td>32–36</td><td><code>node_count</code></td><td>Nombre d'instructions NodeFrame 128 bits (≤ 1 000 000).</td></tr>
-<tr><td>36–40</td><td><code>output_node</code></td><td>Index 0-based du nœud de sortie principal (ou de la Func d'entrée).</td></tr>
-<tr><td>40–44</td><td><code>const_data_bytes</code></td><td>Longueur de la section 5a (≤ 8 Mio).</td></tr>
-<tr><td>44–48</td><td><code>link_meta_bytes</code></td><td>Longueur de la section 5b, PDMK v1 (≤ 2 Mio).</td></tr>
-<tr><td>48–52</td><td><code>ffi_meta_bytes</code></td><td>Longueur de la section 5c, PDFF v1/v2 (≤ 2 Mio).</td></tr>
-<tr><td>52–64</td><td><code>reserved</code></td><td>Doivent être tous à zéro ; tout octet non nul échoue en mode fermé avec <code>InvalidReservedHeader</code>.</td></tr>
-</table>
-<h3>Masque de capacités</h3>
-<table>
-<tr><th>Bit</th><th>Drapeau</th><th>Signification</th></tr>
-<tr><td>0x00</td><td><code>NONE</code></td><td>Calcul pur uniquement ; permet des bornes de coût statiques.</td></tr>
-<tr><td>0x01</td><td><code>NET_RING</code></td><td>Enfilement vers le ring NIC matériel.</td></tr>
-<tr><td>0x02</td><td><code>STORAGE_DMA</code></td><td>Réservation DMA de stockage direct.</td></tr>
-<tr><td>0x04</td><td><code>GPU_DISPATCH</code></td><td>Réservation de dispatch GPU/NPU hétérogène.</td></tr>
-<tr><td>0x08</td><td><code>DIVERGE</code></td><td>Boucles non bornées, canaux/tâches bloquants, cycles d'appels.</td></tr>
-<tr><td>0x10</td><td><code>FS_READ</code></td><td>Appels système de système de fichiers en lecture seule.</td></tr>
-<tr><td>0x20</td><td><code>FS_WRITE</code></td><td>Appels système de système de fichiers mutants.</td></tr>
-<tr><td>0x40</td><td><code>NET</code></td><td>Sockets TCP/UDP, epoll, eventfd.</td></tr>
-<tr><td>0x80</td><td><code>CLOCK</code></td><td>Horloge OS.</td></tr>
-<tr><td>0x100</td><td><code>STDIO</code></td><td>Flux standard, args CLI, sortie propre.</td></tr>
-<tr><td>0x200</td><td><code>TASK</code></td><td>Canaux MPMC bornés et tâches de travail 1:1.</td></tr>
-<tr><td>0x400</td><td><code>FFI</code></td><td>Appels dynamiques de fonctions étrangères C-ABI.</td></tr>
-</table>
-<h2 id="frame">Disposition NodeFrame 128 bits (16 octets)</h2>
-<pre><code>Byte:  0          1            2            3            4..7 (32-bit)
-     +----------+------------+------------+------------+------------------------+
-     | opcode   | type_lane  | schedule   | proof_idx  | token_op (32 bits)     |
-     | (u8)     | (u8)       | _hint (u8) | (u8)       | [mode:2b|id:14b|ver:16]|
-     +----------+------------+------------+------------+------------------------+
-     | in_a (u32)                         | in_b (u32)                          |
-     +------------------------------------+-------------------------------------+</code></pre>
-<ul>
-<li><strong>type_lane</strong> : 4 bits hauts = ElemType (<code>0x1</code> F64, <code>0x2</code> I64, <code>0x3</code> BoolMask, <code>0x5</code> U8) ; 4 bits bas = largeur SIMD (<code>0x1</code> scalaire, <code>0x4</code> lane4, <code>0x8</code> lane8).</li>
-<li><strong>schedule_hint</strong> : 4 bits hauts = groupe de fusion (0 non fusionné, 1–15) ; 4 bits bas = politique d'exécution (0 AutoL1Tile, 1 SimdStream, 2 MultiCore, 3 GpuDma).</li>
-<li><strong>token_op</strong> : 2 bits hauts = TokenMode (<code>00</code> PureValue, <code>01</code> ReadLease, <code>10</code> AffineConsume) ; 14 bits médians = arena_id ; 16 bits bas = version.</li>
-</ul>
-<p>Chaque opérande de nœud doit référencer un nœud visible antérieur (<code>&lt; i</code>), ce qui garantit une vérification O(N) en une seule passe sans retour en arrière. Voir le catalogue complet des 112 opcodes sur la <a href="/fr/isa/">page ISA</a>.</p>
-<h2 id="proofs">Types de ProofEntry (16 octets chacun)</h2>
-<p>Chaque <code>ProofEntry</code> est <code>(rule_kind: u16, target: u16, bound_lo: u32, bound_hi: u32, witness: u32)</code>. <code>proof_idx = 0</code> signifie <code>TRIVIAL_BY_SHAPE</code>.</p>
-<table>
-<tr><th>Type</th><th>Nom</th><th>Certifie</th></tr>
-<tr><td>1</td><td>SliceBounds</td><td><code>[lo..hi]</code> se situe dans une arène.</td></tr>
-<tr><td>2</td><td>GatherIndexInBounds</td><td>Indices de gather &lt; longueur cible.</td></tr>
-<tr><td>3</td><td>BlockSig</td><td>Transition de version d'arène de bloc / résultat typé.</td></tr>
-<tr><td>4</td><td>LoopBound</td><td>Itérations max de back-edge (1–1 000 000) ; requis sur chaque Loop sans DIVERGE.</td></tr>
-<tr><td>5</td><td>FuncSig</td><td>Signature de fonction (arité 0–4).</td></tr>
-<tr><td>6</td><td>RegionDecl</td><td>Emplacement de région extensible bornée 0–63 (≤ 256 Mio).</td></tr>
-<tr><td>7</td><td>RegionIndexInBounds</td><td>Élide les contrôles de bornes à l'exécution sur RegionLoad/Store.</td></tr>
-<tr><td>8</td><td>FuncRegionEffect</td><td>Empreinte de région par frame-rule et transition de typestate.</td></tr>
-<tr><td>9</td><td>ConstDataSeg</td><td>Segment const_data en lecture seule (auto-émis par <code>data seg</code>).</td></tr>
-<tr><td>10</td><td>ConstDataInBounds</td><td>Certifie l'index ConstDataLoad.</td></tr>
-<tr><td>11</td><td>BrTableSpec</td><td>Table de cibles de switch dense (auto-émise).</td></tr>
-<tr><td>12</td><td>CallTable</td><td>Table d'appels indirects typés (auto-émise).</td></tr>
-<tr><td>13</td><td>ChanDecl</td><td>Déclaration de canal borné (auto-émise).</td></tr>
-<tr><td>14</td><td>FuncProofBase (v1.1)</td><td>Fenêtre de preuve par fonction ; permet &gt; 1 000 preuves entre modules liés.</td></tr>
-</table>
-<h2 id="sections">Sections 5a / 5b / 5c</h2>
-<ul>
-<li><strong>5a const_data (≤ 8 Mio)</strong> : charges utiles immuables référencées par les preuves ConstDataSeg, BrTableSpec et CallTable. Les plages doivent être strictement croissantes et sans chevauchement.</li>
-<li><strong>5b link_meta, PDMK v1 (≤ 2 Mio)</strong> : en-tête <code>b"PDMK"</code>, version 1, ≤ 4096 entrées de <code>(direction, kind, local_id, name_len, name_ascii)</code>. Supprimé après le linkage vérifié.</li>
-<li><strong>5c ffi_meta, PDFF v1/v2 (≤ 2 Mio)</strong> : en-tête de 12 octets <code>(b"PDFF", version, lib_count, import_count)</code>, table SONAME et entrées FfiImport (arité 0–6). La v2 ajoute <code>import_flags</code> par import (worker_safe). Tout discriminant invalide ou octet excédentaire échoue en mode fermé.</li>
-<li><strong>Section 5d (v1.1, PDFX v1)</strong> : métadonnées d'export de bibliothèque partagée C-ABI, conditionnées par <code>PD_MAGIC_V1_1</code> (mineur = 1). Voir <a href="/fr/isa/">ISA §6.4</a> et <a href="/fr/cli/">pmd build --shared</a>.</li>
-</ul>
-<h2 id="verify">Vérification et linkage</h2>
-<p>Le vérificateur s'exécute en une seule passe avant : SSA topologique et scellement des portées, propriété AffineToken multi-arènes via un ArenaVersionTrie (O(N + A)), typestate de région avec composition par frame-rule, et contrôle de capacités. Le linkage vérifié (<code>pmd link</code>) impose zéro escalade silencieuse de capacités (<code>(mod.cap &amp; !final_cap) == 0</code>), un accord exact FuncSig/FuncRegionContract, la déduplication SONAME/import, un ordre topologique déterministe, et revérifie l'exécutable lié. Chaque erreur d'assembleur, de format, de vérificateur et de linker correspond à un diagnostic JSON structuré <code>PMD-E001..PMD-E093</code> avec piste de réparation et exemple de correctif.</p>
-<h3>Codes de sortie de trap en mode fermé</h3>
-<p>Les codes utilisateur <code>SysExit</code> vont de 0 à 63. Les traps ISA sont disjoints : <strong>70</strong> AssertContract/LoopBound · <strong>71</strong> Gather/Region/ConstData/FfiBuf hors limites · <strong>72</strong> Div/Rem vérifiés · <strong>73</strong> Cast float-to-int · <strong>74</strong> limite d'allocation de région · <strong>75</strong> débordement de profondeur d'appel/pile · <strong>76</strong> CallIndirect hors limites.</p>
-<h2 id="compat">Contrat de compatibilité</h2>
-<p>Pour toutes les versions v1.x, le magic, l'en-tête, les dispositions de frames, les sections 5a–5c, l'algorithme graph_hash, les 112 opcodes, les 13 ProofRuleKinds, les bits de capacité et les codes de trap sont <strong>figés définitivement</strong>. Les versions mineures v1.y ne peuvent qu'attribuer des opcodes, types de preuves (≥ 14), bits de capacité (≥ 0x800) ou octets d'en-tête réservés jusque-là non assignés — et doivent incrémenter l'octet de version mineure. Tout changement incompatible exige la version majeure 2.</p>
-
+<h1>Spécification binaire Pmd — format binaire version 1.2</h1>
+<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">format binaire version 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
+<p>Cette page résume la spécification actuelle (SPEC.md dans le dépôt, chaîne d'outils 1.0.5). Les programmes sont des graphes binaires qu'un agent IA peut émettre directement : trames SSA fixes de 16 octets, voies typées, capabilities déclarées et exécution bornée, vérifiés statiquement avant exécution, puis exécutés dans l'interpréteur ou compilés AOT en exécutables Linux autonomes (x86_64 et AArch64).</p>
+<h2>Format de fichier</h2>
+<p>Tous les entiers sont petit-boutistes. Le format binaire version 1.2 étend 1.0/1.1 via des champs d'en-tête autrefois réservés ; les décodeurs acceptent 1.0, 1.1 et 1.2 sans rupture pour les anciens programmes. L'en-tête fait 64 octets et commence par la magie <code>PMDC</code>.</p>
+<h3>En-tête (64 octets)</h3>
+<table><tr><th>Décalage</th><th>Taille</th><th>Champ</th><th>Signification</th></tr><tr><td>0</td><td>4</td><td><code>magic</code></td><td>Magie <code>PMDC</code></td></tr><tr><td>4</td><td>2</td><td><code>major</code></td><td>Version majeure (1)</td></tr><tr><td>6</td><td>2</td><td><code>minor</code></td><td>Version mineure (2 ; 0 et 1 aussi acceptées)</td></tr><tr><td>8</td><td>4</td><td><code>frame_count</code></td><td>Nombre de trames</td></tr><tr><td>12</td><td>4</td><td><code>constant_count</code></td><td>Nombre de constantes</td></tr><tr><td>16</td><td>4</td><td><code>arena_count</code></td><td>Nombre d'arenas</td></tr><tr><td>20</td><td>4</td><td><code>string_pool_count</code></td><td>Nombre d'entrées du pool de chaînes</td></tr><tr><td>24</td><td>8</td><td><code>capability_mask</code></td><td>Masque de capabilities</td></tr><tr><td>32</td><td>8</td><td><code>body_checksum</code></td><td>Somme de contrôle FNV-1a du corps</td></tr><tr><td>40</td><td>4</td><td><code>function_count</code></td><td>Nombre de fonctions</td></tr><tr><td>44</td><td>4</td><td><code>main_entry</code></td><td>Trame d'entrée main</td></tr><tr><td>48</td><td>4</td><td><code>max_call_depth</code></td><td>Profondeur d'appel max (défaut 64)</td></tr><tr><td>52</td><td>4</td><td><code>call_budget</code></td><td>Budget d'appels (défaut 10 000)</td></tr><tr><td>56</td><td>4</td><td><code>global_count</code></td><td>Nombre de globales</td></tr><tr><td>60</td><td>4</td><td><code>reserved</code></td><td>Réservé (zéro)</td></tr></table>
+<h3>Corps, dans l'ordre</h3>
+<ol><li>Pool de constantes : motifs bruts de 8 octets (bits f64 / i64).</li><li>Descripteurs d'arena : 16 octets chacun (colonnes f64 générées : zeros, seq, seq_mod, const ; au plus 16 777 216 éléments).</li><li>Pool de chaînes : longueur u32, octets bruts, bourrage zéro à la frontière de 4 octets ; entrées au plus 16 Mio.</li><li>Table des fonctions : 32 octets par entrée (nom, trame d'entrée, longueur du corps, voies paramètres/retour/captures).</li><li>Table des globales : 24 octets par entrée ; au plus 128 globales.</li><li>Trames : 16 octets chacune.</li></ol>
+<h3>Trame (16 octets)</h3>
+<table><tr><th>Décalage</th><th>Taille</th><th>Champ</th><th>Signification</th></tr><tr><td>0</td><td>1</td><td><code>opcode</code></td><td>Opcode</td></tr><tr><td>1</td><td>1</td><td><code>result_lane</code></td><td>Voie de résultat</td></tr><tr><td>2</td><td>1</td><td><code>flags</code></td><td>Drapeaux</td></tr><tr><td>3</td><td>1</td><td><code>reserved</code></td><td>Réservé</td></tr><tr><td>4</td><td>4</td><td><code>src_a</code></td><td>Indice de trame source A (i32, -1 = aucune)</td></tr><tr><td>8</td><td>4</td><td><code>src_b</code></td><td>Indice de trame source B (i32, -1 = aucune)</td></tr><tr><td>12</td><td>4</td><td><code>immediate</code></td><td>Immédiat (i32) : indice, troisième opérande ou cible de saut</td></tr></table>
+<h2>Voies et capabilities</h2>
+<p>Voies : f64, i64, bool, vec&lt;f64&gt;, vec&lt;bool&gt;, str, bytes, arr_i64, arr_f64, json, args, closure, result_i64. Capabilities : <code>stdio</code>, <code>fs_read</code>, <code>fs_write</code>, <code>net</code>, <code>clock</code>, <code>random</code>, <code>ffi</code>. Les capabilities contrôlent l'accès ; ce n'est pas un bac à sable du système de fichiers — les chemins se résolvent avec les droits du processus hôte, et <code>ffi</code> est une frontière de confiance complète pour le code natif.</p>
+<h2>Fonctions, segments et limites</h2>
+<p>Les corps de fonction occupent les premières trames de façon contiguë ; main commence à la trame d'entrée main. Chaque corps de fonction et main est un segment : opérandes, sauts et boucles restent dans leur segment, et les valeurs ne franchissent les frontières que comme arguments d'appel (au plus 8, voies vérifiées), la valeur de retour unique, les captures de fermeture et les globales de module. La récursion est bornée par la profondeur d'appel max déclarée (1–256, défaut 64) et le budget d'appels (1–1 000 000, défaut 10 000) ; dépasser l'un ou l'autre est une erreur déterministe. Les fermetures ont la signature fixe <code>fn(i64) -&gt; i64</code> avec captures typées ; <code>result_i64</code> est <code>Ok(i64)</code> / <code>Err(str)</code>.</p>
+<h2>Vérificateur</h2>
+<p>Un passage en avant vérifie l'ordre SSA et l'isolation des segments, les bornes constantes/chaînes/arenas/fonctions, les octrois de capabilities, les voies des opérandes (y compris les arguments d'appel contre la signature de l'appelé), la contiguïté de la table des fonctions, les limites d'appel déclarées, les sauts en avant seulement et les boucles comptées correctement imbriquées. Il vérifie aussi les signatures de fermeture et voies de capture, les noms/voies/initialiseurs des globales et le rejet d'écriture const, la règle de retour englobant de <code>result_try</code> et les spécifications FFI. Un programme qui échoue à la vérification ne s'exécute jamais.</p>
+<h2>Syntaxe assembleur (.pds)</h2>
+<p>Les directives (<code>cap</code>, <code>limit</code>, <code>arena</code>, <code>global</code>, <code>const</code>) viennent d'abord, puis les définitions de fonction, puis le code main. Les boucles sont comptées (<code>loop %count { ... }</code>) ; les sauts sont en avant seulement. Une ligne <code>use &lt;package&gt;</code> de niveau supérieur importe une dépendance de paquet et est développée avant assemblage.</p>
+<pre><code>cap stdio
+limit call_depth 64
+limit call_budget 10000
+fn fact(i64) -&gt; i64 {
+  %n = param 0
+  %one = const_i64 1
+  %two = const_i64 2
+  %is_base = cmp_lt_i %n %two
+  %j = jump_if_false %is_base recurse
+  %r = return %one
+  label recurse:
+  %n1 = sub_i %n %one
+  %rec = call fact %n1
+  %res = mul_i %n %rec
+  %out = return %res
+}
+%ten = const_i64 10
+%f = call fact %ten
+%p = print_i %f</code></pre>
+<h2>Compilation native</h2>
+<p><code>pmd build --target x86_64|aarch64</code> émet directement un exécutable ELF64 Linux autonome — les 112 opcodes sur les deux cibles (60 en ligne, 52 via un runtime natif intégré). Les programmes sans FFI sont entièrement statiques (pas de lieur dynamique, pas de libc) ; les programmes FFI sont des ELF dynamiques exigeant le <code>ld.so</code> et la libc de la cible. La sémantique correspond à l'interpréteur, y compris les erreurs d'exécution déterministes.</p>
+<h2>Web, Lambda et paquets</h2>
+<p>Pmd Web : un gestionnaire <code>fn handle(str, str, str, str, str) -&gt; str</code> (méthode, chemin, requête, corps, en-têtes) derrière <code>cap net</code>, avec <code>/health</code> et <code>/metrics</code> propriété de l'hôte, fichiers statiques, keep-alive, corps chunked et gzip ; TLS se termine à un reverse proxy. Lambda utilise un runtime personnalisé avec contrat de gestionnaire JSON. Les paquets viennent de chemins locaux, d'un registre-répertoire ou de git, épinglés exactement et verrouillés par somme de contrôle dans <code>pmd.lock</code>.</p>
+<h2>Serveur MCP — 16 outils</h2>
+<p><code>pmd mcp</code> sert le Model Context Protocol sur stdio (JSON-RPC 2.0, sans dépendances externes) avec 16 outils : <code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>, <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>, plus des ressources intégrées (<code>pmd://spec</code>, <code>pmd://opcodes</code>, exemples) et des prompts. Les outils d'analyse n'exécutent jamais le programme analysé.</p>
+<h2>Certificats de preuve et rejeu déterministe (1.0.4)</h2>
+<p><code>pmd certify</code> émet un certificat de preuve JSON pour un programme vérifié (empreinte canonique, SHA-256 du .pd, capabilities déclarées contre utilisées, sites d'effet, limites, version du vérificateur, sceau digest) ; <code>pmd verify-cert</code> re-vérifie et recalcule chaque champ, donc une falsification ou un autre programme/ensemble de capabilities/limites est invalide. Ce n'est pas une signature cryptographique — il n'y a pas de clé. <code>pmd record</code> enregistre chaque effet horloge/aléatoire/fichier/FFI/affichage dans un enregistrement chaîné par hachage ; <code>pmd replay</code> rejoue les sorties enregistrées sans toucher l'horloge, le RNG, les fichiers ni FFI, et une divergence sort avec 1. Record/replay est réservé à l'interpréteur, et les enregistrements contiennent des données d'effet.</p>
+<h2>Limites honnêtes</h2>
+<p>Les fermetures ont une signature fixe ; les globales sont i64/f64/bool/str avec initialiseurs littéraux et réinitialisation par exécution/requête ; <code>result_i64</code> est le seul type result ; FFI est seulement entier/taille de pointeur. Web, MCP, paquets, débogueur et Lambda tournent sur l'interpréteur/runtime hôte. HTTP n'a ni TLS, ni HTTP/2, ni WebSocket intégrés. Les paquets n'épinglent que des versions exactes. Le serveur MCP est stdio seulement. Lambda est texte JSON, 6 Mio, vérifié seulement sur mocks. L'accès fichier est contrôlé par capabilities, pas bac à sable par répertoire.</p>
+<p><a href="/fr/isa/">Fiche de référence ISA — 112 opcodes</a> · <a href="https://github.com/PMD-Lang/pmd/blob/main/SPEC.md">SPEC.md</a></p>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Un langage de programmation binaire 128 bits pour agents IA.</p><p><a href="/fr/about/">À propos de Pmd</a> · <a href="/fr/install/">Installer</a></p></div>
-<div><h4>Documentation</h4><ul><li><a href="/fr/spec/">Spécification binaire v1.0</a></li><li><a href="/fr/isa/">Fiche de référence ISA</a></li><li><a href="/fr/cli/">Référence CLI</a></li><li><a href="/fr/mcp/">Serveur MCP</a></li><li><a href="/fr/stdlib/">Bibliothèque standard</a></li></ul></div>
+<div><h4>Documentation</h4><ul><li><a href="/fr/spec/">Spécification binaire v1.2</a></li><li><a href="/fr/isa/">Fiche de référence ISA</a></li><li><a href="/fr/cli/">Référence CLI</a></li><li><a href="/fr/mcp/">Serveur MCP</a></li><li><a href="/fr/stdlib/">Bibliothèque standard</a></li><li><a href="/fr/web/">Web</a></li><li><a href="/fr/cloud/">Cloud</a></li></ul></div>
 <div><h4>Projet</h4><ul><li><a href="/fr/roadmap/">Feuille de route</a></li><li><a href="/fr/changelog/">Changelog</a></li><li><a href="/fr/benchmark/">Benchmarks</a></li><li><a href="/fr/whitepaper/">Livre blanc</a></li><li><a href="/fr/about/">Licence et attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

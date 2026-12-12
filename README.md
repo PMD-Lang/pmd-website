@@ -22,11 +22,11 @@ linker.
 - Website: <https://pmdlang.com>
 - Source repository: <https://github.com/PMD-Lang/pmd>
 - Contact: <thuong@pmdlang.com>
-- Current release: **Pmd 1.0.4**
+- Current release: **Pmd 1.0.5**
 - License: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.4](https://img.shields.io/badge/Version-1.0.4-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.5](https://img.shields.io/badge/Version-1.0.5-informational.svg)](./CHANGELOG.md)
 [![Spec: 112 opcodes](https://img.shields.io/badge/Spec-112%20opcodes-success.svg)](./SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -106,16 +106,16 @@ Pmd removes that text layer from the machine-facing side of programming:
 - **Measured performance** (best of five runs, process startup
   included, shared AMD EPYC VM; full tables, method, and limitations in
   [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md)): native vs
-  interpreter — recursion **22.4x**, strings **10.7x**, small-array churn
-  **7.4x**, JSON **2.1x**, vectors **1.8x**, and native **loses** file
-  I/O (**0.4x**). Against Rust (`rustc -O`) on the same workloads, Pmd
-  native wins strings, startup (0.2 ms), binary size (8.2–98 KB vs
-  337 KB stripped Rust hello), and compile time (~2 ms vs ~0.1 s), but
-  loses fib, vector, and array churn. Pmd Web served `/api/hello` at
-  **2,948 req/s** (p50 0.29 ms, single keep-alive connection, Python
-  client), and the verifier checked a generated 100k-frame program in
-  **246 ms**. Go was not measured (not installed on the benchmark
-  machine). Reproduce with `python3 benchmarks/bench.py`.
+  interpreter — recursion **92.4x**, strings **5.2x**, small-array churn
+  **5.3x**, JSON **2.4x**, vectors **1.6x**, and native now **wins** file
+  I/O (**1.3x**, 30.2 ms — second of 11 languages measured, behind Zig: Rust, Go,
+  C, C++, Java, Zig, Node, Deno, Bun, Python). Pmd native also wins
+  startup (0.2 ms) and compile time (2.4 ms vs rustc 0.12 s), but loses
+  fib and vector to Rust/C/Zig. Pmd Web served `/api/hello` at
+  **9,564 req/s** (Go `net/http`: 10,531 — Go is faster on all three
+  endpoints, closest on `/health`), and the verifier checked a
+  generated 100k-frame program in **133.7 ms**. Reproduce with
+  `python3 benchmarks/bench.py`.
 - **Pmd Web** — `pmd new --web <dir>` scaffolds a complete website whose
   request handler is written in Pmd itself, and `pmd serve` / `pmd dev` runs
   it: HTTP/1.1 keep-alive, chunked bodies, custom handler headers, gzip,
@@ -151,6 +151,7 @@ Pmd removes that text layer from the machine-facing side of programming:
   `pmd budget` estimates executed frames (constant loops folded),
   call depth/calls, and arena memory against caller-supplied budgets.
   All four support `--json` and CI exit codes.
+- **Pmd 1.0.5 — 11-language benchmarks and optimizations** — the same workloads now run in Pmd (interpreter + native), Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python (best of 5, startup included, outputs cross-checked; full table on the Benchmarks page). Native file I/O: write+read 44B x2000 went from 81.1 ms (0.4x) to 30.2 ms — second only to Zig (28.7), ahead of Rust (31.3), C (34.1), the interpreter (38.0) and Go (53.2). Interpreter array scan went from 2,508.5 ms to 17.2 ms (~146x; arrays are no longer cloned on every read). AOT validity-check elision plus stack argument lists cut native fib(27) from 20.4 ms to 4.9 ms. An HTTP direct handler lifted Pmd Web `/api/hello` from 3,244 to 9,564 req/s (Go `net/http`: 10,531 — Go is still faster on all three endpoints, closest on `/health`, 10,201 vs 11,064). Also added: `rep movsb` bulk copies and vector unrolling (no measured gain claimed for the latter). The verifier checked 100k frames in 133.7 ms.
 - **Proof certificates and deterministic replay (1.0.4)** — `pmd certify` issues a JSON proof certificate for a verified program (canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal); `pmd verify-cert` independently re-verifies the program and recomputes every field, so tampering, a different program, or raised limits fail with exit 1. It is not a cryptographic signature — there is no key, so anyone can certify a program that truly verifies, but the certificate cannot validate for a different program, capability set, or limits. `pmd record` records every clock/random/file/FFI/print effect into a hash-chained recording (including handlers via `--call`); `pmd replay` re-runs from the recorded outputs without reading the clock/RNG, touching files, or calling FFI, and exits 1 on divergence. Replay is interpreter-only (native binaries do not record/replay), and recordings contain effect data, so treat them as sensitive. All four are also MCP tools — 16 total (new: `certify`, `verify_cert`, `record`, `replay`).
 - **No external dependencies** — the toolchain builds with Cargo alone; the
   embedded native runtime is compiled from `runtime/pmd_rt.rs` and shipped
@@ -158,7 +159,7 @@ Pmd removes that text layer from the machine-facing side of programming:
 
 ## Installation
 
-> **Status:** Pmd 1.0.4 is the current stable release. Pmd is **not yet in
+> **Status:** Pmd 1.0.5 is the current stable release. Pmd is **not yet in
 > the official Ubuntu package archive** — `sudo apt install pmd` does not
 > work today. The supported routes are the `.deb` package, the release
 > tarball, the install script, or building from source with Cargo. A
@@ -169,12 +170,12 @@ Pmd removes that text layer from the machine-facing side of programming:
 
 ### Ubuntu / Debian (`.deb` package)
 
-Download `pmd_1.0.4_amd64.deb` from the release page at
+Download `pmd_1.0.5_amd64.deb` from the release page at
 <https://github.com/PMD-Lang/pmd/releases> (or from <https://pmdlang.com>),
 then install it with APT so dependencies are resolved automatically:
 
 ```bash
-sudo apt install ./pmd_1.0.4_amd64.deb
+sudo apt install ./pmd_1.0.5_amd64.deb
 pmd --version
 ```
 
@@ -184,14 +185,14 @@ or a VPS.
 ### Linux tarball
 
 Release tarballs are published for `x86_64` and `AArch64`
-(`pmd-1.0.4-linux-x86_64.tar.gz`, `pmd-1.0.4-linux-aarch64.tar.gz`),
+(`pmd-1.0.5-linux-x86_64.tar.gz`, `pmd-1.0.5-linux-aarch64.tar.gz`),
 together with `SHA256SUMS` for verification. The archive extracts into a
-`pmd-1.0.4-linux-x86_64/` subdirectory containing the `pmd` binary, the
+`pmd-1.0.5-linux-x86_64/` subdirectory containing the `pmd` binary, the
 license files, and an install script:
 
 ```bash
-tar -xzf pmd-1.0.4-linux-x86_64.tar.gz
-cd pmd-1.0.4-linux-x86_64
+tar -xzf pmd-1.0.5-linux-x86_64.tar.gz
+cd pmd-1.0.5-linux-x86_64
 ./install.sh            # installs to ~/.local by default
 pmd --version
 ```
@@ -204,8 +205,8 @@ Releases:
 
 ```bash
 ./install.sh                          # from this directory / tarball
-PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.4 from GitHub
-PMD_VERSION=1.0.4 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.5 from GitHub
+PMD_VERSION=1.0.5 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 The script is [`install.sh`](./install.sh) in this repository; read it
@@ -221,7 +222,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.4
+# pmd 1.0.5
 ```
 
 Building Pmd itself needs only Cargo — there are no external crates.
@@ -459,7 +460,7 @@ applied in a loop), `audit` (declared vs used capabilities, effect
 sites, allow/deny policy verdict), `diff` (semantic diff by canonical
 fingerprint), and `budget` (static executed-frame/call/memory estimate
 against caller budgets) — none of the four executes the analyzed
-program — and the 1.0.4 tools `certify` (JSON proof certificate),
+program — and the 1.0.5 tools `certify` (JSON proof certificate),
 `verify_cert` (independent re-verification; tampering or raised
 limits are invalid), `record` (hash-chained effect recording) and
 `replay` (deterministic replay, interpreter-only); **resources** that ground the
@@ -529,7 +530,7 @@ The cloud guide is on the website at <https://pmdlang.com/cloud/>.
 
 ## Project Status and Roadmap
 
-Pmd 1.0.4 is the current stable release: the language, verifier, native
+Pmd 1.0.5 is the current stable release: the language, verifier, native
 compiler, web framework, Lambda runtime, package manager, MCP/LSP servers,
 formatter, and debugger are complete and tested — 156 tests, with CI
 running format, clippy, the full test suite, and an AArch64 build check on

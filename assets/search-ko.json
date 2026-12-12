@@ -1,27 +1,27 @@
 [
  {
   "t": "Pmd (.pd) — AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어",
-  "d": "Pmd (.pd)는 AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어입니다. 알고리즘, CPU 스케줄, 메모리 안전성 증명을 담은 고정 16바이트 명령어.",
+  "d": "AI 에이전트가 고정 16바이트 SSA 바이너리 명령을 발행합니다. 타입 레인, 선언된 capability, 제한된 재귀. 실행 전에 정적으로 검증된 뒤 인터프리터에서 실행되거나 독립 Linux 실행 파일로 컴파일됩니다.",
   "u": "/ko/",
   "k": "pmd binary language ai agents 128-bit opcode verifier"
  },
  {
-  "t": "Pmd 바이너리 사양 v1.0(동결)",
-  "d": "동결된 .pd v1.0 바이너리 형식의 규범 요약: PmdHeader, NodeFrame 레이아웃, ProofEntry 종류, 섹션 5a/5b/5c, 검증 및 호환성 계약.",
+  "t": "Pmd 바이너리 사양 — 바이너리 포맷 버전 1.2",
+  "d": "현재 Pmd 사양 요약: PMDC 매직, 64바이트 헤더, 16바이트 SSA 프레임, 타입 레인, capability, 검증기, 제한, MCP 도구 16개, 증명 인증서와 결정적 리플레이.",
   "u": "/ko/spec/",
-  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+  "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "ISA 레퍼런스 카드 — 112개 동결 옵코드",
-  "d": "Pmd (.pd)용 완전한 112개 옵코드 동결 v1.0 ISA 레퍼런스 카드: 데이터, 산술, 제어 흐름, 리전, 시스템 콜, 소켓, 채널, FFI.",
+  "t": "ISA 레퍼런스 카드 — 112개 옵코드",
+  "d": "Pmd (바이너리 포맷 버전 1.2)의 전체 112개 옵코드 레퍼런스: 상수와 함수, 산술, 문자열, 배열, JSON, stdlib 효과, 클로저, 전역, result, FFI와 필요한 capability.",
   "u": "/ko/isa/",
-  "k": "isa opcode reference card 112"
+  "k": "isa opcode reference card 112 PMDC"
  },
  {
   "t": "CLI 레퍼런스 — pmd",
-  "d": "pmd 명령줄 완전 레퍼런스: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.",
+  "d": "독립 pmd 툴체인은 설치 후 Cargo나 rustc가 필요 없습니다. 프로그램을 실행하는 명령은 먼저 검증하고, 실패에는 안정된 진단 코드, 프레임/줄 위치, 수정 힌트가 붙으며 지원되는 곳에서는 --json을 쓸 수 있습니다.",
   "u": "/ko/cli/",
-  "k": "cli pmd new check build run trace certify verify-cert record replay"
+  "k": "cli pmd new check run build serve mcp lsp certify replay"
  },
  {
   "t": "MCP 서버 — pmd mcp",
@@ -30,20 +30,20 @@
   "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
-  "t": "표준 라이브러리 — 11개 모듈",
-  "d": "Pmd 표준 라이브러리: 새로운 옵코드 없이 11개 모듈(vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "t": "표준 라이브러리 — 내장 옵코드",
+  "d": "112개 옵코드 ISA에 내장된 Pmd 표준 라이브러리: JSON, 문자열과 바이트, 배열, 시간, 난수, 파일 I/O, 라우팅 헬퍼. capability로 제어됩니다.",
   "u": "/ko/stdlib/",
-  "k": "stdlib vec string hashmap http sqlite tls"
+  "k": "stdlib json strings arrays file io"
  },
  {
   "t": "Pmd 설치",
-  "d": "Ubuntu/Debian에 .deb 패키지, Linux tarball, install.sh 또는 cargo로 Pmd 1.0.4을 설치하세요. 웹 서버 예제와 apt 저장소 로드맵 포함.",
+  "d": "Ubuntu/Debian에 .deb 패키지, Linux tarball, install.sh 또는 cargo로 Pmd 1.0.5을 설치하세요. 웹 서버 예제와 apt 저장소 로드맵 포함.",
   "u": "/ko/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Pmd로 웹사이트 구축 및 배포",
-  "d": "Pmd Web: pmd new --web 스캐폴딩, pmd serve/dev, 정적 파일, /health, JSON API, systemd 또는 Nginx를 이용한 VPS 배포, 솔직한 한계.",
+  "d": "Pmd 1.0.5의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.",
   "u": "/ko/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "벤치마크",
-  "d": "Pmd 벤치마크: 참조 측정값(filter-square-sum 51.53 GB/s, HTTP KV 서버, Pmd-50 96% pass@1). 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다.",
+  "d": "Pmd 1.0.5 벤치마크: Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python과의 언어 간 표, HTTP Pmd 대 Go, 방법과 주의 사항.",
   "u": "/ko/benchmark/",
-  "k": "benchmark performance GB/s Pmd-50"
+  "k": "benchmark performance cross-language http"
  },
  {
   "t": "로드맵",
-  "d": "Pmd 로드맵: 1.0.3에 포함된 기능과 Pmd 1–5단계(공개, 패키징, 표준 라이브러리, 툴링, 증명).",
+  "d": "Pmd 1.0.5는 아래 기능 집합을 갖췄습니다. 앞으로의 일은 깊이와 넓이 순서입니다. 측정 전에 주장하지 않습니다.",
   "u": "/ko/roadmap/",
-  "k": "roadmap milestones phases"
+  "k": "roadmap milestones"
  },
  {
   "t": "변경 로그",
-  "d": "Pmd 변경 로그: 1.0.4 증명 인증서 + 결정적 리플레이(certify, verify-cert, record, replay; MCP 16개 도구); 1.0.3 에이전트 분석 도구; 1.0.2 벤치마크 + AI 지원.",
+  "d": "Pmd 변경 로그: 1.0.5 11개 언어 벤치마크와 최적화; 1.0.4 증명 인증서 + 결정적 리플레이(certify, verify-cert, record, replay; MCP 16개 도구); 1.0.3 에이전트 분석 도구; 1.0.2 벤치마크 + AI 지원.",
   "u": "/ko/changelog/",
   "k": "changelog release history"
  },
  {
   "t": "백서 — AI 에이전트를 위한 바이너리 언어의 제1원칙",
-  "d": "Pmd 백서 v0.1 요약: 제1원칙, 결과 및 인용.",
+  "d": "Pmd (.pd)의 제1원칙: 고정 16바이트 SSA 프레임, 정적 검증, 선언된 capability, 제한되고 결정적인 실행, 증명 인증서와 리플레이. 1.0.5 실측과 정직한 제한 포함.",
   "u": "/ko/whitepaper/",
   "k": "whitepaper first principles citation"
  },

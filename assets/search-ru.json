@@ -1,27 +1,27 @@
 [
  {
   "t": "Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов",
-  "d": "Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов: фиксированные 16-байтовые инструкции, несущие алгоритм, расписание CPU и доказательство безопасности памяти.",
+  "d": "ИИ-агенты выдают фиксированные бинарные инструкции SSA 16 байт — типизированные полосы, объявленные capability, ограниченная рекурсия — статически верифицируемые перед выполнением, затем исполняемые в интерпретаторе или компилируемые в автономные файлы Linux.",
   "u": "/ru/",
   "k": "pmd binary language ai agents 128-bit opcode verifier"
  },
  {
-  "t": "Бинарная спецификация Pmd v1.0 (заморожена)",
-  "d": "Нормативное резюме замороженного бинарного формата .pd v1.0: PmdHeader, раскладка NodeFrame, виды ProofEntry, секции 5a/5b/5c, верификация и контракт совместимости.",
+  "t": "Бинарная спецификация Pmd — бинарный формат версии 1.2",
+  "d": "Сводка текущей спецификации Pmd: магия PMDC, заголовок 64 байта, кадры SSA 16 байт, типизированные полосы, capability, верификатор, лимиты, MCP 16 инструментов, сертификаты доказательства и детерминированный повтор.",
   "u": "/ru/spec/",
-  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+  "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "Справочная карта ISA — 112 замороженных опкодов",
-  "d": "Полная справочная карта замороженной ISA v1.0 из 112 опкодов для Pmd (.pd): данные, арифметика, поток управления, регионы, системные вызовы, сокеты, каналы, FFI.",
+  "t": "Справочная карта ISA — 112 опкодов",
+  "d": "Полный справочник 112 опкодов Pmd (бинарный формат версии 1.2): константы и функции, арифметика, строки, массивы, JSON, эффекты stdlib, замыкания, глобальные, result и FFI с требуемыми capability.",
   "u": "/ru/isa/",
-  "k": "isa opcode reference card 112"
+  "k": "isa opcode reference card 112 PMDC"
  },
  {
   "t": "Справочник CLI — pmd",
-  "d": "Полный справочник командной строки pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.",
+  "d": "Автономному тулчейну pmd после установки не нужны Cargo или rustc. Команды, выполняющие программу, сначала верифицируют её; сбои несут стабильный код диагностики, позицию кадра/строки и подсказку исправления, с --json где поддерживается.",
   "u": "/ru/cli/",
-  "k": "cli pmd new check build run trace certify verify-cert record replay"
+  "k": "cli pmd new check run build serve mcp lsp certify replay"
  },
  {
   "t": "MCP-сервер — pmd mcp",
@@ -30,20 +30,20 @@
   "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
-  "t": "Стандартная библиотека — 11 модулей",
-  "d": "Стандартная библиотека Pmd: 11 модулей без новых опкодов (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "t": "Стандартная библиотека — встроенные опкоды",
+  "d": "Стандартная библиотека Pmd встроена в ISA из 112 опкодов: JSON, строки и байты, массивы, время, случайность, файловый ввод-вывод и помощники маршрутизации под контролем capability.",
   "u": "/ru/stdlib/",
-  "k": "stdlib vec string hashmap http sqlite tls"
+  "k": "stdlib json strings arrays file io"
  },
  {
-  "t": "Установить Pmd",
-  "d": "Установите Pmd 1.0.4 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.",
+  "t": "Установка Pmd",
+  "d": "Установите Pmd 1.0.5 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.",
   "u": "/ru/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — создание и развёртывание сайтов на Pmd",
-  "d": "Pmd Web: генерация проекта pmd new --web, pmd serve/dev, статические файлы, /health, JSON API, развёртывание на VPS через systemd или Nginx и честные ограничения.",
+  "d": "Pmd Web в Pmd 1.0.5: pmd new --web создаёт проект сайта, pmd serve/dev запускает мини-фреймворк на .pds со статикой, /health и JSON API — плюс развёртывание на VPS и честные ограничения.",
   "u": "/ru/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "Бенчмарки",
-  "d": "Бенчмарки Pmd: эталонные измерения (filter-square-sum 51,53 ГБ/с, HTTP KV-сервер, Pmd-50 96% pass@1) — ещё не повторены независимо для этого релиза.",
+  "d": "Бенчмарки Pmd 1.0.5: межъязыковая таблица против Rust, Go, C, C++, Java, Zig, Node, Deno, Bun и Python, HTTP Pmd против Go, метод и оговорки.",
   "u": "/ru/benchmark/",
-  "k": "benchmark performance GB/s Pmd-50"
+  "k": "benchmark performance cross-language http"
  },
  {
   "t": "Дорожная карта",
-  "d": "Дорожная карта Pmd: функции в 1.0.3 и этапы Pmd 1–5 (публикация, упаковка, стандартная библиотека, инструменты, доказательство).",
+  "d": "Pmd 1.0.5 поставляется с набором функций ниже. Работа впереди — глубина и охват, в этом порядке; ничего не утверждается до измерения.",
   "u": "/ru/roadmap/",
-  "k": "roadmap milestones phases"
+  "k": "roadmap milestones"
  },
  {
   "t": "Журнал изменений",
-  "d": "Журнал изменений Pmd: 1.0.4 сертификаты доказательства + детерминированный replay (certify, verify-cert, record, replay; MCP — 16 инструментов); 1.0.3 инструменты анализа для агентов; 1.0.2 бенчмарки + поддержка ИИ.",
+  "d": "Журнал изменений Pmd: 1.0.5 бенчмарки 11 языков + оптимизации; 1.0.4 сертификаты доказательства + детерминированный replay (certify, verify-cert, record, replay; MCP — 16 инструментов); 1.0.3 инструменты анализа для агентов; 1.0.2 бенчмарки + поддержка ИИ.",
   "u": "/ru/changelog/",
   "k": "changelog release history"
  },
  {
-  "t": "Белая книга — Первые принципы бинарного языка для ИИ-агентов",
-  "d": "Аннотация белой книги Pmd v0.1: первые принципы, результаты и цитирование.",
+  "t": "Белая книга — первые принципы бинарного языка для ИИ-агентов",
+  "d": "Первые принципы Pmd (.pd): фиксированные кадры SSA 16 байт, статическая верификация, объявленные capability, ограниченное детерминированное выполнение, сертификаты и повтор, измерения 1.0.5 и честные ограничения.",
   "u": "/ru/whitepaper/",
   "k": "whitepaper first principles citation"
  },

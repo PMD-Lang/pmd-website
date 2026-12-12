@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thư viện chuẩn — 11 module — Pmd (.pd)</title>
-<meta name="description" content="Thư viện chuẩn Pmd: 11 module không thêm opcode mới (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<title>Thư viện chuẩn — opcode tích hợp sẵn — Pmd (.pd)</title>
+<meta name="description" content="Thư viện chuẩn của Pmd nằm ngay trong ISA 112 opcode: JSON, chuỗi và bytes, mảng, thời gian, random, file I/O và helper định tuyến, được kiểm soát bằng capability.">
 <link rel="canonical" href="https://pmdlang.com/stdlib/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/stdlib/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/stdlib/">
@@ -38,18 +39,18 @@
 <meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
-<meta property="og:title" content="Thư viện chuẩn — 11 module — Pmd (.pd)">
-<meta property="og:description" content="Thư viện chuẩn Pmd: 11 module không thêm opcode mới (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).">
+<meta property="og:title" content="Thư viện chuẩn — opcode tích hợp sẵn — Pmd (.pd)">
+<meta property="og:description" content="Thư viện chuẩn của Pmd nằm ngay trong ISA 112 opcode: JSON, chuỗi và bytes, mảng, thời gian, random, file I/O và helper định tuyến, được kiểm soát bằng capability.">
 <meta property="og:url" content="https://pmdlang.com/vi/stdlib/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -66,41 +67,22 @@
 <a href="/vi/whitepaper/">Sách trắng</a>
 <a href="/vi/about/">Giới thiệu</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/stdlib/">English</a><a href="/vi/stdlib/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/stdlib/">中文</a><a href="/ja/stdlib/">日本語</a><a href="/ko/stdlib/">한국어</a><a href="/ru/stdlib/">Русский</a><a href="/de/stdlib/">Deutsch</a><a href="/fr/stdlib/">Français</a><a href="/es/stdlib/">Español</a><a href="/pt/stdlib/">Português</a><a href="/it/stdlib/">Italiano</a><a href="/nl/stdlib/">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/stdlib/">English</a><a href="/vi/stdlib/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/stdlib/">中文</a><a href="/ja/stdlib/">日本語</a><a href="/ko/stdlib/">한국어</a><a href="/ru/stdlib/">Русский</a><a href="/de/stdlib/">Deutsch</a><a href="/fr/stdlib/">Français</a><a href="/es/stdlib/">Español</a><a href="/pt/stdlib/">Português</a><a href="/it/stdlib/">Italiano</a><a href="/nl/stdlib/">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="Chuyển giao diện sáng/tối" title="Chuyển giao diện sáng/tối" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
-
-<h1>Thư viện chuẩn — 11 module, không thêm opcode mới</h1>
-<p>Mọi module stdlib đều được viết bằng <code>.pds</code> thuần túy và nhúng trong <code>pmd mcp</code>, để agent dùng ngay cold-start mà không cần checkout. Truyền tên ngắn vào mảng <code>pmd_link_modules</code>' <code>stdlib</code>  (<code>["vec"]</code>, <code>["slab", "json_tape"]</code>), hoặc xem source nguyên văn tại <code>pmd://stdlib/&lt;name&gt;</code>.</p>
-<table>
-<tr><th>Module</th><th>Capability</th><th>Cung cấp gì</th></tr>
-<tr><td><code>vec</code></td><td>CAP_NONE</td><td>Vector có kiểu, mở rộng được trên region: push, pop, get/set, length, helper lặp.</td></tr>
-<tr><td><code>string</code></td><td>CAP_NONE</td><td>Xử lý chuỗi UTF-8 trên byte region: length, compare, search, slice, append.</td></tr>
-<tr><td><code>hashmap</code></td><td>CAP_NONE</td><td>Hash map open-addressing với iteration xác định và probe có giới hạn.</td></tr>
-<tr><td><code>io</code></td><td>STDIO</td><td>Helper I/O dòng và buffer trên stdin/stdout với mã lỗi tường minh.</td></tr>
-<tr><td><code>http</code></td><td>NET</td><td>Primitive server HTTP/1.1: phân tích request, routing, ghi response.</td></tr>
-<tr><td><code>sqlite</code></td><td>FFI</td><td>SQLite3 qua FFI C-ABI: open, prepare, bind, step, đọc column, finalize, close.</td></tr>
-<tr><td><code>slab</code></td><td>CAP_NONE</td><td>Bộ cấp phát record <code>GenHandle</code> theo thế hệ 64-bit (free-list O(1), ABA-safe, trap 71 trên handle cũ).</td></tr>
-<tr><td><code>json_tape</code></td><td>CAP_NONE</td><td>JSON indexer RFC 8259: structural tape phẳng 64-bit, bỏ qua subtree trong O(1), unescape surrogate UTF-16.</td></tr>
-<tr><td><code>http_client</code></td><td>CAP_NONE</td><td>Serializer request HTTP/1.1 và nâng cấp WebSocket an toàn trước injection; parser response chunked streaming (từ chối smuggling theo RFC 9112).</td></tr>
-<tr><td><code>ws_frame</code></td><td>CAP_NONE</td><td>Framing WebSocket RFC 6455: độ dài 7/16/64-bit, masking XOR 32-bit.</td></tr>
-<tr><td><code>tls</code></td><td>FFI | DIVERGE</td><td>Wrapper TLS 1.2/1.3 Memory-BIO OpenSSL 3 (libssl + libcrypto), ánh xạ chéo trên Linux, macOS và Windows.</td></tr>
-</table>
-<h2>Ví dụ: liên kết với stdlib</h2>
-<pre><code>// via MCP
-pmd_link_modules({ modules: [myApp], stdlib: ["vec", "string"], entry: "app::main" })
-
-// via CLI
-pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::main</code></pre>
-<p>Hiện còn thiếu trong stdlib hạng nhất: regex, datetime/timezone, random, crypto (SHA-256 hiện chỉ có qua FFI/OpenSSL), API filesystem/process/env đầy đủ hơn, logging và metrics. Xem <a href="/vi/roadmap/">lộ trình</a>.</p>
-
+<h1>Thư viện chuẩn — tích hợp trong ISA</h1>
+<p>Pmd không có thư viện module riêng để link: thư viện chuẩn là một phần của tập lệnh 112 opcode, nên mọi chương trình — interpreter hay native — đều có cùng thao tác với cùng ngữ nghĩa. Thao tác hiệu ứng được kiểm soát bằng capability khai báo; phần còn lại thuần và có kiểm tra biên.</p>
+<table><tr><th>Nhóm</th><th>Ý nghĩa</th></tr><tr><td><strong>JSON</strong></td><td><code>json_parse</code>, <code>json_stringify</code>, <code>json_get</code> (thiếu khóa → null), <code>json_at</code>, <code>json_len</code>, <code>json_type</code>, <code>json_valid</code>, <code>json_push</code>, <code>json_set</code> và chuyển đổi <code>json_as_*</code> / <code>json_from_*</code>. Thứ tự khóa được giữ, độ lồng tối đa 128, lỗi parse kèm vị trí byte.</td></tr><tr><td><strong>Chuỗi và bytes</strong></td><td><code>str</code> UTF-8 (độ dài và slice theo byte, kiểm tra biên ký tự) và <code>bytes</code> tùy ý: nối, so sánh, contains, starts/ends-with, index-of, slice, và chuyển đổi từ/tới i64 và f64. Kết quả nối tối đa 16 MiB.</td></tr><tr><td><strong>Mảng</strong></td><td><code>arr_i64</code> / <code>arr_f64</code>, tối đa 1.000.000 phần tử, ngữ nghĩa giá trị copy-on-write: <code>array_*_set</code> trả mảng mới và giữ nguyên đầu vào. Get/set có kiểm tra biên.</td></tr><tr><td><strong>Thời gian và random</strong></td><td><code>time_now_ms</code> (cap <code>clock</code>); PRNG SplitMix64 (cap <code>random</code>, không phải mật mã) với seed mặc định 0, nên chương trình không seed vẫn xác định.</td></tr><tr><td><strong>File I/O</strong></td><td><code>file_read_str</code> và <code>file_exists</code> (cap <code>fs_read</code>); <code>file_write_str</code> và <code>file_append_str</code> (cap <code>fs_write</code>). Đọc tối đa 16 MiB và phải là UTF-8 hợp lệ. Capability kiểm soát quyền, không phải sandbox thư mục.</td></tr><tr><td><strong>Closure, global, result</strong></td><td>Capture closure có kiểu với chữ ký cố định <code>fn(i64) -&gt; i64</code>, global/const của module (tối đa 128, reset mỗi lần chạy), và <code>result_i64</code> với <code>result_try</code> để trả lỗi sớm.</td></tr><tr><td><strong>FFI</strong></td><td>Gọi C-ABI (<code>ffi_call_i64</code>, <code>ffi_call_str</code>, cap <code>ffi</code>): đối số và giá trị trả về số nguyên/kích thước con trỏ, không float, struct hay callback. <code>cap ffi</code> là ranh giới tin cậy native-code đầy đủ.</td></tr><tr><td><strong>Package</strong></td><td>Tái sử dụng ngoài phần tích hợp đến từ package: phụ thuộc đường dẫn local, registry thư mục hoặc git trong <code>pmd.toml</code>, nhập bằng <code>use &lt;package&gt;</code> và khóa checksum trong <code>pmd.lock</code>.</td></tr></table>
+<h2>Chưa có gì</h2>
+<p>Chưa có regex, datetime/timezone, crypto hay HTTP client trong tập tích hợp; phục vụ HTTP là host runtime sau <code>cap net</code> (xem trang Web), và TLS kết thúc tại reverse proxy. Lộ trình liệt kê kế hoạch — không điều gì trên trang này khẳng định hơn 112 opcode hiện tại.</p>
+<p><a href="/vi/isa/">Thẻ tham chiếu ISA — 112 opcode</a></p>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
-<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.2</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li><li><a href="/vi/web/">Web</a></li><li><a href="/vi/cloud/">Cloud</a></li></ul></div>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

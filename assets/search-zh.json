@@ -1,27 +1,27 @@
 [
  {
   "t": "Pmd (.pd) — 面向 AI 智能体的 128 位二进制编程语言",
-  "d": "Pmd（.pd）是面向 AI 智能体的 128 位二进制编程语言：固定的 16 字节指令携带算法、CPU 调度方案与内存安全证明。",
+  "d": "AI 智能体发出固定 16 字节的 SSA 二进制指令——类型通道、声明的能力、有界递归——执行前静态验证，然后在解释器中运行或编译为独立的 Linux 可执行文件。",
   "u": "/zh/",
   "k": "pmd binary language ai agents 128-bit opcode verifier"
  },
  {
-  "t": "Pmd 二进制规范 v1.0（已冻结）",
-  "d": "已冻结的 .pd v1.0 二进制格式的规范摘要：PmdHeader、NodeFrame 布局、ProofEntry 类型、第 5a/5b/5c 节、验证与兼容性契约。",
+  "t": "Pmd 二进制规范 — 二进制格式版本 1.2",
+  "d": "当前 Pmd 规范摘要：PMDC 魔数、64 字节头、16 字节 SSA 帧、类型通道、能力、验证器、限制、MCP 16 个工具、证明证书与确定性重放。",
   "u": "/zh/spec/",
-  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+  "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "ISA 参考卡 — 112 条已冻结操作码",
-  "d": "Pmd（.pd）完整的 112 条操作码冻结 v1.0 ISA 参考卡：数据、算术、控制流、区域、系统调用、套接字、通道、FFI。",
+  "t": "ISA 参考卡 — 112 条操作码",
+  "d": "Pmd (二进制格式版本 1.2) 格式的完整 112 条操作码参考：常量与函数、算术、字符串、数组、JSON、标准库效应、闭包、全局变量、result 与 FFI，以及所需能力。",
   "u": "/zh/isa/",
-  "k": "isa opcode reference card 112"
+  "k": "isa opcode reference card 112 PMDC"
  },
  {
   "t": "CLI 参考 — pmd",
-  "d": "pmd 命令行的完整参考：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。, certify, verify-cert, record, replay.",
+  "d": "独立的 pmd 工具链安装后不需要 Cargo 或 rustc。执行程序的命令先验证；失败带稳定诊断代码、帧/行位置与修复提示，支持处有 --json。",
   "u": "/zh/cli/",
-  "k": "cli pmd new check build run trace certify verify-cert record replay"
+  "k": "cli pmd new check run build serve mcp lsp certify replay"
  },
  {
   "t": "MCP 服务器 — pmd mcp",
@@ -30,20 +30,20 @@
   "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
-  "t": "标准库 — 11 个模块",
-  "d": "Pmd 标准库：11 个零新增操作码模块（vec、string、hashmap、io、http、sqlite、slab、json_tape、http_client、ws_frame、tls）。",
+  "t": "标准库 — 内置操作码",
+  "d": "Pmd 标准库内置于 112 条操作码的 ISA 中：JSON、字符串与字节、数组、时间、随机、文件 I/O 与路由辅助，由能力控制。",
   "u": "/zh/stdlib/",
-  "k": "stdlib vec string hashmap http sqlite tls"
+  "k": "stdlib json strings arrays file io"
  },
  {
   "t": "安装 Pmd",
-  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.4——附 Web 服务器示例和 apt 仓库路线图。",
+  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.5——附 Web 服务器示例和 apt 仓库路线图。",
   "u": "/zh/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — 用 Pmd 构建和部署网站",
-  "d": "Pmd Web：pmd new --web 生成项目、pmd serve/dev、静态文件、/health、JSON API、用 systemd 或 Nginx 部署 VPS，以及如实说明的限制。",
+  "d": "Pmd 1.0.5 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。",
   "u": "/zh/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "基准测试",
-  "d": "Pmd 基准：参考测量值（过滤-平方-求和 51.53 GB/s、HTTP KV 服务器、Pmd-50 96% pass@1）——尚未针对本版本独立复测。",
+  "d": "Pmd 1.0.5 基准测试：与 Rust、Go、C、C++、Java、Zig、Node、Deno、Bun 和 Python 的跨语言表格、HTTP Pmd 与 Go 对比、方法与注意事项。",
   "u": "/zh/benchmark/",
-  "k": "benchmark performance GB/s Pmd-50"
+  "k": "benchmark performance cross-language http"
  },
  {
   "t": "路线图",
-  "d": "Pmd 路线图：1.0.3 已交付的功能，以及 Pmd 阶段 1–5（发布、打包、标准库、工具、证明）。",
+  "d": "Pmd 1.0.5 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。",
   "u": "/zh/roadmap/",
-  "k": "roadmap milestones phases"
+  "k": "roadmap milestones"
  },
  {
   "t": "更新日志",
-  "d": "Pmd 更新日志：1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。",
+  "d": "Pmd 更新日志：1.0.5 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。",
   "u": "/zh/changelog/",
   "k": "changelog release history"
  },
  {
   "t": "白皮书——面向 AI 智能体的二进制语言的第一性原理",
-  "d": "Pmd 白皮书 v0.1 摘要：第一性原理、结果与引用。",
+  "d": "Pmd (.pd) 的第一性原理：固定 16 字节 SSA 帧、静态验证、声明的能力、有界确定性执行、证明证书与重放，附 1.0.5 实测结果与诚实限制。",
   "u": "/zh/whitepaper/",
   "k": "whitepaper first principles citation"
  },

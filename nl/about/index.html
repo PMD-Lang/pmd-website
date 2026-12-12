@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Over Pmd — Pmd (.pd)</title>
 <meta name="description" content="Over Pmd (.pd): Pmd Language, MIT OR Apache-2.0. Licentie en contact: thuong@pmdlang.com.">
 <link rel="canonical" href="https://pmdlang.com/about/">
@@ -43,13 +44,13 @@
 <meta property="og:url" content="https://pmdlang.com/about/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -66,38 +67,27 @@
 <a href="/nl/whitepaper/">Whitepaper</a>
 <a href="/nl/about/" class="active">Over</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-nl.json" type="search" placeholder="Zoeken…" aria-label="Zoeken"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal">Nederlands <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/about/">English</a><a href="/vi/about/">Tiếng Việt</a><a href="/zh/about/">中文</a><a href="/ja/about/">日本語</a><a href="/ko/about/">한국어</a><a href="/ru/about/">Русский</a><a href="/de/about/">Deutsch</a><a href="/fr/about/">Français</a><a href="/es/about/">Español</a><a href="/pt/about/">Português</a><a href="/it/about/">Italiano</a><a href="/nl/about/" class="active" aria-current="true">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal">Nederlands <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/about/">English</a><a href="/vi/about/">Tiếng Việt</a><a href="/zh/about/">中文</a><a href="/ja/about/">日本語</a><a href="/ko/about/">한국어</a><a href="/ru/about/">Русский</a><a href="/de/about/">Deutsch</a><a href="/fr/about/">Français</a><a href="/es/about/">Español</a><a href="/pt/about/">Português</a><a href="/it/about/">Italiano</a><a href="/nl/about/" class="active" aria-current="true">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="Licht/donker thema wisselen" title="Licht/donker thema wisselen" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
-
 <h1>Over Pmd</h1>
-<p>Pmd (.pd) is een binaire programmeertaal van 128 bit voor AI-agents: in plaats van menselijke tekst te typen, stuurt een agent vaste instructies van 16 byte die het algoritme, het CPU-schema en het bewijs van geheugenveiligheid al meedragen. De taal is ontworpen om Rust en Go te vervangen voor door AI gegenereerde systeemsoftware — met de eerlijkheid dat versie 1.0.4 het begin van die weg is, niet de eindstreep.</p>
+<p>Pmd (.pd) is een binaire programmeertaal voor software geschreven door AI-agents: vaste SSA-instructieframes van 16 bytes, getypeerde lanes, gedeclareerde capabilities en begrensde uitvoering, statisch geverifieerd vóór uitvoering. Mensen en agents schrijven de symbolische .pds-vorm, die verliesvrij converteert van en naar het binaire .pd-formaat.</p>
 <h2>Geschiedenis</h2>
-<div class="callout"><p><strong>Pmd 1.0.3 is de eerste openbare release</strong> (2026-12-11) van Pmd Language. De release levert het bevroren binaire v1.0-formaat, de ISA met 112 opcodes, de O(N)-verifier, vier native backends zonder LLVM, 11 stdlib-modules en de MCP-server — een complete basis voor door AI gegenereerde systeemsoftware, met packaging, WASI, een dikkere stdlib en editor-tooling die nog komen (zie de <a href="/nl/roadmap/">roadmap</a>).</p></div>
-<h2>Wat Pmd is (en niet is)</h2>
-<ul>
-<li><strong>Is:</strong> een binary-first ISA met een bevroren v1.0-formaat, een O(N)-verifier, vier native backends zonder LLVM, 11 stdlib-modules en een MCP-server voor agents.</li>
-<li><strong>Is niet:</strong> nog geen productierijpe Rust/Go-vervanging, of een claim dat de referentiebenchmarks onafhankelijk opnieuw zijn uitgevoerd.</li>
-<li><strong>Wordt:</strong> een general-purpose-taal met een package manager, WASI, dikkere stdlib en editor-tooling — zie de <a href="/nl/roadmap/">roadmap</a>.</li>
-</ul>
+<p>Pmd 1.0.5 (2026-12-12) is de huidige release: 112 opcodes, binair formaat versie 1.2, een interpreter en AOT-compilers voor Linux x86_64 en AArch64, Pmd Web, een Lambda-runtime, pakketten, een LSP, een frame-debugger, agent-analysetools, bewijscertificaten met deterministische replay en een MCP-server met 16 tools. Het is het begin van de weg naar agent-native systeemsoftware, niet de finish — de Spec-pagina lijst de grenzen.</p>
 <h2>Licentie</h2>
-<p>Pmd heeft een dubbele licentie <strong>MIT OR Apache-2.0</strong>. Je mag het gebruiken, wijzigen en verspreiden onder een van beide licenties, mits de <code>NOTICE</code> naamsvermelding in de repository behouden blijft in kopieën en afgeleide werken.</p>
+<p>Pmd heeft dubbele licentie MIT OR Apache-2.0. U mag het onder een van beide licenties gebruiken, wijzigen en verspreiden, mits de NOTICE-attributie in de repository behouden blijft in kopieën en afgeleide werken.</p>
 <h2>Contact</h2>
-<ul>
-<li>E-mail: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>
-<li>Bron: <a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
-<li>Website: <a href="https://pmdlang.com/">pmdlang.com</a></li>
-</ul>
-<h2>Handelsmerken</h2>
-<p>"Pmd" en het Pmd-merk zijn de identificatoren van Pmd Language.</p>
-
+<ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>
+<li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
+<li><a href="https://github.com/PMD-Lang/pmd-website">github.com/PMD-Lang/pmd-website</a></li>
+<li><a href="https://pmdlang.com">pmdlang.com</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Een binaire programmeertaal van 128 bit voor AI-agents.</p><p><a href="/nl/about/">Over Pmd</a> · <a href="/nl/install/">Installeren</a></p></div>
-<div><h4>Documentatie</h4><ul><li><a href="/nl/spec/">Binaire specificatie v1.0</a></li><li><a href="/nl/isa/">ISA-referentiekaart</a></li><li><a href="/nl/cli/">CLI-referentie</a></li><li><a href="/nl/mcp/">MCP-server</a></li><li><a href="/nl/stdlib/">Standaardbibliotheek</a></li></ul></div>
+<div><h4>Documentatie</h4><ul><li><a href="/nl/spec/">Binaire specificatie v1.2</a></li><li><a href="/nl/isa/">ISA-referentiekaart</a></li><li><a href="/nl/cli/">CLI-referentie</a></li><li><a href="/nl/mcp/">MCP-server</a></li><li><a href="/nl/stdlib/">Standaardbibliotheek</a></li><li><a href="/nl/web/">Web</a></li><li><a href="/nl/cloud/">Cloud</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>CLIリファレンス — pmd — Pmd (.pd)</title>
-<meta name="description" content="pmd コマンドラインの完全なリファレンス：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。, certify, verify-cert, record, replay.">
+<meta name="description" content="独立したpmdツールチェーンはインストール後Cargoやrustcを必要としません。プログラムを実行するコマンドは先に検証し、失敗には安定した診断コード、フレーム/行位置、修正ヒントが付き、対応箇所では--jsonが使えます。">
 <link rel="canonical" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cli/">
@@ -39,17 +40,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="CLIリファレンス — pmd — Pmd (.pd)">
-<meta property="og:description" content="pmd コマンドラインの完全なリファレンス：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。, certify, verify-cert, record, replay.">
+<meta property="og:description" content="独立したpmdツールチェーンはインストール後Cargoやrustcを必要としません。プログラムを実行するコマンドは先に検証し、失敗には安定した診断コード、フレーム/行位置、修正ヒントが付き、対応箇所では--jsonが使えます。">
 <meta property="og:url" content="https://pmdlang.com/ja/cli/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -66,116 +67,41 @@
 <a href="/ja/whitepaper/">ホワイトペーパー</a>
 <a href="/ja/about/">概要</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-ja.json" type="search" placeholder="検索…" aria-label="検索"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/" class="active" aria-current="true">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/" class="active" aria-current="true">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="ライト/ダークテーマを切り替え" title="ライト/ダークテーマを切り替え" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
-<section class="card"><p><strong>Pmd 1.0.4 — 証明書と決定的リプレイ:</strong> <code>pmd certify</code> は検証済みプログラムに対して JSON 証明書を発行します（正規フィンガープリント、.pd の SHA-256、宣言された capability と実際に使われた capability、エフェクト箇所、制限、verifier のバージョン、ダイジェストシール）。<code>pmd verify-cert</code> はプログラムを再検証し全フィールドを再計算して独立に確認するため、改ざん、別プログラムへの差し替え、制限の引き上げは exit 1 で検出されます。これは暗号署名ではありません——鍵がないため、本当に検証を通るプログラムには誰でも証明書を発行できますが、別のプログラム・capability 集合・制限に対しては有効になりません。<code>pmd record</code> は clock/random/file/FFI/print の全エフェクトをハッシュチェーン付き記録に残し（<code>--call</code> 経由のハンドラも含む）、<code>pmd replay</code> は記録された出力で再実行します。時計/RNG を読まず、ファイルに触れず、FFI も呼ばず、乖離があれば exit 1 です。リプレイはインタプリタ専用で（ネイティブバイナリは record/replay 不可）、記録にはエフェクトデータが含まれるため機密として扱ってください。4 つとも MCP ツールでもあり、合計 16 ツールです（新規：<code>certify</code>、<code>verify_cert</code>、<code>record</code>、<code>replay</code>）。</p></section>
+<section class="card"><p><strong>Pmd 1.0.5 — 証明書と決定的リプレイ:</strong> <code>pmd certify</code> は検証済みプログラムに対して JSON 証明書を発行します（正規フィンガープリント、.pd の SHA-256、宣言された capability と実際に使われた capability、エフェクト箇所、制限、verifier のバージョン、ダイジェストシール）。<code>pmd verify-cert</code> はプログラムを再検証し全フィールドを再計算して独立に確認するため、改ざん、別プログラムへの差し替え、制限の引き上げは exit 1 で検出されます。これは暗号署名ではありません——鍵がないため、本当に検証を通るプログラムには誰でも証明書を発行できますが、別のプログラム・capability 集合・制限に対しては有効になりません。<code>pmd record</code> は clock/random/file/FFI/print の全エフェクトをハッシュチェーン付き記録に残し（<code>--call</code> 経由のハンドラも含む）、<code>pmd replay</code> は記録された出力で再実行します。時計/RNG を読まず、ファイルに触れず、FFI も呼ばず、乖離があれば exit 1 です。リプレイはインタプリタ専用で（ネイティブバイナリは record/replay 不可）、記録にはエフェクトデータが含まれるため機密として扱ってください。4 つとも MCP ツールでもあり、合計 16 ツールです（新規：<code>certify</code>、<code>verify_cert</code>、<code>record</code>、<code>replay</code>）。</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — エージェント向け分析ツール:</strong> <code>pmd repair</code> は壊れたプログラムを構造化診断と機械可読なパッチに変え、安全な修正（不足した capability、曖昧でない opcode/capability のタイプミス）を検証が通るまで繰り返し適用します。<code>pmd audit</code> は宣言済みと実際に使う capability と全ての副作用箇所を報告し、CI 向けに allow/deny ポリシーの判定を返します。<code>pmd diff</code> は正規化 SHA-256 フィンガープリント（コメントや SSA 名の変更は不可視）で2つのプログラムを比較し、opcode/capability/シグネチャの変更と挙動リスクを示します。<code>pmd budget</code> は実行フレーム数（定数ループを畳み込み）、呼び出し深度/回数、arena メモリを予算と比較します。4つとも MCP ツール（合計12）でもあり、<code>--json</code> と CI 向け終了コードに対応し、分析対象を実行しません。</p></section>
 
-<h1>CLIリファレンス — <code>pmd</code></h1>
-<p>独立した <code>pmd</code> ツールチェーンはインストール後に Cargo や rustc を必要としない。すべてのコマンドは実行前に検証され、失敗は構造化された <code>PMD-E001..PMD-E093</code> 診断として報告される（ <code>--json</code> が使える場所では追加すること）。</p>
-<div class="toc"><strong>コマンド</strong><ul>
-<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#certify">pmd certify</a> · <a href="#verify-cert">pmd verify-cert</a> · <a href="#record">pmd record</a> · <a href="#replay">pmd replay</a> · <a href="#version">pmd version</a></li>
-</ul></div>
-<pre><code>pmd &lt;COMMAND&gt; [ARGS]
-
-new &lt;dir&gt;             Create a new pure Pmd project (pmd.toml, src/main.pds, data/arena_0.bin)
-check [--module] [--json] [file]
-                      Run the single-pass O(N) static verifier (defaults to src/main.pds)
-link [--json] &lt;mods...&gt; -o &lt;out.pd&gt; [--entry &lt;name&gt;] [--cap &lt;hex&gt;]
-                      Verify and link modular .pd/.pds files into one verified .pd executable
-build [--target x86_64|aarch64|aarch64-macos|x86_64-windows] [file]
-                      Pack .pds -&gt; build/*.pd and compile a standalone native binary
-run [--tier0 | --diff-ro] [file] [-- &lt;args...&gt;]
-                      Verify and execute (.pd/.pds); dual Tier 0 == AOT for pure compute
-autotune [file]       Autotune the hardware ScheduleHint (AutoL1Tile, SimdStream, MultiCore)
-trace [file]          Execute in white-box trace mode (per-node min/max/sum/NaN/samples)
-inspect &lt;file&gt;      Disassemble a .pd or .pds file into a 128-bit NodeFrame table
-decompile &lt;file.pd&gt; Decompile a binary .pd graph into lossless .pds symbolic text
-report-issue [OPTS]   Draft, deduplicate, sanitize, confirmation-gate GitHub issue reports
-version               Print the Pmd toolchain version</code></pre>
-
-<h2 id="new">pmd new</h2>
-<pre><code>$ pmd new my-ai-pipeline &amp;&amp; cd my-ai-pipeline
-[PMD NEW] Created pure Pmd (.pd) project `my-ai-pipeline`
-  ├── pmd.toml          (Pmd project manifest)
-  ├── src/main.pds      (7-node 128-bit symbolic SSA-DAG program)
-  └── data/arena_0.bin  (32768 bytes = 4,096 x f64 columnar arena)</code></pre>
-<p><code>pmd.toml</code> は name、version、entry（<code>src/main.pds</code>）、バイナリとネイティブ出力、arena ファイルを宣言する。 <code>[dependencies]</code> セクションはまだない——モジュールは明示的なファイルパスでリンクされる（ <a href="#link">pmd link</a> と <a href="/ja/roadmap/">ロードマップ</a>).</p>
-
-<h2 id="check">pmd check</h2>
-<pre><code>$ pmd check
-[PMD CHECK OK] src/main.pds | Nodes=7 | FusionGroups=1 | OutputShape=Scalar | ZeroBoundsChecks=true | Cost(steps=20482, depth=1, stack_units=0, stack_bytes=0, region_bytes=32768)</code></pre>
-<p>単一パス O(N) 検証器を実行する。トポロジー、AffineToken 所有権、リージョン型状態、境界証明、ケーパビリティゲーティングである。使うのは <code>--module</code> はリンク可能なライブラリモジュール用で、 <code>--json</code> は構造化された <code>PMD-E*</code> 診断用である。 <code>pmd check --shared</code> は C-ABI 共有ライブラリモジュールを検証する。</p>
-
-<h2 id="link">pmd link</h2>
-<pre><code>$ pmd link stdlib/vec.pds lib.pds -o build/lib.pd --entry app::main
-$ pmd link --shared stdlib/vec.pds lib.pds -o build/lib.pd   # Section 5d PDFX shared library</code></pre>
-<p>すべての入力モジュールを検証し、ケーパビリティ昇格ゼロを強制し、FuncSig / リージョン / チャネルの完全な一致をチェックし、スロットと証明を再配置し、セクション 5b を除去して、リンク済み実行ファイルを再検証する。モジュールはライブラリを先に、エントリを最後に並べること。証明テーブルが 1,000 件を超えると自動でウィンドウ分割される。</p>
-
-<h2 id="build">pmd build</h2>
-<pre><code>$ pmd build
-[PMD BUILD OK] src/main.pds -&gt; build/main.pd (192 B) + build/main (884 B ELF64 x86_64, SIMD=true, AVX2=true)
-$ pmd build --target aarch64-macos
-$ pmd build --shared --header build/lib.h -o build/libdemo.so build/lib.pd</code></pre>
-<p>ターゲット： <code>x86_64</code> (Linux ELF64), <code>aarch64</code> (Linux ELF64), <code>aarch64-macos</code> (Mach-O 64), <code>x86_64-windows</code> （PE32+）。LLVM 不要、外部リンカ不要。 <code>--shared</code> は位置独立な C-ABI 共有ライブラリ（<code>.so</code> / <code>.dylib</code> / <code>.dll</code>）を生成する。トラップ分離された <code>pmd_abi_result_t</code> ランディングパッド付きで、 <code>--header</code> は対応する C ヘッダを生成する。</p>
-
-<h2 id="run">pmd run</h2>
-<pre><code>$ pmd run
-[PMD RUN OK] Output=77999800.000000 (Tier0 Oracle=77999800.000000, Native ELF64=77999800.000000 in 342.1 us)
-$ pmd run --tier0 app.pd -- --input data.bin
-$ pmd run --diff-ro app.pd</code></pre>
-<p>純粋計算プログラムは Tier 0 == AOT のデュアル実行で結果を比較する。OS I/O プログラムは単一のネイティブ AOT バイナリとして実行される。 <code>--</code> の後の引数はゲストプログラムに <code>SysArgv</code>.</p>
-
-<h2 id="autotune">pmd autotune</h2>
-<pre><code>$ pmd autotune
-[PMD AUTOTUNE] best=MultiCore (0x12) reward=51.53 GB/s — tuned schedule written back to src/main.pds</code></pre>
-<p>AutoL1Tile（0x10）、SimdStream（0x11）、MultiCore（0x12）を掃引し、最も速いハードウェアスケジュールを保持する——それは <a href="/ja/">ホームページで実証された1バイト変更</a>.</p>
-
-<h2 id="trace">pmd trace</h2>
-<pre><code>$ pmd trace
-NODE  OPCODE        KIND       LEN     MIN        MAX        SUM/TRUES    NAN  SAMPLE[0..4]
-#0    ArenaInput    ColumnF64  4096    0.5000     249.5000   504608.0000  0    [0.500, 1.500, 2.500, 3.500]
-#3    Mul           ColumnF64  4096    0.2500     62250.2500 83627904.0  0    [0.250, 2.250, 6.250, 12.250]
-#5    ReduceSum     Scalar     1       77999800.0 77999800.0 77999800.0 0    [77999800.000]</code></pre>
-
-<h2 id="inspect">pmd inspect · pmd decompile</h2>
-<pre><code>$ pmd inspect build/main.pd     # 128-bit NodeFrame table
-$ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
-<p>すべてを検査し、盲目的に信じないこと。任意の <code>.pd</code> バイナリはいつでも逆アセンブルとデコンパイルで可読テキストに戻せる。</p>
-
-<h2 id="report">pmd report-issue</h2>
-<p>シークレットの墨消し、重複排除（フィンガープリント <code>pmd-fp:&lt;16-hex&gt;</code>）、確認トークンを備えた GitHub issue の下書きを作成する。デフォルトはプレビューのみで、送信には <code>--submit --confirm-token &lt;tok&gt; --yes</code>が必要である。ツールチェーンのバグは Pmd リポジトリへ、アプリケーションのバグは現在のプロジェクトへ送られる。</p>
-
-
-<h2 id="certify">pmd certify</h2>
-<pre><code>$ pmd certify &lt;file&gt; [--out FILE] [--json]</code></pre>
-<p>検証済みプログラムに JSON 証明書を発行：正規フィンガープリント、.pd の SHA-256、宣言/使用 capability、エフェクト箇所、制限、verifier バージョン、ダイジェストシール（既定の出力は <code>&lt;file&gt;.cert.json</code>）。暗号署名ではありません——鍵がないため、本当に検証を通るプログラムには誰でも発行できます。</p>
-
-<h2 id="verify-cert">pmd verify-cert</h2>
-<pre><code>$ pmd verify-cert &lt;file&gt; &lt;cert.json&gt; [--json]</code></pre>
-<p>証明書を独立に確認：プログラムを再検証し全フィールドを再計算します。改ざん、別プログラム、別の capability 集合、制限の引き上げは無効で exit 1 です。</p>
-
-<h2 id="record">pmd record</h2>
-<pre><code>$ pmd record &lt;file&gt; [--out FILE] [--json] [--call FN --arg S ...]</code></pre>
-<p>インタプリタで実行し、clock/random/file/FFI/print の全エフェクトをハッシュチェーン付き記録に残します（既定の出力は <code>&lt;file&gt;.recording.json</code>）。<code>--call FN --arg S ...</code> はハンドラ/関数呼び出しを 1 回記録します。記録にはエフェクトデータが含まれるため機密として扱ってください。</p>
-
-<h2 id="replay">pmd replay</h2>
-<pre><code>$ pmd replay &lt;file&gt; &lt;recording.json&gt; [--json]</code></pre>
-<p>記録からの決定的リプレイ：記録されたエフェクト出力を戻し、時計/RNG を読まず、ファイルに触れず、FFI を呼びません。乖離があれば exit 1。インタプリタ専用——ネイティブバイナリは record/replay 不可です。</p>
-
-<h2 id="version">pmd version</h2>
-<pre><code>$ pmd --version
-pmd 1.0.4 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
-<p>コンパニオンバイナリ： <code>pmd mcp</code> （MCP サーバー—— <a href="/ja/mcp/">MCP</a>）と <code>pmd bench</code> （ベンチマークとファジング、 <code>--fuzz</code>).</p>
-
+<h1>CLIリファレンス — pmd</h1>
+<p>独立したpmdツールチェーンはインストール後Cargoやrustcを必要としません。プログラムを実行するコマンドは先に検証し、失敗には安定した診断コード、フレーム/行位置、修正ヒントが付き、対応箇所では--jsonが使えます。</p>
+<table><tr><th>コマンド</th><th>役割</th></tr><tr><td><code>pmd new &lt;dir&gt; [--web|--lambda]</code></td><td>hello、web、Lambdaプロジェクトの雛形を作成。</td></tr><tr><td><code>pmd check &lt;file&gt;</code></td><td>アセンブルして静的検証。実行はしません。</td></tr><tr><td><code>pmd run &lt;file&gt;</code></td><td>検証してインタプリタで実行。</td></tr><tr><td><code>pmd build &lt;file&gt; [-o out] [--target pd|x86_64|aarch64]</code></td><td>.pdバイトコード（既定）または独立ネイティブLinux ELF。</td></tr><tr><td><code>pmd serve [dir] / pmd dev</code></td><td>Pmd Web HTTPサーバー（既定127.0.0.1:8080）。devは別名。</td></tr><tr><td><code>pmd inspect / decompile</code></td><td>ヘッダと関数テーブル。再アセンブル可能な.pdsリスト。</td></tr><tr><td><code>pmd fmt [file...] [--check]</code></td><td>正規.pdsフォーマット。冪等。</td></tr><tr><td><code>pmd install [--locked] / publish</code></td><td>path/registry/git依存を解決。pmd.lockチェックサム。</td></tr><tr><td><code>pmd repair / audit / diff / budget</code></td><td>エージェント分析ツール。分析対象は実行しません。</td></tr><tr><td><code>pmd certify / verify-cert</code></td><td>証明書の発行と独立検査。</td></tr><tr><td><code>pmd record / replay</code></td><td>capability効果の記録と決定的リプレイ。</td></tr><tr><td><code>pmd debug / trace</code></td><td>フレームデバッガ（stdinコマンド）とフレーム単位トレーサ。</td></tr><tr><td><code>pmd mcp / lsp</code></td><td>MCPサーバー（16ツール）と言語サーバー。どちらもstdio。</td></tr><tr><td><code>pmd lambda-run</code></td><td>AWS Lambdaカスタムランタイムループ。</td></tr><tr><td><code>pmd --version</code></td><td>ツールチェーンバージョンを表示（1.0.5）。</td></tr></table>
+<pre><code>cap stdio
+limit call_depth 64
+limit call_budget 10000
+fn fact(i64) -&gt; i64 {
+  %n = param 0
+  %one = const_i64 1
+  %two = const_i64 2
+  %is_base = cmp_lt_i %n %two
+  %j = jump_if_false %is_base recurse
+  %r = return %one
+  label recurse:
+  %n1 = sub_i %n %one
+  %rec = call fact %n1
+  %res = mul_i %n %rec
+  %out = return %res
+}
+%ten = const_i64 10
+%f = call fact %ten
+%p = print_i %f</code></pre>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
-<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.0</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li></ul></div>
+<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.2</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li><li><a href="/ja/web/">Web</a></li><li><a href="/ja/cloud/">Cloud</a></li></ul></div>
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

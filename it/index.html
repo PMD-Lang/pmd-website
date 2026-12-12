@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Pmd (.pd) — Un linguaggio di programmazione binario a 128 bit per agenti AI — Pmd (.pd)</title>
-<meta name="description" content="Pmd (.pd) è un linguaggio di programmazione binario a 128 bit per agenti AI: istruzioni fisse da 16 byte che portano algoritmo, schedulazione CPU e prova di sicurezza della memoria.">
+<meta name="description" content="Gli agenti AI emettono istruzioni binarie fisse di 16 byte in forma SSA — corsie tipizzate, capability dichiarate, ricorsione limitata — verificate staticamente prima dell&#x27;esecuzione, poi eseguite in un interprete o compilate in eseguibili Linux autonomi.">
 <link rel="canonical" href="https://pmdlang.com/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/">
@@ -39,18 +40,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd (.pd) — Un linguaggio di programmazione binario a 128 bit per agenti AI — Pmd (.pd)">
-<meta property="og:description" content="Pmd (.pd) è un linguaggio di programmazione binario a 128 bit per agenti AI: istruzioni fisse da 16 byte che portano algoritmo, schedulazione CPU e prova di sicurezza della memoria.">
+<meta property="og:description" content="Gli agenti AI emettono istruzioni binarie fisse di 16 byte in forma SSA — corsie tipizzate, capability dichiarate, ricorsione limitata — verificate staticamente prima dell&#x27;esecuzione, poi eseguite in un interprete o compilate in eseguibili Linux autonomi.">
 <meta property="og:url" content="https://pmdlang.com/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script type="application/json" id="wb-data">{"0":{"t":"Nodo #0 — ArenaInput f64x8","b":"opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)\nCarica la colonna f64 da 4.096 elementi dall'arena 0. Input colonnare puro; nessun controllo dei limiti necessario (provato dalla forma)."},"1":{"t":"Nodo #1 — ConstF64 100.0","b":"opcode 0x02 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\nCostante IEEE-754 a 64 bit 100.0, trasmessa a 8 lane per il confronto."},"2":{"t":"Nodo #2 — CmpGt maskx8","b":"opcode 0x14 · type_lane maskx8 · schedule simd · proof 0 · tok=pure\nPredicato senza diramazione: mask[i] = (x[i] > 100.0). 2.400 lane su 4.096 sono vere."},"3":{"t":"Nodo #3 — Mul f64x8","b":"opcode 0x12 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\nQuadrato per elemento: x[i] * x[i], fuso nei registri AVX2 YMM. Cambiare il byte 2 (schedule_hint) da 0x11 SimdStream a 0x12 MultiCore parallelizza questo nodo su più core senza toccare l'algoritmo."},"4":{"t":"Nodo #4 — SelectZero f64x8","b":"opcode 0x15 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\nSelezione senza diramazione: mask ? x² : 0.0. Somma dei quadrati selezionati = 77.999.800."},"5":{"t":"Nodo #5 — ReduceSum f64x1","b":"opcode 0x21 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\nRiduzione orizzontale canonica a 8 lane accoppiate a sinistra — identica bit per bit su Tier 0, Tier 1, Tier 2, x86_64 AVX2 e AArch64 NEON."},"6":{"t":"Nodo #6 — AssertContract f64x1","b":"opcode 0x40 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\nContratto di output: il risultato deve essere finito e non NaN (altrimenti trap con codice 70). Output finale: 77.999.800."}}</script>
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/it/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principale"><a href="/it/" class="active">Home</a>
 <a href="/it/spec/">Spec</a>
@@ -67,127 +67,66 @@
 <a href="/it/whitepaper/">Whitepaper</a>
 <a href="/it/about/">Chi siamo</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-it.json" type="search" placeholder="Cerca…" aria-label="Cerca"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua">Italiano <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/">English</a><a href="/vi/">Tiếng Việt</a><a href="/zh/">中文</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a><a href="/ru/">Русский</a><a href="/de/">Deutsch</a><a href="/fr/">Français</a><a href="/es/">Español</a><a href="/pt/">Português</a><a href="/it/" class="active" aria-current="true">Italiano</a><a href="/nl/">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua">Italiano <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/">English</a><a href="/vi/">Tiếng Việt</a><a href="/zh/">中文</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a><a href="/ru/">Русский</a><a href="/de/">Deutsch</a><a href="/fr/">Français</a><a href="/es/">Español</a><a href="/pt/">Português</a><a href="/it/" class="active" aria-current="true">Italiano</a><a href="/nl/">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="Attiva/disattiva tema chiaro/scuro" title="Attiva/disattiva tema chiaro/scuro" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.4</span> <span class="badge green">Prima release pubblica</span> <span class="badge">ISA a 112 opcode · .pd v1.0 congelato</span></p>
+<p><span class="badge">Pmd 1.0.5</span> <span class="badge green">Prima release pubblica</span> <span class="badge">ISA 112 opcode · formato binario versione 1.2</span></p>
 <h1>Pmd (.pd) — un linguaggio di programmazione binario a 128 bit per agenti AI</h1>
-<p class="tagline">L'IA ragiona in numeri e le CPU eseguono binario — eppure C, Go e Rust costringono ancora l'IA a digitare testo umano e ad attendere secondi che un compilatore indovini cosa intendesse. Pmd elimina l'intermediario testuale: l'IA emette istruzioni binarie fisse da 16 byte che portano già con sé algoritmo, schedulazione CPU e prova di sicurezza della memoria.</p>
-<div class="cta"><a class="btn" href="/it/install/">Installa Pmd</a><a class="btn ghost" href="/it/spec/">Leggi la specifica v1.0</a><a class="btn ghost" href="/it/isa/">ISA a 112 opcode</a></div>
-<div class="stats">
-<div class="stat"><b>~5.8 ns</b><span>tempo di verifica per istruzione (misurazione di riferimento)</span></div>
-<div class="stat"><b>16 byte</b><span>un'istruzione fissa = algoritmo + schedulazione + prova</span></div>
-<div class="stat"><b>112</b><span>opcode congelati, 0x01–0xd2</span></div>
-<div class="stat"><b>4</b><span>target nativi senza LLVM: Linux x86_64 / AArch64, macOS ARM64, Windows x86_64</span></div>
-<div class="stat"><b>11</b><span>moduli stdlib, zero nuovi opcode</span></div>
-<div class="stat"><b>16</b><span>strumenti MCP per agenti AI</span></div>
-</div>
+<p class="tagline">Gli agenti AI emettono istruzioni binarie fisse di 16 byte in forma SSA — corsie tipizzate, capability dichiarate, ricorsione limitata — verificate staticamente prima dell'esecuzione, poi eseguite in un interprete o compilate in eseguibili Linux autonomi.</p>
+<div class="cta"><a class="btn" href="/it/install/">Installa Pmd</a><a class="btn ghost" href="/it/spec/">Leggi la specifica v1.2</a><a class="btn ghost" href="/it/isa/">ISA a 112 opcode</a></div>
+<div class="stats"><div class="stat"><b>133,7 ms</b><span>tempo verificatore per un programma di 100k frame (misura 1.0.5)</span></div><div class="stat"><b>16 byte</b><span>un frame di istruzione SSA fisso</span></div><div class="stat"><b>112</b><span>opcode, 0x01–0xd2, formato binario versione 1.2</span></div><div class="stat"><b>2</b><span>target Linux nativi senza LLVM: x86_64 e AArch64</span></div><div class="stat"><b>16</b><span>strumenti MCP per agenti AI</span></div><div class="stat"><b>9.564 req/s</b><span>Pmd Web /api/hello (Go net/http: 10.531)</span></div></div>
 </section>
 
 
+<section class="card"><p><strong>Pmd 1.0.5 — benchmark in 11 linguaggi e ottimizzazioni:</strong> gli stessi carichi ora girano in Pmd (interprete + nativo), Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python (best of 5, avvio incluso, output verificati tra linguaggi; tabella completa nella pagina Benchmark). I/O su file nativo: scrittura+lettura 44B x2000 è passata da 81.1 ms (0.4x) a 30.2 ms — secondo solo a Zig (28.7), davanti a Rust (31.3), C (34.1), interprete (38.0) e Go (53.2). La scansione degli array dell'interprete è passata da 2,508.5 ms a 17.2 ms (~146x; gli array non vengono più clonati a ogni lettura). L'eliminazione dei controlli di validità AOT più le liste di argomenti sullo stack hanno ridotto fib(27) nativo da 20.4 ms a 4.9 ms. Un gestore HTTP diretto ha portato Pmd Web <code>/api/hello</code> da 3,244 a 9,564 req/s (Go <code>net/http</code>: 10,531 — Go resta più veloce su tutti e tre gli endpoint, il più tirato è <code>/health</code>, 10,201 contro 11,064). Aggiunte anche copie in blocco con <code>rep movsb</code> e srotolamento vettoriale (nessun guadagno misurato rivendicato per quest'ultimo). Il verificatore ha controllato 100k frame in 133.7 ms.</p></section>
 <section class="card"><p><strong>Pmd 1.0.4 — certificati di prova e replay deterministico:</strong> <code>pmd certify</code> emette un certificato di prova JSON per un programma verificato (fingerprint canonico, SHA-256 del .pd, capability dichiarate vs usate, siti degli effetti, limiti, versione del verifier, sigillo digest); <code>pmd verify-cert</code> lo controlla in modo indipendente ri-verificando il programma e ricalcolando ogni campo: manomissione, un altro programma o limiti alzati falliscono con exit 1. Non è una firma crittografica — senza chiave, chiunque può certificare un programma che verifica davvero, ma il certificato non può convalidare un altro programma, insieme di capability o limiti. <code>pmd record</code> registra ogni effetto clock/random/file/FFI/print in una registrazione concatenata con hash (inclusi gli handler via <code>--call</code>); <code>pmd replay</code> riesegue con gli output registrati, senza leggere clock/RNG, senza toccare file né chiamare FFI, ed esce con exit 1 in caso di divergenza. Il replay è solo per l'interprete (i binari nativi non registrano né riproducono) e le registrazioni contengono dati degli effetti: trattale come sensibili. Tutti e quattro sono anche strumenti MCP — 16 in totale (nuovi: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>
-<section class="card"><p><strong>Pmd 1.0.3 — benchmark e supporto IA:</strong> confronto misurato nativo vs interprete (migliore di 5 esecuzioni, avvio incluso; metodo e limiti completi in <code>benchmarks/RESULTS.md</code>, riproducibile con <code>python3 benchmarks/bench.py</code>): fib(27) <strong>22,4x</strong>, stringhe <strong>10,7x</strong>, JSON <strong>2,1x</strong>, vettori <strong>1,8x</strong>, e il nativo <strong>perde</strong> sull'I/O su file (<strong>0,4x</strong>); Pmd Web ha servito <code>/api/hello</code> a <strong>2.948 req/s</strong> e il verificatore ha controllato un programma da 100k frame in <strong>246 ms</strong>. Il server MCP espone ora <strong>12 strumenti</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) con diagnostica strutturata (codice di errore stabile, posizione frame/riga, suggerimento di correzione), più <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> ed esempi eseguibili in <code>examples/agent/</code> per gli agenti IA.</p></section>
-<section class="card"><p><strong>Pmd 1.0.3 — strumenti di analisi per agenti:</strong> <code>pmd repair</code> trasforma un programma rotto in una diagnostica strutturata più patch leggibili da macchina, applicando correzioni sicure (capability mancante, refuso opcode/capability non ambiguo) in un ciclo finché la verifica passa; <code>pmd audit</code> riporta le capability dichiarate rispetto a quelle realmente usate e ogni sito di effetto, con un verdetto di policy allow/deny per CI; <code>pmd diff</code> confronta due programmi tramite impronta SHA-256 canonica (commenti e rinominazioni SSA invisibili), con modifiche di opcode/capability/firma e flag di rischio comportamentale; <code>pmd budget</code> stima i frame eseguiti (cicli costanti ripiegati), profondità/numero di chiamate e memoria arena rispetto ai budget del chiamante. Tutti e quattro sono anche strumenti MCP (12 in totale), supportano <code>--json</code> e codici di uscita CI, e non eseguono mai il programma analizzato.</p></section>
-<section class="workbench">
-<h2>Immagine binaria .pd live · 7 nodi SSA = 208 byte → ELF64 da 884 byte</h2>
-<p>Fai clic su un frame di istruzione da 16 byte qui sotto per decodificarne i bit, la prova del verificatore e la traccia. Questo è esattamente il programma di <code>pmd new</code>: somma <code>x²</code> per tutti gli <code>x &gt; 100.0</code> su un'arena f64 da 4.096 elementi. Risultato verificato: <strong>77,999,800</strong> — identico in Tier 0 e in ELF64 nativo.</p>
-<div class="wb-frames">
-<button class="wb-frame sel" data-node="0" type="button">#0 ArenaInput</button>
-<button class="wb-frame" data-node="1" type="button">#1 ConstF64</button>
-<button class="wb-frame" data-node="2" type="button">#2 CmpGt</button>
-<button class="wb-frame" data-node="3" type="button">#3 Mul</button>
-<button class="wb-frame" data-node="4" type="button">#4 SelectZero</button>
-<button class="wb-frame" data-node="5" type="button">#5 ReduceSum</button>
-<button class="wb-frame" data-node="6" type="button">#6 AssertContract</button>
-</div>
-<div class="wb-detail" id="wb-detail">Nodo #0 — ArenaInput f64x8 opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1) Carica la colonna f64 da 4.096 elementi dall'arena 0. Input colonnare puro; nessun controllo dei limiti necessario (provato dalla forma).</div>
-<pre><code># src/main.pds — 7-node 128-bit symbolic SSA-DAG program
-cap 0x0
-arena 0 len=4096 lane=f64x8 mut=false align=64 ver=1
-node $n0 = ArenaInput f64x8 fg=1 pol=simd proof=0 tok=read(0,1) a=0 b=0
-node $n1 = ConstF64 f64x1 fg=1 pol=simd proof=0 tok=pure const=100.0
-node $n2 = CmpGt maskx8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n1
-node $n3 = Mul f64x8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n0
-node $n4 = SelectZero f64x8 fg=1 pol=simd proof=0 tok=pure a=$n2 b=$n3
-node $n5 = ReduceSum f64x1 fg=1 pol=simd proof=0 tok=pure a=$n4 b=0
-node $n6 = AssertContract f64x1 fg=1 pol=simd proof=0 tok=pure a=$n5 b=0
-output $n6</code></pre>
-<pre><code>$ pmd new hello_pmd &amp;&amp; cd hello_pmd
-$ pmd check
-[PMD CHECK OK] src/main.pds | Nodes=7 | ZeroBoundsChecks=true
-$ pmd run
-[PMD RUN OK] Output=77999800.000000 (Tier0 Oracle=77999800.000000, Native ELF64=77999800.000000)</code></pre>
-</section>
+
 
 <section>
-<h2>Un'istruzione da 16 byte = algoritmo + schedulazione + prova</h2>
-<div class="grid">
-<div class="card"><h3>1 · Zero parsing del testo</h3><p>L'IA emette direttamente mattoni binari da 16 byte — oppure assembla elenchi piatti <code>.pds</code> in microsecondi. Una pipeline in 7 passaggi su 10 milioni di numeri è di 208 byte come <code>.pd</code> e si compila in un eseguibile Linux ELF64 autonomo da 884 byte. Nessun lexer, nessun AST, nessun errore di sintassi.</p></div>
-<div class="card"><h3>2 · Ticket di memoria versionati</h3><p>Ogni arena è una stanza con un ticket numerato che parte dalla versione 1. Molte istruzioni possono leggere insieme la versione 1 (<code>ReadLease</code>). Una mutazione in-place richiede <code>AffineConsume</code>, porta la stanza alla versione 2, e qualsiasi ticket obsoleto della versione 1 viene rifiutato al caricamento in O(1) — sicurezza di livello Rust senza borrow checker.</p></div>
-<div class="card"><h3>3 · Sandbox zero-trust</h3><p>I certificati di limiti (<code>ProofEntry</code>) vengono presentati al caricamento per slice e gather. Il <code>CapabilityMask</code> a 64 bit nell'header del file è un interruttore hardware di permessi: con <code>cap 0x0</code> il binario è fisicamente impedito a toccare rete o disco.</p></div>
-<div class="card"><h3>4 · Verificabilità white-box</h3><p>Gli esseri umani non digitano mai il binario per restare in controllo: definiscono il layout dei dati, la maschera di capacità e il contratto di output; l'IA rigenera il <code>.pd</code> binario. <code>pmd decompile</code> restituisce testo leggibile, <code>pmd trace</code> mostra min, max, somma e conteggi NaN esatti a ogni passaggio.</p></div>
-</div>
+<h2>Un programma che un agente può emettere, verificare e consegnare</h2>
+<p>Umani e agenti scrivono la forma testo simbolica (<code>.pds</code>); si assembla senza perdita nel formato binario <code>.pd</code> e si decompila indietro. Ogni comando verifica prima di eseguire.</p>
+<pre><code>cap stdio
+limit call_depth 64
+limit call_budget 10000
+fn fact(i64) -&gt; i64 {
+  %n = param 0
+  %one = const_i64 1
+  %two = const_i64 2
+  %is_base = cmp_lt_i %n %two
+  %j = jump_if_false %is_base recurse
+  %r = return %one
+  label recurse:
+  %n1 = sub_i %n %one
+  %rec = call fact %n1
+  %res = mul_i %n %rec
+  %out = return %res
+}
+%ten = const_i64 10
+%f = call fact %ten
+%p = print_i %f</code></pre>
+<div class="grid"><div class="card"><h3>1 · Verificare prima</h3><p>Un passaggio in avanti prova ordine SSA, isolamento segmenti, corsie, firme, limiti di chiamata e concessioni capability. Un programma che fallisce la verifica non si esegue mai.</p></div><div class="card"><h3>2 · Effetti dichiarati</h3><p>La maschera capability dell'intestazione dice cosa un programma può toccare — stampa, file, rete, orologio, casuale, FFI. Effetti non concessi sono rifiutati prima dell'esecuzione.</p></div><div class="card"><h3>3 · Limitato per costruzione</h3><p>Salti solo in avanti, cicli contati, profondità di chiamata limitata (predefinito 64) e budget chiamate (predefinito 10.000). Nessun blocco per costruzione; superare un limite è un errore deterministico.</p></div><div class="card"><h3>4 · Evidenza, non fiducia</h3><p>I certificati di prova legano un programma alle sue capability e limiti; record/replay riproduce un'esecuzione effetto per effetto. Entrambi sono comandi CLI e strumenti MCP.</p></div></div>
 </section>
-
-<section>
-<h2>Cambia un byte, cambia la schedulazione hardware — non l'algoritmo</h2>
-<p>Su un carico di 80 MB (10.000.000 di valori f64: filtro &gt; 1000.0, quadrato, somma), cambiare solo il byte 2 (<code>schedule_hint</code>) del nodo di moltiplicazione cambia il modo in cui gira lo stesso algoritmo. I dati qui sotto sono <strong>misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release</strong>.</p>
-<table>
-<tr><th>Implementazione</th><th>Tempo</th><th>Throughput</th></tr>
-<tr><td>AoS imperativo + Vec::collect()</td><td>70.66 ms</td><td>1.13 GB/s</td></tr>
-<tr><td>Rust SoA idiomatico (filter/map/sum)</td><td>19.12 ms</td><td>4.18 GB/s</td></tr>
-<tr><td>C/Rust scritto a mano, 8 accumulatori</td><td>7.32 ms</td><td>10.92 GB/s</td></tr>
-<tr><td>Pmd Tier 2 SIMD fuso (0x11)</td><td>5.91 ms</td><td>13.53 GB/s</td></tr>
-<tr><td>Pmd Tier 2 MultiCore (0x12)</td><td>3.19 ms</td><td>25.04 GB/s</td></tr>
-<tr><td><strong>Pmd Tier 2 MultiCore + ZoneMap</strong></td><td><strong>1.55 ms</strong></td><td><strong>51.53 GB/s</strong></td></tr>
-</table>
-<p class="muted">I metadati min/max di blocco di ZoneMap permettono al motore di saltare tile freddi da 1.024 elementi in O(1) senza letture DRAM. Dichiarazione di riferimento: 4,72× più veloce del C single-core scritto a mano su questo carico.</p>
-</section>
-
-<section>
-<h2>C vs Go vs Rust vs Pmd</h2>
-<table>
-<tr><th>Dimensione</th><th>C</th><th>Go</th><th>Rust</th><th>Pmd (.pd)</th></tr>
-<tr><td>Autore principale</td><td>Programmatore umano</td><td>Team di ingegneria</td><td>Ingegneri di sistemi</td><td>Agenti AI (verificabili dall'uomo)</td></tr>
-<tr><td>Artefatto</td><td>Testo (.c)</td><td>Testo (.go)</td><td>Testo (.rs)</td><td>Binario piatto .pd (istruzioni da 16 byte)</td></tr>
-<tr><td>Costo di parsing</td><td>Alto</td><td>Medio</td><td>Molto alto</td><td>0 ms (mmap binario zero-copy)</td></tr>
-<tr><td>Sicurezza della memoria</td><td>Nessuna (puntatori manuali)</td><td>Garbage collector</td><td>Borrow checker</td><td>TokenOp versionato (O(1) per nodo)</td></tr>
-<tr><td>Controlli dei limiti</td><td>Non controllato</td><td>Branch a runtime</td><td>Branch a runtime (salvo elisione)</td><td>Forma al caricamento + ProofEntry</td></tr>
-<tr><td>Verifica + compilazione</td><td>Secondi</td><td>Da frazioni di secondo a secondi</td><td>Da secondi a minuti</td><td>~5,8 ns/nodo di verifica + ~6,4 µs di AOT ELF64 (misurazione di riferimento)</td></tr>
-<tr><td>Sandbox</td><td>Processo OS completo</td><td>Processo OS completo</td><td>Processo OS completo</td><td>CapabilityMask a 64 bit nell'header</td></tr>
-</table>
-</section>
-
 <section>
 <h2>Server MCP integrato (<code>pmd mcp</code>)</h2>
-<p>Un server stdio JSON-RPC 2.0 senza dipendenze che offre ad agenti AI autonomi 16 strumenti nativi — assemblaggio e verifica, test differenziali, autotuning, compilazione AOT, tracing, linking di moduli, diagnostica con suggerimenti di riparazione, decompile/inspect, intrinseci CAS e un reporter di issue con conferma — più 14 risorse incorporate (<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>). Vedi <a href="/it/mcp/">la pagina MCP</a> e <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
+<p>Un server MCP stdio senza dipendenze con 16 strumenti — check, run, inspect, fmt, decompile, new, benchmark, explain, repair, audit, diff, budget, certify, verify_cert, record, replay — più risorse specifica/opcode/esempi integrate e prompt, così un agente si ancora prima di scrivere codice e verifica ogni bozza in ciclo.</p>
 </section>
-
 <section>
-<h2>Da motore colonnare a linguaggio general-purpose</h2>
-<p>Pmd 1.0.4 include il set completo di funzionalità: l'ISA congelata a 112 opcode, flusso di controllo strutturato e funzioni, ownership delle regioni, linking verificato dei moduli, I/O OS con gate di capacità, canali e worker task, FFI C-ABI e librerie condivise, 11 moduli stdlib, quattro backend nativi senza LLVM e il server MCP. Ciò che manca ancora per sostituire credibilmente Rust/Go — un package manager, WASI, arità di funzione più ampia, una stdlib più ricca, tooling LSP/debugger e benchmark rieseguiti in modo indipendente — è tracciato apertamente sulla <a href="/it/roadmap/">roadmap</a>.</p>
-<div class="cta"><a class="btn" href="/it/roadmap/">Vedi la roadmap</a><a class="btn ghost" href="/it/about/">Informazioni su Pmd</a></div>
+<h2>Misurato, con riserve</h2>
+<p>1.0.5 è stato confrontato con Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python sugli stessi carichi (migliore di 5, avvio incluso, uscite controverificate). Pmd nativo è il più veloce in avvio e scansione array, secondo nell'I/O file dietro Zig, a metà tabella in stringhe e JSON, e dietro i linguaggi compilati in fib, vettore e array; il server HTTP di Go è più veloce su ogni endpoint. La pagina Benchmark ha la tabella completa e le riserve.</p>
 </section>
-
 <section class="faq">
 <h2>Domande frequenti</h2>
-<details><summary>Cos'è Pmd (.pd) e perché un formato binario da 16 byte invece di testo umano?</summary><p>L'IA ragiona in numeri e le CPU eseguono binario, eppure C, Go e Rust costringono l'IA a digitare migliaia di parole umane e ad attendere che un compilatore le ritraduca. Pmd elimina l'intermediario: l'IA emette istruzioni fisse da 16 byte (128 bit) che portano già con sé algoritmo, schedulazione CPU e ticket di sicurezza — nessun parsing del testo (0 ms) e compilazione ELF64 autonoma in microsecondi.</p></details>
-<details><summary>Come verifica Pmd la sicurezza della memoria di livello Rust in ~5,8 ns per istruzione?</summary><p>Ogni arena porta un ticket di versione. Le letture condivise usano <code>ReadLease</code>; una mutazione in-place richiede <code>AffineConsume</code>, che incrementa la versione. Un'istruzione successiva con un ticket obsoleto viene rifiutata in O(1) durante un singolo passaggio in avanti — nessun solver borrow-checker da diversi secondi. (Misurazione di riferimento.)</p></details>
-<details><summary>Se gli esseri umani non scrivono .pd a mano, come fanno i team a debuggare i sistemi Pmd?</summary><p>Gli esseri umani definiscono le regole in anticipo — schemi di dati (<code>ArenaDescriptor</code>), interruttori di permessi (<code>CapabilityMask</code>) e controlli di accettazione (<code>AssertContract</code>) — mentre l'IA rigenera il binario verificato. <code>pmd decompile</code> trasforma qualsiasi <code>.pd</code> file di nuovo in <code>.pds</code> testo leggibile, e <code>pmd trace</code> stampa min, max, somma e conteggi NaN esatti a ogni passaggio.</p></details>
-<details><summary>Perché la toolchain Pmd è scritta in Rust se Pmd deve sostituire i linguaggi testuali?</summary><p>Ogni nuovo linguaggio ha bisogno di un linguaggio host per il bootstrap — il primo compilatore C fu scritto in assembly, il primo compilatore Rust in OCaml. Il verificatore, il motore e il compilatore ELF64 di Pmd sono Rust senza dipendenze sotto <code>#![forbid(unsafe_code)]</code>. Una volta installato il binario autonomo <code>pmd</code> , utenti e agenti compilano ed eseguono <code>.pd</code> programmi senza rustc, Cargo o LLVM.</p></details>
-<details><summary>Pmd può sostituire Rust e Go per backend e software di sistema?</summary><p>Questo è l'obiettivo dichiarato, e la base 1.0.4 copre già flusso di controllo, ownership, I/O OS, concorrenza, FFI e quattro backend nativi. Le lacune oneste — gestione dei pacchetti, WASI, arità &gt; 4, ampiezza della stdlib, tooling per editor e benchmark rimisurati in modo indipendente — sono elencate sulla <a href="/it/roadmap/">roadmap</a>. Pmd 1.0.4 non rivendica ancora la parità.</p></details>
-<details><summary>Il formato .pd è stabile tra le versioni di Pmd?</summary><p>Sì. Il formato v1.0 — magic, header, layout dei frame, tutti i 112 opcode, bit di capacità e codici trap — è congelato in modo permanente per ogni release v1.x. Le release minori possono solo aggiungere opcode, tipi di prova o bit di capacità precedentemente non assegnati, e devono incrementare il byte della versione minore. Qualsiasi cambiamento incompatibile richiede la versione maggiore 2.</p></details>
+<details><summary>Pmd sostituisce Rust o Go oggi?</summary><p>Non ancora. È un linguaggio e nucleo toolchain funzionanti, costruiti per software scritto da agenti; la pagina Spec elenca onestamente i limiti attuali.</p></details><details><summary>Cosa garantisce il verificatore?</summary><p>Ordine SSA, isolamento segmenti, corsie operandi, firme di chiamata, limiti di chiamata dichiarati, salti solo in avanti, cicli contati e concessioni capability — controllati prima di qualsiasi esecuzione.</p></details><details><summary>Quali piattaforme mira la compilazione nativa?</summary><p>Linux ELF64 su x86_64 e AArch64, emesso direttamente senza LLVM né linker esterno. I programmi FFI richiedono anche linker dinamico e libc del target.</p></details><details><summary>Come usano gli agenti Pmd?</summary><p>Tramite il server MCP (16 strumenti, risorse e prompt integrati), la CLI e i riferimenti leggibili da macchina llms.txt / llms-full.txt.</p></details>
 </section>
-
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Un linguaggio di programmazione binario a 128 bit per agenti AI.</p><p><a href="/it/about/">Informazioni su Pmd</a> · <a href="/it/install/">Installa</a></p></div>
-<div><h4>Documentazione</h4><ul><li><a href="/it/spec/">Specifica binaria v1.0</a></li><li><a href="/it/isa/">Scheda di riferimento ISA</a></li><li><a href="/it/cli/">Riferimento CLI</a></li><li><a href="/it/mcp/">Server MCP</a></li><li><a href="/it/stdlib/">Libreria standard</a></li></ul></div>
+<div><h4>Documentazione</h4><ul><li><a href="/it/spec/">Specifica binaria v1.2</a></li><li><a href="/it/isa/">Scheda di riferimento ISA</a></li><li><a href="/it/cli/">Riferimento CLI</a></li><li><a href="/it/mcp/">Server MCP</a></li><li><a href="/it/stdlib/">Libreria standard</a></li><li><a href="/it/web/">Web</a></li><li><a href="/it/cloud/">Cloud</a></li></ul></div>
 <div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -1,27 +1,27 @@
 [
  {
   "t": "Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語",
-  "d": "Pmd（.pd）は AI エージェントのための 128 ビット・バイナリ・プログラミング言語である。固定 16 バイト命令がアルゴリズム、CPU スケジュール、メモリ安全性の証明を内包する。",
+  "d": "AIエージェントが固定16バイトのSSAバイナリ命令を発行します。型付きレーン、宣言されたcapability、有界な再帰。実行前に静的検証され、インタプリタで実行されるか独立したLinux実行ファイルにコンパイルされます。",
   "u": "/ja/",
   "k": "pmd binary language ai agents 128-bit opcode verifier"
  },
  {
-  "t": "Pmdバイナリ仕様 v1.0（凍結済み）",
-  "d": "凍結済み .pd v1.0 バイナリ形式の規範サマリー：PmdHeader、NodeFrame レイアウト、ProofEntry の種類、セクション 5a/5b/5c、検証と互換性契約。",
+  "t": "Pmdバイナリ仕様 — バイナリ形式バージョン 1.2",
+  "d": "現在のPmd仕様の要約：PMDCマジック、64バイトヘッダ、16バイトSSAフレーム、型付きレーン、capability、verifier、制限、MCP 16ツール、証明書と決定的リプレイ。",
   "u": "/ja/spec/",
-  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+  "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "ISAリファレンスカード — 112 凍結オペコード",
-  "d": "Pmd（.pd）の完全な 112 オペコード凍結 v1.0 ISA リファレンスカード：データ、算術、制御フロー、リージョン、syscall、ソケット、チャネル、FFI。",
+  "t": "ISAリファレンスカード — 112オペコード",
+  "d": "Pmd (バイナリ形式バージョン 1.2)の全112オペコードリファレンス：定数と関数、算術、文字列、配列、JSON、stdlib効果、クロージャ、グローバル、result、FFIと必要なcapability。",
   "u": "/ja/isa/",
-  "k": "isa opcode reference card 112"
+  "k": "isa opcode reference card 112 PMDC"
  },
  {
   "t": "CLIリファレンス — pmd",
-  "d": "pmd コマンドラインの完全なリファレンス：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。, certify, verify-cert, record, replay.",
+  "d": "独立したpmdツールチェーンはインストール後Cargoやrustcを必要としません。プログラムを実行するコマンドは先に検証し、失敗には安定した診断コード、フレーム/行位置、修正ヒントが付き、対応箇所では--jsonが使えます。",
   "u": "/ja/cli/",
-  "k": "cli pmd new check build run trace certify verify-cert record replay"
+  "k": "cli pmd new check run build serve mcp lsp certify replay"
  },
  {
   "t": "MCPサーバー — pmd mcp",
@@ -30,20 +30,20 @@
   "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
-  "t": "標準ライブラリ — 11モジュール",
-  "d": "Pmd 標準ライブラリ：新規オペコードなしの 11 モジュール（vec、string、hashmap、io、http、sqlite、slab、json_tape、http_client、ws_frame、tls）。",
+  "t": "標準ライブラリ — 組み込みオペコード",
+  "d": "112オペコードISAに組み込まれたPmd標準ライブラリ：JSON、文字列とバイト列、配列、時刻、乱数、ファイルI/O、ルーティングヘルパー。capabilityで制御。",
   "u": "/ja/stdlib/",
-  "k": "stdlib vec string hashmap http sqlite tls"
+  "k": "stdlib json strings arrays file io"
  },
  {
-  "t": "Pmdをインストール",
-  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.4 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
+  "t": "Pmdのインストール",
+  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.5 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
   "u": "/ja/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Pmd でウェブサイトを構築・デプロイ",
-  "d": "Pmd Web：pmd new --web のスキャフォールド、pmd serve/dev、静的ファイル、/health、JSON API、systemd または Nginx による VPS デプロイ、正直な制限。",
+  "d": "Pmd 1.0.5 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。",
   "u": "/ja/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "ベンチマーク",
-  "d": "Pmd ベンチマーク：参考測定値（フィルタ–二乗–合計 51.53 GB/s、HTTP KV サーバー、Pmd-50 96% pass@1）——このリリースではまだ独立に再測定されていない。",
+  "d": "Pmd 1.0.5 ベンチマーク：Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python との言語横断表、HTTP Pmd 対 Go、方法と注意点。",
   "u": "/ja/benchmark/",
-  "k": "benchmark performance GB/s Pmd-50"
+  "k": "benchmark performance cross-language http"
  },
  {
   "t": "ロードマップ",
-  "d": "Pmd ロードマップ：1.0.3 に含まれる機能と Pmd フェーズ 1〜5（公開、パッケージング、stdlib、ツール、証明）。",
+  "d": "Pmd 1.0.5は以下の機能セットを備えます。今後の仕事は深さと広さの順です。測定前に主張しません。",
   "u": "/ja/roadmap/",
-  "k": "roadmap milestones phases"
+  "k": "roadmap milestones"
  },
  {
   "t": "変更履歴",
-  "d": "Pmd 変更履歴：1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
+  "d": "Pmd 変更履歴：1.0.5 11言語ベンチマークと最適化；1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
   "u": "/ja/changelog/",
   "k": "changelog release history"
  },
  {
-  "t": "ホワイトペーパー — AIエージェントのためのバイナリ言語の第一原理",
-  "d": "Pmd ホワイトペーパー v0.1 の概要：第一原理、結果、引用。",
+  "t": "ホワイトペーパー — AIエージェント向けバイナリ言語の第一原理",
+  "d": "Pmd (.pd) の第一原理：固定16バイトSSAフレーム、静的検証、宣言されたcapability、有界で決定的な実行、証明書とリプレイ。1.0.5の実測と正直な制限付き。",
   "u": "/ja/whitepaper/",
   "k": "whitepaper first principles citation"
  },

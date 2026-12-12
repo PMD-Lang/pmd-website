@@ -1,1 +1,786 @@
-[{"desc": "const f64 opcode.", "group": "core", "hex": "0x01", "name": "const_f64"}, {"desc": "const i64 opcode.", "group": "core", "hex": "0x02", "name": "const_i64"}, {"desc": "load arena opcode.", "group": "core", "hex": "0x03", "name": "load_arena"}, {"desc": "const bool opcode.", "group": "core", "hex": "0x04", "name": "const_bool"}, {"desc": "const str opcode.", "group": "core", "hex": "0x05", "name": "const_str"}, {"desc": "const bytes opcode.", "group": "core", "hex": "0x06", "name": "const_bytes"}, {"desc": "param opcode.", "group": "core", "hex": "0x07", "name": "param"}, {"desc": "arg opcode.", "group": "core", "hex": "0x08", "name": "arg"}, {"desc": "arg push opcode.", "group": "core", "hex": "0x09", "name": "arg_push"}, {"desc": "call opcode.", "group": "core", "hex": "0x0a", "name": "call"}, {"desc": "return opcode.", "group": "core", "hex": "0x0b", "name": "return"}, {"desc": "add f opcode.", "group": "core", "hex": "0x10", "name": "add_f"}, {"desc": "sub f opcode.", "group": "core", "hex": "0x11", "name": "sub_f"}, {"desc": "mul f opcode.", "group": "core", "hex": "0x12", "name": "mul_f"}, {"desc": "div f opcode.", "group": "core", "hex": "0x13", "name": "div_f"}, {"desc": "neg f opcode.", "group": "core", "hex": "0x14", "name": "neg_f"}, {"desc": "add i opcode.", "group": "core", "hex": "0x18", "name": "add_i"}, {"desc": "sub i opcode.", "group": "core", "hex": "0x19", "name": "sub_i"}, {"desc": "mul i opcode.", "group": "core", "hex": "0x1a", "name": "mul_i"}, {"desc": "div i opcode.", "group": "core", "hex": "0x1b", "name": "div_i"}, {"desc": "cmp gt f opcode.", "group": "core", "hex": "0x20", "name": "cmp_gt_f"}, {"desc": "cmp lt f opcode.", "group": "core", "hex": "0x21", "name": "cmp_lt_f"}, {"desc": "cmp eq f opcode.", "group": "core", "hex": "0x22", "name": "cmp_eq_f"}, {"desc": "cmp gt i opcode.", "group": "core", "hex": "0x23", "name": "cmp_gt_i"}, {"desc": "cmp lt i opcode.", "group": "core", "hex": "0x24", "name": "cmp_lt_i"}, {"desc": "cmp eq i opcode.", "group": "core", "hex": "0x25", "name": "cmp_eq_i"}, {"desc": "select opcode.", "group": "core", "hex": "0x30", "name": "select"}, {"desc": "select zero opcode.", "group": "core", "hex": "0x31", "name": "select_zero"}, {"desc": "reduce sum opcode.", "group": "core", "hex": "0x40", "name": "reduce_sum"}, {"desc": "reduce count opcode.", "group": "core", "hex": "0x41", "name": "reduce_count"}, {"desc": "assert finite opcode.", "group": "core", "hex": "0x50", "name": "assert_finite"}, {"desc": "print f opcode.", "group": "core", "hex": "0x51", "name": "print_f"}, {"desc": "print i opcode.", "group": "core", "hex": "0x52", "name": "print_i"}, {"desc": "jump if false opcode.", "group": "core", "hex": "0x60", "name": "jump_if_false"}, {"desc": "loop start opcode.", "group": "core", "hex": "0x61", "name": "loop_start"}, {"desc": "loop end opcode.", "group": "core", "hex": "0x62", "name": "loop_end"}, {"desc": "loop index opcode.", "group": "core", "hex": "0x63", "name": "loop_index"}, {"desc": "str len opcode.", "group": "core", "hex": "0x70", "name": "str_len"}, {"desc": "bytes len opcode.", "group": "core", "hex": "0x71", "name": "bytes_len"}, {"desc": "str concat opcode.", "group": "core", "hex": "0x72", "name": "str_concat"}, {"desc": "bytes concat opcode.", "group": "core", "hex": "0x73", "name": "bytes_concat"}, {"desc": "str eq opcode.", "group": "core", "hex": "0x74", "name": "str_eq"}, {"desc": "str cmp opcode.", "group": "core", "hex": "0x75", "name": "str_cmp"}, {"desc": "bytes eq opcode.", "group": "core", "hex": "0x76", "name": "bytes_eq"}, {"desc": "str to bytes opcode.", "group": "core", "hex": "0x77", "name": "str_to_bytes"}, {"desc": "bytes to str opcode.", "group": "core", "hex": "0x78", "name": "bytes_to_str"}, {"desc": "i64 to str opcode.", "group": "core", "hex": "0x79", "name": "i64_to_str"}, {"desc": "f64 to str opcode.", "group": "core", "hex": "0x7a", "name": "f64_to_str"}, {"desc": "str to i64 opcode.", "group": "core", "hex": "0x7b", "name": "str_to_i64"}, {"desc": "str to f64 opcode.", "group": "core", "hex": "0x7c", "name": "str_to_f64"}, {"desc": "print str opcode.", "group": "core", "hex": "0x7d", "name": "print_str"}, {"desc": "str slice opcode.", "group": "core", "hex": "0x7e", "name": "str_slice"}, {"desc": "bytes slice opcode.", "group": "core", "hex": "0x7f", "name": "bytes_slice"}, {"desc": "bytes get opcode.", "group": "core", "hex": "0x80", "name": "bytes_get"}, {"desc": "str contains opcode.", "group": "core", "hex": "0x81", "name": "str_contains"}, {"desc": "print bool opcode.", "group": "core", "hex": "0x82", "name": "print_bool"}, {"desc": "array i64 new opcode.", "group": "core", "hex": "0x88", "name": "array_i64_new"}, {"desc": "array f64 new opcode.", "group": "core", "hex": "0x89", "name": "array_f64_new"}, {"desc": "array len opcode.", "group": "core", "hex": "0x8a", "name": "array_len"}, {"desc": "array i64 get opcode.", "group": "core", "hex": "0x8b", "name": "array_i64_get"}, {"desc": "array i64 set opcode.", "group": "core", "hex": "0x8c", "name": "array_i64_set"}, {"desc": "array f64 get opcode.", "group": "core", "hex": "0x8d", "name": "array_f64_get"}, {"desc": "array f64 set opcode.", "group": "core", "hex": "0x8e", "name": "array_f64_set"}, {"desc": "i64 to f64 opcode.", "group": "core", "hex": "0x90", "name": "i64_to_f64"}, {"desc": "f64 to i64 opcode.", "group": "core", "hex": "0x91", "name": "f64_to_i64"}, {"desc": "not bool opcode.", "group": "core", "hex": "0x92", "name": "not_bool"}, {"desc": "and bool opcode.", "group": "core", "hex": "0x93", "name": "and_bool"}, {"desc": "or bool opcode.", "group": "core", "hex": "0x94", "name": "or_bool"}, {"desc": "json parse opcode.", "group": "core", "hex": "0xa0", "name": "json_parse"}, {"desc": "json stringify opcode.", "group": "core", "hex": "0xa1", "name": "json_stringify"}, {"desc": "json type opcode.", "group": "core", "hex": "0xa2", "name": "json_type"}, {"desc": "json get opcode.", "group": "core", "hex": "0xa3", "name": "json_get"}, {"desc": "json at opcode.", "group": "core", "hex": "0xa4", "name": "json_at"}, {"desc": "json len opcode.", "group": "core", "hex": "0xa5", "name": "json_len"}, {"desc": "json as i64 opcode.", "group": "core", "hex": "0xa6", "name": "json_as_i64"}, {"desc": "json as f64 opcode.", "group": "core", "hex": "0xa7", "name": "json_as_f64"}, {"desc": "json as str opcode.", "group": "core", "hex": "0xa8", "name": "json_as_str"}, {"desc": "json as bool opcode.", "group": "core", "hex": "0xa9", "name": "json_as_bool"}, {"desc": "json null opcode.", "group": "core", "hex": "0xaa", "name": "json_null"}, {"desc": "json from i64 opcode.", "group": "core", "hex": "0xab", "name": "json_from_i64"}, {"desc": "json from f64 opcode.", "group": "core", "hex": "0xac", "name": "json_from_f64"}, {"desc": "json from str opcode.", "group": "core", "hex": "0xad", "name": "json_from_str"}, {"desc": "json from bool opcode.", "group": "core", "hex": "0xae", "name": "json_from_bool"}, {"desc": "json push opcode.", "group": "core", "hex": "0xaf", "name": "json_push"}, {"desc": "json set opcode.", "group": "core", "hex": "0xb0", "name": "json_set"}, {"desc": "time now ms opcode.", "group": "core", "hex": "0xb8", "name": "time_now_ms"}, {"desc": "random seed opcode.", "group": "core", "hex": "0xb9", "name": "random_seed"}, {"desc": "random next i64 opcode.", "group": "core", "hex": "0xba", "name": "random_next_i64"}, {"desc": "random range opcode.", "group": "core", "hex": "0xbb", "name": "random_range"}, {"desc": "random f64 opcode.", "group": "core", "hex": "0xbc", "name": "random_f64"}, {"desc": "file read str opcode.", "group": "core", "hex": "0xbd", "name": "file_read_str"}, {"desc": "file write str opcode.", "group": "core", "hex": "0xbe", "name": "file_write_str"}, {"desc": "file append str opcode.", "group": "core", "hex": "0xbf", "name": "file_append_str"}, {"desc": "file exists opcode.", "group": "core", "hex": "0xc0", "name": "file_exists"}, {"desc": "str starts with opcode.", "group": "core", "hex": "0xc1", "name": "str_starts_with"}, {"desc": "str ends with opcode.", "group": "core", "hex": "0xc2", "name": "str_ends_with"}, {"desc": "str index of opcode.", "group": "core", "hex": "0xc3", "name": "str_index_of"}, {"desc": "json valid opcode.", "group": "core", "hex": "0xc4", "name": "json_valid"}, {"desc": "closure new opcode.", "group": "core", "hex": "0xc5", "name": "closure_new"}, {"desc": "capture opcode.", "group": "core", "hex": "0xc6", "name": "capture"}, {"desc": "call closure opcode.", "group": "core", "hex": "0xc7", "name": "call_closure"}, {"desc": "global get opcode.", "group": "core", "hex": "0xc8", "name": "global_get"}, {"desc": "global set opcode.", "group": "core", "hex": "0xc9", "name": "global_set"}, {"desc": "result ok opcode.", "group": "core", "hex": "0xca", "name": "result_ok"}, {"desc": "result err opcode.", "group": "core", "hex": "0xcb", "name": "result_err"}, {"desc": "result is ok opcode.", "group": "core", "hex": "0xcc", "name": "result_is_ok"}, {"desc": "result unwrap opcode.", "group": "core", "hex": "0xcd", "name": "result_unwrap"}, {"desc": "result unwrap or opcode.", "group": "core", "hex": "0xce", "name": "result_unwrap_or"}, {"desc": "result err msg opcode.", "group": "core", "hex": "0xcf", "name": "result_err_msg"}, {"desc": "result try opcode.", "group": "core", "hex": "0xd0", "name": "result_try"}, {"desc": "ffi call i64 opcode.", "group": "core", "hex": "0xd1", "name": "ffi_call_i64"}, {"desc": "ffi call str opcode.", "group": "core", "hex": "0xd2", "name": "ffi_call_str"}]
+[
+ {
+  "desc": "f64 constant from the constant pool.",
+  "group": "core",
+  "hex": "0x01",
+  "name": "const_f64",
+  "cap": ""
+ },
+ {
+  "desc": "i64 constant from the constant pool.",
+  "group": "core",
+  "hex": "0x02",
+  "name": "const_i64",
+  "cap": ""
+ },
+ {
+  "desc": "Load a generated f64 arena column as vec<f64>.",
+  "group": "core",
+  "hex": "0x03",
+  "name": "load_arena",
+  "cap": ""
+ },
+ {
+  "desc": "Boolean constant.",
+  "group": "core",
+  "hex": "0x04",
+  "name": "const_bool",
+  "cap": ""
+ },
+ {
+  "desc": "String constant from the string pool.",
+  "group": "core",
+  "hex": "0x05",
+  "name": "const_str",
+  "cap": ""
+ },
+ {
+  "desc": "Bytes constant from the string pool.",
+  "group": "core",
+  "hex": "0x06",
+  "name": "const_bytes",
+  "cap": ""
+ },
+ {
+  "desc": "Function parameter by index.",
+  "group": "core",
+  "hex": "0x07",
+  "name": "param",
+  "cap": ""
+ },
+ {
+  "desc": "First call argument; starts an argument list.",
+  "group": "core",
+  "hex": "0x08",
+  "name": "arg",
+  "cap": ""
+ },
+ {
+  "desc": "Append an argument to a call argument list.",
+  "group": "core",
+  "hex": "0x09",
+  "name": "arg_push",
+  "cap": ""
+ },
+ {
+  "desc": "Call a function by index.",
+  "group": "core",
+  "hex": "0x0a",
+  "name": "call",
+  "cap": ""
+ },
+ {
+  "desc": "Return a value from the enclosing function.",
+  "group": "core",
+  "hex": "0x0b",
+  "name": "return",
+  "cap": ""
+ },
+ {
+  "desc": "Add f64 / vec<f64> (scalar broadcasts).",
+  "group": "arith",
+  "hex": "0x10",
+  "name": "add_f",
+  "cap": ""
+ },
+ {
+  "desc": "Subtract f64 / vec<f64>.",
+  "group": "arith",
+  "hex": "0x11",
+  "name": "sub_f",
+  "cap": ""
+ },
+ {
+  "desc": "Multiply f64 / vec<f64>.",
+  "group": "arith",
+  "hex": "0x12",
+  "name": "mul_f",
+  "cap": ""
+ },
+ {
+  "desc": "Divide f64 / vec<f64>.",
+  "group": "arith",
+  "hex": "0x13",
+  "name": "div_f",
+  "cap": ""
+ },
+ {
+  "desc": "Negate f64 / vec<f64>.",
+  "group": "arith",
+  "hex": "0x14",
+  "name": "neg_f",
+  "cap": ""
+ },
+ {
+  "desc": "Checked i64 addition.",
+  "group": "arith",
+  "hex": "0x18",
+  "name": "add_i",
+  "cap": ""
+ },
+ {
+  "desc": "Checked i64 subtraction.",
+  "group": "arith",
+  "hex": "0x19",
+  "name": "sub_i",
+  "cap": ""
+ },
+ {
+  "desc": "Checked i64 multiplication.",
+  "group": "arith",
+  "hex": "0x1a",
+  "name": "mul_i",
+  "cap": ""
+ },
+ {
+  "desc": "Checked i64 division.",
+  "group": "arith",
+  "hex": "0x1b",
+  "name": "div_i",
+  "cap": ""
+ },
+ {
+  "desc": "f64 greater-than comparison.",
+  "group": "cmp",
+  "hex": "0x20",
+  "name": "cmp_gt_f",
+  "cap": ""
+ },
+ {
+  "desc": "f64 less-than comparison.",
+  "group": "cmp",
+  "hex": "0x21",
+  "name": "cmp_lt_f",
+  "cap": ""
+ },
+ {
+  "desc": "f64 equality comparison.",
+  "group": "cmp",
+  "hex": "0x22",
+  "name": "cmp_eq_f",
+  "cap": ""
+ },
+ {
+  "desc": "i64 greater-than comparison.",
+  "group": "cmp",
+  "hex": "0x23",
+  "name": "cmp_gt_i",
+  "cap": ""
+ },
+ {
+  "desc": "i64 less-than comparison.",
+  "group": "cmp",
+  "hex": "0x24",
+  "name": "cmp_lt_i",
+  "cap": ""
+ },
+ {
+  "desc": "i64 equality comparison.",
+  "group": "cmp",
+  "hex": "0x25",
+  "name": "cmp_eq_i",
+  "cap": ""
+ },
+ {
+  "desc": "Select one of two values by a bool condition (third operand in immediate).",
+  "group": "select",
+  "hex": "0x30",
+  "name": "select",
+  "cap": ""
+ },
+ {
+  "desc": "Select value or zero by a mask.",
+  "group": "select",
+  "hex": "0x31",
+  "name": "select_zero",
+  "cap": ""
+ },
+ {
+  "desc": "Sum a vec<f64> to a scalar.",
+  "group": "select",
+  "hex": "0x40",
+  "name": "reduce_sum",
+  "cap": ""
+ },
+ {
+  "desc": "Count true lanes in a vec<bool>.",
+  "group": "select",
+  "hex": "0x41",
+  "name": "reduce_count",
+  "cap": ""
+ },
+ {
+  "desc": "Assert a value is finite and non-NaN.",
+  "group": "print",
+  "hex": "0x50",
+  "name": "assert_finite",
+  "cap": ""
+ },
+ {
+  "desc": "Print an f64 value.",
+  "group": "print",
+  "hex": "0x51",
+  "name": "print_f",
+  "cap": "stdio"
+ },
+ {
+  "desc": "Print an i64 value.",
+  "group": "print",
+  "hex": "0x52",
+  "name": "print_i",
+  "cap": "stdio"
+ },
+ {
+  "desc": "Forward jump when the condition is false.",
+  "group": "control",
+  "hex": "0x60",
+  "name": "jump_if_false",
+  "cap": ""
+ },
+ {
+  "desc": "Start a counted loop.",
+  "group": "control",
+  "hex": "0x61",
+  "name": "loop_start",
+  "cap": ""
+ },
+ {
+  "desc": "End a counted loop.",
+  "group": "control",
+  "hex": "0x62",
+  "name": "loop_end",
+  "cap": ""
+ },
+ {
+  "desc": "Current counted-loop index.",
+  "group": "control",
+  "hex": "0x63",
+  "name": "loop_index",
+  "cap": ""
+ },
+ {
+  "desc": "Byte length of a string.",
+  "group": "strings",
+  "hex": "0x70",
+  "name": "str_len",
+  "cap": ""
+ },
+ {
+  "desc": "Length of a bytes value.",
+  "group": "strings",
+  "hex": "0x71",
+  "name": "bytes_len",
+  "cap": ""
+ },
+ {
+  "desc": "Concatenate two strings.",
+  "group": "strings",
+  "hex": "0x72",
+  "name": "str_concat",
+  "cap": ""
+ },
+ {
+  "desc": "Concatenate two bytes values.",
+  "group": "strings",
+  "hex": "0x73",
+  "name": "bytes_concat",
+  "cap": ""
+ },
+ {
+  "desc": "String equality.",
+  "group": "strings",
+  "hex": "0x74",
+  "name": "str_eq",
+  "cap": ""
+ },
+ {
+  "desc": "String comparison (-1/0/1).",
+  "group": "strings",
+  "hex": "0x75",
+  "name": "str_cmp",
+  "cap": ""
+ },
+ {
+  "desc": "Bytes equality.",
+  "group": "strings",
+  "hex": "0x76",
+  "name": "bytes_eq",
+  "cap": ""
+ },
+ {
+  "desc": "Encode a string as bytes.",
+  "group": "strings",
+  "hex": "0x77",
+  "name": "str_to_bytes",
+  "cap": ""
+ },
+ {
+  "desc": "Decode bytes as UTF-8 string.",
+  "group": "strings",
+  "hex": "0x78",
+  "name": "bytes_to_str",
+  "cap": ""
+ },
+ {
+  "desc": "Format an i64 as decimal text.",
+  "group": "strings",
+  "hex": "0x79",
+  "name": "i64_to_str",
+  "cap": ""
+ },
+ {
+  "desc": "Format an f64 as shortest-round-trip text.",
+  "group": "strings",
+  "hex": "0x7a",
+  "name": "f64_to_str",
+  "cap": ""
+ },
+ {
+  "desc": "Parse an i64 from text.",
+  "group": "strings",
+  "hex": "0x7b",
+  "name": "str_to_i64",
+  "cap": ""
+ },
+ {
+  "desc": "Parse an f64 from text.",
+  "group": "strings",
+  "hex": "0x7c",
+  "name": "str_to_f64",
+  "cap": ""
+ },
+ {
+  "desc": "Print a string.",
+  "group": "strings",
+  "hex": "0x7d",
+  "name": "print_str",
+  "cap": "stdio"
+ },
+ {
+  "desc": "Byte slice of a string (char boundaries checked).",
+  "group": "strings",
+  "hex": "0x7e",
+  "name": "str_slice",
+  "cap": ""
+ },
+ {
+  "desc": "Slice of a bytes value.",
+  "group": "strings",
+  "hex": "0x7f",
+  "name": "bytes_slice",
+  "cap": ""
+ },
+ {
+  "desc": "Byte at an index.",
+  "group": "strings",
+  "hex": "0x80",
+  "name": "bytes_get",
+  "cap": ""
+ },
+ {
+  "desc": "Whether a string contains a substring.",
+  "group": "strings",
+  "hex": "0x81",
+  "name": "str_contains",
+  "cap": ""
+ },
+ {
+  "desc": "Print a boolean.",
+  "group": "strings",
+  "hex": "0x82",
+  "name": "print_bool",
+  "cap": "stdio"
+ },
+ {
+  "desc": "New arr_i64 with a fill value.",
+  "group": "arrays",
+  "hex": "0x88",
+  "name": "array_i64_new",
+  "cap": ""
+ },
+ {
+  "desc": "New arr_f64 with a fill value.",
+  "group": "arrays",
+  "hex": "0x89",
+  "name": "array_f64_new",
+  "cap": ""
+ },
+ {
+  "desc": "Length of an array.",
+  "group": "arrays",
+  "hex": "0x8a",
+  "name": "array_len",
+  "cap": ""
+ },
+ {
+  "desc": "Bounds-checked arr_i64 element.",
+  "group": "arrays",
+  "hex": "0x8b",
+  "name": "array_i64_get",
+  "cap": ""
+ },
+ {
+  "desc": "Copy-on-write arr_i64 element update.",
+  "group": "arrays",
+  "hex": "0x8c",
+  "name": "array_i64_set",
+  "cap": ""
+ },
+ {
+  "desc": "Bounds-checked arr_f64 element.",
+  "group": "arrays",
+  "hex": "0x8d",
+  "name": "array_f64_get",
+  "cap": ""
+ },
+ {
+  "desc": "Copy-on-write arr_f64 element update.",
+  "group": "arrays",
+  "hex": "0x8e",
+  "name": "array_f64_set",
+  "cap": ""
+ },
+ {
+  "desc": "Convert i64 to f64.",
+  "group": "convert",
+  "hex": "0x90",
+  "name": "i64_to_f64",
+  "cap": ""
+ },
+ {
+  "desc": "Convert f64 to i64 (truncating, range-checked).",
+  "group": "convert",
+  "hex": "0x91",
+  "name": "f64_to_i64",
+  "cap": ""
+ },
+ {
+  "desc": "Boolean negation.",
+  "group": "convert",
+  "hex": "0x92",
+  "name": "not_bool",
+  "cap": ""
+ },
+ {
+  "desc": "Boolean AND.",
+  "group": "convert",
+  "hex": "0x93",
+  "name": "and_bool",
+  "cap": ""
+ },
+ {
+  "desc": "Boolean OR.",
+  "group": "convert",
+  "hex": "0x94",
+  "name": "or_bool",
+  "cap": ""
+ },
+ {
+  "desc": "Parse JSON text.",
+  "group": "json",
+  "hex": "0xa0",
+  "name": "json_parse",
+  "cap": ""
+ },
+ {
+  "desc": "Serialize a JSON value.",
+  "group": "json",
+  "hex": "0xa1",
+  "name": "json_stringify",
+  "cap": ""
+ },
+ {
+  "desc": "JSON value type name.",
+  "group": "json",
+  "hex": "0xa2",
+  "name": "json_type",
+  "cap": ""
+ },
+ {
+  "desc": "Object member by key (missing key gives null).",
+  "group": "json",
+  "hex": "0xa3",
+  "name": "json_get",
+  "cap": ""
+ },
+ {
+  "desc": "Array element by index.",
+  "group": "json",
+  "hex": "0xa4",
+  "name": "json_at",
+  "cap": ""
+ },
+ {
+  "desc": "Length of a JSON array/object/string.",
+  "group": "json",
+  "hex": "0xa5",
+  "name": "json_len",
+  "cap": ""
+ },
+ {
+  "desc": "JSON number as i64 (integral, in range).",
+  "group": "json",
+  "hex": "0xa6",
+  "name": "json_as_i64",
+  "cap": ""
+ },
+ {
+  "desc": "JSON number as f64.",
+  "group": "json",
+  "hex": "0xa7",
+  "name": "json_as_f64",
+  "cap": ""
+ },
+ {
+  "desc": "JSON string as str.",
+  "group": "json",
+  "hex": "0xa8",
+  "name": "json_as_str",
+  "cap": ""
+ },
+ {
+  "desc": "JSON boolean as bool.",
+  "group": "json",
+  "hex": "0xa9",
+  "name": "json_as_bool",
+  "cap": ""
+ },
+ {
+  "desc": "The JSON null value.",
+  "group": "json",
+  "hex": "0xaa",
+  "name": "json_null",
+  "cap": ""
+ },
+ {
+  "desc": "JSON number from i64.",
+  "group": "json",
+  "hex": "0xab",
+  "name": "json_from_i64",
+  "cap": ""
+ },
+ {
+  "desc": "JSON number from f64.",
+  "group": "json",
+  "hex": "0xac",
+  "name": "json_from_f64",
+  "cap": ""
+ },
+ {
+  "desc": "JSON string from str.",
+  "group": "json",
+  "hex": "0xad",
+  "name": "json_from_str",
+  "cap": ""
+ },
+ {
+  "desc": "JSON boolean from bool.",
+  "group": "json",
+  "hex": "0xae",
+  "name": "json_from_bool",
+  "cap": ""
+ },
+ {
+  "desc": "Append to a JSON array (null counts as empty array).",
+  "group": "json",
+  "hex": "0xaf",
+  "name": "json_push",
+  "cap": ""
+ },
+ {
+  "desc": "Set a JSON object member (null counts as empty object).",
+  "group": "json",
+  "hex": "0xb0",
+  "name": "json_set",
+  "cap": ""
+ },
+ {
+  "desc": "Unix epoch milliseconds.",
+  "group": "stdlib",
+  "hex": "0xb8",
+  "name": "time_now_ms",
+  "cap": "clock"
+ },
+ {
+  "desc": "Reseed the SplitMix64 PRNG.",
+  "group": "stdlib",
+  "hex": "0xb9",
+  "name": "random_seed",
+  "cap": "random"
+ },
+ {
+  "desc": "Next pseudo-random i64.",
+  "group": "stdlib",
+  "hex": "0xba",
+  "name": "random_next_i64",
+  "cap": "random"
+ },
+ {
+  "desc": "Pseudo-random value in [0, bound).",
+  "group": "stdlib",
+  "hex": "0xbb",
+  "name": "random_range",
+  "cap": "random"
+ },
+ {
+  "desc": "Pseudo-random f64 in [0, 1).",
+  "group": "stdlib",
+  "hex": "0xbc",
+  "name": "random_f64",
+  "cap": "random"
+ },
+ {
+  "desc": "Read a UTF-8 file (at most 16 MiB).",
+  "group": "stdlib",
+  "hex": "0xbd",
+  "name": "file_read_str",
+  "cap": "fs_read"
+ },
+ {
+  "desc": "Create/truncate and write a file; returns bytes written.",
+  "group": "stdlib",
+  "hex": "0xbe",
+  "name": "file_write_str",
+  "cap": "fs_write"
+ },
+ {
+  "desc": "Append to a file; returns bytes written.",
+  "group": "stdlib",
+  "hex": "0xbf",
+  "name": "file_append_str",
+  "cap": "fs_write"
+ },
+ {
+  "desc": "Whether a file exists.",
+  "group": "stdlib",
+  "hex": "0xc0",
+  "name": "file_exists",
+  "cap": "fs_read"
+ },
+ {
+  "desc": "Whether a string starts with a prefix.",
+  "group": "routing",
+  "hex": "0xc1",
+  "name": "str_starts_with",
+  "cap": ""
+ },
+ {
+  "desc": "Whether a string ends with a suffix.",
+  "group": "routing",
+  "hex": "0xc2",
+  "name": "str_ends_with",
+  "cap": ""
+ },
+ {
+  "desc": "Byte index of first occurrence, or -1.",
+  "group": "routing",
+  "hex": "0xc3",
+  "name": "str_index_of",
+  "cap": ""
+ },
+ {
+  "desc": "Whether text parses as JSON.",
+  "group": "routing",
+  "hex": "0xc4",
+  "name": "json_valid",
+  "cap": ""
+ },
+ {
+  "desc": "Create a closure with copied captures.",
+  "group": "closure",
+  "hex": "0xc5",
+  "name": "closure_new",
+  "cap": ""
+ },
+ {
+  "desc": "Read a captured value by index.",
+  "group": "closure",
+  "hex": "0xc6",
+  "name": "capture",
+  "cap": ""
+ },
+ {
+  "desc": "Call a closure value.",
+  "group": "closure",
+  "hex": "0xc7",
+  "name": "call_closure",
+  "cap": ""
+ },
+ {
+  "desc": "Read a module global.",
+  "group": "closure",
+  "hex": "0xc8",
+  "name": "global_get",
+  "cap": ""
+ },
+ {
+  "desc": "Write a module global; returns the stored value.",
+  "group": "closure",
+  "hex": "0xc9",
+  "name": "global_set",
+  "cap": ""
+ },
+ {
+  "desc": "Ok(i64) result value.",
+  "group": "closure",
+  "hex": "0xca",
+  "name": "result_ok",
+  "cap": ""
+ },
+ {
+  "desc": "Err(str) result value.",
+  "group": "closure",
+  "hex": "0xcb",
+  "name": "result_err",
+  "cap": ""
+ },
+ {
+  "desc": "Whether a result is Ok.",
+  "group": "closure",
+  "hex": "0xcc",
+  "name": "result_is_ok",
+  "cap": ""
+ },
+ {
+  "desc": "Unwrap Ok, or a runtime error carrying the Err message.",
+  "group": "closure",
+  "hex": "0xcd",
+  "name": "result_unwrap",
+  "cap": ""
+ },
+ {
+  "desc": "Unwrap Ok, or a default value.",
+  "group": "closure",
+  "hex": "0xce",
+  "name": "result_unwrap_or",
+  "cap": ""
+ },
+ {
+  "desc": "Err message, or empty string on Ok.",
+  "group": "closure",
+  "hex": "0xcf",
+  "name": "result_err_msg",
+  "cap": ""
+ },
+ {
+  "desc": "Unwrap Ok, or return the Err from the enclosing function.",
+  "group": "closure",
+  "hex": "0xd0",
+  "name": "result_try",
+  "cap": ""
+ },
+ {
+  "desc": "C-ABI FFI call returning an integer.",
+  "group": "closure",
+  "hex": "0xd1",
+  "name": "ffi_call_i64",
+  "cap": "ffi"
+ },
+ {
+  "desc": "C-ABI FFI call returning a copied C string.",
+  "group": "closure",
+  "hex": "0xd2",
+  "name": "ffi_call_str",
+  "cap": "ffi"
+ }
+]

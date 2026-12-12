@@ -1,27 +1,27 @@
 [
  {
   "t": "Pmd (.pd) — Uma linguagem de programação binária de 128 bits para agentes de IA",
-  "d": "Pmd (.pd) é uma linguagem de programação binária de 128 bits para agentes de IA: instruções fixas de 16 bytes que carregam algoritmo, agendamento de CPU e prova de segurança de memória.",
+  "d": "Agentes de IA emitem instruções binárias fixas de 16 bytes em forma SSA — vias tipadas, capabilities declaradas, recursão limitada — verificadas estaticamente antes de executar, depois executadas num interpretador ou compiladas para executáveis Linux autônomos.",
   "u": "/pt/",
   "k": "pmd binary language ai agents 128-bit opcode verifier"
  },
  {
-  "t": "Especificação binária do Pmd v1.0 (congelada)",
-  "d": "Resumo normativo do formato binário congelado .pd v1.0: PmdHeader, layout NodeFrame, tipos de ProofEntry, seções 5a/5b/5c, verificação e contrato de compatibilidade.",
+  "t": "Especificação binária do Pmd — formato binário versão 1.2",
+  "d": "Resumo da especificação atual do Pmd: magia PMDC, cabeçalho de 64 bytes, quadros SSA de 16 bytes, vias tipadas, capabilities, verificador, limites, MCP com 16 ferramentas, certificados de prova e repetição determinística.",
   "u": "/pt/spec/",
-  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+  "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "Cartão de referência ISA — 112 opcodes congelados",
-  "d": "Cartão de referência completo da ISA congelada v1.0 de 112 opcodes para Pmd (.pd): dados, aritmética, fluxo de controle, regiões, chamadas de sistema, sockets, canais, FFI.",
+  "t": "Cartão de referência ISA — 112 opcodes",
+  "d": "Referência completa dos 112 opcodes do Pmd (formato binário versão 1.2): constantes e funções, aritmética, strings, arrays, JSON, efeitos stdlib, closures, globais, result e FFI, com as capabilities exigidas.",
   "u": "/pt/isa/",
-  "k": "isa opcode reference card 112"
+  "k": "isa opcode reference card 112 PMDC"
  },
  {
   "t": "Referência CLI — pmd",
-  "d": "Referência completa da linha de comando do pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.",
+  "d": "A cadeia de ferramentas pmd autônoma não precisa de Cargo nem rustc depois de instalada. Comandos que executam um programa o verificam primeiro; falhas trazem código de diagnóstico estável, posição de quadro/linha e dica de reparo, com --json onde admitido.",
   "u": "/pt/cli/",
-  "k": "cli pmd new check build run trace certify verify-cert record replay"
+  "k": "cli pmd new check run build serve mcp lsp certify replay"
  },
  {
   "t": "Servidor MCP — pmd mcp",
@@ -30,20 +30,20 @@
   "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
-  "t": "Biblioteca padrão — 11 módulos",
-  "d": "A biblioteca padrão do Pmd: 11 módulos sem novos opcodes (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "t": "Biblioteca padrão — opcodes integrados",
+  "d": "A biblioteca padrão do Pmd é integrada à ISA de 112 opcodes: JSON, strings e bytes, arrays, tempo, aleatório, E/S de arquivos e ajudas de roteamento, controlados por capabilities.",
   "u": "/pt/stdlib/",
-  "k": "stdlib vec string hashmap http sqlite tls"
+  "k": "stdlib json strings arrays file io"
  },
  {
   "t": "Instalar o Pmd",
-  "d": "Instale o Pmd 1.0.4 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.",
+  "d": "Instale o Pmd 1.0.5 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.",
   "u": "/pt/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Criar e implantar sites com Pmd",
-  "d": "Pmd Web: geração de projeto com pmd new --web, pmd serve/dev, arquivos estáticos, /health, API JSON, implantação em VPS com systemd ou Nginx e limites honestos.",
+  "d": "Pmd Web no Pmd 1.0.5: pmd new --web gera um projeto web, pmd serve/dev executa um mini framework .pds com arquivos estáticos, /health e API JSON — além de implantação em VPS e limites honestos.",
   "u": "/pt/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "Benchmarks",
-  "d": "Benchmarks do Pmd: medições de referência (filtrar–elevar ao quadrado–somar 51.53 GB/s, servidor KV HTTP, Pmd-50 96% pass@1) — ainda não executadas novamente de forma independente para esta versão.",
+  "d": "Benchmarks Pmd 1.0.5: tabela entre linguagens contra Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contra Go, método e ressalvas.",
   "u": "/pt/benchmark/",
-  "k": "benchmark performance GB/s Pmd-50"
+  "k": "benchmark performance cross-language http"
  },
  {
   "t": "Roteiro",
-  "d": "Roteiro do Pmd: recursos lançados no 1.0.3 e fases do Pmd 1–5 (publicação, empacotamento, stdlib, ferramentas, prova).",
+  "d": "O Pmd 1.0.5 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.",
   "u": "/pt/roadmap/",
-  "k": "roadmap milestones phases"
+  "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Changelog do Pmd: 1.0.4 certificados de prova + replay determinístico (certify, verify-cert, record, replay; MCP 16 ferramentas); 1.0.3 ferramentas de análise para agentes; 1.0.2 benchmarks + suporte a IA.",
+  "d": "Changelog do Pmd: 1.0.5 benchmarks em 11 linguagens + otimizações; 1.0.4 certificados de prova + replay determinístico (certify, verify-cert, record, replay; MCP 16 ferramentas); 1.0.3 ferramentas de análise para agentes; 1.0.2 benchmarks + suporte a IA.",
   "u": "/pt/changelog/",
   "k": "changelog release history"
  },
  {
-  "t": "Whitepaper — Princípios fundamentais de uma linguagem binária para agentes de IA",
-  "d": "Resumo do whitepaper do Pmd v0.1: princípios fundamentais, resultados e citação.",
+  "t": "Whitepaper — princípios fundamentais de uma linguagem binária para agentes de IA",
+  "d": "Princípios fundamentais do Pmd (.pd): quadros SSA fixos de 16 bytes, verificação estática, capabilities declaradas, execução limitada e determinística, certificados de prova e repetição, com medidas 1.0.5 e limites honestos.",
   "u": "/pt/whitepaper/",
   "k": "whitepaper first principles citation"
  },

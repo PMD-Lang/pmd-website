@@ -8,6 +8,8 @@ page reuses the chrome (header/nav/footer/language switcher) of that
 language's existing Web page, which keeps all 12 languages consistent.
 
 Run: python3 build_cloud.py   (idempotent)
+The reused Web-page chrome carries the light/dark theme script, header
+theme toggle and logo swap, so rebuilt Cloud pages keep the theme.
 It also: adds a Cloud nav link to every existing page, and updates
 sitemap.xml, assets/search-<lang>.json, llms.txt and llms-full.txt.
 """
@@ -359,14 +361,14 @@ def cloud_page(lang):
     # head: title/description/canonical/hreflang/og follow the site convention
     # (canonical points at the English URL, as on every other page).
     page = re.sub(r"<title>.*?</title>",
-                  f"<title>{html.escape(t['title'])} (.pd)</title>", page, count=1)
+                  f"<title>{html.escape(t['title'])} — Pmd (.pd)</title>", page, count=1)
     page = re.sub(r'<meta name="description" content="[^"]*">',
                   f'<meta name="description" content="{html.escape(t["desc"], quote=True)}">', page, count=1)
     page = page.replace("https://pmdlang.com/web/", "https://pmdlang.com/cloud/")
     page = re.sub(r'(hreflang="[a-z-]+" href="https://pmdlang\.com(?:/[a-z]{2})?)/web/"',
                   r'\1/cloud/"', page)
     page = re.sub(r'<meta property="og:title" content="[^"]*">',
-                  f'<meta property="og:title" content="{html.escape(t["title"], quote=True)} (.pd)">', page, count=1)
+                  f'<meta property="og:title" content="{html.escape(t["title"], quote=True)} — Pmd (.pd)">', page, count=1)
     page = re.sub(r'<meta property="og:description" content="[^"]*">',
                   f'<meta property="og:description" content="{html.escape(t["desc"], quote=True)}">', page, count=1)
     page = page.replace(f'content="https://pmdlang.com{p}/web/"',
@@ -398,7 +400,7 @@ def patch_nav():
             if os.sep + "cloud" + os.sep in path:
                 continue
             s = open(path).read()
-            if "/cloud/\">Cloud</a>" in s:
+            if re.search(r'<nav[^>]*>.*?/cloud/"', s, re.S):
                 continue
             new, n = re.subn(r'(<a href="((?:/[a-z]{2})?)/web/"(?: class="active")?>Web</a>)',
                              r'\1\n<a href="\2/cloud/">Cloud</a>', s, count=1)

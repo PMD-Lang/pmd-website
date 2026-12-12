@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>標準ライブラリ — 11モジュール — Pmd (.pd)</title>
-<meta name="description" content="Pmd 標準ライブラリ：新規オペコードなしの 11 モジュール（vec、string、hashmap、io、http、sqlite、slab、json_tape、http_client、ws_frame、tls）。">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<title>標準ライブラリ — 組み込みオペコード — Pmd (.pd)</title>
+<meta name="description" content="112オペコードISAに組み込まれたPmd標準ライブラリ：JSON、文字列とバイト列、配列、時刻、乱数、ファイルI/O、ルーティングヘルパー。capabilityで制御。">
 <link rel="canonical" href="https://pmdlang.com/stdlib/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/stdlib/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/stdlib/">
@@ -38,18 +39,18 @@
 <meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
-<meta property="og:title" content="標準ライブラリ — 11モジュール — Pmd (.pd)">
-<meta property="og:description" content="Pmd 標準ライブラリ：新規オペコードなしの 11 モジュール（vec、string、hashmap、io、http、sqlite、slab、json_tape、http_client、ws_frame、tls）。">
+<meta property="og:title" content="標準ライブラリ — 組み込みオペコード — Pmd (.pd)">
+<meta property="og:description" content="112オペコードISAに組み込まれたPmd標準ライブラリ：JSON、文字列とバイト列、配列、時刻、乱数、ファイルI/O、ルーティングヘルパー。capabilityで制御。">
 <meta property="og:url" content="https://pmdlang.com/ja/stdlib/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -66,41 +67,22 @@
 <a href="/ja/whitepaper/">ホワイトペーパー</a>
 <a href="/ja/about/">概要</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-ja.json" type="search" placeholder="検索…" aria-label="検索"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/stdlib/">English</a><a href="/vi/stdlib/">Tiếng Việt</a><a href="/zh/stdlib/">中文</a><a href="/ja/stdlib/" class="active" aria-current="true">日本語</a><a href="/ko/stdlib/">한국어</a><a href="/ru/stdlib/">Русский</a><a href="/de/stdlib/">Deutsch</a><a href="/fr/stdlib/">Français</a><a href="/es/stdlib/">Español</a><a href="/pt/stdlib/">Português</a><a href="/it/stdlib/">Italiano</a><a href="/nl/stdlib/">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/stdlib/">English</a><a href="/vi/stdlib/">Tiếng Việt</a><a href="/zh/stdlib/">中文</a><a href="/ja/stdlib/" class="active" aria-current="true">日本語</a><a href="/ko/stdlib/">한국어</a><a href="/ru/stdlib/">Русский</a><a href="/de/stdlib/">Deutsch</a><a href="/fr/stdlib/">Français</a><a href="/es/stdlib/">Español</a><a href="/pt/stdlib/">Português</a><a href="/it/stdlib/">Italiano</a><a href="/nl/stdlib/">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="ライト/ダークテーマを切り替え" title="ライト/ダークテーマを切り替え" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
-
-<h1>標準ライブラリ — 11モジュール、新規オペコードなし</h1>
-<p>すべての stdlib モジュールは純粋な <code>.pds</code> で書かれ、 <code>pmd mcp</code>に組み込まれているため、エージェントはチェックアウトなしでコールドスタートから使える。短い名前は <code>pmd_link_modules</code>' <code>stdlib</code> の配列に渡す（<code>["vec"]</code>, <code>["slab", "json_tape"]</code>）、または逐語的なソースは <code>pmd://stdlib/&lt;name&gt;</code>.</p>
-<table>
-<tr><th>モジュール</th><th>ケーパビリティ</th><th>提供内容</th></tr>
-<tr><td><code>vec</code></td><td>CAP_NONE</td><td>リージョン上の拡張可能な型付きベクタ：push、pop、get/set、length、反復ヘルパー。</td></tr>
-<tr><td><code>string</code></td><td>CAP_NONE</td><td>バイトリージョン上の UTF-8 文字列処理：length、compare、search、slice、append。</td></tr>
-<tr><td><code>hashmap</code></td><td>CAP_NONE</td><td>オープンアドレス法ハッシュマップ。決定的な反復と有界プローブ。</td></tr>
-<tr><td><code>io</code></td><td>STDIO</td><td>stdin/stdout 上の行・バッファ I/O ヘルパー。明示的なエラーコード付き。</td></tr>
-<tr><td><code>http</code></td><td>NET</td><td>HTTP/1.1 サーバープリミティブ：リクエスト解析、ルーティング、レスポンス書き込み。</td></tr>
-<tr><td><code>sqlite</code></td><td>FFI</td><td>C-ABI FFI 経由の SQLite3：open、prepare、bind、step、カラム読み取り、finalize、close。</td></tr>
-<tr><td><code>slab</code></td><td>CAP_NONE</td><td>世代別 64 ビット <code>GenHandle</code> レコードアロケータ（O(1) フリーリスト、ABA セーフ、古いハンドルではトラップ 71）。</td></tr>
-<tr><td><code>json_tape</code></td><td>CAP_NONE</td><td>RFC 8259 JSON インデクサ：フラットな 64 ビット構造テープ、O(1) サブツリースキップ、UTF-16 サロゲートのアンエスケープ。</td></tr>
-<tr><td><code>http_client</code></td><td>CAP_NONE</td><td>インジェクション安全な HTTP/1.1 リクエストと WebSocket アップグレードのシリアライザ。ストリーミング・チャンクド・レスポンスパーサ（RFC 9112 のスマグリング拒否）。</td></tr>
-<tr><td><code>ws_frame</code></td><td>CAP_NONE</td><td>RFC 6455 WebSocket フレーミング：7/16/64 ビット長、32 ビット XOR マスキング。</td></tr>
-<tr><td><code>tls</code></td><td>FFI | DIVERGE</td><td>OpenSSL 3 Memory-BIO TLS 1.2/1.3 ラッパー（libssl + libcrypto）。Linux、macOS、Windows にまたがって対応。</td></tr>
-</table>
-<h2>例：stdlib とリンクする</h2>
-<pre><code>// via MCP
-pmd_link_modules({ modules: [myApp], stdlib: ["vec", "string"], entry: "app::main" })
-
-// via CLI
-pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::main</code></pre>
-<p>現在、一級の stdlib として欠けているもの：regex、datetime/timezone、random、crypto（SHA-256 は現在 FFI/OpenSSL 経由のみ）、より充実した filesystem/process/env API、ロギングとメトリクス。 <a href="/ja/roadmap/">ロードマップ</a>.</p>
-
+<h1>標準ライブラリ — ISAに組み込み</h1>
+<p>Pmdにはリンクする別モジュールライブラリがありません。標準ライブラリは112オペコード命令セット自体の一部なので、インタプリタでもネイティブでも全プログラムが同じ操作を同じ意味論で使えます。効果操作は宣言されたcapabilityで制御され、それ以外は純粋で境界チェックされます。</p>
+<table><tr><th>グループ</th><th>意味</th></tr><tr><td><strong>JSON</strong></td><td><code>json_parse</code>、<code>json_stringify</code>、<code>json_get</code>（キーなし → null）、<code>json_at</code>、<code>json_len</code>、<code>json_type</code>、<code>json_valid</code>、<code>json_push</code>、<code>json_set</code>、<code>json_as_*</code> / <code>json_from_*</code>変換。キー順序は保持され、入れ子は深さ128まで、パースエラーにはバイト位置が付きます。</td></tr><tr><td><strong>文字列とバイト列</strong></td><td>UTF-8の<code>str</code>（バイト長とスライス、文字境界チェック）と任意の<code>bytes</code>：連結、比較、contains、starts/ends-with、index-of、スライス、i64/f64との変換。連結結果は最大16 MiBです。</td></tr><tr><td><strong>配列</strong></td><td><code>arr_i64</code> / <code>arr_f64</code>、最大1,000,000要素、コピーオンライトの値意味論：<code>array_*_set</code>は新しい配列を返し入力は不変です。get/setは境界チェックされます。</td></tr><tr><td><strong>時刻と乱数</strong></td><td><code>time_now_ms</code>（cap <code>clock</code>）。SplitMix64 PRNG（cap <code>random</code>、暗号用ではない）は既定シード0で、シードなしでも決定的です。</td></tr><tr><td><strong>ファイルI/O</strong></td><td><code>file_read_str</code>と<code>file_exists</code>（cap <code>fs_read</code>）、<code>file_write_str</code>と<code>file_append_str</code>（cap <code>fs_write</code>）。読み取りは最大16 MiBで有効なUTF-8が必要です。capabilityはアクセス制御で、ディレクトリサンドボックスではありません。</td></tr><tr><td><strong>クロージャ、グローバル、result</strong></td><td>型付きキャプチャと固定<code>fn(i64) -&gt; i64</code>シグネチャのクロージャ、モジュールグローバル/定数（最大128、実行ごとにリセット）、早期エラー復帰の<code>result_try</code>付き<code>result_i64</code>。</td></tr><tr><td><strong>FFI</strong></td><td>C-ABI呼び出し（<code>ffi_call_i64</code>、<code>ffi_call_str</code>、cap <code>ffi</code>）：整数/ポインタサイズの引数と戻り値のみ。浮動小数点、構造体、コールバックなし。<code>cap ffi</code>は完全なネイティブコード信頼境界です。</td></tr><tr><td><strong>パッケージ</strong></td><td>組み込み以外の再利用はパッケージから：<code>pmd.toml</code>のローカルパス、ディレクトリレジストリ、git依存を<code>use &lt;package&gt;</code>でインポートし、<code>pmd.lock</code>でチェックサムロックします。</td></tr></table>
+<h2>まだないもの</h2>
+<p>組み込み集合に正規表現、日時/タイムゾーン、暗号、HTTPクライアントはありません。HTTP配信は<code>cap net</code>の後ろのホストランタイムで（Webページ参照）、TLSはリバースプロキシで終端します。ロードマップが計画を示します。このページは現在の112オペコード以上のことは主張しません。</p>
+<p><a href="/ja/isa/">ISAリファレンスカード — 112オペコード</a></p>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
-<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.0</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li></ul></div>
+<div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.2</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li><li><a href="/ja/web/">Web</a></li><li><a href="/ja/cloud/">Cloud</a></li></ul></div>
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

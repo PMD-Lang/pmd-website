@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>关于 Pmd — Pmd (.pd)</title>
 <meta name="description" content="关于 Pmd（.pd）：Pmd Language，MIT OR Apache-2.0。许可证与联系方式：thuong@pmdlang.com。">
 <link rel="canonical" href="https://pmdlang.com/about/">
@@ -43,13 +44,13 @@
 <meta property="og:url" content="https://pmdlang.com/zh/about/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -66,38 +67,27 @@
 <a href="/zh/whitepaper/">白皮书</a>
 <a href="/zh/about/" class="active">关于</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/about/">English</a><a href="/vi/about/">Tiếng Việt</a><a href="/zh/about/" class="active" aria-current="true">中文</a><a href="/ja/about/">日本語</a><a href="/ko/about/">한국어</a><a href="/ru/about/">Русский</a><a href="/de/about/">Deutsch</a><a href="/fr/about/">Français</a><a href="/es/about/">Español</a><a href="/pt/about/">Português</a><a href="/it/about/">Italiano</a><a href="/nl/about/">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/about/">English</a><a href="/vi/about/">Tiếng Việt</a><a href="/zh/about/" class="active" aria-current="true">中文</a><a href="/ja/about/">日本語</a><a href="/ko/about/">한국어</a><a href="/ru/about/">Русский</a><a href="/de/about/">Deutsch</a><a href="/fr/about/">Français</a><a href="/es/about/">Español</a><a href="/pt/about/">Português</a><a href="/it/about/">Italiano</a><a href="/nl/about/">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="切换浅色/深色主题" title="切换浅色/深色主题" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
-
 <h1>关于 Pmd</h1>
-<p>Pmd（.pd）是面向 AI 智能体的 128 位二进制编程语言：智能体无需敲出人类文本，而是直接发出已携带算法、CPU 调度方案与内存安全证明的固定 16 字节指令。它旨在取代 Rust 与 Go，成为 AI 生成的系统软件的语言——诚实地说，1.0.4 版本只是这条路的起点，而非终点。</p>
+<p>Pmd (.pd) 是面向 AI 智能体编写软件的二进制编程语言：固定 16 字节 SSA 指令帧、类型通道、声明的能力与有界执行，运行前静态验证。人与智能体编写符号 .pds 形式，与二进制 .pd 格式无损互转。</p>
 <h2>历史</h2>
-<div class="callout"><p><strong>Pmd 1.0.3 是首个公开版本</strong> （2026-12-11），属于 Pmd Language。它随附已冻结的 v1.0 二进制格式、112 条操作码 ISA、O(N) 验证器、四个零 LLVM 原生后端、11 个标准库模块与 MCP 服务器——这是 AI 生成的系统软件的完整基础，打包、WASI、更厚的标准库与编辑器工具仍在路上（见 <a href="/zh/roadmap/">路线图</a>).</p></div>
-<h2>Pmd 是什么（以及不是什么）</h2>
-<ul>
-<li><strong>是：</strong> 二进制优先的 ISA，具备已冻结的 v1.0 格式、O(N) 验证器、四个零 LLVM 原生后端、11 个标准库模块与面向智能体的 MCP 服务器。</li>
-<li><strong>不是：</strong> 尚不是可用于生产的 Rust/Go 替代品，也不是声称参考基准已独立复测。</li>
-<li><strong>将成为：</strong> 通用语言，具备包管理器、WASI、更厚的标准库与编辑器工具——见 <a href="/zh/roadmap/">路线图</a>.</li>
-</ul>
+<p>Pmd 1.0.5（2026-12-12）是当前版本：112 条操作码、二进制格式版本 1.2、解释器与 Linux x86_64/AArch64 的 AOT 编译器、Pmd Web、Lambda 运行时、包、LSP、帧调试器、智能体分析工具、带确定性重放的证明证书，以及 16 个工具的 MCP 服务器。这是通往智能体原生系统软件之路的起点，不是终点——Spec 页列出限制。</p>
 <h2>许可证</h2>
-<p>Pmd 采用双重许可 <strong>MIT OR Apache-2.0</strong>。你可以在任一许可下使用、修改与分发它，前提是 <code>NOTICE</code> 仓库中的署名在副本与衍生作品中得以保留。</p>
-<h2>联系方式</h2>
-<ul>
-<li>邮箱： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>
-<li>源代码： <a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
-<li>网站： <a href="https://pmdlang.com/">pmdlang.com</a></li>
-</ul>
-<h2>商标</h2>
-<p>“Pmd”与 Pmd 标志是 Pmd Language 的标识。</p>
-
+<p>Pmd 双重许可 MIT OR Apache-2.0。你可在任一许可证下使用、修改与分发，前提是在副本与衍生作品中保留仓库的 NOTICE 署名。</p>
+<h2>联系</h2>
+<ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>
+<li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
+<li><a href="https://github.com/PMD-Lang/pmd-website">github.com/PMD-Lang/pmd-website</a></li>
+<li><a href="https://pmdlang.com">pmdlang.com</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
-<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li></ul></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.2</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li><li><a href="/zh/web/">Web</a></li><li><a href="/zh/cloud/">Cloud</a></li></ul></div>
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

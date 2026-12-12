@@ -1,249 +1,20 @@
 """English page bodies, part 2: isa, cli, mcp, stdlib, install, benchmark,
 roadmap, changelog, whitepaper, about. <!--OPCODES--> is replaced by the
-generator with the 112-opcode table from assets/opcodes.json."""
+generator with the 112-opcode table from assets/opcodes.json.
+Synchronized with the live EN pages (theme/ISA/Spec rewrite, 1.0.5)."""
 
-ISA = """
-<h1>ISA reference card — 112 frozen opcodes</h1>
-<p><span class="badge green">FROZEN v1.0</span> <span class="badge">0x01–0xd2</span> <span class="badge">14 ProofRuleKinds</span></p>
-<p>Every Pmd program is a flat, single-pass forward SSA graph of fixed 16-byte <code>NodeFrame</code> instructions. Every operand must point to a strictly earlier node (or a function-relative node inside <code>Func</code>..<code>End</code>). Use the table below as the authoritative quick reference; the normative text is the <a href="/spec/">v1.0 spec</a>.</p>
-<div class="toc"><strong>Opcode groups</strong><ul>
-<li><a href="#g-data">Data, constants &amp; locals — 0x01–0xd2 (9)</a></li>
-<li><a href="#g-arith">Arithmetic, math, reductions &amp; bitwise — 0x10–0x2F, 0x38–0x39 (34)</a></li>
-<li><a href="#g-io">Hardware I/O &amp; contract — 0x30, 0x40 (2)</a></li>
-<li><a href="#g-control">Control flow, functions &amp; dispatch — 0x50–0x5C (13)</a></li>
-<li><a href="#g-region">Regions, typestate &amp; columnar bridge — 0x60–0x6B (12)</a></li>
-<li><a href="#g-syscall">OS arguments, filesystem, clock &amp; exit — 0x70–0x78 (9)</a></li>
-<li><a href="#g-net">Sockets &amp; epoll — 0x79–0x84 (12)</a></li>
-<li><a href="#g-chan">Channels, eventfd &amp; worker tasks — 0x85–0x90 (12)</a></li>
-<li><a href="#g-ffi">C-ABI FFI — 0x91–0x92 (2)</a></li>
-</ul></div>
-<p><label>Filter opcodes: <input id="isa-filter" type="search" placeholder="e.g. RegionLoad, 0x63, epoll…" style="background:#111827;border:1px solid #1e293b;color:#f8fafc;border-radius:8px;padding:7px 10px;width:280px"></label></p>
-<!--OPCODES-->
-<h2>Node syntax</h2>
-<pre><code>node $&lt;name&gt; = &lt;Opcode&gt; &lt;lane&gt; [fg=0] [pol=l1|simd|multicore|gpu] [proof=0] [tok=pure|read(a,v)|consume(a,v)] &lt;operands&gt;
-output $&lt;label&gt;</code></pre>
-<ul>
-<li><strong>Type lanes</strong>: <code>f64x1</code>, <code>f64x4</code>, <code>f64x8</code>, <code>i64x1</code>, <code>u8x1</code>, <code>maskx1</code>, <code>maskx4</code>, <code>maskx8</code>.</li>
-<li><strong>Schedule hints</strong>: <code>fg=0..63</code> (fusion group), <code>pol=l1</code> (AutoL1Tile), <code>pol=simd</code> (SimdStream), <code>pol=multicore</code> (MultiCore), <code>pol=gpu</code> (GpuDispatch).</li>
-<li><strong>Linear tokens</strong>: <code>tok=pure</code>, <code>tok=read(arena, ver)</code>, <code>tok=consume(arena, ver)</code> — version starts at 1; a mutation consumes it and advances to ver + 1.</li>
-<li><strong>Header directives</strong>: <code>cap</code>, <code>arena</code>, <code>export</code>/<code>import</code>, <code>data seg</code>, <code>br_table</code>, <code>call_table</code>, <code>chan</code>, <code>ffi</code>, <code>const</code>, <code>record</code>. <code>output $label</code> must be last.</li>
-</ul>
-<h2>Worked examples</h2>
-<p>Three minimal programs covering the main tiers. Paste them into <code>.pds</code> files and run <code>pmd check</code> / <code>pmd run</code>.</p>
-<pre><code># Tier A — columnar SIMD: sum x &gt; 5.0
-cap 0x0
-arena 0 len=8 lane=f64x8
-node $x = ArenaInput f64x8 fg=1 pol=simd tok=read(0,1) a=0 b=0
-node $c = ConstF64 f64x1 fg=1 pol=simd const=5.0
-node $m = CmpGt maskx8 fg=1 pol=simd a=$x b=$c
-node $s = SelectZero f64x8 fg=1 pol=simd a=$m b=$x
-node $r = ReduceSum f64x1 fg=1 pol=simd a=$s b=0
-node $o = AssertContract f64x1 fg=1 pol=simd a=$r b=0
-output $o</code></pre>
-<pre><code># Tier B — structured core: sum bytes in u8:input
-cap 0x0
-proof 1 rule=loop_bound target=0 lo=0 hi=1024 witness=0
-proof 2 rule=region_decl target=0 lo=0 hi=1024 witness=u8:input
-node $z = ConstI64 i64x1 const_i64=0
-node $one = ConstI64 i64x1 const_i64=1
-node $n = RegionLen i64x1 a=0 b=0
-node $s0 = LocalSet i64x1 a=0 b=$z
-node $s1 = LocalSet i64x1 a=1 b=$z
-node $blk = Block i64x1 a=0 b=0
-node $lp = Loop i64x1 proof=1 a=0 b=0
-node $i = LocalGet i64x1 a=0 b=0
-node $lt = CmpLt maskx1 a=$i b=$n
-node $done = MaskNot maskx1 a=$lt b=0
-node $exit = BrIf i64x1 a=$done b=1
-node $b = RegionLoad u8x1 a=0 b=$i
-node $bi = Cast i64x1 a=$b b=0
-node $acc = LocalGet i64x1 a=1 b=0
-node $acc2 = Add i64x1 a=$acc b=$bi
-node $sa = LocalSet i64x1 a=1 b=$acc2
-node $i2 = Add i64x1 a=$i b=$one
-node $si = LocalSet i64x1 a=0 b=$i2
-node $cont = Br i64x1 a=0 b=0
-node $e1 = End i64x1 a=0 b=0
-node $e2 = End i64x1 a=0 b=0
-node $res = LocalGet i64x1 a=1 b=0
-output $res</code></pre>
-<pre><code># Tier D — CLI args &amp; exit (cap STDIO)
-cap STDIO
-proof 1 rule=region_decl target=0 lo=0 hi=64 witness=u8:plain
-node $n64 = ConstI64 i64x1 const_i64=64
-node $z = ConstI64 i64x1 const_i64=0
-node $fd1 = ConstI64 i64x1 const_i64=1
-node $rn = RegionNew u8x1 a=0 b=$n64
-node $len = SysArgv i64x1 a=$z b=0 c=$z d=$n64
-node $w = SysWrite i64x1 a=$fd1 b=0 c=$z d=$len
-node $ex = SysExit i64x1 a=$z b=0
-output $z</code></pre>
-<script>
-(function(){var f=document.getElementById("isa-filter");if(!f)return;
-f.addEventListener("input",function(){var q=f.value.trim().toLowerCase();
-document.querySelectorAll("table.opcodes tbody tr").forEach(function(r){
-r.style.display=(!q||r.textContent.toLowerCase().indexOf(q)>=0)?"":"none";});});})();
-</script>
-"""
+ISA = '<h1>ISA reference card — 112 opcodes</h1>\n<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">.pd v1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span></p>\n<p>Pmd 1.0.5 uses the .pd binary format v1.2 (magic <code>PMDC</code>). Every instruction is a fixed 16-byte frame in SSA form: the destination slot is the frame\'s own index, and operands may only reference earlier frames of the same segment (a function body or main). The table below lists all 112 opcodes, 0x01–0xd2, grouped as in SPEC.md, with the capability each effect opcode requires.</p>\n<p>Frame layout: byte 0 opcode, byte 1 result lane, byte 2 flags, byte 3 reserved, bytes 4–7 source A frame index (i32, -1 = none), bytes 8–11 source B, bytes 12–15 immediate (index, third operand, or jump target). All integers are little-endian.</p>\n<div class="toc"><strong>Group</strong><ul><li><a href="#g-core">Constants, arena and functions — 0x01–0x0b (11)</a></li><li><a href="#g-arith">Arithmetic — 0x10–0x1b (9)</a></li><li><a href="#g-cmp">Comparison — 0x20–0x25 (6)</a></li><li><a href="#g-select">Selection and reduction — 0x30–0x41 (4)</a></li><li><a href="#g-print">Assertions and printing — 0x50–0x52 (3)</a></li><li><a href="#g-control">Control flow — 0x60–0x63 (4)</a></li><li><a href="#g-strings">Strings and bytes — 0x70–0x82 (19)</a></li><li><a href="#g-arrays">Arrays — 0x88–0x8e (7)</a></li><li><a href="#g-convert">Conversions and logic — 0x90–0x94 (5)</a></li><li><a href="#g-json">JSON — 0xa0–0xb0 (17)</a></li><li><a href="#g-stdlib">Time, random and file I/O — 0xb8–0xc0 (9)</a></li><li><a href="#g-routing">Routing helpers — 0xc1–0xc4 (4)</a></li><li><a href="#g-closure">Closures, globals, result and FFI — 0xc5–0xd2 (14)</a></li></ul></div>\n<p><label>Filter opcodes: <input id="isa-filter" class="filter-input" type="search" placeholder="const_f64, 0x63, json…"></label></p>\n<!--OPCODES-->\n<p>Three-operand opcodes (<code>select</code>, <code>str_slice</code>, <code>bytes_slice</code>, <code>array_i64_set</code>, <code>array_f64_set</code>, <code>json_set</code>) store the third operand\'s frame index in the immediate field. Checked i64 arithmetic traps on overflow and division by zero; array, string and JSON indexing is bounds-checked with deterministic errors.</p>\n<h2>Type lanes</h2>\n<p>Lanes: <code>f64</code>, <code>i64</code>, <code>bool</code>, <code>vec&lt;f64&gt;</code>, <code>vec&lt;bool&gt;</code>, <code>str</code>, <code>bytes</code>, <code>arr_i64</code>, <code>arr_f64</code>, <code>json</code>, <code>args</code> (call argument list), <code>closure</code> and <code>result_i64</code>. There is no implicit conversion; scalar f64 broadcasts against vec&lt;f64&gt; in arithmetic and comparisons.</p>\n<h2>Capabilities</h2>\n<p>Effect opcodes require a capability declared in the header: <code>stdio</code> (printing), <code>fs_read</code>, <code>fs_write</code>, <code>net</code> (HTTP handler programs), <code>clock</code>, <code>random</code> and <code>ffi</code>. The verifier rejects a frame whose capability was not granted, and <code>pmd run</code> always verifies first, so ungranted effects never execute.</p>\n<h2>Example (.pds)</h2>\n<p>The symbolic text form assembles to the same frames; <code>pmd decompile</code> output is re-assemblable.</p>\n<pre><code>cap stdio\nlimit call_depth 64\nlimit call_budget 10000\nfn fact(i64) -&gt; i64 {\n  %n = param 0\n  %one = const_i64 1\n  %two = const_i64 2\n  %is_base = cmp_lt_i %n %two\n  %j = jump_if_false %is_base recurse\n  %r = return %one\n  label recurse:\n  %n1 = sub_i %n %one\n  %rec = call fact %n1\n  %res = mul_i %n %rec\n  %out = return %res\n}\n%ten = const_i64 10\n%f = call fact %ten\n%p = print_i %f</code></pre>\n<script>\ndocument.getElementById(\'isa-filter\').addEventListener(\'input\',function(e){var q=e.target.value.toLowerCase();document.querySelectorAll(\'table.opcodes tr\').forEach(function(r,i){if(i===0||r.querySelector(\'th\'))return;r.style.display=r.textContent.toLowerCase().indexOf(q)>=0?\'\':\'none\';});});\n</script>'
 
-CLI = """
-<h1>CLI reference — <code>pmd</code></h1>
-<p>The standalone <code>pmd</code> toolchain needs no Cargo or rustc once installed. Every command verifies before it executes; failures are reported as structured <code>PMD-E001..PMD-E093</code> diagnostics (add <code>--json</code> where supported).</p>
-<div class="toc"><strong>Commands</strong><ul>
-<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#version">pmd version</a></li>
-</ul></div>
-<pre><code>pmd &lt;COMMAND&gt; [ARGS]
+CLI = '<section class="card"><p><strong>Pmd 1.0.5 — proof certificates and deterministic replay:</strong> <code>pmd certify</code> issues a JSON proof certificate for a verified program (canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal); <code>pmd verify-cert</code> independently re-verifies the program and recomputes every field, so tampering, a different program, or raised limits fail with exit 1. It is not a cryptographic signature — there is no key, so anyone can certify a program that truly verifies, but the certificate cannot validate for a different program, capability set, or limits. <code>pmd record</code> records every clock/random/file/FFI/print effect into a hash-chained recording (including handlers via <code>--call</code>); <code>pmd replay</code> re-runs from the recorded outputs without reading the clock/RNG, touching files, or calling FFI, and exits 1 on divergence. Replay is interpreter-only (native binaries do not record/replay), and recordings contain effect data, so treat them as sensitive. All four are also MCP tools — 16 total (new: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>\n<section class="card"><p><strong>Pmd 1.0.3 — agent analysis tools:</strong> <code>pmd repair</code> turns a broken program into a structured diagnostic plus machine-readable patches, applying safe fixes (missing capability, unambiguous opcode/capability typo) in a loop until it verifies; <code>pmd audit</code> reports declared vs used capabilities and every effect site with an allow/deny policy verdict for CI; <code>pmd diff</code> compares two programs by canonical SHA-256 fingerprint (comments and SSA renames are invisible) with opcode/capability/signature changes and behavior-risk flags; <code>pmd budget</code> estimates executed frames (constant loops folded), call depth/calls, and arena memory against caller budgets. All four are also MCP tools (12 total), support <code>--json</code>, use CI exit codes, and never execute the analyzed program.</p></section>\n\n<h1>CLI reference — pmd</h1>\n<p>The standalone pmd toolchain needs no Cargo or rustc once installed. Commands that execute a program verify it first; failures carry a stable diagnostic code, frame/line position and a fix hint, with --json where supported.</p>\n<table><tr><th>Command</th><th>What it does</th></tr><tr><td><code>pmd new &lt;dir&gt; [--web|--lambda]</code></td><td>Scaffold a hello, web or Lambda project.</td></tr><tr><td><code>pmd check &lt;file&gt;</code></td><td>Assemble and statically verify; never executes.</td></tr><tr><td><code>pmd run &lt;file&gt;</code></td><td>Verify and run in the interpreter.</td></tr><tr><td><code>pmd build &lt;file&gt; [-o out] [--target pd|x86_64|aarch64]</code></td><td>.pd bytecode (default) or a standalone native Linux ELF.</td></tr><tr><td><code>pmd serve [dir] / pmd dev</code></td><td>Pmd Web HTTP server (default 127.0.0.1:8080); dev is an alias.</td></tr><tr><td><code>pmd inspect / decompile</code></td><td>Header and function table; re-assemblable .pds listing.</td></tr><tr><td><code>pmd fmt [file...] [--check]</code></td><td>Canonical .pds formatting; idempotent.</td></tr><tr><td><code>pmd install [--locked] / publish</code></td><td>Resolve path/registry/git dependencies; pmd.lock checksums.</td></tr><tr><td><code>pmd repair / audit / diff / budget</code></td><td>Agent analysis tools; none executes the analyzed program.</td></tr><tr><td><code>pmd certify / verify-cert</code></td><td>Issue and independently check a proof certificate.</td></tr><tr><td><code>pmd record / replay</code></td><td>Record capability effects; replay them deterministically.</td></tr><tr><td><code>pmd debug / trace</code></td><td>Frame debugger (stdin commands) and per-frame tracer.</td></tr><tr><td><code>pmd mcp / lsp</code></td><td>MCP server (16 tools) and language server, both over stdio.</td></tr><tr><td><code>pmd lambda-run</code></td><td>AWS Lambda custom-runtime loop.</td></tr><tr><td><code>pmd --version</code></td><td>Print the toolchain version (1.0.5).</td></tr></table>\n<pre><code>cap stdio\nlimit call_depth 64\nlimit call_budget 10000\nfn fact(i64) -&gt; i64 {\n  %n = param 0\n  %one = const_i64 1\n  %two = const_i64 2\n  %is_base = cmp_lt_i %n %two\n  %j = jump_if_false %is_base recurse\n  %r = return %one\n  label recurse:\n  %n1 = sub_i %n %one\n  %rec = call fact %n1\n  %res = mul_i %n %rec\n  %out = return %res\n}\n%ten = const_i64 10\n%f = call fact %ten\n%p = print_i %f</code></pre>'
 
-new &lt;dir&gt;             Create a new pure Pmd project (pmd.toml, src/main.pds, data/arena_0.bin)
-check [--module] [--json] [file]
-                      Run the single-pass O(N) static verifier (defaults to src/main.pds)
-link [--json] &lt;mods...&gt; -o &lt;out.pd&gt; [--entry &lt;name&gt;] [--cap &lt;hex&gt;]
-                      Verify and link modular .pd/.pds files into one verified .pd executable
-build [--target x86_64|aarch64|aarch64-macos|x86_64-windows] [file]
-                      Pack .pds -&gt; build/*.pd and compile a standalone native binary
-run [--tier0 | --diff-ro] [file] [-- &lt;args...&gt;]
-                      Verify and execute (.pd/.pds); dual Tier 0 == AOT for pure compute
-autotune [file]       Autotune the hardware ScheduleHint (AutoL1Tile, SimdStream, MultiCore)
-trace [file]          Execute in white-box trace mode (per-node min/max/sum/NaN/samples)
-inspect &lt;file&gt;      Disassemble a .pd or .pds file into a 128-bit NodeFrame table
-decompile &lt;file.pd&gt; Decompile a binary .pd graph into lossless .pds symbolic text
-report-issue [OPTS]   Draft, deduplicate, sanitize, confirmation-gate GitHub issue reports
-version               Print the Pmd toolchain version</code></pre>
+MCP = '\n<h1>MCP server — <code>pmd mcp</code></h1>\n<section class="card"><h2>Pmd 1.0.5 — MCP: 16 tools, proof certificates, deterministic replay</h2><p>The MCP server now exposes <strong>16 tools</strong> — the previous 12 (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) plus <code>certify</code> (issue a JSON proof certificate: fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal), <code>verify_cert</code> (independently re-verify and recompute every field; tampering, a different program, or raised limits are invalid), <code>record</code> (hash-chained recording of every clock/random/file/FFI/print effect, including handlers via <code>--call</code>) and <code>replay</code> (deterministic re-run from recorded outputs — no clock/RNG reads, no file access, no FFI calls; divergence is an error). Honest limits: a certificate is not a cryptographic signature (no key — anyone can certify a program that truly verifies, but it cannot validate for a different program, capability set, or limits); record/replay run in the interpreter only, not in native binaries; recordings contain effect data, so treat them as sensitive.</p></section>\n<section class="card"><h2>Pmd 1.0.3 — MCP: 12 tools, structured diagnostics, llms/AGENTS</h2><p>The MCP server now exposes <strong>12 tools</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) with structured diagnostics (stable error code, frame/line position, fix hint), plus <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code>, and runnable <code>examples/agent/</code> programs for AI agents.</p></section>\n<section class="card"><p><strong>Pmd 1.0.3 — agent analysis tools:</strong> <code>pmd repair</code> turns a broken program into a structured diagnostic plus machine-readable patches, applying safe fixes (missing capability, unambiguous opcode/capability typo) in a loop until it verifies; <code>pmd audit</code> reports declared vs used capabilities and every effect site with an allow/deny policy verdict for CI; <code>pmd diff</code> compares two programs by canonical SHA-256 fingerprint (comments and SSA renames are invisible) with opcode/capability/signature changes and behavior-risk flags; <code>pmd budget</code> estimates executed frames (constant loops folded), call depth/calls, and arena memory against caller budgets. All four are also MCP tools (12 total), support <code>--json</code>, use CI exit codes, and never execute the analyzed program.</p></section>\n\n<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">16 tools</span> <span class="badge">resources</span></p>\n<p><code>pmd mcp</code> is a zero-dependency stdio MCP server that plugs straight into AI agent clients (Claude Code, Cursor, MCP-compatible harnesses). Agents assemble, verify, test, compile <code>.pd</code> programs without leaving the conversation — and every operation goes through the same O(N) verifier as the CLI. The server manifest is published at <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>\n<h2>Configuration</h2>\n<pre><code>{\n  "mcpServers": {\n    "pmd": {\n      "command": "pmd mcp",\n      "args": [],\n      "transport": "stdio"\n    }\n  }\n}</code></pre>\n<div class="notice"><b>Note:</b> <code>pmd mcp</code> has no <code>--help</code> flag — it is a stdio server and blocks waiting on stdin. Configure it in an MCP client; do not run it bare in a terminal.</div>\n<h2>The 16 tools</h2>\n<table>\n<tr><th>Tool</th><th>What it does</th></tr>\n<tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>\n<tr><td><code>run</code></td><td>Verify and execute in the interpreter; printed lines and duration.</td></tr>\n<tr><td><code>inspect</code></td><td>Counts, call limits, capabilities, function table.</td></tr>\n<tr><td><code>fmt</code></td><td>Format <code>.pds</code> source; formatted text and whether it changed.</td></tr>\n<tr><td><code>decompile</code></td><td>Re-assemblable <code>.pds</code> listing of a program.</td></tr>\n<tr><td><code>new</code></td><td>Scaffold a hello/web/lambda project; returns the files, or writes them to an explicit path.</td></tr>\n<tr><td><code>benchmark</code></td><td>Time interpreter vs native; min/median/mean ms, compile time, binary size, output match, median speedup.</td></tr>\n<tr><td><code>explain</code></td><td>Explain a program (functions, capabilities, limits, opcode mix) or an error (stable code, frame/line, fix hint).</td></tr>\n<tr><td><code>repair</code></td><td>Repair loop: diagnostic + machine-readable patches; safe fixes applied until it verifies.</td></tr>\n<tr><td><code>audit</code></td><td>Capability audit: declared vs used, effect sites, allow/deny policy verdict.</td></tr>\n<tr><td><code>diff</code></td><td>Semantic diff by canonical SHA-256 fingerprint, with behavior-risk flags.</td></tr>\n<tr><td><code>budget</code></td><td>Static budget estimate: executed frames, call depth/calls, arena memory vs caller budgets.</td></tr>\n<tr><td><code>certify</code></td><td>Issue a JSON proof certificate for a verified program: canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal (default out: <code>&lt;file&gt;.cert.json</code>). Not a cryptographic signature — there is no key, so anyone can certify a program that truly verifies.</td></tr>\n<tr><td><code>verify_cert</code></td><td>Independently check a certificate: re-verify the program and recompute every field. Tampering, a different program, a different capability set, or raised limits are invalid and exit 1.</td></tr>\n<tr><td><code>record</code></td><td>Run in the interpreter recording every clock/random/file/FFI/print effect into a hash-chained recording (default out: <code>&lt;file&gt;.recording.json</code>); <code>--call FN --arg S ...</code> records one handler/function call. Recordings contain effect data — treat them as sensitive.</td></tr>\n<tr><td><code>replay</code></td><td>Deterministic replay from a recording: recorded effect outputs are fed back without reading the clock/RNG, touching files, or calling FFI; divergence exits 1. Interpreter-only — native binaries do not record/replay.</td></tr>\n</table>\n<h2>Embedded resources </h2>\n<ul>\n<li><code>pmd://spec</code> — the full specification (SPEC.md, embedded).</li>\n<li><code>pmd://readme</code> — README.md (English + Vietnamese, embedded).</li>\n<li><code>pmd://opcodes</code> — all 112 opcodes with byte codes and required capabilities.</li>\n<li><code>pmd://llms</code> / <code>pmd://llms-full</code> — llms.txt / llms-full.txt agent references.</li>\n<li><code>pmd://agents</code> — AGENTS.md: how to write correct <code>.pds</code>, common errors and fixes.</li>\n<li><code>pmd://examples/*</code> and <code>pmd://examples/agent/{hello,web_handler,json_api,file_io}</code> — bundled runnable examples.</li>\n</ul>\n<h2>Typical agent workflow</h2>\n<pre><code>1. read pmd://agents + pmd://opcodes   # ground before writing\n2. check(source=...)                  # assemble + verify the draft\n3. explain(error=...)                 # stable code, frame/line, fix hint\n4. run(source=...)                    # execute and compare output\n5. benchmark(source=...)              # interpreter vs native timing\n6. new(template="web", path=...)      # scaffold when shipping</code></pre>\n<p>Failed tool calls return <code>structuredContent</code> with <code>ok: false</code>, a stable diagnostic <code>code</code> (e.g. <code>PMD_CAPABILITY</code>, <code>PMD_SSA_ORDER</code>), <code>frame</code>/<code>line</code> position and a fix <code>hint</code> — apply the hint instead of retrying blindly. Prompts: <code>write-program</code>, <code>review-program</code>, <code>explain-program</code>, <code>fix-program</code>.</p>\n'
 
-<h2 id="new">pmd new</h2>
-<pre><code>$ pmd new my-ai-pipeline &amp;&amp; cd my-ai-pipeline
-[PMD NEW] Created pure Pmd (.pd) project `my-ai-pipeline`
-  ├── pmd.toml          (Pmd project manifest)
-  ├── src/main.pds      (7-node 128-bit symbolic SSA-DAG program)
-  └── data/arena_0.bin  (32768 bytes = 4,096 x f64 columnar arena)</code></pre>
-<p><code>pmd.toml</code> declares name, version, entry (<code>src/main.pds</code>), binary and native outputs and the arena file. There is no <code>[dependencies]</code> section yet — modules are linked by explicit file paths (see <a href="#link">pmd link</a> and the <a href="/roadmap/">roadmap</a>).</p>
-
-<h2 id="check">pmd check</h2>
-<pre><code>$ pmd check
-[PMD CHECK OK] src/main.pds | Nodes=7 | FusionGroups=1 | OutputShape=Scalar | ZeroBoundsChecks=true | Cost(steps=20482, depth=1, stack_units=0, stack_bytes=0, region_bytes=32768)</code></pre>
-<p>Runs the single-pass O(N) verifier: topology, AffineToken ownership, region typestate, bounds proofs and capability gating. Use <code>--module</code> for linkable library modules and <code>--json</code> for structured <code>PMD-E*</code> diagnostics. <code>pmd check --shared</code> validates a C-ABI shared-library module.</p>
-
-<h2 id="link">pmd link</h2>
-<pre><code>$ pmd link stdlib/vec.pds lib.pds -o build/lib.pd --entry app::main
-$ pmd link --shared stdlib/vec.pds lib.pds -o build/lib.pd   # Section 5d PDFX shared library</code></pre>
-<p>Verifies every input module, enforces zero capability escalation, checks exact FuncSig / region / channel agreement, relocates slots and proofs, strips Section 5b and re-verifies the linked executable. Order modules library-first, entry-last. Auto-windows proof tables beyond 1,000 proofs.</p>
-
-<h2 id="build">pmd build</h2>
-<pre><code>$ pmd build
-[PMD BUILD OK] src/main.pds -&gt; build/main.pd (192 B) + build/main (884 B ELF64 x86_64, SIMD=true, AVX2=true)
-$ pmd build --target aarch64-macos
-$ pmd build --shared --header build/lib.h -o build/libdemo.so build/lib.pd</code></pre>
-<p>Targets: <code>x86_64</code> (Linux ELF64), <code>aarch64</code> (Linux ELF64), <code>aarch64-macos</code> (Mach-O 64), <code>x86_64-windows</code> (PE32+). Zero LLVM, zero external linker. <code>--shared</code> emits a position-independent C-ABI shared library (<code>.so</code> / <code>.dylib</code> / <code>.dll</code>) with trap-isolated <code>pmd_abi_result_t</code> landing pads; <code>--header</code> generates the matching C header.</p>
-
-<h2 id="run">pmd run</h2>
-<pre><code>$ pmd run
-[PMD RUN OK] Output=77999800.000000 (Tier0 Oracle=77999800.000000, Native ELF64=77999800.000000 in 342.1 us)
-$ pmd run --tier0 app.pd -- --input data.bin
-$ pmd run --diff-ro app.pd</code></pre>
-<p>Pure-compute programs run dual Tier 0 == AOT and compare results; OS-I/O programs run as a single native AOT binary. Arguments after <code>--</code> are passed to the guest program as <code>SysArgv</code>.</p>
-
-<h2 id="autotune">pmd autotune</h2>
-<pre><code>$ pmd autotune
-[PMD AUTOTUNE] best=MultiCore (0x12) reward=51.53 GB/s — tuned schedule written back to src/main.pds</code></pre>
-<p>Sweeps AutoL1Tile (0x10), SimdStream (0x11) and MultiCore (0x12) and keeps the fastest hardware schedule — the same one-byte mutation demonstrated on the <a href="/">homepage</a>.</p>
-
-<h2 id="trace">pmd trace</h2>
-<pre><code>$ pmd trace
-NODE  OPCODE        KIND       LEN     MIN        MAX        SUM/TRUES    NAN  SAMPLE[0..4]
-#0    ArenaInput    ColumnF64  4096    0.5000     249.5000   504608.0000  0    [0.500, 1.500, 2.500, 3.500]
-#3    Mul           ColumnF64  4096    0.2500     62250.2500 83627904.0  0    [0.250, 2.250, 6.250, 12.250]
-#5    ReduceSum     Scalar     1       77999800.0 77999800.0 77999800.0 0    [77999800.000]</code></pre>
-
-<h2 id="inspect">pmd inspect · pmd decompile</h2>
-<pre><code>$ pmd inspect build/main.pd     # 128-bit NodeFrame table
-$ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
-<p>Inspect anything, trust nothing blindly: any <code>.pd</code> binary can be disassembled and decompiled back to readable text at any time.</p>
-
-<h2 id="report">pmd report-issue</h2>
-<p>Drafts a GitHub issue with secret redaction, deduplication (fingerprint <code>pmd-fp:&lt;16-hex&gt;</code>) and a confirmation token. Preview by default; submission requires <code>--submit --confirm-token &lt;tok&gt; --yes</code>. Toolchain bugs route to the Pmd repository; application bugs route to the current project.</p>
-
-<h2 id="version">pmd version</h2>
-<pre><code>$ pmd --version
-pmd 1.0.4 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
-<p>Companion binaries: <code>pmd mcp</code> (MCP server — see <a href="/mcp/">MCP</a>) and <code>pmd bench</code> (benchmarks and fuzzing, including <code>--fuzz</code>).</p>
-"""
-
-MCP = """
-<h1>MCP server — <code>pmd mcp</code></h1>
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 tools</span> <span class="badge">14 resources</span></p>
-<p><code>pmd mcp</code> is a zero-dependency stdio MCP server that plugs straight into AI agent clients (Claude Code, Cursor, MCP-compatible harnesses). Agents assemble, verify, test, autotune and compile <code>.pd</code> programs without leaving the conversation — and every operation goes through the same O(N) verifier as the CLI. The server manifest is published at <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
-<h2>Configuration</h2>
-<pre><code>{
-  "mcpServers": {
-    "pmd": {
-      "command": "pmd mcp",
-      "args": [],
-      "transport": "stdio"
-    }
-  }
-}</code></pre>
-<div class="notice"><b>Note:</b> <code>pmd mcp</code> has no <code>--help</code> flag — it is a stdio server and blocks waiting on stdin. Configure it in an MCP client; do not run it bare in a terminal.</div>
-<h2>The 11 tools</h2>
-<table>
-<tr><th>Tool</th><th>What it does</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>Read the embedded 112-opcode ISA card, filter by topic or opcode name, or inspect any of the 11 stdlib modules with ready-to-paste caller templates.</td></tr>
-<tr><td><code>pmd_assemble_and_verify</code></td><td>Assemble <code>.pds</code> text into a <code>.pd</code> binary and run the O(N) verifier (&lt; 0.1 ms). Modes: executable / module; text / JSON output.</td></tr>
-<tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>Return a deterministic JSON diagnostic with a stable <code>PMD-E*</code> code, expected/actual context, a repair hint and a concrete <code>.pds</code> example fix.</td></tr>
-<tr><td><code>pmd_link_modules</code></td><td>Verify and deterministically link 1–32 <code>.pds</code> modules (stdlib prependable), with zero-escalation capability enforcement; supports shared-library (<code>PDFX</code>) linking and <code>.pd</code> file output.</td></tr>
-<tr><td><code>pmd_decompile_and_inspect</code></td><td>Decode, verify and losslessly decompile (<code>.pds</code>) or disassemble (NodeFrame table) a <code>.pd</code> binary from hex, path or <code>.pds</code> source.</td></tr>
-<tr><td><code>pmd_test_differential</code></td><td>Prove Tier 0 == native AOT (structured programs) or Tier 0/1/2 equivalence on synthetic arenas (columnar pipelines). Accepts <code>.pds</code>, <code>.pd</code> path or hex.</td></tr>
-<tr><td><code>pmd_autotune_schedule</code></td><td>Sweep AutoL1Tile / SimdStream / MultiCore on synthetic arenas and return the tuned <code>.pds</code>.</td></tr>
-<tr><td><code>pmd_compile_standalone</code></td><td>Compile to a standalone native executable (Linux ELF64, macOS Mach-O 64, Windows PE32+ .exe) or a C-ABI shared library, optionally with a C header.</td></tr>
-<tr><td><code>pmd_trace</code></td><td>White-box trace: per-node min, max, sum/trues, NaN/Inf count and samples.</td></tr>
-<tr><td><code>pmd_cas_intrinsics</code></td><td>List verified 64-bit content-addressed intrinsics (I64 sort, hash join, group-by, U8 SIMD scan).</td></tr>
-<tr><td><code>pmd_report_issue</code></td><td>Confirmation-gated issue reporter (preview by default; submit needs a matching token and explicit confirmation).</td></tr>
-</table>
-<h2>Embedded resources (14)</h2>
-<ul>
-<li><code>pmd://spec/isa-card</code> — complete 112-opcode ISA card.</li>
-<li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> diagnostics guide and repair loop.</li>
-<li><code>pmd://stdlib/catalog</code> — summary of all 11 stdlib modules.</li>
-<li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — verbatim <code>.pds</code> source of each module.</li>
-</ul>
-<h2>Typical agent workflow</h2>
-<pre><code>1. pmd_isa_reference(topic="isa_card")            # learn the format
-2. pmd_assemble_and_verify(pds_source="...")       # verify the draft
-3. pmd_diagnose_and_repair_hint(...)              # fix PMD-E* errors in one turn
-4. pmd_test_differential(...)                     # prove Tier 0 == AOT
-5. pmd_compile_standalone(...)                    # ship a native binary</code></pre>
-<p>Large stdlib links can exceed inline tool-output buffers: prefer the zero-token-copy <code>.pd</code> handoff — <code>pmd_link_modules(output_pd_path=…)</code>, then pass the <code>.pd</code> path to test / compile / trace.</p>
-"""
-
-STDLIB = """
-<h1>Standard library — 11 modules, zero new opcodes</h1>
-<p>Every stdlib module is written in pure <code>.pds</code> and embedded in <code>pmd mcp</code>, so agents can use them cold-start with no checkout. Pass short names in <code>pmd_link_modules</code>' <code>stdlib</code> array (<code>["vec"]</code>, <code>["slab", "json_tape"]</code>), or inspect verbatim source via <code>pmd://stdlib/&lt;name&gt;</code>.</p>
-<table>
-<tr><th>Module</th><th>Capability</th><th>What it provides</th></tr>
-<tr><td><code>vec</code></td><td>CAP_NONE</td><td>Growable typed vector over regions: push, pop, get/set, length, iteration helpers.</td></tr>
-<tr><td><code>string</code></td><td>CAP_NONE</td><td>UTF-8 string handling on byte regions: length, compare, search, slice, append.</td></tr>
-<tr><td><code>hashmap</code></td><td>CAP_NONE</td><td>Open-addressing hash map with deterministic iteration and bounded probes.</td></tr>
-<tr><td><code>io</code></td><td>STDIO</td><td>Line and buffer I/O helpers over stdin/stdout with explicit error codes.</td></tr>
-<tr><td><code>http</code></td><td>NET</td><td>HTTP/1.1 server primitives: request parsing, routing, response writing.</td></tr>
-<tr><td><code>sqlite</code></td><td>FFI</td><td>SQLite3 via C-ABI FFI: open, prepare, bind, step, column reads, finalize, close.</td></tr>
-<tr><td><code>slab</code></td><td>CAP_NONE</td><td>Generational 64-bit <code>GenHandle</code> record allocator (O(1) free-list, ABA-safe, trap 71 on stale handles).</td></tr>
-<tr><td><code>json_tape</code></td><td>CAP_NONE</td><td>RFC 8259 JSON indexer: flat 64-bit structural tape, O(1) subtree skip, UTF-16 surrogate unescaping.</td></tr>
-<tr><td><code>http_client</code></td><td>CAP_NONE</td><td>Injection-safe HTTP/1.1 request and WebSocket-upgrade serializer; streaming chunked response parser (RFC 9112 smuggling rejection).</td></tr>
-<tr><td><code>ws_frame</code></td><td>CAP_NONE</td><td>RFC 6455 WebSocket framing: 7/16/64-bit lengths, 32-bit XOR masking.</td></tr>
-<tr><td><code>tls</code></td><td>FFI | DIVERGE</td><td>OpenSSL 3 Memory-BIO TLS 1.2/1.3 wrapper (libssl + libcrypto), cross-mapped across Linux, macOS and Windows.</td></tr>
-</table>
-<h2>Example: link with stdlib</h2>
-<pre><code>// via MCP
-pmd_link_modules({ modules: [myApp], stdlib: ["vec", "string"], entry: "app::main" })
-
-// via CLI
-pmd link stdlib/vec.pds stdlib/string.pds app.pds -o build/app.pd --entry app::main</code></pre>
-<p>Missing as first-class stdlib today: regex, datetime/timezone, random, crypto (SHA-256 currently only via FFI/OpenSSL), fuller filesystem/process/env APIs, logging and metrics. See the <a href="/roadmap/">roadmap</a>.</p>
-"""
+STDLIB = '<h1>Standard library — built into the ISA</h1>\n<p>Pmd has no separate module library to link: the standard library is part of the 112-opcode instruction set itself, so every program — interpreter or native — gets the same operations with the same semantics. Effect operations are gated by declared capabilities; everything else is pure and bounds-checked.</p>\n<table><tr><th>Group</th><th>Meaning</th></tr><tr><td><strong>JSON</strong></td><td><code>json_parse</code>, <code>json_stringify</code>, <code>json_get</code> (missing key → null), <code>json_at</code>, <code>json_len</code>, <code>json_type</code>, <code>json_valid</code>, <code>json_push</code>, <code>json_set</code> and <code>json_as_*</code> / <code>json_from_*</code> conversions. Key order is preserved, nesting is capped at depth 128, and parse errors carry the byte position.</td></tr><tr><td><strong>Strings and bytes</strong></td><td>UTF-8 <code>str</code> (byte lengths and slices, char-boundary checked) and arbitrary <code>bytes</code>: concat, compare, contains, starts/ends-with, index-of, slices, and conversions to/from i64 and f64. Concatenation results are capped at 16 MiB.</td></tr><tr><td><strong>Arrays</strong></td><td><code>arr_i64</code> / <code>arr_f64</code>, at most 1,000,000 elements, copy-on-write value semantics: <code>array_*_set</code> returns a new array and leaves the input unchanged. Get/set are bounds-checked.</td></tr><tr><td><strong>Time and random</strong></td><td><code>time_now_ms</code> (cap <code>clock</code>); a SplitMix64 PRNG (cap <code>random</code>, not cryptographic) with default seed 0, so unseeded programs are still deterministic.</td></tr><tr><td><strong>File I/O</strong></td><td><code>file_read_str</code> and <code>file_exists</code> (cap <code>fs_read</code>); <code>file_write_str</code> and <code>file_append_str</code> (cap <code>fs_write</code>). Reads are capped at 16 MiB and must be valid UTF-8. Capabilities gate access; they are not a directory sandbox.</td></tr><tr><td><strong>Closures, globals, result</strong></td><td>Typed closure captures with the fixed <code>fn(i64) -&gt; i64</code> signature, module globals/constants (at most 128, reset per run), and <code>result_i64</code> with <code>result_try</code> for early error return.</td></tr><tr><td><strong>FFI</strong></td><td>C-ABI calls (<code>ffi_call_i64</code>, <code>ffi_call_str</code>, cap <code>ffi</code>): integer/pointer-sized arguments and returns, no floats, structs or callbacks. <code>cap ffi</code> is a full native-code trust boundary.</td></tr><tr><td><strong>Packages</strong></td><td>Reuse beyond the built-ins comes from packages: local path, directory-registry or git dependencies in <code>pmd.toml</code>, imported with <code>use &lt;package&gt;</code> and checksum-locked in <code>pmd.lock</code>.</td></tr></table>\n<h2>What is not there yet</h2>\n<p>No regex, datetime/timezone, crypto, or HTTP client in the built-in set; HTTP serving is the host runtime behind <code>cap net</code> (see the Web page), and TLS terminates at a reverse proxy. The roadmap lists what is planned — nothing on this page claims more than the current 112 opcodes provide.</p>\n<p><a href="/isa/">ISA reference card — 112 opcodes</a></p>'
 
 INSTALL = """
 <h1>Install Pmd</h1>
 <p><span class="badge amber">Release pipeline in progress</span></p>
-<div class="notice"><b>Status — read before installing:</b> the Pmd 1.0.4 release pipeline is not published yet. The GitHub repository <code>github.com/PMD-Lang/pmd</code> and the domain <code>pmdlang.com</code> are being set up; prebuilt release tarballs do not exist yet, so the one-line installer below will fail until the first release is cut. The source build below works today.</div>
+<div class="notice"><b>Status — read before installing:</b> the Pmd 1.0.5 release pipeline is not published yet. The GitHub repository <code>github.com/PMD-Lang/pmd</code> and the domain <code>pmdlang.com</code> are being set up; prebuilt release tarballs do not exist yet, so the one-line installer below will fail until the first release is cut. The source build below works today.</div>
 <h2>Option A — build from source (works today)</h2>
 <pre><code># 1. Install Rust (stable)
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
@@ -255,7 +26,7 @@ cd pmd
 
 # 3. Build and check
 cargo build --release
-./target/release/pmd --version   # pmd 1.0.4
+./target/release/pmd --version   # pmd 1.0.5
 
 # 4. Optional: install to ~/.cargo/bin
 cargo install --path .</code></pre>
@@ -277,131 +48,12 @@ pmd run        # Output=77999800.000000</code></pre>
 <p>Questions or problems? Mail <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a> or open an issue in the repository.</p>
 """
 
-BENCHMARK = """
-<h1>Benchmarks</h1>
-<div class="notice"><b>Honesty note:</b> every figure on this page is a <strong>reference measurement</strong> published with Pmd 1.0.4. <strong>None of it has been independently re-run for this release yet.</strong> Treat the numbers as reference results, not as independently verified Pmd results. Re-measurement on neutral hardware is tracked on the <a href="/roadmap/">roadmap</a>.</div>
-<h2>Filter–square–sum: one byte, 4.72×</h2>
-<p>Workload: 10,000,000 f64 values (80 MB) — filter &gt; 1000.0, square, sum. Changing only byte 2 (<code>schedule_hint</code>) of the multiply node:</p>
-<table>
-<tr><th>Implementation</th><th>Time</th><th>Throughput</th><th>vs C</th></tr>
-<tr><td>Imperative AoS + Vec::collect()</td><td>70.66 ms</td><td>1.13 GB/s</td><td>0.10×</td></tr>
-<tr><td>Idiomatic Rust SoA</td><td>19.12 ms</td><td>4.18 GB/s</td><td>0.38×</td></tr>
-<tr><td>Hand-written C/Rust, 8 accumulators</td><td>7.32 ms</td><td>10.92 GB/s</td><td>1.00×</td></tr>
-<tr><td>Pmd Tier 2 fused SIMD (0x11)</td><td>5.91 ms</td><td>13.53 GB/s</td><td>1.24×</td></tr>
-<tr><td>Pmd Tier 2 MultiCore (0x12)</td><td>3.19 ms</td><td>25.04 GB/s</td><td>2.29×</td></tr>
-<tr><td><strong>Pmd Tier 2 MultiCore + ZoneMap</strong></td><td><strong>1.55 ms</strong></td><td><strong>51.53 GB/s</strong></td><td><strong>4.72×</strong></td></tr>
-</table>
-<h2>Deep pipeline: Horner-50</h2>
-<p>50-step polynomial, 104 SSA nodes, 80 MB: the linear-scan YMM register allocator compiles a 3,872-byte standalone ELF64 binary in ~20.4 µs and executes in 106.58 ms — matching hand-written 8-accumulator C/Rust (107.96 ms), with zero LLVM.</p>
-<h2>HTTP key–value server</h2>
-<p>Standalone ≤ 64 KiB ELF64 on x86_64 and AArch64, &lt; 1.0 ms AOT codegen. Reference head-to-head: <strong>1.73×–2.84× requests/s vs Go <code>net/http</code></strong> and <strong>1.10×–2.30× vs Rust <code>axum</code></strong> on the reference bench.</p>
-<h2>Pmd-50: LLM synthesis benchmark</h2>
-<p>50 tasks (tiers A–E: columnar SIMD → structured core → ownership → OS syscalls → FFI/tasks), each with reference <code>.pds</code> solutions and oracles in <code>bench/pmd50/</code>. Reference result: <strong>pass@1 = 96% (48/50)</strong>, one-turn verifier-guided <strong>pass@2 = 98% (49/50)</strong>.</p>
-<h2>Conformance</h2>
-<p>64-program cross-architecture suite (50 Pmd-50 tasks + 14 exit programs: brainfuck, fib, quicksort, sieve, sha256, json_parser, kv_store, wc/grep/cat, csv_agg, http_kv_server, sqlite_service) — every program round-trips through <code>.pd</code>, cross-compiles to both x86_64 and AArch64 Linux, and executes natively matching Tier 0. Verify/codegen scales linearly (≤ 50 ns/node at 60k nodes).</p>
-<h2>How to reproduce</h2>
-<pre><code>cargo test --release --lib        # conformance + differential suites
-pmd bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
-pmd bench                         # Pmd-50 + service benchmarks</code></pre>
-<p>Methodology, hardware and full result tables will be published with the re-measurement run. If you re-run any of this, please share the numbers — mail <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
-"""
+BENCHMARK = '\n<h1>Benchmarks</h1>\n<section class="card"><h2>Pmd 1.0.5 — cross-language benchmarks (11 languages)</h2>\n<p>Measured 2026-12-12 on an AMD EPYC 9D25 (4 vCPU, Ubuntu 24.04.5, shared VM). Best of 5 runs including process startup; outputs cross-checked across languages. Versions: rustc 1.100.1, Go 1.27.5, gcc/g++ 13.3.0 -O2, OpenJDK 25.0.5.1, Zig 0.17.1, Node v24.22.1, Deno 2.9.9, Bun 1.4.4, Python 3.12.3. Times in milliseconds; lower is better. Reproduce with <code>python3 benchmarks/bench.py</code>; full method and limits in <code>benchmarks/RESULTS.md</code>.</p>\n<table><thead><tr><th>Workload</th><th>Pmd interp</th><th>Pmd native</th><th>Rust</th><th>Go</th><th>C</th><th>C++</th><th>Java</th><th>Zig</th><th>Node</th><th>Deno</th><th>Bun</th><th>Python</th></tr></thead><tbody>\n<tr><td>fib(27) recursion</td><td>446.3</td><td>11.5</td><td>2.1</td><td>3.6</td><td>1.3</td><td>1.3</td><td>32.2</td><td>2.0</td><td>113.3</td><td>25.8</td><td>11.5</td><td>57.6</td></tr>\n<tr><td>strings slice/concat/len/index x200k</td><td>106.8</td><td>9.4</td><td>22.3</td><td>7.8</td><td>7.2</td><td>13.2</td><td>98.9</td><td>7.5</td><td>96.2</td><td>55.9</td><td>10.1</td><td>108.7</td></tr>\n<tr><td>JSON parse/get/stringify x200k</td><td>491.0</td><td>188.3</td><td>60.7</td><td>1135.9</td><td>77.7</td><td>75.7</td><td>297.5</td><td>796.8</td><td>295.9</td><td>168.1</td><td>77.9</td><td>1348.4</td></tr>\n<tr><td>vector 1M f64 x10 passes</td><td>150.1</td><td>49.4</td><td>12.0</td><td>20.8</td><td>16.7</td><td>16.9</td><td>90.1</td><td>8.8</td><td>116.0</td><td>76.2</td><td>25.4</td><td>1296.6</td></tr>\n<tr><td>arrays create/set/get x200k</td><td>61.4</td><td>8.8</td><td>1.7</td><td>3.2</td><td>3.2</td><td>5.1</td><td>51.7</td><td>1848.8</td><td>105.0</td><td>70.2</td><td>18.9</td><td>90.9</td></tr>\n<tr><td>arrays scan x100k</td><td>17.8</td><td>0.9</td><td>1.4</td><td>2.5</td><td>1.4</td><td>2.2</td><td>33.2</td><td>1.1</td><td>83.5</td><td>44.0</td><td>8.5</td><td>37.7</td></tr>\n<tr><td>file write+read 44B x2000</td><td>36.6</td><td>30.4</td><td>31.2</td><td>54.4</td><td>34.8</td><td>32.7</td><td>125.8</td><td>50.7</td><td>120.6</td><td>64.0</td><td>38.9</td><td>96.2</td></tr>\n<tr><td>startup</td><td>1.6</td><td>0.2</td><td>1.1</td><td>1.9</td><td>0.7</td><td>0.8</td><td>30.3</td><td>0.6</td><td>80.2</td><td>22.7</td><td>5.2</td><td>24.3</td></tr>\n</tbody></table>\n<h3>HTTP: Pmd Web vs Go net/http</h3>\n<table><thead><tr><th>Endpoint</th><th>Pmd Web (req/s)</th><th>Go net/http (req/s)</th></tr></thead><tbody>\n<tr><td><code>GET /api/hello</code></td><td>3,244</td><td>10,648</td></tr>\n<tr><td><code>GET /health</code></td><td>9,272</td><td>9,549</td></tr>\n<tr><td><code>GET /</code></td><td>3,504</td><td>10,567</td></tr>\n</tbody></table>\n<p>Go <code>net/http</code> is faster on all three endpoints; the closest is <code>/health</code> (9,272 vs 9,549 req/s).</p>\n<p>Verifier: a generated 100k-frame program checked in <strong>130.6 ms</strong>. Compile time: <code>pmd build</code> compiles fib in <strong>1.8 ms</strong> to a 4,104-byte binary, vs rustc 0.10 s, go build 0.06 s, gcc 0.09 s and zig 24.2 s.</p>\n<h3>Three optimizations in 1.0.5</h3>\n<ul>\n<li>Native file I/O: 81.1 ms (0.4x) → <strong>30.4 ms</strong> — fastest in the table, ahead of the interpreter (36.6), Rust (31.2), C (34.8) and Go (54.4).</li>\n<li>Interpreter array scan: 2,508.5 ms → <strong>17.8 ms</strong> (~141x) — arrays are no longer cloned on every read.</li>\n<li>AOT validity-check elision: native fib(27) 20.4 ms → <strong>11.5 ms</strong>.</li>\n</ul></section>\n<h2>How to reproduce</h2>\n<p>Reproduce with <code>python3 benchmarks/bench.py</code> in the repository; the full method, versions and caveats are in <code>benchmarks/RESULTS.md</code> and summarized above. Figures are from a shared VM — treat small differences as ties, and re-run on your own hardware before drawing conclusions.</p>'
 
-ROADMAP = """
-<h1>Roadmap</h1>
-<p>Pmd 1.0.4 ships with the full feature set below. The work ahead is packaging, stdlib depth, tooling and proof.</p>
-<h2>Shipped in 1.0.3</h2>
-<table>
-<tr><th>Area</th><th>Delivered</th></tr>
-<tr><td>Core ISA</td><td>112-opcode v1.2 ISA, single-pass O(N) verifier, 14 ProofRuleKinds.</td></tr>
-<tr><td>Control flow &amp; data</td><td>Structured control flow, functions, typed locals, growable regions, region ownership typestate.</td></tr>
-<tr><td>Systems I/O</td><td>Capability-gated OS syscalls, TCP/UDP sockets, epoll/kqueue/WSAPoll, channels and worker tasks.</td></tr>
-<tr><td>Services</td><td>HTTP KV server, SQLite service, C-ABI FFI and shared libraries.</td></tr>
-<tr><td>Backends</td><td>Four zero-LLVM native AOT targets: Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64.</td></tr>
-<tr><td>Agents</td><td>11-module stdlib, 11-tool MCP server, Kani proofs, 64-program conformance suite, Pmd-50 benchmark.</td></tr>
-</table>
-<h2>Pmd phases</h2>
-<table>
-<tr><th>Phase</th><th>Version</th><th>Work</th></tr>
-<tr><td>0 — done</td><td>1.0.3</td><td>First public release: build, smoke test, this website.</td></tr>
-<tr><td>1 — publish</td><td>0.1.x</td><td>Create <code>PMD-Lang/pmd</code> on GitHub, enable CI, finish the full test suite on a normal runner, cut the first release tarball, fix <code>install.sh</code>.</td></tr>
-<tr><td>2 — packaging</td><td>0.2.0</td><td><code>pmd.toml</code> dependencies + lockfile + registry index; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
-<tr><td>3 — stdlib</td><td>0.3.0</td><td>Regex, time, rand, crypto, env/process, fuller FS; decide the arity &gt; 4 story (struct args vs a versioned format bump — never silent).</td></tr>
-<tr><td>4 — targets &amp; tooling</td><td>0.4.0</td><td>WASI backend, LSP + formatter, a real debugger on top of <code>pmd trace</code>.</td></tr>
-<tr><td>5 — proof</td><td>1.0.0</td><td>Re-run all benchmarks + Pmd-50 on neutral hardware, publish reproducible results, and only then claim parity with Rust/Go for a defined workload class.</td></tr>
-</table>
-<h2>Non-goals</h2>
-<ul>
-<li><strong>No backtracking solvers</strong> — verification stays single-pass O(N).</li>
-<li><strong>No garbage collector</strong> — ownership is linear and compile-time.</li>
-<li><strong>No silent fallbacks</strong> — unknown versions, opcodes or capabilities fail closed.</li>
-<li><strong>No weakening the verifier</strong> — any change to safety guarantees needs a versioned format bump and a regression test.</li>
-</ul>
-<p>Discussion and corrections: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
-"""
+ROADMAP = '<h1>Roadmap</h1>\n<p>Pmd 1.0.5 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.</p>\n<h2>Shipped in 1.0.5</h2>\n<table><tr><th>Group</th><th>Meaning</th></tr><tr><td><strong>Language</strong></td><td>112 opcodes, .pd format v1.2 (magic PMDC), 16-byte SSA frames, typed lanes, closures, globals, result_i64, capability-gated FFI.</td></tr><tr><td><strong>Verifier</strong></td><td>Single forward pass: SSA order, segments, lanes, signatures, limits, capabilities. Proof certificates and deterministic replay (1.0.4); repair/audit/diff/budget analysis (1.0.3).</td></tr><tr><td><strong>Backends</strong></td><td>Interpreter plus AOT native Linux ELF64 for x86_64 and AArch64, all 112 opcodes, no LLVM. SIMD vector codegen and a huge-page heap in 1.0.5.</td></tr><tr><td><strong>Agents</strong></td><td>MCP server with 16 tools, embedded resources and prompts; llms.txt / llms-full.txt; AGENTS.md.</td></tr><tr><td><strong>Ecosystem</strong></td><td>Pmd Web (HTTP/1.1, keep-alive, gzip), Lambda custom runtime, packages (path/registry/git, checksum lockfile), formatter, LSP, frame debugger.</td></tr></table>\n<h2>Next</h2>\n<ul><li>Generic closure and result signatures.</li><li>A freeing allocator and AVX2 dispatch for AOT code.</li><li>AOT-compiled web serving (today the host loop is interpreted).</li><li>Package version ranges, a hosted registry, and per-package namespacing.</li><li>LSP rename/references/incremental sync; MCP HTTP transport; Lambda streaming and real-AWS verification.</li><li>HTTP/2 and WebSockets (today: reverse proxy for TLS and HTTP/2).</li></ul>\n<h2>Non-goals</h2>\n<p>No garbage collector, no silent fallbacks — unknown versions, opcodes or capabilities fail closed — and no weakening the verifier: any change to safety guarantees needs a versioned format change and a regression test.</p>'
 
-CHANGELOG = """
-<h1>Changelog</h1>
-<p>All notable changes to the Pmd binary format, verifier, execution engine and native AOT compilers. Pmd 1.0.3 is the first public release.</p>
-<h2>[1.0.3] — 2026-12-11 — First public release</h2>
-<ul>
-<li><strong>Frozen v1.0 binary format</strong>: 112 opcodes (0x01–0xd2), 14 ProofRuleKinds, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> files, sections 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
-<li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> server (11 tools, 14 resources), <code>pmd bench</code> (benchmarks + fuzzing).</li>
-<li><strong>Language</strong>: structured control flow, functions and recursion, typed locals, growable regions with ownership typestate, verified module linking, capability-gated OS I/O, channels and 1:1 worker tasks, C-ABI FFI and shared libraries.</li>
-<li><strong>Backends</strong>: four zero-LLVM native AOT targets — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — with 112/112 opcode parity.</li>
-<li><strong>Stdlib</strong>: 11 zero-new-opcode modules (<code>vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls</code>).</li>
-<li><strong>Verification</strong>: single-pass O(N) verifier, <code>PMD-E001..PMD-E093</code> structured diagnostics, Kani bounded model-checking proofs, deterministic adversarial/differential fuzzing, 64-program cross-architecture conformance suite.</li>
-<li><strong>Benchmarks</strong>: Pmd-50 reference result pass@1 = 96% (48/50), pass@2 = 98% (49/50); HTTP KV server reference 1.73×–2.84× vs Go <code>net/http</code>.</li>
-<li><strong>Quality</strong>: <code>cargo build</code> passes; <code>pmd new/check/run</code> smoke test passes (output 77999800, Tier 0 == native ELF64). Full test suite: 159 lib tests, 142 passing after fixes; the remaining network tests need a machine where UDP loopback works.</li>
-</ul>
-<h2>What comes next</h2>
-<p>See the <a href="/roadmap/">roadmap</a>: publish the repository and first release tarballs (0.1.x), then packaging (0.2.0), stdlib (0.3.0), targets &amp; tooling (0.4.0) and proof (1.0.0).</p>
-"""
+CHANGELOG = '\n<h1>Changelog</h1>\n<section class="card"><h2>[1.0.5] — 2026-12-12 — 11-language benchmarks and three optimizations</h2><p><strong>Pmd 1.0.5 — 11-language benchmarks and three optimizations:</strong> the same workloads now run in Pmd (interpreter + native), Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python (best of 5, startup included, outputs cross-checked; full table on the Benchmarks page). Native file I/O no longer loses: write+read 44B x2000 went from 81.1 ms (0.4x) to <strong>30.4 ms</strong>, the fastest in the table (interpreter 36.6, Rust 31.2, C 34.8, Go 54.4). Interpreter array scan went from 2,508.5 ms to <strong>17.8 ms</strong> (~141x; arrays are no longer cloned on every read). AOT validity-check elision cut native fib(27) from 20.4 ms to <strong>11.5 ms</strong>. Pmd Web served <code>/api/hello</code> at <strong>3,244 req/s</strong> (Go <code>net/http</code>: 10,648 — Go is faster on all three endpoints, closest on <code>/health</code>) and the verifier checked 100k frames in <strong>130.6 ms</strong>. Verifier: a generated 100k-frame program checked in <strong>130.6 ms</strong>. Compile time: <code>pmd build</code> compiles fib in <strong>1.8 ms</strong> to a 4,104-byte binary, vs rustc 0.10 s, go build 0.06 s, gcc 0.09 s and zig 24.2 s.</p><p>Website: light/dark theme on all 169 pages (toggle in the header, choice remembered, default follows your system), and the ISA, Spec, Stdlib and Whitepaper pages rewritten from the current specification in all 12 languages.</p></section>\n<section class="card"><h2>[1.0.4] — 2026-12-12 — Proof certificates + deterministic replay</h2><p><strong>Pmd 1.0.4 — proof certificates and deterministic replay:</strong> <code>pmd certify</code> issues a JSON proof certificate for a verified program (canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal); <code>pmd verify-cert</code> independently re-verifies the program and recomputes every field, so tampering, a different program, or raised limits fail with exit 1. It is not a cryptographic signature — there is no key, so anyone can certify a program that truly verifies, but the certificate cannot validate for a different program, capability set, or limits. <code>pmd record</code> records every clock/random/file/FFI/print effect into a hash-chained recording (including handlers via <code>--call</code>); <code>pmd replay</code> re-runs from the recorded outputs without reading the clock/RNG, touching files, or calling FFI, and exits 1 on divergence. Replay is interpreter-only (native binaries do not record/replay), and recordings contain effect data, so treat them as sensitive. All four are also MCP tools — 16 total (new: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>\n<section class="card"><h2>[1.0.3] — 2026-12-12 — Agent analysis tools</h2><p><strong>Pmd 1.0.3 — agent analysis tools:</strong> <code>pmd repair</code> turns a broken program into a structured diagnostic plus machine-readable patches, applying safe fixes (missing capability, unambiguous opcode/capability typo) in a loop until it verifies; <code>pmd audit</code> reports declared vs used capabilities and every effect site with an allow/deny policy verdict for CI; <code>pmd diff</code> compares two programs by canonical SHA-256 fingerprint (comments and SSA renames are invisible) with opcode/capability/signature changes and behavior-risk flags; <code>pmd budget</code> estimates executed frames (constant loops folded), call depth/calls, and arena memory against caller budgets. All four are also MCP tools (12 total), support <code>--json</code>, use CI exit codes, and never execute the analyzed program.</p></section>\n<section class="card"><h2>[1.0.2] — 2026-12-12 — Benchmarks + AI support</h2><p><strong>Pmd 1.0.2 — benchmarks and AI support:</strong> measured native vs interpreter (best of 5, startup included; full method and limits in <code>benchmarks/RESULTS.md</code>, reproduce with <code>python3 benchmarks/bench.py</code>): fib(27) <strong>22.4x</strong>, strings <strong>10.7x</strong>, JSON <strong>2.1x</strong>, vectors <strong>1.8x</strong>, and native <strong>loses</strong> file I/O (<strong>0.4x</strong>); Pmd Web served <code>/api/hello</code> at <strong>2,948 req/s</strong> and the verifier checked a 100k-frame program in <strong>246 ms</strong>. The MCP server now exposes <strong>8 tools</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>) with structured diagnostics (stable error code, frame/line position, fix hint), plus <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code>, and runnable <code>examples/agent/</code> programs for AI agents.</p></section>\n\n<section class="card"><h2>[1.0.2] — 2026-12-12 — Clean-room core</h2>\n<ul><li>112 opcodes; .pd binary format v1.2 (v1.0/v1.1 files still decode).</li>\n<li>Full native AOT compiler: all 112 opcodes on x86_64 and AArch64, SIMD vector codegen (SSE2/NEON).</li>\n<li>Closures, module globals/constants, result_i64, capability-gated C-ABI FFI.</li>\n<li>Pmd Web: HTTP keep-alive, custom headers, chunked bodies, gzip.</li>\n<li>Package manager with path/registry/git dependencies and checksum lockfile; MCP resources/prompts; LSP completion/hover/definition; frame debugger; AWS Lambda runtime.</li>\n<li>Release packages: .deb and Linux tarballs for x86_64 and AArch64 via GitHub Releases, plus install.sh.</li></ul></section>'
 
-WHITEPAPER = """
-<h1>Whitepaper — first principles of a binary language for AI agents</h1>
-<p><span class="badge">v0.1</span> <span class="badge">Open Archive</span></p>
-<div class="notice"><b>About this paper:</b> the Pmd whitepaper v0.1 states the first principles behind the language. The full text is <code>docs/WHITEPAPER_PMD_V0_1.md</code> in the Pmd repository.</div>
-<h2>Abstract</h2>
-<p>AI agents think in numbers; CPUs execute binary. Yet every mainstream language forces AI to serialise its intent into human text, then pays a compiler seconds to parse it back into a graph, guess the schedule and prove memory safety. This paper proposes the opposite: a flat binary instruction set where each fixed 16-byte frame already carries the operation, the hardware schedule and the safety witness — so verification is a single linear pass and compilation is a direct stencil-to-native translation.</p>
-<h2>First principles</h2>
-<ol>
-<li><strong>Binary is the native interface.</strong> An agent that knows what to compute should emit machine-checkable structure, not prose that must be re-parsed.</li>
-<li><strong>Schedule is data, not inference.</strong> One schedule byte per instruction (SIMD vs multi-core vs GPU) removes the optimiser's guessing game.</li>
-<li><strong>Safety is a ticket, not a solver.</strong> Versioned memory tickets make ownership a local O(1) check instead of a global constraint problem.</li>
-<li><strong>Trust is auditable.</strong> Any binary decompiles losslessly to readable text and traces every value; humans keep control without typing binary.</li>
-</ol>
-<h2>Results (reference measurements)</h2>
-<p>On the 80 MB filter–square–sum workload the design reaches 51.53 GB/s (4.72× vs hand-written single-core C) by mutating one schedule byte; verification costs ~5.8 ns per instruction; standalone ELF64 compilation takes ~6.4 µs. These are reference figures, not yet independently re-run for this release — see <a href="/benchmark/">Benchmarks</a>.</p>
-<h2>Citation</h2>
-<pre><code>@misc{pmd_whitepaper_v01,
-  title        = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
-  note         = {Pmd whitepaper v0.1},
-  year         = {2026},
-  url          = {https://pmdlang.com/whitepaper/}
-}</code></pre>
-<h2>About this paper</h2>
-<p>The whitepaper is the design record for Pmd: why a binary instruction set, why the schedule is data, why safety is a ticket, and what the measured results are. It is a living document — corrections and re-measurements go to <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
-"""
+WHITEPAPER = '<h1>Whitepaper — first principles of a binary language for AI agents</h1>\n<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">.pd v1.2 · 112</span></p>\n<p>AI agents write most new software, yet mainstream languages make them serialize intent into human text and wait for a compiler to parse it back into a graph. Pmd starts from the opposite end: the program is a binary graph of fixed 16-byte SSA frames that an agent can emit directly, a verifier can check in one forward pass, and a human can audit by decompiling it losslessly to text.</p>\n<h2>First principles</h2>\n<div class="grid"><div class="card"><h3>Binary is the native interface.</h3><p>Fixed-size frames, typed lanes and explicit operands: no text parsing at run time, no guessing what the author meant.</p></div><div class="card"><h3>Verification before execution.</h3><p>SSA order, bounds, lanes, signatures, call limits and capabilities are proven statically; a program that fails verification never runs.</p></div><div class="card"><h3>Effects are declared, not discovered.</h3><p>Capabilities in the header (<code>stdio</code>, <code>fs_read</code>, <code>fs_write</code>, <code>net</code>, <code>clock</code>, <code>random</code>, <code>ffi</code>) state exactly what a program may touch.</p></div><div class="card"><h3>Bounded and deterministic.</h3><p>Forward-only jumps, counted loops, bounded call depth and budget; seeded randomness; record/replay reproduces a run effect-for-effect.</p></div></div>\n<h2>Measured results (1.0.5)</h2>\n<p>Measured 2026-12-12 on an AMD EPYC 9D25 (4 vCPU, shared VM), best of 5 including process startup, outputs cross-checked against 10 other languages: native fib(27) 11.5 ms, strings 9.4 ms, JSON 188.3 ms, vector 49.4 ms, file write+read 30.4 ms (fastest in its table), startup 0.2 ms. Pmd Web served <code>/api/hello</code> at 3,244 req/s against Go <code>net/http</code> at 10,648 — Go is faster on all three endpoints. The verifier checked 100k frames in 130.6 ms. Full tables and caveats are on the Benchmarks page.</p>\n<h2>Honest limits</h2>\n<p>Pmd 1.0.5 is a working language and toolchain core, not yet a full replacement for a mature toolchain: closures have one fixed signature, FFI is integer/pointer-sized and a full trust boundary, HTTP has no built-in TLS/HTTP2/WebSockets, packages pin exact versions, the MCP server is stdio-only, and a proof certificate is digest-sealed evidence, not a cryptographic signature. The specification page lists the limits in full.</p>\n<h2>Citation</h2>\n<pre><code>@misc{pmd2026,\n  title = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},\n  note = {Pmd Language, version 1.0.5, https://pmdlang.com}\n}</code></pre>'
 
-ABOUT = """
-<h1>About Pmd</h1>
-<p>Pmd (.pd) is a 128-bit binary programming language for AI agents: instead of typing human text, an agent emits fixed 16-byte instructions that already carry the algorithm, the CPU schedule and the memory-safety proof. It is designed to replace Rust and Go for AI-generated systems software — with the honesty that version 1.0.4 is the start of that road, not the finish line.</p>
-<h2>History</h2>
-<div class="callout"><p><strong>Pmd 1.0.3 is the first public release</strong> (2026-12-11) of Pmd Language. It ships the v1.2 binary format, the 112-opcode ISA, the O(N) verifier, four zero-LLVM native backends, 11 stdlib modules and the MCP server — a complete foundation for AI-generated systems software, with packaging, WASI, a thicker stdlib and editor tooling still to come (see the <a href="/roadmap/">roadmap</a>).</p></div>
-<h2>What Pmd is (and is not)</h2>
-<ul>
-<li><strong>Is:</strong> a binary-first ISA with a v1.2 format, an O(N) verifier, four zero-LLVM native backends, 11 stdlib modules and an MCP server for agents.</li>
-<li><strong>Is not:</strong> a production-ready Rust/Go replacement yet, or a claim that the reference benchmarks have been independently re-run.</li>
-<li><strong>Will become:</strong> a general-purpose language with a package manager, WASI, thicker stdlib and editor tooling — see the <a href="/roadmap/">roadmap</a>.</li>
-</ul>
-<h2>License</h2>
-<p>Pmd is dual-licensed <strong>MIT OR Apache-2.0</strong>. You may use, modify and distribute it under either license, provided the <code>NOTICE</code> attribution in the repository is preserved in copies and derivative works.</p>
-<h2>Contact</h2>
-<ul>
-<li>Email: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>
-<li>Source: <a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>
-<li>Website: <a href="https://pmdlang.com/">pmdlang.com</a></li>
-</ul>
-<h2>Trademarks</h2>
-<p>"Pmd" and the Pmd mark are the identifiers of Pmd Language.</p>
-"""
+ABOUT = '<h1>About Pmd</h1>\n<p>Pmd (.pd) is a binary programming language for software written by AI agents: fixed 16-byte SSA instruction frames, typed lanes, declared capabilities and bounded execution, verified statically before it runs. Humans and agents write the symbolic .pds form, which converts losslessly to and from the binary .pd format.</p>\n<h2>History</h2>\n<p>Pmd 1.0.5 (2026-12-12) is the current release: 112 opcodes, .pd format v1.2, an interpreter and AOT compilers for Linux x86_64 and AArch64, Pmd Web, a Lambda runtime, packages, an LSP, a frame debugger, agent analysis tools, proof certificates with deterministic replay, and an MCP server with 16 tools. It is the start of the road toward agent-native systems software, not the finish line — the Spec page lists the limits.</p>\n<h2>License</h2>\n<p>Pmd is dual-licensed MIT OR Apache-2.0. You may use, modify and distribute it under either license, provided the NOTICE attribution in the repository is preserved in copies and derivative works.</p>\n<h2>Contact</h2>\n<ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li>\n<li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li>\n<li><a href="https://github.com/PMD-Lang/pmd-website">github.com/PMD-Lang/pmd-website</a></li>\n<li><a href="https://pmdlang.com">pmdlang.com</a></li></ul>'

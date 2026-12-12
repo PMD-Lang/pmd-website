@@ -9,6 +9,54 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-12
+
+### Added
+
+- **Website light/dark theme** on all 169 pages (header toggle, choice
+  remembered in localStorage, default follows prefers-color-scheme,
+  no flash of wrong theme), with a light-theme logo variant.
+- **Website ISA, Spec, Stdlib and Whitepaper pages rewritten** from the
+  current specification (PMDC magic, binary format version 1.2, 112 opcodes,
+  MCP 16 tools, proof certificates and replay) in all 12 languages;
+  homepage, Roadmap, About, CLI and Benchmark pages synchronized.
+
+Cross-language benchmarks (11 languages) and optimizations. The
+`.pd` format (v1.2), the 112-opcode instruction set, the verifier
+rules, and the MCP server (16 tools) are unchanged.
+
+### Changed
+
+- **Native file I/O**: write+read 44B x2000 went from 81.1 ms (0.4x vs
+  the interpreter) to 30.2 ms — second only to Zig (28.7) in the
+  cross-language table (Rust 31.3, C 34.1, interpreter 38.0, Go 53.2).
+- **Interpreter array scan**: 2,508.5 ms → 17.2 ms (~146x); arrays are
+  no longer cloned on every read.
+- **AOT validity-check elision + stack argument lists**: native
+  fib(27) 20.4 ms → 4.9 ms.
+- **HTTP direct handler**: Pmd Web `/api/hello` 3,244 → 9,564 req/s.
+- **`rep movsb` bulk copies** in native code; **vector unrolling**
+  (no measured gain claimed).
+
+### Benchmarks
+
+- Same workloads in Pmd (interpreter + native), Rust, Go, C, C++,
+  Java, Zig, Node, Deno, Bun and Python, measured 2026-12-12 on an
+  AMD EPYC 9D25 (4 vCPU, Ubuntu 24.04.5, shared VM), best of 5
+  including process startup, outputs cross-checked. Versions:
+  rustc 1.100.1, Go 1.27.5, gcc/g++ 13.3.0 -O2, OpenJDK 25.0.5.1,
+  Zig 0.17.1, Node v24.22.1, Deno 2.9.9, Bun 1.4.4, Python 3.12.3.
+  Full table on https://pmdlang.com/benchmark/ and in
+  `benchmarks/RESULTS.md`. Caveats: JSON in Rust/C/C++/Java uses
+  hand-rolled minimal parsers (not like-for-like); Java includes JVM
+  startup + JIT; file I/O on tmpfs; shared-VM noise.
+- HTTP: Pmd Web `/api/hello` 9,564 req/s, `/health` 10,201, `/` 7,991;
+  Go `net/http` 10,531 / 11,064 / 11,139 — Go is faster on all three
+  endpoints, closest on `/health`.
+- Verifier: 100k frames in 133.7 ms. Compile: `pmd build` fib in
+  2.4 ms (4,104-byte binary) vs rustc 0.12 s, go build 0.09 s,
+  gcc 0.09 s, zig 24.05 s.
+
 ## [1.0.4] - 2026-12-12
 
 Proof certificates and deterministic replay: `pmd certify` /

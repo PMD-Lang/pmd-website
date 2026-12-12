@@ -1,12 +1,30 @@
-/* Pmd (.pd) website — shared stylesheet. Pure static, no build step. */
+/* Pmd (.pd) website — shared stylesheet. Pure static, no build step.
+   Theming: dark is the default palette below; [data-theme="light"] on <html>
+   (set before first paint by the inline head script, toggled in the header,
+   remembered in localStorage) swaps every color through these variables. */
 :root{
+  color-scheme:dark;
   --bg:#090d16; --bg2:#0d1322; --surface:#111827; --surface2:#16203a;
   --text:#f8fafc; --muted:#94a3b8; --muted2:#64748b;
   --border:#1e293b; --accent:#38bdf8; --accent2:#7dd3fc;
   --green:#34d399; --amber:#fbbf24; --red:#f87171;
-  --code-bg:#0b1120; --radius:12px; --max:1080px;
+  --code-bg:#0b1120; --header-bg:rgba(9,13,22,.92);
+  --accent-soft:rgba(56,189,248,.13); --accent-ring:rgba(56,189,248,.35);
+  --on-accent:#082f49; --shadow:rgba(0,0,0,.35); --shadow-lg:rgba(0,0,0,.55);
+  --radius:12px; --max:1080px;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f8fafc; --bg2:#eef4f8; --surface:#ffffff; --surface2:#e8eef5;
+  --text:#0f172a; --muted:#475569; --muted2:#64748b;
+  --border:#cbd5e1; --accent:#0369a1; --accent2:#075985;
+  --green:#047857; --amber:#b45309; --red:#b91c1c;
+  --code-bg:#eef2f7; --header-bg:rgba(248,250,252,.92);
+  --accent-soft:rgba(3,105,161,.10); --accent-ring:rgba(3,105,161,.35);
+  --on-accent:#ffffff; --shadow:rgba(15,23,42,.12); --shadow-lg:rgba(15,23,42,.22);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -31,7 +49,7 @@ hr{border:0;border-top:1px solid var(--border);margin:2em 0}
 small,.muted{color:var(--muted)}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 /* Header / nav */
-header.site{position:sticky;top:0;z-index:50;background:rgba(9,13,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+header.site{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);box-shadow:0 6px 24px var(--shadow)}
 .nav{display:flex;align-items:center;gap:14px;max-width:1340px;margin:0 auto;padding:9px 18px}
 .nav .brand{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:700;font-size:1.08rem;white-space:nowrap;flex:none}
 .nav .brand:hover{text-decoration:none}
@@ -40,23 +58,23 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(9,13,22,.92);backdr
 .nav nav{margin-left:auto;display:flex;gap:1px;flex-wrap:nowrap;align-items:center}
 .nav nav a{color:var(--muted);padding:6px 8px;border-radius:999px;font-size:14px;line-height:1.2;white-space:nowrap;transition:color .15s,background .15s}
 .nav nav a:hover{color:var(--text);background:var(--surface);text-decoration:none}
-.nav nav a.active{color:var(--accent2);background:rgba(56,189,248,.13);box-shadow:inset 0 0 0 1px rgba(56,189,248,.35);text-decoration:none}
+.nav nav a.active{color:var(--accent2);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-ring);text-decoration:none}
 .langdrop{position:relative;flex:none}
 .langdrop-btn{border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);padding:6px 12px;font-size:13.5px;cursor:pointer;white-space:nowrap;font-family:inherit}
 .langdrop-btn:hover{border-color:var(--accent)}
 .langdrop-btn .chev{color:var(--muted);font-size:11px}
-.langdrop-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:70;grid-template-columns:1fr 1fr;gap:2px;width:308px;max-width:calc(100vw - 24px);background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:8px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.langdrop-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:70;grid-template-columns:1fr 1fr;gap:2px;width:308px;max-width:calc(100vw - 24px);background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:8px;box-shadow:0 18px 44px var(--shadow-lg)}
 .langdrop.open .langdrop-menu{display:grid}
 .langdrop-menu a{color:var(--muted);padding:8px 11px;border-radius:9px;font-size:14.5px;line-height:1.25;white-space:nowrap}
 .langdrop-menu a:hover{color:var(--text);background:var(--surface);text-decoration:none}
-.langdrop-menu a.active{color:var(--accent2);background:rgba(56,189,248,.13);box-shadow:inset 0 0 0 1px rgba(56,189,248,.35)}
+.langdrop-menu a.active{color:var(--accent2);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-ring)}
 .nav-toggle{display:none;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:16px;line-height:1}
 /* Hero */
 .hero{padding:64px 0 40px;text-align:left}
 .hero h1{font-size:2.8rem;margin:.2em 0}
 .hero .tagline{font-size:1.25rem;color:var(--muted);max-width:760px}
 .hero .cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--accent);color:#082f49;font-weight:700;padding:11px 20px;border-radius:10px;border:0;cursor:pointer}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;padding:11px 20px;border-radius:10px;border:0;cursor:pointer}
 .btn:hover{text-decoration:none;filter:brightness(1.1)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
 .btn.ghost:hover{border-color:var(--accent)}
@@ -82,7 +100,7 @@ footer.site li{margin:.35em 0}
 .searchbox{flex:none}
 .searchbox input{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:7px 12px;font-size:13.5px;width:132px;outline:none;transition:border-color .15s,width .2s}
 .searchbox input:focus{border-color:var(--accent);width:168px}
-.search-results{position:absolute;top:38px;right:0;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:320px;max-height:380px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.5);display:none;z-index:60}
+.search-results{position:absolute;top:38px;right:0;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:320px;max-height:380px;overflow:auto;box-shadow:0 12px 32px var(--shadow-lg);display:none;z-index:60}
 .search-results a{display:block;padding:9px 12px;color:var(--text);font-size:14px;border-bottom:1px solid var(--border)}
 .search-results a:hover{background:var(--surface);text-decoration:none}
 .search-results a small{display:block;color:var(--muted)}
@@ -101,7 +119,7 @@ footer.site li{margin:.35em 0}
 .faq summary:hover{color:var(--accent2)}
 .kbd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .skip{position:absolute;left:-9999px}
-.skip:focus{position:static;background:var(--accent);color:#082f49;padding:8px}
+.skip:focus{position:static;background:var(--accent);color:var(--on-accent);padding:8px}
 @media (max-width:1280px){
   .nav .brand small{display:none}
   .searchbox input{width:104px}
@@ -121,7 +139,7 @@ footer.site li{margin:.35em 0}
   .searchbox{display:none}
   body{font-size:16px}
 }
-@media print{header.site,footer.site,.searchbox,.nav-toggle{display:none}body{background:#fff;color:#000}}
+@media print{header.site,footer.site,.searchbox,.nav-toggle,.theme-toggle{display:none}body{background:#fff;color:#000}}
 
 /* Mobile table fix: tables scroll inside their own box, never break page width */
 html,body{overflow-x:hidden}
@@ -134,4 +152,26 @@ pre{max-width:100%}
   th,td{padding:6px 8px}
   h1{font-size:1.9rem} h2{font-size:1.4rem}
   .wrap{padding:0 14px}
+}
+
+/* Theme toggle + logo swap (dark logo on dark, logo-light.svg on light) */
+.theme-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer;padding:0}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent2)}
+.theme-toggle svg{width:17px;height:17px}
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="light"] .theme-toggle .icon-sun{display:block}
+:root[data-theme="light"] .theme-toggle .icon-moon{display:none}
+.nav .brand .logo-light{display:none}
+:root[data-theme="light"] .nav .brand .logo-dark{display:none}
+:root[data-theme="light"] .nav .brand .logo-light{display:block}
+.copy-btn{float:right;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;font-family:inherit}
+.copy-btn:hover{border-color:var(--accent)}
+.filter-input{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 10px;width:280px;max-width:100%;font-family:inherit}
+.filter-input:focus{border-color:var(--accent);outline:none}
+@media (max-width:1080px){
+  .nav-toggle{order:2}
+  .langdrop{order:3}
+  .theme-toggle{order:4}
+  .searchbox{order:5}
+  .nav nav{order:6}
 }

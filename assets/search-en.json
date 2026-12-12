@@ -1,27 +1,27 @@
 [
  {
   "t": "Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents",
-  "d": "Pmd (.pd) is a 128-bit binary programming language for AI agents: fixed 16-byte instructions carrying algorithm, CPU schedule and memory-safety proof.",
+  "d": "AI agents emit fixed 16-byte binary instructions in SSA form — typed lanes, declared capabilities, bounded recursion — verified statically before execution, then run in an interpreter or compiled to standalone Linux executables.",
   "u": "/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier"
+  "k": "pmd binary language ai agents opcode verifier"
  },
  {
-  "t": "Pmd Binary Specification v1.0 (Frozen)",
-  "d": "Normative summary of the .pd format v1.2 binary format: PmdHeader, NodeFrame layout, ProofEntry kinds, sections 5a/5b/5c, verification and compatibility contract.",
+  "t": "Pmd Binary Specification — binary format version 1.2",
+  "d": "Summary of the current Pmd specification: PMDC magic, 64-byte header, 16-byte SSA frames, typed lanes, capabilities, verifier, limits, MCP 16 tools, proof certificates and deterministic replay.",
   "u": "/spec/",
-  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+  "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "ISA Reference Card — 112 Frozen Opcodes",
-  "d": "Complete 112-opcode v1.2 ISA reference card for Pmd (.pd): data, arithmetic, control flow, regions, syscalls, sockets, channels, FFI.",
+  "t": "ISA Reference Card — 112 Opcodes",
+  "d": "Complete 112-opcode reference for Pmd (binary format version 1.2): constants and functions, arithmetic, strings, arrays, JSON, stdlib effects, closures, globals, result and FFI, with required capabilities.",
   "u": "/isa/",
-  "k": "isa opcode reference card 112"
+  "k": "isa opcode reference card 112 PMDC"
  },
  {
   "t": "CLI Reference — pmd",
-  "d": "Complete reference for the pmd command line: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.",
+  "d": "The standalone pmd toolchain needs no Cargo or rustc once installed. Commands that execute a program verify it first; failures carry a stable diagnostic code, frame/line position and a fix hint, with --json where supported.",
   "u": "/cli/",
-  "k": "cli pmd new check build run trace certify verify-cert record replay"
+  "k": "cli pmd new check run build serve mcp lsp certify replay"
  },
  {
   "t": "MCP Server — pmd mcp",
@@ -30,20 +30,20 @@
   "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
-  "t": "Standard Library — 11 Modules",
-  "d": "The Pmd standard library: 11 zero-new-opcode modules (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "t": "Standard Library — Built-in Opcodes",
+  "d": "The Pmd standard library as built into the 112-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.",
   "u": "/stdlib/",
-  "k": "stdlib vec string hashmap http sqlite tls"
+  "k": "stdlib json strings arrays file io"
  },
  {
   "t": "Install Pmd",
-  "d": "Install Pmd 1.0.4 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
+  "d": "Install Pmd 1.0.5 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
   "u": "/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Build and deploy websites with Pmd",
-  "d": "Pmd Web: pmd new --web scaffolding, pmd serve/dev, static files, /health, JSON API, VPS deployment with systemd or Nginx, and honest limits.",
+  "d": "Pmd Web in Pmd 1.0.5: pmd new --web scaffolds a site, pmd serve/dev runs a mini .pds framework with static files, /health and a JSON API — plus VPS deployment and honest limits.",
   "u": "/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "Benchmarks",
-  "d": "Pmd benchmarks: reference measurements (filter-square-sum 51.53 GB/s, HTTP KV server, Pmd-50 96% pass@1) — not yet independently re-run for this release.",
+  "d": "Pmd 1.0.5 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
   "u": "/benchmark/",
-  "k": "benchmark performance GB/s Pmd-50"
+  "k": "benchmark performance cross-language http"
  },
  {
   "t": "Roadmap",
-  "d": "Pmd roadmap: features shipped in 1.0.3, and Pmd phases 1–5 (publish, packaging, stdlib, tooling, proof).",
+  "d": "Pmd 1.0.5 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.",
   "u": "/roadmap/",
-  "k": "roadmap milestones phases"
+  "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Pmd changelog: 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
+  "d": "Pmd changelog: 1.0.5 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
   "u": "/changelog/",
   "k": "changelog release history"
  },
  {
   "t": "Whitepaper — First Principles of a Binary Language for AI Agents",
-  "d": "Summary of the Pmd whitepaper v0.1: first principles, results and citation. The original Zenodo DOI belongs to the original publication.",
+  "d": "First principles of Pmd (.pd): fixed 16-byte SSA frames, static verification, declared capabilities, bounded deterministic execution, proof certificates and replay, with measured 1.0.5 results and honest limits.",
   "u": "/whitepaper/",
   "k": "whitepaper first principles citation"
  },

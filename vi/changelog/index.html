@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Thay đổi — Pmd (.pd)</title>
-<meta name="description" content="Nhật ký thay đổi Pmd: 1.0.4 chứng chỉ bằng chứng + replay xác định (certify, verify-cert, record, replay; MCP 16 tool); 1.0.3 công cụ phân tích cho agent; 1.0.2 benchmark + hỗ trợ AI.">
+<meta name="description" content="Nhật ký thay đổi Pmd: 1.0.5 benchmark 11 ngôn ngữ + tối ưu; 1.0.4 chứng chỉ bằng chứng + replay xác định (certify, verify-cert, record, replay; MCP 16 tool); 1.0.3 công cụ phân tích cho agent; 1.0.2 benchmark + hỗ trợ AI.">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,17 +40,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Thay đổi — Pmd (.pd)">
-<meta property="og:description" content="Nhật ký thay đổi Pmd: 1.0.4 chứng chỉ bằng chứng + replay xác định (certify, verify-cert, record, replay; MCP 16 tool); 1.0.3 công cụ phân tích cho agent; 1.0.2 benchmark + hỗ trợ AI.">
+<meta property="og:description" content="Nhật ký thay đổi Pmd: 1.0.5 benchmark 11 ngôn ngữ + tối ưu; 1.0.4 chứng chỉ bằng chứng + replay xác định (certify, verify-cert, record, replay; MCP 16 tool); 1.0.3 công cụ phân tích cho agent; 1.0.2 benchmark + hỗ trợ AI.">
 <meta property="og:url" content="https://pmdlang.com/vi/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -66,45 +67,30 @@
 <a href="/vi/whitepaper/">Sách trắng</a>
 <a href="/vi/about/">Giới thiệu</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/changelog/">English</a><a href="/vi/changelog/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/changelog/">中文</a><a href="/ja/changelog/">日本語</a><a href="/ko/changelog/">한국어</a><a href="/ru/changelog/">Русский</a><a href="/de/changelog/">Deutsch</a><a href="/fr/changelog/">Français</a><a href="/es/changelog/">Español</a><a href="/pt/changelog/">Português</a><a href="/it/changelog/">Italiano</a><a href="/nl/changelog/">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/changelog/">English</a><a href="/vi/changelog/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/changelog/">中文</a><a href="/ja/changelog/">日本語</a><a href="/ko/changelog/">한국어</a><a href="/ru/changelog/">Русский</a><a href="/de/changelog/">Deutsch</a><a href="/fr/changelog/">Français</a><a href="/es/changelog/">Español</a><a href="/pt/changelog/">Português</a><a href="/it/changelog/">Italiano</a><a href="/nl/changelog/">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="Chuyển giao diện sáng/tối" title="Chuyển giao diện sáng/tối" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
 
 <h1>Thay đổi</h1>
+<section class="card"><h2>[1.0.5] — 2026-12-12 — benchmark 11 ngôn ngữ và các tối ưu</h2><p><strong>Pmd 1.0.5 — benchmark 11 ngôn ngữ và các tối ưu:</strong> cùng một bộ workload nay chạy trên Pmd (interpreter + native), Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python (best-of-5, gồm startup, output đã đối chiếu chéo; bảng đầy đủ ở trang Benchmark). File I/O native: ghi+đọc 44B x2000 từ 81.1 ms (0.4x) xuống 30.2 ms — chỉ sau Zig (28.7), hơn Rust (31.3), C (34.1), interpreter (38.0) và Go (53.2). Quét mảng của interpreter từ 2,508.5 ms xuống 17.2 ms (~146x; không còn clone mảng mỗi lần đọc). Loại bỏ kiểm tra validity trong AOT cộng danh sách đối số trên stack giúp fib(27) native từ 20.4 ms xuống 4.9 ms. HTTP direct handler nâng Pmd Web <code>/api/hello</code> từ 3,244 lên 9,564 req/s (Go <code>net/http</code>: 10,531 — Go vẫn nhanh hơn ở cả ba endpoint, sát nhất là <code>/health</code>, 10,201 so với 11,064). Bổ sung thêm: sao chép khối bằng <code>rep movsb</code> và vector unrolling (không tuyên bố mức tăng đo được cho mục sau). Verifier kiểm tra 100k frame trong 133.7 ms. Thời gian biên dịch: <code>pmd build</code> biên dịch fib trong <strong>2.4 ms</strong> thành binary 4,104 byte, so với rustc 0.12 s, go build 0.09 s, gcc 0.09 s và zig 24.05 s.</p><p>Website: giao diện sáng/tối trên cả 169 trang (nút chuyển trên header, nhớ lựa chọn, mặc định theo hệ thống), và các trang ISA, Spec, Stdlib, Whitepaper viết lại từ đặc tả hiện tại ở đủ 12 ngôn ngữ.</p></section>
 <section class="card"><h2>[1.0.4] — 2026-12-12 — Proof certificates + deterministic replay</h2><p><strong>Pmd 1.0.4 — chứng chỉ bằng chứng và replay xác định:</strong> <code>pmd certify</code> cấp chứng chỉ bằng chứng dạng JSON cho chương trình đã verify (fingerprint chuẩn hoá, SHA-256 của file .pd, capability khai báo so với dùng thật, các điểm hiệu ứng, giới hạn, phiên bản verifier, niêm phong digest); <code>pmd verify-cert</code> kiểm tra độc lập bằng cách verify lại chương trình và tính lại mọi trường, nên giả mạo, chương trình khác hay nâng giới hạn đều bị phát hiện với exit 1. Đây không phải chữ ký mật mã — không có khóa, ai cũng cấp được chứng chỉ cho chương trình thật sự verify, nhưng chứng chỉ không thể hợp lệ cho chương trình, tập capability hay giới hạn khác. <code>pmd record</code> ghi mọi hiệu ứng clock/random/file/FFI/print vào bản ghi nối chuỗi hash (kể cả handler qua <code>--call</code>); <code>pmd replay</code> chạy lại bằng output đã ghi mà không đọc clock/RNG, không chạm file, không gọi FFI, và exit 1 khi lệch. Replay chỉ dành cho interpreter (binary native không record/replay), và bản ghi chứa dữ liệu hiệu ứng nên hãy coi là nhạy cảm. Cả bốn cũng là MCP tool — tổng 16 tool (mới: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>
 <section class="card"><h2>[1.0.3] — 2026-12-12 — Agent analysis tools</h2><p><strong>Pmd 1.0.3 — công cụ phân tích cho agent:</strong> <code>pmd repair</code> biến chương trình lỗi thành chẩn đoán có cấu trúc kèm patch máy đọc được, tự áp dụng sửa an toàn (thiếu capability, typo opcode/capability không mơ hồ) lặp tới khi verify pass; <code>pmd audit</code> báo cáo capability khai báo so với dùng thật và mọi điểm hiệu ứng, kèm verdict policy allow/deny cho CI; <code>pmd diff</code> so sánh hai chương trình bằng fingerprint SHA-256 chuẩn hoá (comment và đổi tên SSA không ảnh hưởng), kèm thay đổi opcode/capability/signature và cờ rủi ro hành vi; <code>pmd budget</code> ước tính frame thực thi (gấp vòng lặp hằng số), độ sâu/số lần gọi và bộ nhớ arena theo ngân sách người gọi đặt. Cả bốn đều là MCP tool (tổng 12), hỗ trợ <code>--json</code>, exit code cho CI, và không bao giờ chạy chương trình được phân tích.</p></section>
 <section class="card"><h2>[1.0.2] — 2026-12-12 — Benchmarks + AI support</h2><p><strong>Pmd 1.0.2 — benchmark và hỗ trợ AI:</strong> đo thật native so với interpreter (tốt nhất trong 5 lần chạy, tính cả khởi động; phương pháp và giới hạn đầy đủ ở <code>benchmarks/RESULTS.md</code>, chạy lại bằng <code>python3 benchmarks/bench.py</code>): fib(27) <strong>22,4x</strong>, chuỗi <strong>10,7x</strong>, JSON <strong>2,1x</strong>, vector <strong>1,8x</strong>, và native <strong>thua</strong> I/O file (<strong>0,4x</strong>); Pmd Web phục vụ <code>/api/hello</code> ở <strong>2.948 req/s</strong> và bộ kiểm chứng kiểm tra chương trình 100k frame trong <strong>246 ms</strong>. Máy chủ MCP nay có <strong>8 tool</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>) với chẩn đoán có cấu trúc (mã lỗi ổn định, vị trí frame/dòng, gợi ý sửa), kèm <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> và các chương trình chạy được trong <code>examples/agent/</code> cho AI agent.</p></section>
 
 <section class="card"><h2>[1.0.2] — 2026-12-12 — Clean-room core</h2>
-<ul><li>112 opcodes; .pd binary format v1.2 (v1.0/v1.1 files still decode).</li>
+<ul><li>112 opcodes; binary format version 1.2 (v1.0/v1.1 files still decode).</li>
 <li>Full native AOT compiler: all 112 opcodes on x86_64 and AArch64, SIMD vector codegen (SSE2/NEON).</li>
 <li>Closures, module globals/constants, result_i64, capability-gated C-ABI FFI.</li>
 <li>Pmd Web: HTTP keep-alive, custom headers, chunked bodies, gzip.</li>
 <li>Package manager with path/registry/git dependencies and checksum lockfile; MCP resources/prompts; LSP completion/hover/definition; frame debugger; AWS Lambda runtime.</li>
 <li>Release packages: .deb and Linux tarballs for x86_64 and AArch64 via GitHub Releases, plus install.sh.</li></ul></section>
-
-<p>Mọi thay đổi đáng chú ý với định dạng nhị phân Pmd, verifier, execution engine và trình biên dịch AOT native. Pmd 1.0.2 là bản phát hành công khai đầu tiên.</p>
-<h2>[1.0.2] — 2026-12-11 — Bản phát hành công khai đầu tiên</h2>
-<ul>
-<li><strong>Định dạng nhị phân v1.0 đã đóng băng</strong>: 112 opcode (0x01–0xd2), 14 ProofRuleKind, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> file, các section 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
-<li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> server (11 công cụ, 14 tài nguyên), <code>pmd bench</code> (benchmark + fuzzing).</li>
-<li><strong>Ngôn ngữ</strong>: control flow có cấu trúc, hàm và đệ quy, local có kiểu, region mở rộng được với typestate sở hữu, liên kết module đã xác minh, I/O hệ điều hành có giới hạn capability, channel và worker task 1:1, FFI C-ABI và shared library.</li>
-<li><strong>Backend</strong>: bốn target AOT native không LLVM — Linux ELF64 x86_64 + AArch64, macOS Mach-O 64 ARM64, Windows PE32+ x86_64 — với parity opcode 112/112.</li>
-<li><strong>Stdlib</strong>: 11 module không thêm opcode mới (<code>vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls</code>).</li>
-<li><strong>Xác minh</strong>: verifier một lần duyệt O(N), <code>PMD-E001..PMD-E093</code> chẩn đoán có cấu trúc, proof model-checking có giới hạn Kani, fuzzing adversarial/differential xác định, bộ conformance đa kiến trúc 64 chương trình.</li>
-<li><strong>Benchmark</strong>: kết quả tham chiếu Pmd-50 pass@1 = 96% (48/50), pass@2 = 98% (49/50); server HTTP KV tham chiếu 1,73×–2,84× so với Go <code>net/http</code>.</li>
-<li><strong>Chất lượng</strong>: <code>cargo build</code> pass; <code>pmd new/check/run</code> smoke test pass (output 77999800, Tier 0 == ELF64 native). Toàn bộ test suite: 159 lib test, 142 pass sau khi sửa; các test mạng còn lại cần một máy mà UDP loopback hoạt động được.</li>
-</ul>
-<h2>Tiếp theo là gì</h2>
-<p>Xem <a href="/vi/roadmap/">lộ trình</a>: công bố repository và tarball phát hành đầu tiên (0.1.x), rồi packaging (0.2.0), stdlib (0.3.0), target &amp; tooling (0.4.0) và proof (1.0.0).</p>
-
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
-<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.2</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li><li><a href="/vi/web/">Web</a></li><li><a href="/vi/cloud/">Cloud</a></li></ul></div>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

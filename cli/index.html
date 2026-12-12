@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>CLI Reference — pmd — Pmd (.pd)</title>
-<meta name="description" content="Complete reference for the pmd command line: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.">
+<meta name="description" content="The standalone pmd toolchain needs no Cargo or rustc once installed. Commands that execute a program verify it first; failures carry a stable diagnostic code, frame/line position and a fix hint, with --json where supported.">
 <link rel="canonical" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cli/">
@@ -39,17 +40,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="CLI Reference — pmd — Pmd (.pd)">
-<meta property="og:description" content="Complete reference for the pmd command line: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.">
+<meta property="og:description" content="The standalone pmd toolchain needs no Cargo or rustc once installed. Commands that execute a program verify it first; failures carry a stable diagnostic code, frame/line position and a fix hint, with --json where supported.">
 <meta property="og:url" content="https://pmdlang.com/cli/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/">Spec</a>
@@ -66,116 +67,41 @@
 <a href="/whitepaper/">Whitepaper</a>
 <a href="/about/">About</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-en.json" type="search" placeholder="Search…" aria-label="Search"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">English <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/" class="active" aria-current="true">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">English <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/" class="active" aria-current="true">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
-<section class="card"><p><strong>Pmd 1.0.4 — proof certificates and deterministic replay:</strong> <code>pmd certify</code> issues a JSON proof certificate for a verified program (canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal); <code>pmd verify-cert</code> independently re-verifies the program and recomputes every field, so tampering, a different program, or raised limits fail with exit 1. It is not a cryptographic signature — there is no key, so anyone can certify a program that truly verifies, but the certificate cannot validate for a different program, capability set, or limits. <code>pmd record</code> records every clock/random/file/FFI/print effect into a hash-chained recording (including handlers via <code>--call</code>); <code>pmd replay</code> re-runs from the recorded outputs without reading the clock/RNG, touching files, or calling FFI, and exits 1 on divergence. Replay is interpreter-only (native binaries do not record/replay), and recordings contain effect data, so treat them as sensitive. All four are also MCP tools — 16 total (new: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>
+<section class="card"><p><strong>Pmd 1.0.5 — proof certificates and deterministic replay:</strong> <code>pmd certify</code> issues a JSON proof certificate for a verified program (canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal); <code>pmd verify-cert</code> independently re-verifies the program and recomputes every field, so tampering, a different program, or raised limits fail with exit 1. It is not a cryptographic signature — there is no key, so anyone can certify a program that truly verifies, but the certificate cannot validate for a different program, capability set, or limits. <code>pmd record</code> records every clock/random/file/FFI/print effect into a hash-chained recording (including handlers via <code>--call</code>); <code>pmd replay</code> re-runs from the recorded outputs without reading the clock/RNG, touching files, or calling FFI, and exits 1 on divergence. Replay is interpreter-only (native binaries do not record/replay), and recordings contain effect data, so treat them as sensitive. All four are also MCP tools — 16 total (new: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — agent analysis tools:</strong> <code>pmd repair</code> turns a broken program into a structured diagnostic plus machine-readable patches, applying safe fixes (missing capability, unambiguous opcode/capability typo) in a loop until it verifies; <code>pmd audit</code> reports declared vs used capabilities and every effect site with an allow/deny policy verdict for CI; <code>pmd diff</code> compares two programs by canonical SHA-256 fingerprint (comments and SSA renames are invisible) with opcode/capability/signature changes and behavior-risk flags; <code>pmd budget</code> estimates executed frames (constant loops folded), call depth/calls, and arena memory against caller budgets. All four are also MCP tools (12 total), support <code>--json</code>, use CI exit codes, and never execute the analyzed program.</p></section>
 
-<h1>CLI reference — <code>pmd</code></h1>
-<p>The standalone <code>pmd</code> toolchain needs no Cargo or rustc once installed. Every command verifies before it executes; failures are reported as structured <code>PMD-E001..PMD-E093</code> diagnostics (add <code>--json</code> where supported).</p>
-<div class="toc"><strong>Commands</strong><ul>
-<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#certify">pmd certify</a> · <a href="#verify-cert">pmd verify-cert</a> · <a href="#record">pmd record</a> · <a href="#replay">pmd replay</a> · <a href="#version">pmd version</a></li>
-</ul></div>
-<pre><code>pmd &lt;COMMAND&gt; [ARGS]
-
-new &lt;dir&gt;             Create a new pure Pmd project (pmd.toml, src/main.pds, data/arena_0.bin)
-check [--module] [--json] [file]
-                      Run the single-pass O(N) static verifier (defaults to src/main.pds)
-link [--json] &lt;mods...&gt; -o &lt;out.pd&gt; [--entry &lt;name&gt;] [--cap &lt;hex&gt;]
-                      Verify and link modular .pd/.pds files into one verified .pd executable
-build [--target x86_64|aarch64|aarch64-macos|x86_64-windows] [file]
-                      Pack .pds -&gt; build/*.pd and compile a standalone native binary
-run [--tier0 | --diff-ro] [file] [-- &lt;args...&gt;]
-                      Verify and execute (.pd/.pds); dual Tier 0 == AOT for pure compute
-autotune [file]       Autotune the hardware ScheduleHint (AutoL1Tile, SimdStream, MultiCore)
-trace [file]          Execute in white-box trace mode (per-node min/max/sum/NaN/samples)
-inspect &lt;file&gt;      Disassemble a .pd or .pds file into a 128-bit NodeFrame table
-decompile &lt;file.pd&gt; Decompile a binary .pd graph into lossless .pds symbolic text
-report-issue [OPTS]   Draft, deduplicate, sanitize, confirmation-gate GitHub issue reports
-version               Print the Pmd toolchain version</code></pre>
-
-<h2 id="new">pmd new</h2>
-<pre><code>$ pmd new my-ai-pipeline &amp;&amp; cd my-ai-pipeline
-[PMD NEW] Created pure Pmd (.pd) project `my-ai-pipeline`
-  ├── pmd.toml          (Pmd project manifest)
-  ├── src/main.pds      (7-node 128-bit symbolic SSA-DAG program)
-  └── data/arena_0.bin  (32768 bytes = 4,096 x f64 columnar arena)</code></pre>
-<p><code>pmd.toml</code> declares name, version, entry (<code>src/main.pds</code>), binary and native outputs and the arena file. There is no <code>[dependencies]</code> section yet — modules are linked by explicit file paths (see <a href="#link">pmd link</a> and the <a href="/roadmap/">roadmap</a>).</p>
-
-<h2 id="check">pmd check</h2>
-<pre><code>$ pmd check
-[PMD CHECK OK] src/main.pds | Nodes=7 | FusionGroups=1 | OutputShape=Scalar | ZeroBoundsChecks=true | Cost(steps=20482, depth=1, stack_units=0, stack_bytes=0, region_bytes=32768)</code></pre>
-<p>Runs the single-pass O(N) verifier: topology, AffineToken ownership, region typestate, bounds proofs and capability gating. Use <code>--module</code> for linkable library modules and <code>--json</code> for structured <code>PMD-E*</code> diagnostics. <code>pmd check --shared</code> validates a C-ABI shared-library module.</p>
-
-<h2 id="link">pmd link</h2>
-<pre><code>$ pmd link stdlib/vec.pds lib.pds -o build/lib.pd --entry app::main
-$ pmd link --shared stdlib/vec.pds lib.pds -o build/lib.pd   # Section 5d PDFX shared library</code></pre>
-<p>Verifies every input module, enforces zero capability escalation, checks exact FuncSig / region / channel agreement, relocates slots and proofs, strips Section 5b and re-verifies the linked executable. Order modules library-first, entry-last. Auto-windows proof tables beyond 1,000 proofs.</p>
-
-<h2 id="build">pmd build</h2>
-<pre><code>$ pmd build
-[PMD BUILD OK] src/main.pds -&gt; build/main.pd (192 B) + build/main (884 B ELF64 x86_64, SIMD=true, AVX2=true)
-$ pmd build --target aarch64-macos
-$ pmd build --shared --header build/lib.h -o build/libdemo.so build/lib.pd</code></pre>
-<p>Targets: <code>x86_64</code> (Linux ELF64), <code>aarch64</code> (Linux ELF64), <code>aarch64-macos</code> (Mach-O 64), <code>x86_64-windows</code> (PE32+). Zero LLVM, zero external linker. <code>--shared</code> emits a position-independent C-ABI shared library (<code>.so</code> / <code>.dylib</code> / <code>.dll</code>) with trap-isolated <code>pmd_abi_result_t</code> landing pads; <code>--header</code> generates the matching C header.</p>
-
-<h2 id="run">pmd run</h2>
-<pre><code>$ pmd run
-[PMD RUN OK] Output=77999800.000000 (Tier0 Oracle=77999800.000000, Native ELF64=77999800.000000 in 342.1 us)
-$ pmd run --tier0 app.pd -- --input data.bin
-$ pmd run --diff-ro app.pd</code></pre>
-<p>Pure-compute programs run dual Tier 0 == AOT and compare results; OS-I/O programs run as a single native AOT binary. Arguments after <code>--</code> are passed to the guest program as <code>SysArgv</code>.</p>
-
-<h2 id="autotune">pmd autotune</h2>
-<pre><code>$ pmd autotune
-[PMD AUTOTUNE] best=MultiCore (0x12) reward=51.53 GB/s — tuned schedule written back to src/main.pds</code></pre>
-<p>Sweeps AutoL1Tile (0x10), SimdStream (0x11) and MultiCore (0x12) and keeps the fastest hardware schedule — the same one-byte mutation demonstrated on the <a href="/">homepage</a>.</p>
-
-<h2 id="trace">pmd trace</h2>
-<pre><code>$ pmd trace
-NODE  OPCODE        KIND       LEN     MIN        MAX        SUM/TRUES    NAN  SAMPLE[0..4]
-#0    ArenaInput    ColumnF64  4096    0.5000     249.5000   504608.0000  0    [0.500, 1.500, 2.500, 3.500]
-#3    Mul           ColumnF64  4096    0.2500     62250.2500 83627904.0  0    [0.250, 2.250, 6.250, 12.250]
-#5    ReduceSum     Scalar     1       77999800.0 77999800.0 77999800.0 0    [77999800.000]</code></pre>
-
-<h2 id="inspect">pmd inspect · pmd decompile</h2>
-<pre><code>$ pmd inspect build/main.pd     # 128-bit NodeFrame table
-$ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
-<p>Inspect anything, trust nothing blindly: any <code>.pd</code> binary can be disassembled and decompiled back to readable text at any time.</p>
-
-<h2 id="report">pmd report-issue</h2>
-<p>Drafts a GitHub issue with secret redaction, deduplication (fingerprint <code>pmd-fp:&lt;16-hex&gt;</code>) and a confirmation token. Preview by default; submission requires <code>--submit --confirm-token &lt;tok&gt; --yes</code>. Toolchain bugs route to the Pmd repository; application bugs route to the current project.</p>
-
-
-<h2 id="certify">pmd certify</h2>
-<pre><code>$ pmd certify &lt;file&gt; [--out FILE] [--json]</code></pre>
-<p>Issue a JSON proof certificate for a verified program: canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal (default out: <code>&lt;file&gt;.cert.json</code>). Not a cryptographic signature — there is no key, so anyone can certify a program that truly verifies.</p>
-
-<h2 id="verify-cert">pmd verify-cert</h2>
-<pre><code>$ pmd verify-cert &lt;file&gt; &lt;cert.json&gt; [--json]</code></pre>
-<p>Independently check a certificate: re-verify the program and recompute every field. Tampering, a different program, a different capability set, or raised limits are invalid and exit 1.</p>
-
-<h2 id="record">pmd record</h2>
-<pre><code>$ pmd record &lt;file&gt; [--out FILE] [--json] [--call FN --arg S ...]</code></pre>
-<p>Run in the interpreter recording every clock/random/file/FFI/print effect into a hash-chained recording (default out: <code>&lt;file&gt;.recording.json</code>); <code>--call FN --arg S ...</code> records one handler/function call. Recordings contain effect data — treat them as sensitive.</p>
-
-<h2 id="replay">pmd replay</h2>
-<pre><code>$ pmd replay &lt;file&gt; &lt;recording.json&gt; [--json]</code></pre>
-<p>Deterministic replay from a recording: recorded effect outputs are fed back without reading the clock/RNG, touching files, or calling FFI; divergence exits 1. Interpreter-only — native binaries do not record/replay.</p>
-
-<h2 id="version">pmd version</h2>
-<pre><code>$ pmd --version
-pmd 1.0.4 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
-<p>Companion binaries: <code>pmd mcp</code> (MCP server — see <a href="/mcp/">MCP</a>) and <code>pmd bench</code> (benchmarks and fuzzing, including <code>--fuzz</code>).</p>
-
+<h1>CLI reference — pmd</h1>
+<p>The standalone pmd toolchain needs no Cargo or rustc once installed. Commands that execute a program verify it first; failures carry a stable diagnostic code, frame/line position and a fix hint, with --json where supported.</p>
+<table><tr><th>Command</th><th>What it does</th></tr><tr><td><code>pmd new &lt;dir&gt; [--web|--lambda]</code></td><td>Scaffold a hello, web or Lambda project.</td></tr><tr><td><code>pmd check &lt;file&gt;</code></td><td>Assemble and statically verify; never executes.</td></tr><tr><td><code>pmd run &lt;file&gt;</code></td><td>Verify and run in the interpreter.</td></tr><tr><td><code>pmd build &lt;file&gt; [-o out] [--target pd|x86_64|aarch64]</code></td><td>.pd bytecode (default) or a standalone native Linux ELF.</td></tr><tr><td><code>pmd serve [dir] / pmd dev</code></td><td>Pmd Web HTTP server (default 127.0.0.1:8080); dev is an alias.</td></tr><tr><td><code>pmd inspect / decompile</code></td><td>Header and function table; re-assemblable .pds listing.</td></tr><tr><td><code>pmd fmt [file...] [--check]</code></td><td>Canonical .pds formatting; idempotent.</td></tr><tr><td><code>pmd install [--locked] / publish</code></td><td>Resolve path/registry/git dependencies; pmd.lock checksums.</td></tr><tr><td><code>pmd repair / audit / diff / budget</code></td><td>Agent analysis tools; none executes the analyzed program.</td></tr><tr><td><code>pmd certify / verify-cert</code></td><td>Issue and independently check a proof certificate.</td></tr><tr><td><code>pmd record / replay</code></td><td>Record capability effects; replay them deterministically.</td></tr><tr><td><code>pmd debug / trace</code></td><td>Frame debugger (stdin commands) and per-frame tracer.</td></tr><tr><td><code>pmd mcp / lsp</code></td><td>MCP server (16 tools) and language server, both over stdio.</td></tr><tr><td><code>pmd lambda-run</code></td><td>AWS Lambda custom-runtime loop.</td></tr><tr><td><code>pmd --version</code></td><td>Print the toolchain version (1.0.5).</td></tr></table>
+<pre><code>cap stdio
+limit call_depth 64
+limit call_budget 10000
+fn fact(i64) -&gt; i64 {
+  %n = param 0
+  %one = const_i64 1
+  %two = const_i64 2
+  %is_base = cmp_lt_i %n %two
+  %j = jump_if_false %is_base recurse
+  %r = return %one
+  label recurse:
+  %n1 = sub_i %n %one
+  %rec = call fact %n1
+  %res = mul_i %n %rec
+  %out = return %res
+}
+%ten = const_i64 10
+%f = call fact %ten
+%p = print_i %f</code></pre>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
-<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li></ul></div>
+<div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li><li><a href="/web/">Web</a></li><li><a href="/cloud/">Cloud</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

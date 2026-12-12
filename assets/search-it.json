@@ -1,27 +1,27 @@
 [
  {
   "t": "Pmd (.pd) — Un linguaggio di programmazione binario a 128 bit per agenti AI",
-  "d": "Pmd (.pd) è un linguaggio di programmazione binario a 128 bit per agenti AI: istruzioni fisse da 16 byte che portano algoritmo, schedulazione CPU e prova di sicurezza della memoria.",
+  "d": "Gli agenti AI emettono istruzioni binarie fisse di 16 byte in forma SSA — corsie tipizzate, capability dichiarate, ricorsione limitata — verificate staticamente prima dell'esecuzione, poi eseguite in un interprete o compilate in eseguibili Linux autonomi.",
   "u": "/it/",
   "k": "pmd binary language ai agents 128-bit opcode verifier"
  },
  {
-  "t": "Specifica binaria Pmd v1.0 (congelata)",
-  "d": "Riassunto normativo del formato binario .pd v1.0 congelato: PmdHeader, layout NodeFrame, tipi di ProofEntry, sezioni 5a/5b/5c, verifica e contratto di compatibilità.",
+  "t": "Specifica binaria Pmd — formato binario versione 1.2",
+  "d": "Sintesi della specifica attuale di Pmd: magia PMDC, intestazione di 64 byte, frame SSA di 16 byte, corsie tipizzate, capability, verificatore, limiti, MCP con 16 strumenti, certificati di prova e replay deterministico.",
   "u": "/it/spec/",
-  "k": "spec binary format PmdHeader NodeFrame ProofEntry"
+  "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "Scheda di riferimento ISA — 112 opcode congelati",
-  "d": "Scheda di riferimento ISA completa a 112 opcode congelati v1.0 per Pmd (.pd): dati, aritmetica, flusso di controllo, regioni, syscall, socket, canali, FFI.",
+  "t": "Scheda di riferimento ISA — 112 opcode",
+  "d": "Riferimento completo dei 112 opcode di Pmd (formato binario versione 1.2): costanti e funzioni, aritmetica, stringhe, array, JSON, effetti stdlib, chiusure, globali, result e FFI, con le capability richieste.",
   "u": "/it/isa/",
-  "k": "isa opcode reference card 112"
+  "k": "isa opcode reference card 112 PMDC"
  },
  {
   "t": "Riferimento CLI — pmd",
-  "d": "Riferimento completo per la riga di comando pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.",
+  "d": "La toolchain pmd autonoma non ha bisogno di Cargo né rustc una volta installata. I comandi che eseguono un programma lo verificano prima; i fallimenti portano un codice diagnostico stabile, posizione frame/riga e un suggerimento di riparazione, con --json dove supportato.",
   "u": "/it/cli/",
-  "k": "cli pmd new check build run trace certify verify-cert record replay"
+  "k": "cli pmd new check run build serve mcp lsp certify replay"
  },
  {
   "t": "Server MCP — pmd mcp",
@@ -30,20 +30,20 @@
   "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
-  "t": "Libreria standard — 11 moduli",
-  "d": "La libreria standard Pmd: 11 moduli zero-nuovi-opcode (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
+  "t": "Libreria standard — opcode integrati",
+  "d": "La libreria standard di Pmd è integrata nell'ISA di 112 opcode: JSON, stringhe e byte, array, tempo, casuale, I/O file e aiuti di routing, controllati da capability.",
   "u": "/it/stdlib/",
-  "k": "stdlib vec string hashmap http sqlite tls"
+  "k": "stdlib json strings arrays file io"
  },
  {
   "t": "Installa Pmd",
-  "d": "Installa Pmd 1.0.4 su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.",
+  "d": "Installa Pmd 1.0.5 su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.",
   "u": "/it/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Creare e distribuire siti web con Pmd",
-  "d": "Pmd Web: generazione progetto con pmd new --web, pmd serve/dev, file statici, /health, API JSON, distribuzione VPS con systemd o Nginx e limiti onesti.",
+  "d": "Pmd Web in Pmd 1.0.5: pmd new --web genera un progetto web, pmd serve/dev esegue un mini framework .pds con file statici, /health e API JSON — più distribuzione su VPS e limiti onesti.",
   "u": "/it/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "Benchmark",
-  "d": "Benchmark Pmd: misurazioni di riferimento (filter-square-sum 51,53 GB/s, server HTTP KV, Pmd-50 96% pass@1) — non ancora rieseguite in modo indipendente per questa release.",
+  "d": "Benchmark Pmd 1.0.5: tabella tra linguaggi contro Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contro Go, metodo e avvertenze.",
   "u": "/it/benchmark/",
-  "k": "benchmark performance GB/s Pmd-50"
+  "k": "benchmark performance cross-language http"
  },
  {
   "t": "Roadmap",
-  "d": "Roadmap Pmd: funzionalità distribuite in 1.0.3 e fasi Pmd 1–5 (pubblicazione, packaging, stdlib, tooling, prove).",
+  "d": "Pmd 1.0.5 consegna l'insieme di funzioni seguente. Il lavoro avanti è profondità e portata, in quest'ordine — nulla è preteso prima di essere misurato.",
   "u": "/it/roadmap/",
-  "k": "roadmap milestones phases"
+  "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Changelog Pmd: 1.0.4 certificati di prova + replay deterministico (certify, verify-cert, record, replay; MCP 16 strumenti); 1.0.3 strumenti di analisi per agenti; 1.0.2 benchmark + supporto IA.",
+  "d": "Changelog Pmd: 1.0.5 benchmark in 11 linguaggi + ottimizzazioni; 1.0.4 certificati di prova + replay deterministico (certify, verify-cert, record, replay; MCP 16 strumenti); 1.0.3 strumenti di analisi per agenti; 1.0.2 benchmark + supporto IA.",
   "u": "/it/changelog/",
   "k": "changelog release history"
  },
  {
-  "t": "Whitepaper — Primi principi di un linguaggio binario per agenti AI",
-  "d": "Riassunto del whitepaper Pmd v0.1: primi principi, risultati e citazione.",
+  "t": "Whitepaper — primi principi di un linguaggio binario per agenti AI",
+  "d": "Primi principi di Pmd (.pd): frame SSA fissi di 16 byte, verifica statica, capability dichiarate, esecuzione limitata e deterministica, certificati di prova e replay, con misure 1.0.5 e limiti onesti.",
   "u": "/it/whitepaper/",
   "k": "whitepaper first principles citation"
  },

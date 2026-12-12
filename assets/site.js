@@ -3,6 +3,25 @@
   "use strict";
   var doc=document;
 
+  /* Theme toggle: the inline head script already set data-theme before
+     first paint (localStorage "pmd-theme", else prefers-color-scheme). */
+  var themeBtn=doc.querySelector(".theme-toggle");
+  function syncThemeMeta(){
+    var light=doc.documentElement.getAttribute("data-theme")==="light";
+    var meta=doc.querySelector('meta[name="theme-color"]');
+    if(meta){meta.setAttribute("content",light?"#f8fafc":"#040812");}
+    if(themeBtn){themeBtn.setAttribute("aria-pressed",light?"true":"false");}
+  }
+  if(themeBtn){
+    themeBtn.addEventListener("click",function(){
+      var next=doc.documentElement.getAttribute("data-theme")==="light"?"dark":"light";
+      doc.documentElement.setAttribute("data-theme",next);
+      try{localStorage.setItem("pmd-theme",next);}catch(e){}
+      syncThemeMeta();
+    });
+  }
+  syncThemeMeta();
+
   /* Mobile nav */
   var toggle=doc.querySelector(".nav-toggle");
   var nav=doc.querySelector(".nav nav");
@@ -47,7 +66,6 @@
   doc.querySelectorAll("pre").forEach(function(pre){
     if(pre.querySelector(".copy-btn"))return;
     var b=doc.createElement("button");b.className="copy-btn";b.type="button";b.textContent=S.copy;
-    b.style.cssText="float:right;background:#16203a;color:#f8fafc;border:1px solid #1e293b;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer";
     b.addEventListener("click",function(){
       var t=pre.innerText.replace(new RegExp("^"+S.copy+"\n?"),"");
       (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent=S.copied;setTimeout(function(){b.textContent=S.copy;},1500);},function(){b.textContent="Select + Ctrl+C";});
@@ -86,13 +104,9 @@
     var wbEl=doc.getElementById("wb-data");
     if(wbEl){try{DATA=JSON.parse(wbEl.textContent);}catch(e){DATA=null;}}
     if(!DATA){DATA={
-      0:{t:"Node #0 — ArenaInput f64x8",b:"opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)\nLoads the 4,096-element f64 column from arena 0. Pure columnar input; no bounds check needed (shape-proven)."},
-      1:{t:"Node #1 — ConstF64 100.0",b:"opcode 0x02 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n64-bit IEEE-754 constant 100.0, broadcast to 8 lanes for the comparison."},
-      2:{t:"Node #2 — CmpGt maskx8",b:"opcode 0x14 · type_lane maskx8 · schedule simd · proof 0 · tok=pure\nBranchless predicate: mask[i] = (x[i] > 100.0). 2,400 of 4,096 lanes are true."},
-      3:{t:"Node #3 — Mul f64x8",b:"opcode 0x12 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\nElementwise square: x[i] * x[i], fused in AVX2 YMM registers. Mutating byte 2 (schedule_hint) from 0x11 SimdStream to 0x12 MultiCore parallelises this node across cores without touching the algorithm."},
-      4:{t:"Node #4 — SelectZero f64x8",b:"opcode 0x15 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\nBranchless select: mask ? x² : 0.0. Sum of selected squares = 77,999,800."},
-      5:{t:"Node #5 — ReduceSum f64x1",b:"opcode 0x21 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\nCanonical left-paired 8-lane horizontal reduction — bit-identical across Tier 0, Tier 1, Tier 2, x86_64 AVX2 and AArch64 NEON."},
-      6:{t:"Node #6 — AssertContract f64x1",b:"opcode 0x40 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\nOutput contract: result must be finite and non-NaN (traps with exit 70 otherwise). Final output: 77,999,800."}
+      0:{t:"Frame #0 — const_i64 10",b:"opcode 0x02 \u00b7 lane i64 \u00b7 immediate = constant index\nLoads the i64 constant 10 from the constant pool."},
+      1:{t:"Frame #1 — call fact",b:"opcode 0x0a \u00b7 lane i64 \u00b7 immediate = function index\nCalls fact with the argument list built by arg/arg_push; depth and budget are bounded by the header limits."},
+      2:{t:"Frame #2 — print_i",b:"opcode 0x52 \u00b7 lane i64 \u00b7 capability stdio\nPrints the result. The verifier proved the stdio capability was declared before anything ran."}
     };}
     frames.forEach(function(f){
       f.addEventListener("click",function(){

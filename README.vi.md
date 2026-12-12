@@ -21,11 +21,11 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 - Website: <https://pmdlang.com>
 - Mã nguồn: <https://github.com/PMD-Lang/pmd>
 - Liên hệ: <thuong@pmdlang.com>
-- Bản phát hành hiện tại: **Pmd 1.0.4**
+- Bản phát hành hiện tại: **Pmd 1.0.5**
 - Giấy phép: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.4](https://img.shields.io/badge/Version-1.0.4-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.5](https://img.shields.io/badge/Version-1.0.5-informational.svg)](./CHANGELOG.md)
 [![Spec: 112 opcodes](https://img.shields.io/badge/Spec-112%20opcodes-success.svg)](./SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -104,16 +104,16 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
 - **Hiệu năng đo thật** (Pmd 1.0.3, tốt nhất trong năm lần chạy, tính cả
   khởi động tiến trình, VM AMD EPYC dùng chung; bảng đầy đủ, phương pháp
   và giới hạn ở [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md)):
-  native so với interpreter — đệ quy **22,4x**, chuỗi **10,7x**, mảng nhỏ
-  tạo/sửa/đọc **7,4x**, JSON **2,1x**, vector **1,8x**, và native **thua**
-  ở file I/O (**0,4x**). So với Rust (`rustc -O`) trên cùng workload, Pmd
-  native thắng chuỗi, khởi động (0,2 ms), kích thước binary (8,2–98 KB so
-  với 337 KB của Rust hello đã strip) và thời gian biên dịch (~2 ms so
-  với ~0,1 s), nhưng thua fib, vector và mảng nhỏ. Pmd Web phục vụ
-  `/api/hello` ở **2.948 req/s** (p50 0,29 ms, một kết nối keep-alive,
-  client Python), và bộ kiểm chứng kiểm tra chương trình sinh tự động
-  100k frame trong **246 ms**. Go không được đo (máy benchmark không cài
-  Go). Tái tạo bằng `python3 benchmarks/bench.py`.
+  native so với interpreter — đệ quy **92,4x**, chuỗi **5,2x**, mảng nhỏ
+  tạo/sửa/đọc **5,3x**, JSON **2,4x**, vector **1,6x**, và native nay
+  **thắng** ở file I/O (**1,3x**, 30,2 ms — thứ hai trong 11 ngôn ngữ, sau Zig
+  đã đo: Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python). Pmd
+  native còn thắng khởi động (0,2 ms) và thời gian biên dịch (1,8 ms so
+  với rustc 0,10 s), nhưng thua fib và vector trước Rust/C/Zig. Pmd Web
+  phục vụ `/api/hello` ở **9,564 req/s** (Go `net/http`: 10.531 — Go
+  nhanh hơn ở cả ba endpoint, sát nhất là `/health`), và bộ kiểm chứng
+  kiểm tra chương trình sinh tự động 100k frame trong **133,7 ms**. Tái
+  tạo bằng `python3 benchmarks/bench.py`.
 - **Pmd Web** — `pmd new --web <dir>` tạo sẵn một website hoàn chỉnh mà
   handler xử lý yêu cầu viết bằng chính Pmd, và `pmd serve` / `pmd dev`
   chạy nó: HTTP/1.1 keep-alive, body chunked, header tùy chỉnh từ handler,
@@ -149,13 +149,14 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   signature và cờ rủi ro hành vi; `pmd budget` ước tính frame thực thi
   (gấp vòng lặp hằng số), độ sâu/số lần gọi và bộ nhớ arena theo ngân
   sách người gọi đặt. Cả bốn hỗ trợ `--json` và exit code cho CI.
+- **Pmd 1.0.5 — benchmark 11 ngôn ngữ và các tối ưu** — cùng một bộ workload nay chạy trên Pmd (interpreter + native), Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python (best-of-5, gồm startup, output đã đối chiếu chéo; bảng đầy đủ ở trang Benchmark). File I/O native: ghi+đọc 44B x2000 từ 81.1 ms (0.4x) xuống 30.2 ms — chỉ sau Zig (28.7), hơn Rust (31.3), C (34.1), interpreter (38.0) và Go (53.2). Quét mảng của interpreter từ 2,508.5 ms xuống 17.2 ms (~146x; không còn clone mảng mỗi lần đọc). Loại bỏ kiểm tra validity trong AOT cộng danh sách đối số trên stack giúp fib(27) native từ 20.4 ms xuống 4.9 ms. HTTP direct handler nâng Pmd Web `/api/hello` từ 3,244 lên 9,564 req/s (Go `net/http`: 10,531 — Go vẫn nhanh hơn ở cả ba endpoint, sát nhất là `/health`, 10,201 so với 11,064). Bổ sung thêm: sao chép khối bằng `rep movsb` và vector unrolling (không tuyên bố mức tăng đo được cho mục sau). Verifier kiểm tra 100k frame trong 133.7 ms.
 - **Chứng chỉ bằng chứng và replay xác định (1.0.4)** — `pmd certify` cấp chứng chỉ bằng chứng dạng JSON cho chương trình đã verify (fingerprint chuẩn hoá, SHA-256 của file .pd, capability khai báo so với dùng thật, các điểm hiệu ứng, giới hạn, phiên bản verifier, niêm phong digest); `pmd verify-cert` kiểm tra độc lập bằng cách verify lại chương trình và tính lại mọi trường, nên giả mạo, chương trình khác hay nâng giới hạn đều bị phát hiện với exit 1. Đây không phải chữ ký mật mã — không có khóa, ai cũng cấp được chứng chỉ cho chương trình thật sự verify, nhưng chứng chỉ không thể hợp lệ cho chương trình, tập capability hay giới hạn khác. `pmd record` ghi mọi hiệu ứng clock/random/file/FFI/print vào bản ghi nối chuỗi hash (kể cả handler qua `--call`); `pmd replay` chạy lại bằng output đã ghi mà không đọc clock/RNG, không chạm file, không gọi FFI, và exit 1 khi lệch. Replay chỉ dành cho interpreter (binary native không record/replay), và bản ghi chứa dữ liệu hiệu ứng nên hãy coi là nhạy cảm. Cả bốn cũng là MCP tool — tổng 16 tool (mới: `certify`, `verify_cert`, `record`, `replay`).
 - **Không phụ thuộc ngoài** — toolchain chỉ cần Cargo để build; runtime
   native nhúng được biên dịch từ `runtime/pmd_rt.rs` và đi kèm trong repo.
 
 ## Cài đặt
 
-> **Trạng thái:** Pmd 1.0.4 là bản phát hành ổn định hiện tại. Pmd **chưa
+> **Trạng thái:** Pmd 1.0.5 là bản phát hành ổn định hiện tại. Pmd **chưa
 > có trong kho gói Ubuntu chính thức** — `sudo apt install pmd` hiện chưa
 > dùng được. Các đường hỗ trợ là gói `.deb`, tarball phát hành, script cài
 > đặt, hoặc build từ mã nguồn bằng Cargo. Kho APT riêng và, dài hạn, đưa
@@ -165,12 +166,12 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
 
 ### Ubuntu / Debian (gói `.deb`)
 
-Tải `pmd_1.0.4_amd64.deb` từ trang phát hành tại
+Tải `pmd_1.0.5_amd64.deb` từ trang phát hành tại
 <https://github.com/PMD-Lang/pmd/releases> (hoặc từ <https://pmdlang.com>),
 rồi cài bằng APT để phụ thuộc được xử lý tự động:
 
 ```bash
-sudo apt install ./pmd_1.0.4_amd64.deb
+sudo apt install ./pmd_1.0.5_amd64.deb
 pmd --version
 ```
 
@@ -180,14 +181,14 @@ việc hoặc VPS.
 ### Tarball Linux
 
 Tarball phát hành có cho `x86_64` và `AArch64`
-(`pmd-1.0.4-linux-x86_64.tar.gz`, `pmd-1.0.4-linux-aarch64.tar.gz`), kèm
+(`pmd-1.0.5-linux-x86_64.tar.gz`, `pmd-1.0.5-linux-aarch64.tar.gz`), kèm
 `SHA256SUMS` để kiểm tra. Archive giải nén thành thư mục con
-`pmd-1.0.4-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
+`pmd-1.0.5-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
 cài đặt:
 
 ```bash
-tar -xzf pmd-1.0.4-linux-x86_64.tar.gz
-cd pmd-1.0.4-linux-x86_64
+tar -xzf pmd-1.0.5-linux-x86_64.tar.gz
+cd pmd-1.0.5-linux-x86_64
 ./install.sh            # mặc định cài vào ~/.local
 pmd --version
 ```
@@ -199,8 +200,8 @@ hoặc tải archive phát hành phù hợp từ GitHub Releases:
 
 ```bash
 ./install.sh                          # từ thư mục này / tarball
-PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.4 từ GitHub
-PMD_VERSION=1.0.4 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.5 từ GitHub
+PMD_VERSION=1.0.5 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 Script nằm ở [`install.sh`](./install.sh) trong repo; hãy đọc trước khi
@@ -216,7 +217,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.4
+# pmd 1.0.5
 ```
 
 Build chính Pmd chỉ cần Cargo — không có crate ngoài nào. Cài binary vào
@@ -447,7 +448,7 @@ theo vòng lặp), `audit` (capability khai báo so với dùng thật, điểm
 hiệu ứng, verdict policy allow/deny), `diff` (so sánh ngữ nghĩa bằng
 fingerprint chuẩn hoá) và `budget` (ước tính tĩnh frame thực thi/lần
 gọi/bộ nhớ theo ngân sách người gọi) — cả bốn đều không chạy chương
-trình được phân tích — cùng các tool 1.0.4 `certify` (chứng chỉ bằng
+trình được phân tích — cùng các tool 1.0.5 `certify` (chứng chỉ bằng
 chứng JSON), `verify_cert` (kiểm tra độc lập; giả mạo hay nâng giới
 hạn đều không hợp lệ), `record` (bản ghi hiệu ứng nối chuỗi hash) và
 `replay` (replay xác định, chỉ interpreter); **resources** giúp agent
@@ -515,7 +516,7 @@ Hướng dẫn cloud nằm trên website tại <https://pmdlang.com/cloud/>.
 
 ## Trạng thái dự án và lộ trình
 
-Pmd 1.0.4 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
+Pmd 1.0.5 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
 trình biên dịch native, framework web, runtime Lambda, quản lý gói, máy
 chủ MCP/LSP, trình định dạng và debugger đều hoàn chỉnh và đã kiểm tra —
 156 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>白皮书——面向 AI 智能体的二进制语言的第一性原理 — Pmd (.pd)</title>
-<meta name="description" content="Pmd 白皮书 v0.1 摘要：第一性原理、结果与引用。">
+<meta name="description" content="Pmd (.pd) 的第一性原理：固定 16 字节 SSA 帧、静态验证、声明的能力、有界确定性执行、证明证书与重放，附 1.0.5 实测结果与诚实限制。">
 <link rel="canonical" href="https://pmdlang.com/whitepaper/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
@@ -39,17 +40,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="白皮书——面向 AI 智能体的二进制语言的第一性原理 — Pmd (.pd)">
-<meta property="og:description" content="Pmd 白皮书 v0.1 摘要：第一性原理、结果与引用。">
+<meta property="og:description" content="Pmd (.pd) 的第一性原理：固定 16 字节 SSA 帧、静态验证、声明的能力、有界确定性执行、证明证书与重放，附 1.0.5 实测结果与诚实限制。">
 <meta property="og:url" content="https://pmdlang.com/zh/whitepaper/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -66,41 +67,30 @@
 <a href="/zh/whitepaper/" class="active">白皮书</a>
 <a href="/zh/about/">关于</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-zh.json" type="search" placeholder="搜索…" aria-label="搜索"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/whitepaper/">English</a><a href="/vi/whitepaper/">Tiếng Việt</a><a href="/zh/whitepaper/" class="active" aria-current="true">中文</a><a href="/ja/whitepaper/">日本語</a><a href="/ko/whitepaper/">한국어</a><a href="/ru/whitepaper/">Русский</a><a href="/de/whitepaper/">Deutsch</a><a href="/fr/whitepaper/">Français</a><a href="/es/whitepaper/">Español</a><a href="/pt/whitepaper/">Português</a><a href="/it/whitepaper/">Italiano</a><a href="/nl/whitepaper/">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/whitepaper/">English</a><a href="/vi/whitepaper/">Tiếng Việt</a><a href="/zh/whitepaper/" class="active" aria-current="true">中文</a><a href="/ja/whitepaper/">日本語</a><a href="/ko/whitepaper/">한국어</a><a href="/ru/whitepaper/">Русский</a><a href="/de/whitepaper/">Deutsch</a><a href="/fr/whitepaper/">Français</a><a href="/es/whitepaper/">Español</a><a href="/pt/whitepaper/">Português</a><a href="/it/whitepaper/">Italiano</a><a href="/nl/whitepaper/">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="切换浅色/深色主题" title="切换浅色/深色主题" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
-
 <h1>白皮书——面向 AI 智能体的二进制语言的第一性原理</h1>
-<p><span class="badge">v0.1</span> <span class="badge">开放存档</span></p>
-<div class="notice"><b>关于本文：</b> Pmd 白皮书 v0.1 阐述了该语言背后的第一性原理。全文位于 <code>docs/WHITEPAPER_PMD_V0_1.md</code> ，在 Pmd 仓库中。</div>
-<h2>摘要</h2>
-<p>AI 智能体以数字思考；CPU 执行二进制。然而每种主流语言都迫使 AI 将其意图序列化为人类文本，再花数秒让编译器把它解析回图、猜测调度并证明内存安全。本文提出相反的方案：一套扁平的二进制指令集，其中每个固定的 16 字节帧已携带操作、硬件调度与安全见证——因此验证只需一次线性遍历，编译只是从模板到原生的直接翻译。</p>
+<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">二进制格式版本 1.2 · 112</span></p>
+<p>AI 智能体编写了大多数新软件，但主流语言让它们把意图序列化为人类文本，再等编译器解析回图。Pmd 从相反的一端出发：程序是固定 16 字节 SSA 帧的二进制图，智能体可直接发出，验证器可一遍前向检查，人可通过无损反编译为文本来审计。</p>
 <h2>第一性原理</h2>
-<ol>
-<li><strong>二进制就是原生接口。</strong> 知道要计算什么的智能体应当发出机器可检查的结构，而不是必须重新解析的散文。</li>
-<li><strong>调度是数据，而不是推断。</strong> 每条指令一个调度字节（SIMD vs 多核 vs GPU），消除了优化器的猜测游戏。</li>
-<li><strong>安全是一张票据，而不是求解器。</strong> 带版本的内存票据把所有权变成局部的 O(1) 检查，而非全局约束问题。</li>
-<li><strong>信任是可审计的。</strong> 任何二进制文件都能无损反编译为可读文本并追踪每个值；人类无需敲二进制即可保持掌控。</li>
-</ol>
-<h2>结果（参考测量值）</h2>
-<p>在 80 MB 过滤–平方–求和工作负载上，该设计仅通过改变一个调度字节就达到 51.53 GB/s（相对手写单核 C 为 4.72 倍）；验证每条指令约 5.8 纳秒；独立 ELF64 编译约 6.4 微秒。这些是参考数字，尚未针对本版本独立复测——见 <a href="/zh/benchmark/">基准测试</a>.</p>
+<div class="grid"><div class="card"><h3>二进制是原生接口。</h3><p>固定大小帧、类型通道与显式操作数：运行时不解析文本，不猜测作者意图。</p></div><div class="card"><h3>执行前验证。</h3><p>SSA 顺序、边界、通道、签名、调用限制与能力都静态证明；未通过验证的程序永不运行。</p></div><div class="card"><h3>效应是声明的，不是事后发现的。</h3><p>头中的能力（<code>stdio</code>、<code>fs_read</code>、<code>fs_write</code>、<code>net</code>、<code>clock</code>、<code>random</code>、<code>ffi</code>）准确说明程序可触碰什么。</p></div><div class="card"><h3>有界且确定。</h3><p>仅向前跳转、计数循环、有界调用深度与预算；带种子的随机；record/replay 逐效应复现一次运行。</p></div></div>
+<h2>实测结果（1.0.5）</h2>
+<p>2026-12-12 在 AMD EPYC 9D25（4 vCPU，共享 VM）上测量，含进程启动取 5 次最佳，输出与另外 10 种语言交叉核对：原生 fib(27) 4.9 ms、字符串 20.9 ms、JSON 202.7 ms、向量 90.7 ms、文件写+读 30.2 ms（仅次于 Zig，28.7 ms）、启动 0.2 ms。Pmd Web 的 <code>/api/hello</code> 为 9,564 req/s，Go <code>net/http</code> 为 10,531——Go 在三个端点都更快。验证器在 133.7 ms 内检查了 100k 帧。完整表格与注意事项见 Benchmark 页。</p>
+<h2>诚实限制</h2>
+<p>Pmd 1.0.5 是可工作的语言与工具链核心，还不是成熟工具链的完整替代：闭包只有一个固定签名，FFI 仅限整数/指针大小且是完整信任边界，HTTP 无内置 TLS/HTTP2/WebSocket，包精确锁定版本，MCP 服务器仅 stdio，证明证书是摘要封印的证据而非密码学签名。规范页完整列出限制。</p>
 <h2>引用</h2>
-<pre><code>@misc{pmd_whitepaper_v01,
-  title        = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
-  note         = {Pmd whitepaper v0.1},
-  year         = {2026},
-  url          = {https://pmdlang.com/whitepaper/}
+<pre><code>@misc{pmd2026,
+  title = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
+  note = {Pmd Language, version 1.0.5, https://pmdlang.com}
 }</code></pre>
-<h2>关于本文</h2>
-<p>白皮书是 Pmd 的设计记录：为什么用二进制指令集、为什么调度是数据、为什么安全是一张票据，以及实测结果是什么。它是一份活文档——更正与复测请发至 <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
-
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
-<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.0</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li></ul></div>
+<div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.2</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li><li><a href="/zh/web/">Web</a></li><li><a href="/zh/cloud/">Cloud</a></li></ul></div>
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Benchmark — Pmd (.pd)</title>
-<meta name="description" content="Benchmark Pmd: số liệu tham chiếu (lọc-bình phương-cộng tổng 51,53 GB/s, server HTTP KV, Pmd-50 96% pass@1) — chưa được chạy lại độc lập cho bản phát hành này.">
+<meta name="description" content="Benchmark Pmd 1.0.5: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.">
 <link rel="canonical" href="https://pmdlang.com/benchmark/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/benchmark/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/benchmark/">
@@ -39,17 +40,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Benchmark — Pmd (.pd)">
-<meta property="og:description" content="Benchmark Pmd: số liệu tham chiếu (lọc-bình phương-cộng tổng 51,53 GB/s, server HTTP KV, Pmd-50 96% pass@1) — chưa được chạy lại độc lập cho bản phát hành này.">
+<meta property="og:description" content="Benchmark Pmd 1.0.5: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.">
 <meta property="og:url" content="https://pmdlang.com/vi/benchmark/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212e">
-<script src="/assets/site.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212f">
+<script src="/assets/site.js?v=20261212c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
+<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -66,58 +67,50 @@
 <a href="/vi/whitepaper/">Sách trắng</a>
 <a href="/vi/about/">Giới thiệu</a></nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-vi.json" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><div class="search-results" id="search-results"></div></div>
-<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/benchmark/">English</a><a href="/vi/benchmark/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/benchmark/">中文</a><a href="/ja/benchmark/">日本語</a><a href="/ko/benchmark/">한국어</a><a href="/ru/benchmark/">Русский</a><a href="/de/benchmark/">Deutsch</a><a href="/fr/benchmark/">Français</a><a href="/es/benchmark/">Español</a><a href="/pt/benchmark/">Português</a><a href="/it/benchmark/">Italiano</a><a href="/nl/benchmark/">Nederlands</a></div></div>
+<div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/benchmark/">English</a><a href="/vi/benchmark/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/benchmark/">中文</a><a href="/ja/benchmark/">日本語</a><a href="/ko/benchmark/">한국어</a><a href="/ru/benchmark/">Русский</a><a href="/de/benchmark/">Deutsch</a><a href="/fr/benchmark/">Français</a><a href="/es/benchmark/">Español</a><a href="/pt/benchmark/">Português</a><a href="/it/benchmark/">Italiano</a><a href="/nl/benchmark/">Nederlands</a></div></div><button class="theme-toggle" type="button" aria-label="Chuyển giao diện sáng/tối" title="Chuyển giao diện sáng/tối" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
 
 <h1>Benchmark</h1>
-<section class="card"><h2>Pmd 1.0.3 — measured native AOT vs interpreter</h2>
-<p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU shared VM, release build, best of 5 runs including process startup; startup row best of 20). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64). Reproduce with <code>python3 benchmarks/bench.py</code>.</p>
-<table><thead><tr><th>Program</th><th>Interpreter</th><th>AOT native</th><th>Speedup</th></tr></thead><tbody>
-<tr><td>fib(27) recursion</td><td>457.0 ms</td><td>20.4 ms</td><td>22.4x</td></tr>
-<tr><td>strings slice/concat/len/index x200k</td><td>105.7 ms</td><td>9.9 ms</td><td>10.7x</td></tr>
-<tr><td>JSON parse/get/stringify x200k</td><td>501.0 ms</td><td>234.4 ms</td><td>2.1x</td></tr>
-<tr><td>vector arena 1M f64, 10 passes</td><td>154.0 ms</td><td>84.2 ms</td><td>1.8x</td></tr>
-<tr><td>arrays create/set/get x200k (size 16)</td><td>71.0 ms</td><td>9.6 ms</td><td>7.4x</td></tr>
-<tr><td>arrays scan get x100k (size 100k)</td><td>2508.5 ms</td><td>0.8 ms</td><td>2978.0x</td></tr>
-<tr><td>file write+read 44B x2000</td><td>35.1 ms</td><td>81.1 ms</td><td>0.4x</td></tr>
-<tr><td>startup (print hello)</td><td>1.5 ms</td><td>0.2 ms</td><td>6.7x</td></tr>
-</tbody></table></section>
-<p>Pmd Web <code>GET /api/hello</code>: <strong>2,948 req/s</strong> (p50 0.290 ms, p99 0.938 ms; single keep-alive connection, Python client, loopback). Verifier: a generated 100k-frame program checked in <strong>246 ms</strong> (~406k frames/s). <code>pmd build</code> compiles a small program to a static native binary in ~2 ms (8,200 B scalar-only, 98,312 B with the string runtime). Against Rust (<code>rustc -O</code>) Pmd native wins strings, startup, binary size and compile time, and loses fib, vector and small-array churn — see <code>benchmarks/RESULTS.md</code>.</p>
-
-<div class="notice"><b>Đo thật:</b> bảng trên là lần chạy ghi lại ngày 2026-12-12 của <code>benchmarks/bench.py</code> trên VM AMD EPYC dùng chung (tốt nhất trong 5 lần, tính cả khởi động) — bảng đầy đủ, phương pháp, so sánh liên ngôn ngữ (Rust/Node/Python; Go không đo vì chưa cài) và giới hạn nằm trong <code>benchmarks/RESULTS.md</code> của repo. Chênh lệch nhỏ (&lt;~20%) coi như hòa trên máy này, và native thua thật ở I/O file (0,4x).</div>
-<h2>Lọc–bình phương–cộng tổng: một byte, 4,72×</h2>
-<p>Workload: 10.000.000 giá trị f64 (80 MB) — lọc &gt; 1000.0, bình phương, cộng tổng. Chỉ cần đổi byte 2 (<code>schedule_hint</code>) của node nhân:</p>
-<table>
-<tr><th>Cách triển khai</th><th>Thời gian</th><th>Thông lượng</th><th>so với C</th></tr>
-<tr><td>Imperative AoS + Vec::collect()</td><td>70.66 ms</td><td>1.13 GB/s</td><td>0.10×</td></tr>
-<tr><td>Idiomatic Rust SoA</td><td>19.12 ms</td><td>4.18 GB/s</td><td>0.38×</td></tr>
-<tr><td>C/Rust viết tay, 8 bộ tích lũy</td><td>7.32 ms</td><td>10.92 GB/s</td><td>1.00×</td></tr>
-<tr><td>Pmd Tier 2 fused SIMD (0x11)</td><td>5.91 ms</td><td>13.53 GB/s</td><td>1.24×</td></tr>
-<tr><td>Pmd Tier 2 MultiCore (0x12)</td><td>3.19 ms</td><td>25.04 GB/s</td><td>2.29×</td></tr>
-<tr><td><strong>Pmd Tier 2 MultiCore + ZoneMap</strong></td><td><strong>1.55 ms</strong></td><td><strong>51.53 GB/s</strong></td><td><strong>4.72×</strong></td></tr>
-</table>
-<h2>Pipeline sâu: Horner-50</h2>
-<p>Đa thức 50 bước, 104 node SSA, 80 MB: bộ cấp phát thanh ghi YMM linear-scan biên dịch một binary ELF64 độc lập 3.872 byte trong ~20,4 µs và thực thi trong 106,58 ms — ngang với C/Rust viết tay 8 accumulator (107,96 ms), không cần LLVM.</p>
-<h2>Server key–value HTTP</h2>
-<p>ELF64 độc lập ≤ 64 KiB trên x86_64 và AArch64, &lt; 1,0 ms AOT codegen. So sánh trực tiếp tham chiếu: <strong>1,73×–2,84× request/s so với Go <code>net/http</code></strong> và <strong>1,10×–2,30× so với Rust <code>axum</code></strong> trên bench tham chiếu.</p>
-<h2>Pmd-50: benchmark tổng hợp LLM</h2>
-<p>50 task (tier A–E: SIMD dạng cột → core có cấu trúc → ownership → syscall OS → FFI/task), mỗi task có solution tham chiếu bằng <code>.pds</code> và oracle trong <code>bench/pmd50/</code>. Kết quả tham chiếu: <strong>pass@1 = 96% (48/50)</strong>, verifier-guided một lượt <strong>pass@2 = 98% (49/50)</strong>.</p>
-<h2>Tính tương thích</h2>
-<p>Bộ 64 chương trình đa kiến trúc (50 task Pmd-50 + 14 chương trình exit: brainfuck, fib, quicksort, sieve, sha256, json_parser, kv_store, wc/grep/cat, csv_agg, http_kv_server, sqlite_service) — mọi chương trình đều round-trip qua <code>.pd</code>, cross-compile sang cả Linux x86_64 và AArch64, và thực thi native khớp Tier 0. Verify/codegen mở rộng tuyến tính (≤ 50 ns/node ở 60k node).</p>
+<section class="card"><h2>Pmd 1.0.5 — benchmark liên ngôn ngữ (11 ngôn ngữ)</h2>
+<p>Đo ngày 2026-12-12 trên AMD EPYC 9D25 (4 vCPU, Ubuntu 24.04.5, VM dùng chung). Best-of-5 gồm thời gian khởi động tiến trình; output đã đối chiếu chéo giữa các ngôn ngữ. Phiên bản: rustc 1.100.1, Go 1.27.5, gcc/g++ 13.3.0 -O2, OpenJDK 25.0.5.1, Zig 0.17.1, Node v24.22.1, Deno 2.9.9, Bun 1.4.4, Python 3.12.3. Thời gian tính bằng mili-giây; càng thấp càng tốt. Chạy lại bằng <code>python3 benchmarks/bench.py</code>; phương pháp và giới hạn đầy đủ trong <code>benchmarks/RESULTS.md</code>.</p>
+<table><thead><tr><th>Workload</th><th>Pmd interp</th><th>Pmd native</th><th>Rust</th><th>Go</th><th>C</th><th>C++</th><th>Java</th><th>Zig</th><th>Node</th><th>Deno</th><th>Bun</th><th>Python</th></tr></thead><tbody>
+<tr><td>fib(27) đệ quy</td><td>457.0</td><td>4.9</td><td>2.1</td><td>4.2</td><td>1.3</td><td>1.5</td><td>36.2</td><td>1.9</td><td>87.1</td><td>26.6</td><td>9.8</td><td>59.6</td></tr>
+<tr><td>chuỗi slice/concat/len/index x200k</td><td>109.8</td><td>20.9</td><td>22.5</td><td>8.2</td><td>6.9</td><td>13.2</td><td>108.8</td><td>7.8</td><td>97.6</td><td>53.8</td><td>11.3</td><td>112.0</td></tr>
+<tr><td>JSON parse/get/stringify x200k</td><td>490.2</td><td>202.7</td><td>61.2</td><td>1094.6</td><td>77.8</td><td>78.7</td><td>306.5</td><td>744.5</td><td>259.5</td><td>182.0</td><td>81.3</td><td>1328.2</td></tr>
+<tr><td>vector 1M f64 x10 lượt</td><td>142.7</td><td>90.7</td><td>11.3</td><td>21.7</td><td>16.7</td><td>19.1</td><td>94.9</td><td>8.8</td><td>110.5</td><td>70.9</td><td>27.8</td><td>1281.3</td></tr>
+<tr><td>mảng tạo/gán/đọc x200k</td><td>61.9</td><td>11.7</td><td>1.9</td><td>3.4</td><td>3.4</td><td>5.7</td><td>55.2</td><td>6.4</td><td>106.4</td><td>56.7</td><td>20.4</td><td>84.7</td></tr>
+<tr><td>quét mảng x100k</td><td>17.2</td><td>1.0</td><td>1.1</td><td>2.7</td><td>1.4</td><td>2.6</td><td>36.1</td><td>1.1</td><td>87.0</td><td>41.1</td><td>10.0</td><td>39.1</td></tr>
+<tr><td>ghi+đọc file 44B x2000</td><td>38.0</td><td>30.2</td><td>31.3</td><td>53.2</td><td>34.1</td><td>33.1</td><td>127.5</td><td>28.7</td><td>118.4</td><td>85.7</td><td>37.4</td><td>93.9</td></tr>
+<tr><td>khởi động</td><td>1.5</td><td>0.2</td><td>1.2</td><td>2.0</td><td>0.8</td><td>0.8</td><td>31.7</td><td>0.6</td><td>78.3</td><td>22.2</td><td>5.1</td><td>24.2</td></tr>
+</tbody></table>
+<h3>HTTP: Pmd Web so với Go net/http</h3>
+<table><thead><tr><th>Endpoint</th><th>Pmd Web (req/s)</th><th>Go net/http (req/s)</th></tr></thead><tbody>
+<tr><td><code>GET /api/hello</code></td><td>9,564</td><td>10,531</td></tr>
+<tr><td><code>GET /health</code></td><td>10,201</td><td>11,064</td></tr>
+<tr><td><code>GET /</code></td><td>7,991</td><td>11,139</td></tr>
+</tbody></table>
+<p>Go <code>net/http</code> nhanh hơn ở cả ba endpoint; sát nhất là <code>/health</code> (10,201 so với 11,064 req/s).</p>
+<p>Verifier: chương trình 100k frame được kiểm tra trong <strong>133.7 ms</strong>. Thời gian biên dịch: <code>pmd build</code> biên dịch fib trong <strong>2.4 ms</strong> thành binary 4,104 byte, so với rustc 0.12 s, go build 0.09 s, gcc 0.09 s và zig 24.05 s.</p>
+<p>Lưu ý: JSON trong Rust/C/C++/Java dùng parser tối giản tự viết (không so sánh ngang hàng); các ngôn ngữ khác dùng hỗ trợ JSON thật. Thời gian Java gồm khởi động JVM và làm nóng JIT. File I/O chạy trên tmpfs. Số liệu từ VM dùng chung — chênh lệch nhỏ coi như hòa.</p>
+<h3>Các tối ưu trong 1.0.5</h3>
+<ul>
+<li>File I/O native: 81.1 ms (0.4x) → <strong>30.2 ms</strong> — chỉ sau Zig (28.7), hơn Rust (31.3), C (34.1), interpreter (38.0) và Go (53.2).</li>
+<li>Quét mảng của interpreter: 2,508.5 ms → <strong>17.2 ms</strong> (~146x) — không còn clone mảng mỗi lần đọc.</li>
+<li>Loại bỏ kiểm tra validity trong AOT + danh sách đối số trên stack: fib(27) native 20.4 ms → <strong>4.9 ms</strong>.</li>
+<li>HTTP direct handler: Pmd Web <code>/api/hello</code> 3,244 → <strong>9,564 req/s</strong> (Go <code>net/http</code>: 10,531).</li>
+<li>Sao chép khối bằng <code>rep movsb</code> trong code native.</li>
+<li>Vector unrolling — không tuyên bố mức tăng đo được.</li>
+</ul></section>
 <h2>Cách tái tạo</h2>
-<pre><code>cargo test --release --lib        # conformance + differential suites
-pmd bench --fuzz                  # 250,000-iteration adversarial/differential fuzz
-pmd bench                         # Pmd-50 + service benchmarks</code></pre>
-<p>Phương pháp, phần cứng và bảng kết quả đầy đủ sẽ được công bố cùng đợt đo lại. Nếu bạn chạy lại bất kỳ phần nào, xin hãy chia sẻ các con số — gửi mail tới <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p>
-
+<p>Tái tạo bằng <code>python3 benchmarks/bench.py</code> trong repo; phương pháp, phiên bản và lưu ý đầy đủ ở <code>benchmarks/RESULTS.md</code> và tóm tắt ở trên. Số liệu từ VM dùng chung — coi chênh lệch nhỏ là hòa, và chạy lại trên phần cứng của bạn trước khi kết luận.</p>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
-<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.0</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li></ul></div>
+<div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.2</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li><li><a href="/vi/web/">Web</a></li><li><a href="/vi/cloud/">Cloud</a></li></ul></div>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.4 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.5 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>
