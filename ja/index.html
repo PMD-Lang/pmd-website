@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/" class="active">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -72,11 +72,11 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.6</span> <span class="badge green">初の公開リリース</span> <span class="badge">112オペコードISA · バイナリ形式バージョン 1.2</span></p>
+<p><span class="badge">Pmd 1.0.7</span> <span class="badge green">初の公開リリース</span> <span class="badge">116オペコードISA · バイナリ形式バージョン 1.2</span></p>
 <h1>Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語</h1>
 <p class="tagline">AIエージェントが固定16バイトのSSAバイナリ命令を発行します。型付きレーン、宣言されたcapability、有界な再帰。実行前に静的検証され、インタプリタで実行されるか独立したLinux実行ファイルにコンパイルされます。</p>
-<div class="cta"><a class="btn" href="/ja/install/">Pmdをインストール</a><a class="btn ghost" href="/ja/spec/">v1.2仕様を読む</a><a class="btn ghost" href="/ja/isa/">112オペコードISA</a></div>
-<div class="stats"><div class="stat"><b>171.4 ms</b><span>100kフレームプログラムのverifier時間（1.0.6測定）</span></div><div class="stat"><b>16バイト</b><span>固定SSA命令フレーム1つ</span></div><div class="stat"><b>112</b><span>オペコード、0x01–0xd2、バイナリ形式バージョン 1.2</span></div><div class="stat"><b>2</b><span>LLVMなしのネイティブLinuxターゲット：x86_64とAArch64</span></div><div class="stat"><b>16</b><span>AIエージェント向けMCPツール</span></div><div class="stat"><b>4,964 req/s</b><span>Pmd Web /api/hello（Go net/http：10,531）</span></div></div>
+<div class="cta"><a class="btn" href="/ja/install/">Pmdをインストール</a><a class="btn ghost" href="/ja/spec/">v1.2仕様を読む</a><a class="btn ghost" href="/ja/isa/">116オペコードISA</a></div>
+<div class="stats"><div class="stat"><b>171.4 ms</b><span>100kフレームプログラムのverifier時間（1.0.7測定）</span></div><div class="stat"><b>16バイト</b><span>固定SSA命令フレーム1つ</span></div><div class="stat"><b>116</b><span>オペコード、0x01–0xd6、バイナリ形式バージョン 1.2</span></div><div class="stat"><b>2</b><span>LLVMなしのネイティブLinuxターゲット：x86_64とAArch64</span></div><div class="stat"><b>16</b><span>AIエージェント向けMCPツール</span></div><div class="stat"><b>4,964 req/s</b><span>Pmd Web /api/hello（Go net/http：10,531）</span></div></div>
 </section>
 
 
@@ -114,19 +114,19 @@ fn fact(i64) -&gt; i64 {
 </section>
 <section>
 <h2>測定済み、注意点付き</h2>
-<p>1.0.6はRust、Go、C、C++、Java、Zig、Node、Deno、Bun、Pythonと同じワークロードでベンチマークされました（5回最良、起動込み、出力照合済み）。ネイティブPmdは起動と配列スキャンで最速、ファイルI/OではZigに次ぐ2位、文字列とJSONでは中位、fib・ベクトル・配列ではコンパイル言語に遅れます。GoのHTTPサーバーは全エンドポイントで速いです。Benchmarkページに全表と注意点があります。</p>
+<p>1.0.7はRust、Go、C、C++、Java、Zig、Node、Deno、Bun、Pythonと同じワークロードでベンチマークされました（5回最良、起動込み、出力照合済み）。ネイティブPmdは起動と配列スキャンで最速、ファイルI/OではZigに次ぐ2位、文字列とJSONでは中位、fib・ベクトル・配列ではコンパイル言語に遅れます。GoのHTTPサーバーは全エンドポイントで速いです。Benchmarkページに全表と注意点があります。</p>
 </section>
 <section class="faq">
 <h2>よくある質問</h2>
 <details><summary>Pmdは今RustやGoの代替ですか？</summary><p>まだです。エージェントが書くソフトウェア向けに作られた、動作する言語とツールチェーンコアです。Specページが現在の制限を正直に列挙します。</p></details><details><summary>verifierは何を保証しますか？</summary><p>SSA順序、セグメント分離、オペランドレーン、呼び出しシグネチャ、宣言された呼び出し制限、前方のみのジャンプ、カウントループ、capability付与を、実行前に検査します。</p></details><details><summary>ネイティブコンパイルの対象は？</summary><p>x86_64とAArch64のLinux ELF64を、LLVMや外部リンカなしで直接発行します。FFIプログラムにはターゲットの動的リンカとlibcも必要です。</p></details><details><summary>エージェントはどうPmdを使いますか？</summary><p>MCPサーバー（16ツール、組み込みリソースとプロンプト）、CLI、機械可読なllms.txt / llms-full.txtリファレンス経由です。</p></details>
 </section>
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS バックエンド、SQLite、WebSocket、TLS：</strong> <code>pmd build --target windows-x86_64</code> は PE32+ コンソール実行ファイル（kernel32 インポート: VirtualAlloc、GetStdHandle、WriteFile、ExitProcess）を、<code>--target macos-arm64</code> は Mach-O arm64 実行ファイル（libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>、アドホック署名）を出力します。どちらも 1.0.7 では 59 opcode のインライン・コア部分集合のみで、ホスト操作 opcode（文字列、JSON、ファイル I/O、FFI、SQLite、<code>print_str</code>/<code>print_f</code>）は名前付きで拒否されます。つまり Windows/macOS の完全なパリティではなく、Linux x86_64/AArch64 が引き続き全 116 opcode のターゲットです。新しい SQLite opcode 4 つ（<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>、0xd3–0xd6、capability <code>db</code>）は、インタープリタと Linux ネイティブバイナリで dlopen 経由でシステム <code>libsqlite3</code> を使います。クエリ結果はオブジェクトの JSON 配列です（上限 100,000 行）。Pmd Web には RFC 6455 WebSocket echo エンドポイント <code>/ws</code>（テキスト/バイナリのエコー、ping→pong、クローズハンドシェイク。プログラマブルな pub/sub バスではありません）と、システム OpenSSL による組み込み TLS 終端（<code>pmd serve --tls-cert PEM --tls-key PEM</code>。libssl がなければ起動エラーで、黙って平文にフォールバックしません）が加わりました。GitHub Actions は macOS/Windows/Ubuntu（x86_64 + ARM64）マトリクスで PE/Mach-O/ELF 出力をネイティブ実行します。<code>.pd</code> バイナリ形式バージョン 1.2 は不変、ISA は 116 opcode、MCP は 16 ツールのままです。</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
 <div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.2</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li><li><a href="/ja/web/">Web</a></li><li><a href="/ja/cloud/">Cloud</a></li></ul></div>
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

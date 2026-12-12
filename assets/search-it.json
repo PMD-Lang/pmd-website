@@ -12,10 +12,10 @@
   "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "Scheda di riferimento ISA — 112 opcode",
-  "d": "Riferimento completo dei 112 opcode di Pmd (formato binario versione 1.2): costanti e funzioni, aritmetica, stringhe, array, JSON, effetti stdlib, chiusure, globali, result e FFI, con le capability richieste.",
+  "t": "Scheda di riferimento ISA — 116 opcode",
+  "d": "Riferimento completo dei 116 opcode di Pmd (formato binario versione 1.2): costanti e funzioni, aritmetica, stringhe, array, JSON, effetti stdlib, chiusure, globali, result e FFI, con le capability richieste.",
   "u": "/it/isa/",
-  "k": "isa opcode reference card 112 PMDC"
+  "k": "isa opcode reference card 116 PMDC"
  },
  {
   "t": "Riferimento CLI — pmd",
@@ -31,19 +31,19 @@
  },
  {
   "t": "Libreria standard — opcode integrati",
-  "d": "La libreria standard di Pmd è integrata nell'ISA di 112 opcode: JSON, stringhe e byte, array, tempo, casuale, I/O file e aiuti di routing, controllati da capability.",
+  "d": "La libreria standard di Pmd è integrata nell'ISA di 116 opcode: JSON, stringhe e byte, array, tempo, casuale, I/O file e aiuti di routing, controllati da capability.",
   "u": "/it/stdlib/",
   "k": "stdlib json strings arrays file io"
  },
  {
   "t": "Installa Pmd",
-  "d": "Installa Pmd 1.0.6 su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.",
+  "d": "Installa Pmd 1.0.7 su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.",
   "u": "/it/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Creare e distribuire siti web con Pmd",
-  "d": "Pmd Web in Pmd 1.0.6: pmd new --web genera un progetto web, pmd serve/dev esegue un mini framework .pds con file statici, /health e API JSON — più distribuzione su VPS e limiti onesti.",
+  "d": "Pmd Web in Pmd 1.0.7: pmd new --web genera un progetto web, pmd serve/dev esegue un mini framework .pds con file statici, /health e API JSON — più distribuzione su VPS e limiti onesti.",
   "u": "/it/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "Benchmark",
-  "d": "Benchmark Pmd 1.0.6: tabella tra linguaggi contro Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contro Go, metodo e avvertenze.",
+  "d": "Benchmark Pmd 1.0.7: tabella tra linguaggi contro Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contro Go, metodo e avvertenze.",
   "u": "/it/benchmark/",
   "k": "benchmark performance cross-language http"
  },
  {
   "t": "Roadmap",
-  "d": "Pmd 1.0.6 consegna l'insieme di funzioni seguente. Il lavoro avanti è profondità e portata, in quest'ordine — nulla è preteso prima di essere misurato.",
+  "d": "Pmd 1.0.7 consegna l'insieme di funzioni seguente. Il lavoro avanti è profondità e portata, in quest'ordine — nulla è preteso prima di essere misurato.",
   "u": "/it/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Changelog Pmd: 1.0.6 benchmark in 11 linguaggi + ottimizzazioni; 1.0.4 certificati di prova + replay deterministico (certify, verify-cert, record, replay; MCP 16 strumenti); 1.0.3 strumenti di analisi per agenti; 1.0.2 benchmark + supporto IA.",
+  "d": "Changelog Pmd: 1.0.7 benchmark in 11 linguaggi + ottimizzazioni; 1.0.4 certificati di prova + replay deterministico (certify, verify-cert, record, replay; MCP 16 strumenti); 1.0.3 strumenti di analisi per agenti; 1.0.2 benchmark + supporto IA.",
   "u": "/it/changelog/",
   "k": "changelog release history"
  },
  {
   "t": "Whitepaper — primi principi di un linguaggio binario per agenti AI",
-  "d": "Primi principi di Pmd (.pd): frame SSA fissi di 16 byte, verifica statica, capability dichiarate, esecuzione limitata e deterministica, certificati di prova e replay, con misure 1.0.6 e limiti onesti.",
+  "d": "Primi principi di Pmd (.pd): frame SSA fissi di 16 byte, verifica statica, capability dichiarate, esecuzione limitata e deterministica, certificati di prova e replay, con misure 1.0.7 e limiti onesti.",
   "u": "/it/whitepaper/",
   "k": "whitepaper first principles citation"
  },

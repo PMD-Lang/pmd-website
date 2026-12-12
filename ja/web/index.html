@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Pmd Web — Pmd (.pd) でウェブサイトを構築・デプロイ</title>
-<meta name="description" content="Pmd 1.0.6 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。">
+<meta name="description" content="Pmd 1.0.7 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — Pmd (.pd) でウェブサイトを構築・デプロイ">
-<meta property="og:description" content="Pmd 1.0.6 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。">
+<meta property="og:description" content="Pmd 1.0.7 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。">
 <meta property="og:url" content="https://pmdlang.com/ja/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -118,12 +118,12 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>同梱の <code>pmd-website.service</code> ユニットで systemd 管理下に置くか、前段に Nginx を置いて <code>127.0.0.1:8080</code> へリバースプロキシします。</li>
 <li>curl で検証します：<code>/</code>、<code>/health</code>、<code>/api/hello</code>。</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.6_amd64.deb
-pmd --version   # pmd 1.0.6
+<pre><code>sudo apt install ./pmd_1.0.7_amd64.deb
+pmd --version   # pmd 1.0.7
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>ポート 80 に直接バインドするには <code>CAP_NET_BIND_SERVICE</code> ケーパビリティが必要です。より簡単な構成は、Nginx に 80/443（と TLS）を任せ、8080 の Pmd へリバースプロキシすることです。</p>
 <h2>6. 正直な制限</h2>
-<p>Pmd Web 1.0.6 はミニフレームワークであり、完全な Web プラットフォームではありません。頼る前に次の制限を把握してください：</p>
+<p>Pmd Web 1.0.7 はミニフレームワークであり、完全な Web プラットフォームではありません。頼る前に次の制限を把握してください：</p>
 <ul>
 <li>シングルスレッドでブロッキング：リクエストは1つずつ処理されます。</li>
 <li>TLS なし——HTTPS は Nginx などのリバースプロキシで終端してください。</li>
@@ -136,13 +136,13 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <p>このリリースでは次を curl で確認しました：<code>GET /</code>、<code>GET /health</code>、<code>GET /api/hello</code>、正しい <code>Content-Type</code> での静的ファイル配信、未知パスへの 404 応答。</p>
 <p>Pmd Web についての質問は <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a> へ。Pmd 本体の入手は<a href="/ja/install/">インストール</a>ページをご覧ください。</p>
 
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS バックエンド、SQLite、WebSocket、TLS：</strong> <code>pmd build --target windows-x86_64</code> は PE32+ コンソール実行ファイル（kernel32 インポート: VirtualAlloc、GetStdHandle、WriteFile、ExitProcess）を、<code>--target macos-arm64</code> は Mach-O arm64 実行ファイル（libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>、アドホック署名）を出力します。どちらも 1.0.7 では 59 opcode のインライン・コア部分集合のみで、ホスト操作 opcode（文字列、JSON、ファイル I/O、FFI、SQLite、<code>print_str</code>/<code>print_f</code>）は名前付きで拒否されます。つまり Windows/macOS の完全なパリティではなく、Linux x86_64/AArch64 が引き続き全 116 opcode のターゲットです。新しい SQLite opcode 4 つ（<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>、0xd3–0xd6、capability <code>db</code>）は、インタープリタと Linux ネイティブバイナリで dlopen 経由でシステム <code>libsqlite3</code> を使います。クエリ結果はオブジェクトの JSON 配列です（上限 100,000 行）。Pmd Web には RFC 6455 WebSocket echo エンドポイント <code>/ws</code>（テキスト/バイナリのエコー、ping→pong、クローズハンドシェイク。プログラマブルな pub/sub バスではありません）と、システム OpenSSL による組み込み TLS 終端（<code>pmd serve --tls-cert PEM --tls-key PEM</code>。libssl がなければ起動エラーで、黙って平文にフォールバックしません）が加わりました。GitHub Actions は macOS/Windows/Ubuntu（x86_64 + ARM64）マトリクスで PE/Mach-O/ELF 出力をネイティブ実行します。<code>.pd</code> バイナリ形式バージョン 1.2 は不変、ISA は 116 opcode、MCP は 16 ツールのままです。</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>AIエージェントのための128ビット・バイナリ・プログラミング言語。</p><p><a href="/ja/about/">Pmdについて</a> · <a href="/ja/install/">インストール</a></p></div>
 <div><h4>ドキュメント</h4><ul><li><a href="/ja/spec/">バイナリ仕様 v1.2</a></li><li><a href="/ja/isa/">ISAリファレンスカード</a></li><li><a href="/ja/cli/">CLIリファレンス</a></li><li><a href="/ja/mcp/">MCPサーバー</a></li><li><a href="/ja/stdlib/">標準ライブラリ</a></li><li><a href="/ja/web/">Web</a></li><li><a href="/ja/cloud/">Cloud</a></li><li><a href="/ja/web/">Pmd Web</a></li></ul></div>
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

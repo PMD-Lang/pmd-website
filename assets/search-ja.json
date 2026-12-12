@@ -12,10 +12,10 @@
   "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "ISAリファレンスカード — 112オペコード",
-  "d": "Pmd (バイナリ形式バージョン 1.2)の全112オペコードリファレンス：定数と関数、算術、文字列、配列、JSON、stdlib効果、クロージャ、グローバル、result、FFIと必要なcapability。",
+  "t": "ISAリファレンスカード — 116オペコード",
+  "d": "Pmd (バイナリ形式バージョン 1.2)の全116オペコードリファレンス：定数と関数、算術、文字列、配列、JSON、stdlib効果、クロージャ、グローバル、result、FFIと必要なcapability。",
   "u": "/ja/isa/",
-  "k": "isa opcode reference card 112 PMDC"
+  "k": "isa opcode reference card 116 PMDC"
  },
  {
   "t": "CLIリファレンス — pmd",
@@ -31,19 +31,19 @@
  },
  {
   "t": "標準ライブラリ — 組み込みオペコード",
-  "d": "112オペコードISAに組み込まれたPmd標準ライブラリ：JSON、文字列とバイト列、配列、時刻、乱数、ファイルI/O、ルーティングヘルパー。capabilityで制御。",
+  "d": "116オペコードISAに組み込まれたPmd標準ライブラリ：JSON、文字列とバイト列、配列、時刻、乱数、ファイルI/O、ルーティングヘルパー。capabilityで制御。",
   "u": "/ja/stdlib/",
   "k": "stdlib json strings arrays file io"
  },
  {
   "t": "Pmdのインストール",
-  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.6 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
+  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.7 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
   "u": "/ja/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Pmd でウェブサイトを構築・デプロイ",
-  "d": "Pmd 1.0.6 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。",
+  "d": "Pmd 1.0.7 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。",
   "u": "/ja/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "ベンチマーク",
-  "d": "Pmd 1.0.6 ベンチマーク：Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python との言語横断表、HTTP Pmd 対 Go、方法と注意点。",
+  "d": "Pmd 1.0.7 ベンチマーク：Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python との言語横断表、HTTP Pmd 対 Go、方法と注意点。",
   "u": "/ja/benchmark/",
   "k": "benchmark performance cross-language http"
  },
  {
   "t": "ロードマップ",
-  "d": "Pmd 1.0.6は以下の機能セットを備えます。今後の仕事は深さと広さの順です。測定前に主張しません。",
+  "d": "Pmd 1.0.7は以下の機能セットを備えます。今後の仕事は深さと広さの順です。測定前に主張しません。",
   "u": "/ja/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "変更履歴",
-  "d": "Pmd 変更履歴：1.0.6 11言語ベンチマークと最適化；1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
+  "d": "Pmd 変更履歴：1.0.7 11言語ベンチマークと最適化；1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
   "u": "/ja/changelog/",
   "k": "changelog release history"
  },
  {
   "t": "ホワイトペーパー — AIエージェント向けバイナリ言語の第一原理",
-  "d": "Pmd (.pd) の第一原理：固定16バイトSSAフレーム、静的検証、宣言されたcapability、有界で決定的な実行、証明書とリプレイ。1.0.6の実測と正直な制限付き。",
+  "d": "Pmd (.pd) の第一原理：固定16バイトSSAフレーム、静的検証、宣言されたcapability、有界で決定的な実行、証明書とリプレイ。1.0.7の実測と正直な制限付き。",
   "u": "/ja/whitepaper/",
   "k": "whitepaper first principles citation"
  },

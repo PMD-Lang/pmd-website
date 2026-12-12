@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Pmd Web — Xây dựng và triển khai website bằng Pmd (.pd)</title>
-<meta name="description" content="Pmd Web trong Pmd 1.0.6: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.">
+<meta name="description" content="Pmd Web trong Pmd 1.0.7: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — Xây dựng và triển khai website bằng Pmd (.pd)">
-<meta property="og:description" content="Pmd Web trong Pmd 1.0.6: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.">
+<meta property="og:description" content="Pmd Web trong Pmd 1.0.7: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.">
 <meta property="og:url" content="https://pmdlang.com/vi/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -118,15 +118,15 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>Giữ server chạy bằng systemd với unit <code>pmd-website.service</code> có sẵn, hoặc đặt Nginx phía trước làm reverse proxy về <code>127.0.0.1:8080</code>.</li>
 <li>Kiểm chứng bằng curl: <code>/</code>, <code>/health</code> và <code>/api/hello</code>.</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.6_amd64.deb
-pmd --version   # pmd 1.0.6
+<pre><code>sudo apt install ./pmd_1.0.7_amd64.deb
+pmd --version   # pmd 1.0.7
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>Bind trực tiếp vào cổng 80 cần capability <code>CAP_NET_BIND_SERVICE</code>; cách đơn giản hơn là để Nginx giữ cổng 80/443 (và TLS) rồi reverse-proxy về Pmd ở cổng 8080.</p>
 <h2>6. Giới hạn trung thực</h2>
-<p>Pmd Web 1.0.6 là mini framework, chưa phải nền tảng web đầy đủ. Hãy biết các giới hạn này trước khi dựa vào nó:</p>
+<p>Pmd Web 1.0.7 là mini framework, chưa phải nền tảng web đầy đủ. Hãy biết các giới hạn này trước khi dựa vào nó:</p>
 <ul>
 <li>Đơn luồng và blocking: request được xử lý lần lượt từng cái một.</li>
-<li>Không có TLS — kết thúc HTTPS tại Nginx hoặc reverse proxy khác.</li>
+<li>TLS cần OpenSSL hệ thống (<code>pmd serve --tls-cert PEM --tls-key PEM</code>); <code>/ws</code> là endpoint WebSocket echo, chưa phải pub/sub lập trình được. Chưa có HTTP/2.</li>
 <li>Không keep-alive, không nén phản hồi.</li>
 <li>Không percent-decode đường dẫn request.</li>
 <li>Không path param; route API khớp chính xác (ví dụ <code>/api/hello</code>, không phải <code>/api/:name</code>).</li>
@@ -136,13 +136,13 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <p>Ở bản phát hành này, các mục sau đã kiểm tra bằng curl: <code>GET /</code>, <code>GET /health</code>, <code>GET /api/hello</code>, phục vụ file tĩnh đúng <code>Content-Type</code>, và phản hồi 404 cho đường dẫn không tồn tại.</p>
 <p>Có câu hỏi về Pmd Web? Gửi email <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>. Để cài Pmd, xem trang <a href="/vi/install/">Cài đặt</a>.</p>
 
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — backend Windows/macOS, SQLite, WebSocket và TLS:</strong> <code>pmd build --target windows-x86_64</code> xuất file thực thi console PE32+ (import kernel32: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) và <code>--target macos-arm64</code> xuất file Mach-O arm64 (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, chữ ký ad-hoc). Cả hai mới phủ tập con lõi inline 59 opcode trong 1.0.7; các opcode host-operation (chuỗi, JSON, file I/O, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) bị từ chối theo tên, nên đây chưa phải parity đầy đủ cho Windows/macOS — Linux x86_64/AArch64 vẫn là đích đầy đủ 116 opcode. Bốn opcode SQLite mới (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) dùng <code>libsqlite3</code> hệ thống qua dlopen trong interpreter và binary native Linux; kết quả truy vấn là mảng JSON các object (giới hạn 100.000 dòng). Pmd Web có endpoint WebSocket echo RFC 6455 tại <code>/ws</code> (echo text/binary, ping→pong, bắt tay đóng; chưa phải bus pub/sub lập trình được) và TLS tích hợp qua OpenSSL hệ thống (<code>pmd serve --tls-cert PEM --tls-key PEM</code>; thiếu libssl là lỗi khởi động, không bao giờ âm thầm quay về plaintext). GitHub Actions nay chạy matrix macOS/Windows/Ubuntu (x86_64 + ARM64) thực thi native các output PE/Mach-O/ELF. Định dạng nhị phân <code>.pd</code> phiên bản 1.2 không đổi; ISA tăng lên 116 opcode và MCP vẫn 16 tool.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
 <div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.2</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li><li><a href="/vi/web/">Web</a></li><li><a href="/vi/cloud/">Cloud</a></li><li><a href="/vi/web/">Pmd Web</a></li></ul></div>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

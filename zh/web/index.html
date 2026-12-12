@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Pmd Web — 用 Pmd (.pd) 构建和部署网站</title>
-<meta name="description" content="Pmd 1.0.6 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。">
+<meta name="description" content="Pmd 1.0.7 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — 用 Pmd (.pd) 构建和部署网站">
-<meta property="og:description" content="Pmd 1.0.6 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。">
+<meta property="og:description" content="Pmd 1.0.7 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。">
 <meta property="og:url" content="https://pmdlang.com/zh/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -118,12 +118,12 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>用自带的 <code>pmd-website.service</code> 单元通过 systemd 保持运行，或在前面放 Nginx 反向代理到 <code>127.0.0.1:8080</code>。</li>
 <li>用 curl 验证：<code>/</code>、<code>/health</code> 与 <code>/api/hello</code>。</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.6_amd64.deb
-pmd --version   # pmd 1.0.6
+<pre><code>sudo apt install ./pmd_1.0.7_amd64.deb
+pmd --version   # pmd 1.0.7
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>直接绑定 80 端口需要 <code>CAP_NET_BIND_SERVICE</code> 权限；更简单的做法是让 Nginx 占用 80/443 端口（并处理 TLS），再反向代理到 8080 端口的 Pmd。</p>
 <h2>6. 如实说明的限制</h2>
-<p>Pmd Web 1.0.6 是小型框架，不是完整的 Web 平台。依赖它之前请了解这些限制：</p>
+<p>Pmd Web 1.0.7 是小型框架，不是完整的 Web 平台。依赖它之前请了解这些限制：</p>
 <ul>
 <li>单线程且阻塞：请求逐个处理。</li>
 <li>无 TLS——在 Nginx 或其他反向代理处终止 HTTPS。</li>
@@ -136,13 +136,13 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <p>本版本已用 curl 检查：<code>GET /</code>、<code>GET /health</code>、<code>GET /api/hello</code>、带正确 <code>Content-Type</code> 的静态文件服务，以及未知路径的 404 响应。</p>
 <p>对 Pmd Web 有疑问？请发邮件至 <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>。获取 Pmd 本身请见<a href="/zh/install/">安装</a>页。</p>
 
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS 后端、SQLite、WebSocket 与 TLS：</strong> <code>pmd build --target windows-x86_64</code> 生成 PE32+ 控制台可执行文件（kernel32 导入：VirtualAlloc、GetStdHandle、WriteFile、ExitProcess），<code>--target macos-arm64</code> 生成 Mach-O arm64 可执行文件（libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>，ad-hoc 代码签名）。两者在 1.0.7 中仅覆盖 59 个内联核心 opcode；宿主操作 opcode（字符串、JSON、文件 I/O、FFI、SQLite、<code>print_str</code>/<code>print_f</code>）会被按名称拒绝，因此这还不是完整的 Windows/macOS 对等支持——Linux x86_64/AArch64 仍是完整的 116 opcode 目标。四个新的 SQLite opcode（<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>，0xd3–0xd6，capability <code>db</code>）在解释器和 Linux 原生二进制中通过 dlopen 使用系统 <code>libsqlite3</code>；查询结果为对象组成的 JSON 数组（上限 100,000 行）。Pmd Web 新增 RFC 6455 WebSocket echo 端点 <code>/ws</code>（文本/二进制回显、ping→pong、关闭握手；不是可编程 pub/sub 总线），并通过系统 OpenSSL 提供内置 TLS 终止（<code>pmd serve --tls-cert PEM --tls-key PEM</code>；缺少 libssl 是启动错误，绝不静默回退明文）。GitHub Actions 现在运行 macOS/Windows/Ubuntu（x86_64 + ARM64）矩阵，原生执行 PE/Mach-O/ELF 输出。<code>.pd</code> 二进制格式版本 1.2 不变；ISA 增至 116 个 opcode，MCP 仍为 16 个工具。</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
 <div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.2</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li><li><a href="/zh/web/">Web</a></li><li><a href="/zh/cloud/">Cloud</a></li><li><a href="/zh/web/">Pmd Web</a></li></ul></div>
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

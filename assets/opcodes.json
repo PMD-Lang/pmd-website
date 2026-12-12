@@ -782,5 +782,33 @@
   "hex": "0xd2",
   "name": "ffi_call_str",
   "cap": "ffi"
+ },
+ {
+  "desc": "Open a SQLite database (system libsqlite3); returns an opaque handle.",
+  "group": "sqlite",
+  "hex": "0xd3",
+  "name": "sqlite_open",
+  "cap": "db"
+ },
+ {
+  "desc": "Execute SQL; returns changed-row count.",
+  "group": "sqlite",
+  "hex": "0xd4",
+  "name": "sqlite_exec",
+  "cap": "db"
+ },
+ {
+  "desc": "Query SQL; returns rows as a JSON array of objects.",
+  "group": "sqlite",
+  "hex": "0xd5",
+  "name": "sqlite_query",
+  "cap": "db"
+ },
+ {
+  "desc": "Close a SQLite handle.",
+  "group": "sqlite",
+  "hex": "0xd6",
+  "name": "sqlite_close",
+  "cap": "db"
  }
 ]

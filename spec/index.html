@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/" class="active">Spec</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd binary specification — binary format version 1.2</h1>
-<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">binary format version 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
-<p>This page summarizes the current specification (SPEC.md in the repository, toolchain 1.0.6). Programs are binary graphs an AI agent can emit directly: fixed 16-byte SSA frames, typed lanes, declared capabilities and bounded execution, verified statically before any execution, then run in the interpreter or compiled ahead-of-time to standalone Linux executables (x86_64 and AArch64).</p>
+<p><span class="badge green">Pmd 1.0.7</span> <span class="badge">binary format version 1.2 · PMDC</span> <span class="badge">116 · 0x01–0xd6</span> <span class="badge">MCP 16</span></p>
+<p>This page summarizes the current specification (SPEC.md in the repository, toolchain 1.0.7). Programs are binary graphs an AI agent can emit directly: fixed 16-byte SSA frames, typed lanes, declared capabilities and bounded execution, verified statically before any execution, then run in the interpreter or compiled ahead-of-time to standalone Linux executables (x86_64 and AArch64).</p>
 <h2>File format</h2>
 <p>All integers are little-endian. Binary format version 1.2 extends 1.0/1.1 using previously reserved header fields; decoders accept 1.0, 1.1 and 1.2 with no breaking change for earlier programs. The header is 64 bytes and starts with the magic <code>PMDC</code>.</p>
 <h3>Header (64 bytes)</h3>
@@ -109,7 +109,7 @@ fn fact(i64) -&gt; i64 {
 %f = call fact %ten
 %p = print_i %f</code></pre>
 <h2>Native compilation</h2>
-<p><code>pmd build --target x86_64|aarch64</code> emits a standalone ELF64 Linux executable directly — all 112 opcodes on both targets (60 inline, 52 via an embedded native runtime). Programs without FFI are fully static (no dynamic linker, no libc); FFI programs are dynamic ELFs needing the target's <code>ld.so</code> and libc. Semantics match the interpreter, including deterministic runtime errors.</p>
+<p><code>pmd build --target x86_64|aarch64</code> emits a standalone ELF64 Linux executable directly — all 116 opcodes on both targets (60 inline, 52 via an embedded native runtime). Programs without FFI are fully static (no dynamic linker, no libc); FFI programs are dynamic ELFs needing the target's <code>ld.so</code> and libc. Semantics match the interpreter, including deterministic runtime errors.</p>
 <h2>Web, Lambda and packages</h2>
 <p>Pmd Web: a handler <code>fn handle(str, str, str, str, str) -&gt; str</code> (method, path, query, body, headers) behind <code>cap net</code>, with host-owned <code>/health</code> and <code>/metrics</code>, static files, keep-alive, chunked bodies and gzip; TLS terminates at a reverse proxy. Lambda uses a custom runtime with a JSON handler contract. Packages come from local paths, a directory registry, or git, pinned exactly and checksum-locked in <code>pmd.lock</code>.</p>
 <h2>MCP server — 16 tools</h2>
@@ -118,14 +118,14 @@ fn fact(i64) -&gt; i64 {
 <p><code>pmd certify</code> issues a JSON proof certificate for a verifying program (canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal); <code>pmd verify-cert</code> re-verifies and recomputes every field, so tampering or a different program/capability set/limits is invalid. It is not a cryptographic signature — there is no key. <code>pmd record</code> records every clock/random/file/FFI/print effect into a hash-chained recording; <code>pmd replay</code> feeds the recorded outputs back without touching the clock, RNG, files or FFI, and divergence exits 1. Record/replay is interpreter-only, and recordings contain effect data.</p>
 <h2>Honest limits</h2>
 <p>Closures have one fixed signature; globals are i64/f64/bool/str with literal initializers and reset per run/request; <code>result_i64</code> is the only result type; FFI is integer/pointer-sized only. Web, MCP, packages, the debugger and Lambda run on the interpreter/host runtime. HTTP has no built-in TLS, HTTP/2 or WebSockets. Packages pin exact versions only. The MCP server is stdio-only. Lambda is JSON-text, 6 MiB, mock-verified. File access is capability-gated, not sandboxed to a directory.</p>
-<p><a href="/isa/">ISA reference card — 112 opcodes</a> · <a href="https://github.com/PMD-Lang/pmd/blob/main/SPEC.md">SPEC.md</a></p>
-</div></main>
+<p><a href="/isa/">ISA reference card — 116 opcodes</a> · <a href="https://github.com/PMD-Lang/pmd/blob/main/SPEC.md">SPEC.md</a></p>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS backends, SQLite, WebSocket and TLS:</strong> <code>pmd build --target windows-x86_64</code> emits a PE32+ console executable (kernel32 imports: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) and <code>--target macos-arm64</code> emits a Mach-O arm64 executable (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, ad-hoc code signature). Both cover the 59-opcode inline core subset only in 1.0.7; host-operation opcodes (strings, JSON, file I/O, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) are rejected by name, so this is not yet full Windows/macOS parity — Linux x86_64/AArch64 remain the full 116-opcode targets. Four new SQLite opcodes (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) use the system <code>libsqlite3</code> via dlopen in the interpreter and Linux native binaries; query results are JSON arrays of objects (100,000-row cap). Pmd Web gains an RFC 6455 WebSocket echo endpoint at <code>/ws</code> (text/binary echo, ping→pong, close handshake; not a programmable pub/sub bus) and built-in TLS termination via the system OpenSSL (<code>pmd serve --tls-cert PEM --tls-key PEM</code>; missing libssl is a startup error, never a silent plaintext fallback). GitHub Actions now runs a macOS/Windows/Ubuntu (x86_64 + ARM64) matrix that executes the PE/Mach-O/ELF outputs natively. The <code>.pd</code> binary format version 1.2 is unchanged; the ISA grows to 116 opcodes and MCP stays at 16 tools.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
 <div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li><li><a href="/web/">Web</a></li><li><a href="/cloud/">Cloud</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

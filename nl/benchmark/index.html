@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -94,7 +94,7 @@
 <p>Verifier: een gegenereerd programma van 100k frames gecontroleerd in <strong>171.4 ms</strong>. Compilatietijd: <code>pmd build</code> compileert fib in <strong>2.9 ms</strong> naar een binary van 4,104 bytes, tegenover rustc 0.15 s, go build 0.11 s, gcc 0.13 s en zig 29.63 s.</p>
 <p>Voorbehouden: JSON in Rust/C/C++/Java gebruikt handgeschreven minimale parsers (geen gelijkwaardige vergelijking); andere talen gebruiken echte JSON-ondersteuning. Java-tijden bevatten JVM-start en JIT-opwarming. Bestands-I/O draaide op tmpfs. Cijfers van een gedeelde VM — kleine verschillen tellen als gelijkspel.</p>
 <h3>Optimalisaties in 1.0.6</h3>
-<p><strong>Pmd 1.0.6 — prestaties voor vector, JSON en kleine arrays:</strong> AVX2-runtime-dispatch (CPUID/OSXSAVE/XCR0) met SSE2-fallback en een gefuseerde binop/binop/cmp/select_zero/reduce_sum-keten (één lus, geen tussen-vectoren; NEON op AArch64) brachten vector native in dezelfde sessie van 220.5 naar 7.8 ms, met 7.5 ms snelste in de 11-talen-tabel. JSON kreeg zero-copy string-slices, chunked stringify, een integer-snelpad en O(1)-opgeslagen diepte in de native runtime, plus Arc-gedeelde waarden en dead-source-move in de interpreter (JSON-interpreter 575.8 → ~290 ms dezelfde sessie). Arrays worden ter plekke gezet als de bron aantoonbaar dood is en kleine niet-ontsnappende arrays gebruiken een 128-byte stack-scratch (arrays native 12.2 → 7.1 ms dezelfde sessie). Losse AVX2 cmp/select_zero worden nog niet apart geëmitteerd. Het .pd-binaire formaat versie 1.2, de 112 opcodes en de 16 MCP-tools zijn ongewijzigd.</p></section>
+<p><strong>Pmd 1.0.7 — prestaties voor vector, JSON en kleine arrays:</strong> AVX2-runtime-dispatch (CPUID/OSXSAVE/XCR0) met SSE2-fallback en een gefuseerde binop/binop/cmp/select_zero/reduce_sum-keten (één lus, geen tussen-vectoren; NEON op AArch64) brachten vector native in dezelfde sessie van 220.5 naar 7.8 ms, met 7.5 ms snelste in de 11-talen-tabel. JSON kreeg zero-copy string-slices, chunked stringify, een integer-snelpad en O(1)-opgeslagen diepte in de native runtime, plus Arc-gedeelde waarden en dead-source-move in de interpreter (JSON-interpreter 575.8 → ~290 ms dezelfde sessie). Arrays worden ter plekke gezet als de bron aantoonbaar dood is en kleine niet-ontsnappende arrays gebruiken een 128-byte stack-scratch (arrays native 12.2 → 7.1 ms dezelfde sessie). Losse AVX2 cmp/select_zero worden nog niet apart geëmitteerd. Het .pd-binaire formaat versie 1.2, de 116 opcodes en de 16 MCP-tools zijn ongewijzigd.</p></section>
 <h2>Hoe te reproduceren</h2>
 <p>Reproduceer met <code>python3 benchmarks/bench.py</code> in de repository; volledige methode, versies en voorbehouden staan in <code>benchmarks/RESULTS.md</code> en zijn hierboven samengevat. Cijfers komen van een gedeelde VM — behandel kleine verschillen als gelijkspel en draai opnieuw op eigen hardware vóór conclusies.</p>
 </div></main>
@@ -104,6 +104,6 @@
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

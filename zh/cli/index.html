@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -75,7 +75,7 @@
 
 <h1>CLI 参考 — pmd</h1>
 <p>独立的 pmd 工具链安装后不需要 Cargo 或 rustc。执行程序的命令先验证；失败带稳定诊断代码、帧/行位置与修复提示，支持处有 --json。</p>
-<table><tr><th>命令</th><th>作用</th></tr><tr><td><code>pmd new &lt;dir&gt; [--web|--lambda]</code></td><td>脚手架 hello、web 或 Lambda 项目。</td></tr><tr><td><code>pmd check &lt;file&gt;</code></td><td>汇编并静态验证；永不执行。</td></tr><tr><td><code>pmd run &lt;file&gt;</code></td><td>验证并在解释器中运行。</td></tr><tr><td><code>pmd build &lt;file&gt; [-o out] [--target pd|x86_64|aarch64]</code></td><td>.pd 字节码（默认）或独立原生 Linux ELF。</td></tr><tr><td><code>pmd serve [dir] / pmd dev</code></td><td>Pmd Web HTTP 服务器（默认 127.0.0.1:8080）；dev 是别名。</td></tr><tr><td><code>pmd inspect / decompile</code></td><td>头与函数表；可重新汇编的 .pds 列表。</td></tr><tr><td><code>pmd fmt [file...] [--check]</code></td><td>规范 .pds 格式化；幂等。</td></tr><tr><td><code>pmd install [--locked] / publish</code></td><td>解析 path/registry/git 依赖；pmd.lock 校验和。</td></tr><tr><td><code>pmd repair / audit / diff / budget</code></td><td>智能体分析工具；都不执行被分析的程序。</td></tr><tr><td><code>pmd certify / verify-cert</code></td><td>签发并独立检查证明证书。</td></tr><tr><td><code>pmd record / replay</code></td><td>记录能力效应；确定性重放。</td></tr><tr><td><code>pmd debug / trace</code></td><td>帧调试器（stdin 命令）与逐帧跟踪器。</td></tr><tr><td><code>pmd mcp / lsp</code></td><td>MCP 服务器（16 个工具）与语言服务器，都经 stdio。</td></tr><tr><td><code>pmd lambda-run</code></td><td>AWS Lambda 自定义运行时循环。</td></tr><tr><td><code>pmd --version</code></td><td>打印工具链版本（1.0.6）。</td></tr></table>
+<table><tr><th>命令</th><th>作用</th></tr><tr><td><code>pmd new &lt;dir&gt; [--web|--lambda]</code></td><td>脚手架 hello、web 或 Lambda 项目。</td></tr><tr><td><code>pmd check &lt;file&gt;</code></td><td>汇编并静态验证；永不执行。</td></tr><tr><td><code>pmd run &lt;file&gt;</code></td><td>验证并在解释器中运行。</td></tr><tr><td><code>pmd build &lt;file&gt; [-o out] [--target pd|x86_64|aarch64|windows-x86_64|macos-arm64|windows-x86_64|macos-arm64]</code></td><td>.pd 字节码（默认）或独立原生 Linux ELF。</td></tr><tr><td><code>pmd serve [dir] / pmd dev</code></td><td>Pmd Web HTTP 服务器（默认 127.0.0.1:8080）；dev 是别名。</td></tr><tr><td><code>pmd inspect / decompile</code></td><td>头与函数表；可重新汇编的 .pds 列表。</td></tr><tr><td><code>pmd fmt [file...] [--check]</code></td><td>规范 .pds 格式化；幂等。</td></tr><tr><td><code>pmd install [--locked] / publish</code></td><td>解析 path/registry/git 依赖；pmd.lock 校验和。</td></tr><tr><td><code>pmd repair / audit / diff / budget</code></td><td>智能体分析工具；都不执行被分析的程序。</td></tr><tr><td><code>pmd certify / verify-cert</code></td><td>签发并独立检查证明证书。</td></tr><tr><td><code>pmd record / replay</code></td><td>记录能力效应；确定性重放。</td></tr><tr><td><code>pmd debug / trace</code></td><td>帧调试器（stdin 命令）与逐帧跟踪器。</td></tr><tr><td><code>pmd mcp / lsp</code></td><td>MCP 服务器（16 个工具）与语言服务器，都经 stdio。</td></tr><tr><td><code>pmd lambda-run</code></td><td>AWS Lambda 自定义运行时循环。</td></tr><tr><td><code>pmd --version</code></td><td>打印工具链版本（1.0.7）。</td></tr></table>
 <pre><code>cap stdio
 limit call_depth 64
 limit call_budget 10000
@@ -95,13 +95,13 @@ fn fact(i64) -&gt; i64 {
 %ten = const_i64 10
 %f = call fact %ten
 %p = print_i %f</code></pre>
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS 后端、SQLite、WebSocket 与 TLS：</strong> <code>pmd build --target windows-x86_64</code> 生成 PE32+ 控制台可执行文件（kernel32 导入：VirtualAlloc、GetStdHandle、WriteFile、ExitProcess），<code>--target macos-arm64</code> 生成 Mach-O arm64 可执行文件（libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>，ad-hoc 代码签名）。两者在 1.0.7 中仅覆盖 59 个内联核心 opcode；宿主操作 opcode（字符串、JSON、文件 I/O、FFI、SQLite、<code>print_str</code>/<code>print_f</code>）会被按名称拒绝，因此这还不是完整的 Windows/macOS 对等支持——Linux x86_64/AArch64 仍是完整的 116 opcode 目标。四个新的 SQLite opcode（<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>，0xd3–0xd6，capability <code>db</code>）在解释器和 Linux 原生二进制中通过 dlopen 使用系统 <code>libsqlite3</code>；查询结果为对象组成的 JSON 数组（上限 100,000 行）。Pmd Web 新增 RFC 6455 WebSocket echo 端点 <code>/ws</code>（文本/二进制回显、ping→pong、关闭握手；不是可编程 pub/sub 总线），并通过系统 OpenSSL 提供内置 TLS 终止（<code>pmd serve --tls-cert PEM --tls-key PEM</code>；缺少 libssl 是启动错误，绝不静默回退明文）。GitHub Actions 现在运行 macOS/Windows/Ubuntu（x86_64 + ARM64）矩阵，原生执行 PE/Mach-O/ELF 输出。<code>.pd</code> 二进制格式版本 1.2 不变；ISA 增至 116 个 opcode，MCP 仍为 16 个工具。</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
 <div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.2</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li><li><a href="/zh/web/">Web</a></li><li><a href="/zh/cloud/">Cloud</a></li></ul></div>
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

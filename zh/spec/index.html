@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/" class="active">规范</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd 二进制规范 — 二进制格式版本 1.2</h1>
-<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">二进制格式版本 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
-<p>本页摘要当前规范（仓库中的 SPEC.md，工具链 1.0.6）。程序是 AI 智能体可直接发出的二进制图：固定 16 字节 SSA 帧、类型通道、声明的能力与有界执行，执行前静态验证，然后在解释器中运行或提前编译为独立的 Linux 可执行文件（x86_64 与 AArch64）。</p>
+<p><span class="badge green">Pmd 1.0.7</span> <span class="badge">二进制格式版本 1.2 · PMDC</span> <span class="badge">116 · 0x01–0xd6</span> <span class="badge">MCP 16</span></p>
+<p>本页摘要当前规范（仓库中的 SPEC.md，工具链 1.0.7）。程序是 AI 智能体可直接发出的二进制图：固定 16 字节 SSA 帧、类型通道、声明的能力与有界执行，执行前静态验证，然后在解释器中运行或提前编译为独立的 Linux 可执行文件（x86_64 与 AArch64）。</p>
 <h2>文件格式</h2>
 <p>所有整数均为小端。二进制格式版本 1.2利用此前保留的头字段扩展 1.0/1.1；解码器接受 1.0、1.1 与 1.2，旧程序无破坏性变化。头长 64 字节，以魔数 <code>PMDC</code> 开头。</p>
 <h3>头（64 字节）</h3>
@@ -119,13 +119,13 @@ fn fact(i64) -&gt; i64 {
 <h2>诚实限制</h2>
 <p>闭包只有一个固定签名；全局变量是带字面初始值的 i64/f64/bool/str，每次运行/请求重置；<code>result_i64</code> 是唯一 result 类型；FFI 仅限整数/指针大小。Web、MCP、包、调试器与 Lambda 运行在解释器/宿主运行时上。HTTP 无内置 TLS、HTTP/2 或 WebSocket。包仅精确锁定版本。MCP 服务器仅 stdio。Lambda 是 JSON 文本、6 MiB、仅经 mock 验证。文件访问由能力控制，不按目录沙箱化。</p>
 <p><a href="/zh/isa/">ISA 参考卡 — 112 条操作码</a> · <a href="https://github.com/PMD-Lang/pmd/blob/main/SPEC.md">SPEC.md</a></p>
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS 后端、SQLite、WebSocket 与 TLS：</strong> <code>pmd build --target windows-x86_64</code> 生成 PE32+ 控制台可执行文件（kernel32 导入：VirtualAlloc、GetStdHandle、WriteFile、ExitProcess），<code>--target macos-arm64</code> 生成 Mach-O arm64 可执行文件（libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>，ad-hoc 代码签名）。两者在 1.0.7 中仅覆盖 59 个内联核心 opcode；宿主操作 opcode（字符串、JSON、文件 I/O、FFI、SQLite、<code>print_str</code>/<code>print_f</code>）会被按名称拒绝，因此这还不是完整的 Windows/macOS 对等支持——Linux x86_64/AArch64 仍是完整的 116 opcode 目标。四个新的 SQLite opcode（<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>，0xd3–0xd6，capability <code>db</code>）在解释器和 Linux 原生二进制中通过 dlopen 使用系统 <code>libsqlite3</code>；查询结果为对象组成的 JSON 数组（上限 100,000 行）。Pmd Web 新增 RFC 6455 WebSocket echo 端点 <code>/ws</code>（文本/二进制回显、ping→pong、关闭握手；不是可编程 pub/sub 总线），并通过系统 OpenSSL 提供内置 TLS 终止（<code>pmd serve --tls-cert PEM --tls-key PEM</code>；缺少 libssl 是启动错误，绝不静默回退明文）。GitHub Actions 现在运行 macOS/Windows/Ubuntu（x86_64 + ARM64）矩阵，原生执行 PE/Mach-O/ELF 输出。<code>.pd</code> 二进制格式版本 1.2 不变；ISA 增至 116 个 opcode，MCP 仍为 16 个工具。</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
 <div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.2</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li><li><a href="/zh/web/">Web</a></li><li><a href="/zh/cloud/">Cloud</a></li></ul></div>
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

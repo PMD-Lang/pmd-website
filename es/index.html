@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/es/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/es/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menú">☰</button>
 <nav aria-label="Principal"><a href="/es/" class="active">Inicio</a>
 <a href="/es/spec/">Espec.</a>
@@ -72,11 +72,11 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.6</span> <span class="badge green">Primera versión pública</span> <span class="badge">ISA de 112 opcodes · formato binario versión 1.2</span></p>
+<p><span class="badge">Pmd 1.0.7</span> <span class="badge green">Primera versión pública</span> <span class="badge">ISA de 116 opcodes · formato binario versión 1.2</span></p>
 <h1>Pmd (.pd): un lenguaje de programación binario de 128 bits para agentes de IA</h1>
 <p class="tagline">Los agentes de IA emiten instrucciones binarias fijas de 16 bytes en forma SSA — carriles tipados, capabilities declaradas, recursión acotada — verificadas estáticamente antes de ejecutarse, luego ejecutadas en un intérprete o compiladas a ejecutables Linux autónomos.</p>
-<div class="cta"><a class="btn" href="/es/install/">Instalar Pmd</a><a class="btn ghost" href="/es/spec/">Leer la especificación v1.2</a><a class="btn ghost" href="/es/isa/">ISA de 112 opcodes</a></div>
-<div class="stats"><div class="stat"><b>133,7 ms</b><span>tiempo del verificador para un programa de 100k marcos (medida 1.0.6)</span></div><div class="stat"><b>16 bytes</b><span>un marco de instrucción SSA fijo</span></div><div class="stat"><b>112</b><span>opcodes, 0x01–0xd2, formato binario versión 1.2</span></div><div class="stat"><b>2</b><span>destinos Linux nativos sin LLVM: x86_64 y AArch64</span></div><div class="stat"><b>16</b><span>herramientas MCP para agentes de IA</span></div><div class="stat"><b>9.564 req/s</b><span>Pmd Web /api/hello (Go net/http: 10.531)</span></div></div>
+<div class="cta"><a class="btn" href="/es/install/">Instalar Pmd</a><a class="btn ghost" href="/es/spec/">Leer la especificación v1.2</a><a class="btn ghost" href="/es/isa/">ISA de 116 opcodes</a></div>
+<div class="stats"><div class="stat"><b>133,7 ms</b><span>tiempo del verificador para un programa de 100k marcos (medida 1.0.7)</span></div><div class="stat"><b>16 bytes</b><span>un marco de instrucción SSA fijo</span></div><div class="stat"><b>116</b><span>opcodes, 0x01–0xd6, formato binario versión 1.2</span></div><div class="stat"><b>2</b><span>destinos Linux nativos sin LLVM: x86_64 y AArch64</span></div><div class="stat"><b>16</b><span>herramientas MCP para agentes de IA</span></div><div class="stat"><b>9.564 req/s</b><span>Pmd Web /api/hello (Go net/http: 10.531)</span></div></div>
 </section>
 
 
@@ -114,19 +114,19 @@ fn fact(i64) -&gt; i64 {
 </section>
 <section>
 <h2>Medido, con reservas</h2>
-<p>1.0.6 se comparó con Rust, Go, C, C++, Java, Zig, Node, Deno, Bun y Python en las mismas cargas (mejor de 5, arranque incluido, salidas contra-verificadas). Pmd nativo es el más rápido en arranque y barrido de arreglo, segundo en E/S de archivo tras Zig, en mitad de tabla en cadenas y JSON, y detrás de los lenguajes compilados en fib, vector y arreglos; el servidor HTTP de Go es más rápido en cada punto final. La página Benchmark tiene la tabla completa y las reservas.</p>
+<p>1.0.7 se comparó con Rust, Go, C, C++, Java, Zig, Node, Deno, Bun y Python en las mismas cargas (mejor de 5, arranque incluido, salidas contra-verificadas). Pmd nativo es el más rápido en arranque y barrido de arreglo, segundo en E/S de archivo tras Zig, en mitad de tabla en cadenas y JSON, y detrás de los lenguajes compilados en fib, vector y arreglos; el servidor HTTP de Go es más rápido en cada punto final. La página Benchmark tiene la tabla completa y las reservas.</p>
 </section>
 <section class="faq">
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿Pmd reemplaza hoy a Rust o Go?</summary><p>Aún no. Es un lenguaje y núcleo de cadena de herramientas funcionales, construidos para software escrito por agentes; la página Spec lista honestamente los límites actuales.</p></details><details><summary>¿Qué garantiza el verificador?</summary><p>Orden SSA, aislamiento de segmentos, carriles de operandos, firmas de llamada, límites de llamada declarados, saltos solo hacia adelante, bucles contados y concesiones de capabilities — comprobados antes de cualquier ejecución.</p></details><details><summary>¿Qué plataformas apunta la compilación nativa?</summary><p>Linux ELF64 en x86_64 y AArch64, emitido directamente sin LLVM ni enlazador externo. Los programas FFI exigen además el enlazador dinámico y la libc del destino.</p></details><details><summary>¿Cómo usan los agentes Pmd?</summary><p>Vía el servidor MCP (16 herramientas, recursos y prompts integrados), la CLI y las referencias legibles por máquina llms.txt / llms-full.txt.</p></details>
 </section>
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — backends Windows/macOS, SQLite, WebSocket y TLS:</strong> <code>pmd build --target windows-x86_64</code> genera un ejecutable de consola PE32+ (imports de kernel32: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) y <code>--target macos-arm64</code> un ejecutable Mach-O arm64 (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, firma ad hoc). Ambos cubren en 1.0.7 solo el subconjunto inline de 59 opcodes; los opcodes de operaciones del host (cadenas, JSON, archivos, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) se rechazan por nombre, así que aún no es paridad completa Windows/macOS: Linux x86_64/AArch64 siguen siendo los destinos completos de 116 opcodes. Cuatro nuevos opcodes SQLite (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) usan la <code>libsqlite3</code> del sistema vía dlopen en el intérprete y en binarios nativos Linux; los resultados son arrays JSON de objetos (límite de 100 000 filas). Pmd Web añade un endpoint WebSocket echo RFC 6455 en <code>/ws</code> (eco de texto/binario, ping→pong, handshake de cierre; no es un bus pub/sub programable) y terminación TLS integrada mediante OpenSSL del sistema (<code>pmd serve --tls-cert PEM --tls-key PEM</code>; sin libssl es error de arranque, nunca un fallback silencioso a texto plano). GitHub Actions ahora ejecuta una matriz macOS/Windows/Ubuntu (x86_64 + ARM64) que ejecuta nativamente las salidas PE/Mach-O/ELF. El formato binario <code>.pd</code> versión 1.2 no cambia; la ISA crece a 116 opcodes y MCP sigue con 16 herramientas.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Un lenguaje de programación binario de 128 bits para agentes de IA.</p><p><a href="/es/about/">Acerca de Pmd</a> · <a href="/es/install/">Instalar</a></p></div>
 <div><h4>Documentación</h4><ul><li><a href="/es/spec/">Especificación binaria v1.2</a></li><li><a href="/es/isa/">Tarjeta de referencia ISA</a></li><li><a href="/es/cli/">Referencia CLI</a></li><li><a href="/es/mcp/">Servidor MCP</a></li><li><a href="/es/stdlib/">Biblioteca estándar</a></li><li><a href="/es/web/">Web</a></li><li><a href="/es/cloud/">Cloud</a></li></ul></div>
 <div><h4>Proyecto</h4><ul><li><a href="/es/roadmap/">Hoja de ruta</a></li><li><a href="/es/changelog/">Changelog</a></li><li><a href="/es/benchmark/">Benchmarks</a></li><li><a href="/es/whitepaper/">Whitepaper</a></li><li><a href="/es/about/">Licencia y atribución</a></li></ul></div>
 <div><h4>Contacto</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código fuente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Las cifras de benchmark de este sitio son mediciones de referencia, aún no vueltas a ejecutar de forma independiente para esta versión. Contacto: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Las cifras de benchmark de este sitio son mediciones de referencia, aún no vueltas a ejecutar de forma independiente para esta versión. Contacto: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

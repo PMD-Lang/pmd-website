@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Roadmap — Pmd (.pd)</title>
-<meta name="description" content="Pmd 1.0.6 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.">
+<meta name="description" content="Pmd 1.0.7 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.">
 <link rel="canonical" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Roadmap — Pmd (.pd)">
-<meta property="og:description" content="Pmd 1.0.6 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.">
+<meta property="og:description" content="Pmd 1.0.7 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.">
 <meta property="og:url" content="https://pmdlang.com/roadmap/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -71,20 +71,20 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Roadmap</h1>
-<p>Pmd 1.0.6 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.</p>
-<h2>Geleverd in 1.0.6</h2>
-<table><tr><th>Groep</th><th>Betekenis</th></tr><tr><td><strong>Taal</strong></td><td>112 opcodes, binair formaat versie 1.2 (magic PMDC), SSA-frames van 16 bytes, getypeerde lanes, closures, globals, result_i64, capability-gestuurde FFI.</td></tr><tr><td><strong>Verifier</strong></td><td>Eén voorwaartse pas: SSA-volgorde, segmenten, lanes, signaturen, limieten, capabilities. Bewijscertificaten en deterministische replay (1.0.4); repair/audit/diff/budget-analyse (1.0.3).</td></tr><tr><td><strong>Backends</strong></td><td>Interpreter plus AOT-native Linux ELF64 voor x86_64 en AArch64, alle 112 opcodes, geen LLVM. SIMD-vectorcodegen en huge-page-heap in 1.0.6.</td></tr><tr><td><strong>Agents</strong></td><td>MCP-server met 16 tools, ingebouwde resources en prompts; llms.txt / llms-full.txt; AGENTS.md.</td></tr><tr><td><strong>Ecosysteem</strong></td><td>Pmd Web (HTTP/1.1, keep-alive, gzip), Lambda custom runtime, pakketten (path/registry/git, checksum-lockfile), formatter, LSP, frame-debugger.</td></tr></table>
+<p>Pmd 1.0.7 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.</p>
+<h2>Geleverd in 1.0.7</h2>
+<table><tr><th>Groep</th><th>Betekenis</th></tr><tr><td><strong>Taal</strong></td><td>116 opcodes, binair formaat versie 1.2 (magic PMDC), SSA-frames van 16 bytes, getypeerde lanes, closures, globals, result_i64, capability-gestuurde FFI.</td></tr><tr><td><strong>Verifier</strong></td><td>Eén voorwaartse pas: SSA-volgorde, segmenten, lanes, signaturen, limieten, capabilities. Bewijscertificaten en deterministische replay (1.0.4); repair/audit/diff/budget-analyse (1.0.3).</td></tr><tr><td><strong>Backends</strong></td><td>Interpreter plus AOT-native Linux ELF64 voor x86_64 en AArch64, alle 116 opcodes, geen LLVM. SIMD-vectorcodegen en huge-page-heap in 1.0.7.</td></tr><tr><td><strong>Agents</strong></td><td>MCP-server met 16 tools, ingebouwde resources en prompts; llms.txt / llms-full.txt; AGENTS.md.</td></tr><tr><td><strong>Ecosysteem</strong></td><td>Pmd Web (HTTP/1.1, keep-alive, gzip), Lambda custom runtime, pakketten (path/registry/git, checksum-lockfile), formatter, LSP, frame-debugger.</td></tr></table>
 <h2>Hierna</h2>
 <ul><li>Generieke closure- en result-signaturen.</li><li>Een vrijgevende allocator en AVX2-dispatch voor AOT-code.</li><li>AOT-gecompileerde webbediening (vandaag is de hostlus geïnterpreteerd).</li><li>Pakket-versiebereiken, een gehoste registry en namespaces per pakket.</li><li>LSP rename/references/incrementele synchronisatie; MCP HTTP-transport; Lambda-streaming en echte AWS-verificatie.</li><li>HTTP/2 en WebSocket (vandaag: reverse proxy voor TLS en HTTP/2).</li></ul>
 <h2>Niet-doelen</h2>
 <p>Geen garbage collector, geen stille fallbacks — onbekende versies, opcodes of capabilities falen gesloten — en geen verzwakking van de verifier: elke wijziging van veiligheidsgaranties vereist een geversioneerde formaatwijziging en een regressietest.</p>
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS-backends, SQLite, WebSocket en TLS:</strong> <code>pmd build --target windows-x86_64</code> maakt een PE32+-consoleprogramma (kernel32-imports: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) en <code>--target macos-arm64</code> een Mach-O-arm64-programma (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, ad-hoc handtekening). Beide dekken in 1.0.7 alleen de inline kernset van 59 opcodes; host-operatie-opcodes (strings, JSON, bestanden, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) worden bij naam geweigerd — nog geen volledige Windows/macOS-pariteit dus; Linux x86_64/AArch64 blijven de volledige 116-opcode-doelen. Vier nieuwe SQLite-opcodes (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) gebruiken de systeem-<code>libsqlite3</code> via dlopen in de interpreter en Linux-native binaries; resultaten zijn JSON-arrays van objecten (limiet 100.000 rijen). Pmd Web krijgt een RFC 6455 WebSocket-echo-endpoint op <code>/ws</code> (tekst/binaire echo, ping→pong, close-handshake; geen programmeerbare pub/sub-bus) en ingebouwde TLS-terminatie via systeem-OpenSSL (<code>pmd serve --tls-cert PEM --tls-key PEM</code>; ontbrekende libssl is een startfout, nooit stille plaintext-fallback). GitHub Actions draait nu een macOS/Windows/Ubuntu-matrix (x86_64 + ARM64) die PE/Mach-O/ELF-uitvoer native uitvoert. Het <code>.pd</code>-binaire formaat versie 1.2 blijft ongewijzigd; de ISA groeit naar 116 opcodes en MCP blijft 16 tools.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Een binaire programmeertaal van 128 bit voor AI-agents.</p><p><a href="/nl/about/">Over Pmd</a> · <a href="/nl/install/">Installeren</a></p></div>
 <div><h4>Documentatie</h4><ul><li><a href="/nl/spec/">Binaire specificatie v1.2</a></li><li><a href="/nl/isa/">ISA-referentiekaart</a></li><li><a href="/nl/cli/">CLI-referentie</a></li><li><a href="/nl/mcp/">MCP-server</a></li><li><a href="/nl/stdlib/">Standaardbibliotheek</a></li><li><a href="/nl/web/">Web</a></li><li><a href="/nl/cloud/">Cloud</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

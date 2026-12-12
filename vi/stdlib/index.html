@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Thư viện chuẩn — opcode tích hợp sẵn — Pmd (.pd)</title>
-<meta name="description" content="Thư viện chuẩn của Pmd nằm ngay trong ISA 112 opcode: JSON, chuỗi và bytes, mảng, thời gian, random, file I/O và helper định tuyến, được kiểm soát bằng capability.">
+<meta name="description" content="Thư viện chuẩn của Pmd nằm ngay trong ISA 116 opcode: JSON, chuỗi và bytes, mảng, thời gian, random, file I/O và helper định tuyến, được kiểm soát bằng capability.">
 <link rel="canonical" href="https://pmdlang.com/stdlib/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/stdlib/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/stdlib/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Thư viện chuẩn — opcode tích hợp sẵn — Pmd (.pd)">
-<meta property="og:description" content="Thư viện chuẩn của Pmd nằm ngay trong ISA 112 opcode: JSON, chuỗi và bytes, mảng, thời gian, random, file I/O và helper định tuyến, được kiểm soát bằng capability.">
+<meta property="og:description" content="Thư viện chuẩn của Pmd nằm ngay trong ISA 116 opcode: JSON, chuỗi và bytes, mảng, thời gian, random, file I/O và helper định tuyến, được kiểm soát bằng capability.">
 <meta property="og:url" content="https://pmdlang.com/vi/stdlib/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -71,18 +71,18 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Thư viện chuẩn — tích hợp trong ISA</h1>
-<p>Pmd không có thư viện module riêng để link: thư viện chuẩn là một phần của tập lệnh 112 opcode, nên mọi chương trình — interpreter hay native — đều có cùng thao tác với cùng ngữ nghĩa. Thao tác hiệu ứng được kiểm soát bằng capability khai báo; phần còn lại thuần và có kiểm tra biên.</p>
+<p>Pmd không có thư viện module riêng để link: thư viện chuẩn là một phần của tập lệnh 116 opcode, nên mọi chương trình — interpreter hay native — đều có cùng thao tác với cùng ngữ nghĩa. Thao tác hiệu ứng được kiểm soát bằng capability khai báo; phần còn lại thuần và có kiểm tra biên.</p>
 <table><tr><th>Nhóm</th><th>Ý nghĩa</th></tr><tr><td><strong>JSON</strong></td><td><code>json_parse</code>, <code>json_stringify</code>, <code>json_get</code> (thiếu khóa → null), <code>json_at</code>, <code>json_len</code>, <code>json_type</code>, <code>json_valid</code>, <code>json_push</code>, <code>json_set</code> và chuyển đổi <code>json_as_*</code> / <code>json_from_*</code>. Thứ tự khóa được giữ, độ lồng tối đa 128, lỗi parse kèm vị trí byte.</td></tr><tr><td><strong>Chuỗi và bytes</strong></td><td><code>str</code> UTF-8 (độ dài và slice theo byte, kiểm tra biên ký tự) và <code>bytes</code> tùy ý: nối, so sánh, contains, starts/ends-with, index-of, slice, và chuyển đổi từ/tới i64 và f64. Kết quả nối tối đa 16 MiB.</td></tr><tr><td><strong>Mảng</strong></td><td><code>arr_i64</code> / <code>arr_f64</code>, tối đa 1.000.000 phần tử, ngữ nghĩa giá trị copy-on-write: <code>array_*_set</code> trả mảng mới và giữ nguyên đầu vào. Get/set có kiểm tra biên.</td></tr><tr><td><strong>Thời gian và random</strong></td><td><code>time_now_ms</code> (cap <code>clock</code>); PRNG SplitMix64 (cap <code>random</code>, không phải mật mã) với seed mặc định 0, nên chương trình không seed vẫn xác định.</td></tr><tr><td><strong>File I/O</strong></td><td><code>file_read_str</code> và <code>file_exists</code> (cap <code>fs_read</code>); <code>file_write_str</code> và <code>file_append_str</code> (cap <code>fs_write</code>). Đọc tối đa 16 MiB và phải là UTF-8 hợp lệ. Capability kiểm soát quyền, không phải sandbox thư mục.</td></tr><tr><td><strong>Closure, global, result</strong></td><td>Capture closure có kiểu với chữ ký cố định <code>fn(i64) -&gt; i64</code>, global/const của module (tối đa 128, reset mỗi lần chạy), và <code>result_i64</code> với <code>result_try</code> để trả lỗi sớm.</td></tr><tr><td><strong>FFI</strong></td><td>Gọi C-ABI (<code>ffi_call_i64</code>, <code>ffi_call_str</code>, cap <code>ffi</code>): đối số và giá trị trả về số nguyên/kích thước con trỏ, không float, struct hay callback. <code>cap ffi</code> là ranh giới tin cậy native-code đầy đủ.</td></tr><tr><td><strong>Package</strong></td><td>Tái sử dụng ngoài phần tích hợp đến từ package: phụ thuộc đường dẫn local, registry thư mục hoặc git trong <code>pmd.toml</code>, nhập bằng <code>use &lt;package&gt;</code> và khóa checksum trong <code>pmd.lock</code>.</td></tr></table>
 <h2>Chưa có gì</h2>
-<p>Chưa có regex, datetime/timezone, crypto hay HTTP client trong tập tích hợp; phục vụ HTTP là host runtime sau <code>cap net</code> (xem trang Web), và TLS kết thúc tại reverse proxy. Lộ trình liệt kê kế hoạch — không điều gì trên trang này khẳng định hơn 112 opcode hiện tại.</p>
-<p><a href="/vi/isa/">Thẻ tham chiếu ISA — 112 opcode</a></p>
-</div></main>
+<p>Chưa có regex, datetime/timezone, crypto hay HTTP client trong tập tích hợp; phục vụ HTTP là host runtime sau <code>cap net</code> (xem trang Web), TLS kết thúc trong tiến trình qua OpenSSL hệ thống (<code>--tls-cert</code>/<code>--tls-key</code>) hoặc tại reverse proxy; SQLite tích hợp sau <code>cap db</code>. Lộ trình liệt kê kế hoạch — không điều gì trên trang này khẳng định hơn 116 opcode hiện tại.</p>
+<p><a href="/vi/isa/">Thẻ tham chiếu ISA — 116 opcode</a></p>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — backend Windows/macOS, SQLite, WebSocket và TLS:</strong> <code>pmd build --target windows-x86_64</code> xuất file thực thi console PE32+ (import kernel32: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) và <code>--target macos-arm64</code> xuất file Mach-O arm64 (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, chữ ký ad-hoc). Cả hai mới phủ tập con lõi inline 59 opcode trong 1.0.7; các opcode host-operation (chuỗi, JSON, file I/O, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) bị từ chối theo tên, nên đây chưa phải parity đầy đủ cho Windows/macOS — Linux x86_64/AArch64 vẫn là đích đầy đủ 116 opcode. Bốn opcode SQLite mới (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) dùng <code>libsqlite3</code> hệ thống qua dlopen trong interpreter và binary native Linux; kết quả truy vấn là mảng JSON các object (giới hạn 100.000 dòng). Pmd Web có endpoint WebSocket echo RFC 6455 tại <code>/ws</code> (echo text/binary, ping→pong, bắt tay đóng; chưa phải bus pub/sub lập trình được) và TLS tích hợp qua OpenSSL hệ thống (<code>pmd serve --tls-cert PEM --tls-key PEM</code>; thiếu libssl là lỗi khởi động, không bao giờ âm thầm quay về plaintext). GitHub Actions nay chạy matrix macOS/Windows/Ubuntu (x86_64 + ARM64) thực thi native các output PE/Mach-O/ELF. Định dạng nhị phân <code>.pd</code> phiên bản 1.2 không đổi; ISA tăng lên 116 opcode và MCP vẫn 16 tool.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
 <div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.2</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li><li><a href="/vi/web/">Web</a></li><li><a href="/vi/cloud/">Cloud</a></li></ul></div>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

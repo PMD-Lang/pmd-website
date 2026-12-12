@@ -12,10 +12,10 @@
   "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "ISA-referentiekaart — 112 opcodes",
-  "d": "Volledige referentie van de 112 opcodes van Pmd (binair formaat versie 1.2): constanten en functies, rekenkunde, strings, arrays, JSON, stdlib-effecten, closures, globals, result en FFI, met vereiste capabilities.",
+  "t": "ISA-referentiekaart — 116 opcodes",
+  "d": "Volledige referentie van de 116 opcodes van Pmd (binair formaat versie 1.2): constanten en functies, rekenkunde, strings, arrays, JSON, stdlib-effecten, closures, globals, result en FFI, met vereiste capabilities.",
   "u": "/nl/isa/",
-  "k": "isa opcode reference card 112 PMDC"
+  "k": "isa opcode reference card 116 PMDC"
  },
  {
   "t": "CLI-referentie — pmd",
@@ -31,19 +31,19 @@
  },
  {
   "t": "Standaardbibliotheek — ingebouwde opcodes",
-  "d": "De standaardbibliotheek van Pmd is ingebouwd in de ISA van 112 opcodes: JSON, strings en bytes, arrays, tijd, willekeur, bestands-I/O en routinghelpers, gestuurd door capabilities.",
+  "d": "De standaardbibliotheek van Pmd is ingebouwd in de ISA van 116 opcodes: JSON, strings en bytes, arrays, tijd, willekeur, bestands-I/O en routinghelpers, gestuurd door capabilities.",
   "u": "/nl/stdlib/",
   "k": "stdlib json strings arrays file io"
  },
  {
   "t": "Installeer Pmd",
-  "d": "Installeer Pmd 1.0.6 op Ubuntu/Debian met het .deb-pakket, de Linux-tarball, install.sh of cargo — plus een webservervoorbeeld en de roadmap voor de apt-repository.",
+  "d": "Installeer Pmd 1.0.7 op Ubuntu/Debian met het .deb-pakket, de Linux-tarball, install.sh of cargo — plus een webservervoorbeeld en de roadmap voor de apt-repository.",
   "u": "/nl/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Websites bouwen en deployen met Pmd",
-  "d": "Pmd Web in Pmd 1.0.6: pmd new --web genereert een websiteproject, pmd serve/dev draait een mini-framework in .pds met statische bestanden, /health en een JSON-API — plus VPS-deployment en eerlijke grenzen.",
+  "d": "Pmd Web in Pmd 1.0.7: pmd new --web genereert een websiteproject, pmd serve/dev draait een mini-framework in .pds met statische bestanden, /health en een JSON-API — plus VPS-deployment en eerlijke grenzen.",
   "u": "/nl/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -61,7 +61,7 @@
  },
  {
   "t": "Roadmap",
-  "d": "Pmd 1.0.6 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.",
+  "d": "Pmd 1.0.7 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.",
   "u": "/nl/roadmap/",
   "k": "roadmap milestones"
  },
@@ -73,7 +73,7 @@
  },
  {
   "t": "Whitepaper — eerste principes van een binaire taal voor AI-agents",
-  "d": "Eerste principes van Pmd (.pd): vaste SSA-frames van 16 bytes, statische verificatie, gedeclareerde capabilities, begrensde deterministische uitvoering, bewijscertificaten en replay, met metingen 1.0.6 en eerlijke grenzen.",
+  "d": "Eerste principes van Pmd (.pd): vaste SSA-frames van 16 bytes, statische verificatie, gedeclareerde capabilities, begrensde deterministische uitvoering, bewijscertificaten en replay, met metingen 1.0.7 en eerlijke grenzen.",
   "u": "/nl/whitepaper/",
   "k": "whitepaper first principles citation"
  },

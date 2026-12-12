@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Standard Library — Built-in Opcodes — Pmd (.pd)</title>
-<meta name="description" content="The Pmd standard library as built into the 112-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.">
+<meta name="description" content="The Pmd standard library as built into the 116-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.">
 <link rel="canonical" href="https://pmdlang.com/stdlib/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/stdlib/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/stdlib/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Standard Library — Built-in Opcodes — Pmd (.pd)">
-<meta property="og:description" content="The Pmd standard library as built into the 112-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.">
+<meta property="og:description" content="The Pmd standard library as built into the 116-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.">
 <meta property="og:url" content="https://pmdlang.com/stdlib/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/">Spec</a>
@@ -71,18 +71,18 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Standard library — built into the ISA</h1>
-<p>Pmd has no separate module library to link: the standard library is part of the 112-opcode instruction set itself, so every program — interpreter or native — gets the same operations with the same semantics. Effect operations are gated by declared capabilities; everything else is pure and bounds-checked.</p>
+<p>Pmd has no separate module library to link: the standard library is part of the 116-opcode instruction set itself, so every program — interpreter or native — gets the same operations with the same semantics. Effect operations are gated by declared capabilities; everything else is pure and bounds-checked.</p>
 <table><tr><th>Group</th><th>Meaning</th></tr><tr><td><strong>JSON</strong></td><td><code>json_parse</code>, <code>json_stringify</code>, <code>json_get</code> (missing key → null), <code>json_at</code>, <code>json_len</code>, <code>json_type</code>, <code>json_valid</code>, <code>json_push</code>, <code>json_set</code> and <code>json_as_*</code> / <code>json_from_*</code> conversions. Key order is preserved, nesting is capped at depth 128, and parse errors carry the byte position.</td></tr><tr><td><strong>Strings and bytes</strong></td><td>UTF-8 <code>str</code> (byte lengths and slices, char-boundary checked) and arbitrary <code>bytes</code>: concat, compare, contains, starts/ends-with, index-of, slices, and conversions to/from i64 and f64. Concatenation results are capped at 16 MiB.</td></tr><tr><td><strong>Arrays</strong></td><td><code>arr_i64</code> / <code>arr_f64</code>, at most 1,000,000 elements, copy-on-write value semantics: <code>array_*_set</code> returns a new array and leaves the input unchanged. Get/set are bounds-checked.</td></tr><tr><td><strong>Time and random</strong></td><td><code>time_now_ms</code> (cap <code>clock</code>); a SplitMix64 PRNG (cap <code>random</code>, not cryptographic) with default seed 0, so unseeded programs are still deterministic.</td></tr><tr><td><strong>File I/O</strong></td><td><code>file_read_str</code> and <code>file_exists</code> (cap <code>fs_read</code>); <code>file_write_str</code> and <code>file_append_str</code> (cap <code>fs_write</code>). Reads are capped at 16 MiB and must be valid UTF-8. Capabilities gate access; they are not a directory sandbox.</td></tr><tr><td><strong>Closures, globals, result</strong></td><td>Typed closure captures with the fixed <code>fn(i64) -&gt; i64</code> signature, module globals/constants (at most 128, reset per run), and <code>result_i64</code> with <code>result_try</code> for early error return.</td></tr><tr><td><strong>FFI</strong></td><td>C-ABI calls (<code>ffi_call_i64</code>, <code>ffi_call_str</code>, cap <code>ffi</code>): integer/pointer-sized arguments and returns, no floats, structs or callbacks. <code>cap ffi</code> is a full native-code trust boundary.</td></tr><tr><td><strong>Packages</strong></td><td>Reuse beyond the built-ins comes from packages: local path, directory-registry or git dependencies in <code>pmd.toml</code>, imported with <code>use &lt;package&gt;</code> and checksum-locked in <code>pmd.lock</code>.</td></tr></table>
 <h2>What is not there yet</h2>
-<p>No regex, datetime/timezone, crypto, or HTTP client in the built-in set; HTTP serving is the host runtime behind <code>cap net</code> (see the Web page), and TLS terminates at a reverse proxy. The roadmap lists what is planned — nothing on this page claims more than the current 112 opcodes provide.</p>
-<p><a href="/isa/">ISA reference card — 112 opcodes</a></p>
-</div></main>
+<p>No regex, datetime/timezone, crypto, or HTTP client in the built-in set; HTTP serving is the host runtime behind <code>cap net</code> (see the Web page), TLS terminates in-process via system OpenSSL (<code>--tls-cert</code>/<code>--tls-key</code>) or at a reverse proxy; SQLite is built in behind <code>cap db</code>. The roadmap lists what is planned — nothing on this page claims more than the current 116 opcodes provide.</p>
+<p><a href="/isa/">ISA reference card — 116 opcodes</a></p>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS backends, SQLite, WebSocket and TLS:</strong> <code>pmd build --target windows-x86_64</code> emits a PE32+ console executable (kernel32 imports: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) and <code>--target macos-arm64</code> emits a Mach-O arm64 executable (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, ad-hoc code signature). Both cover the 59-opcode inline core subset only in 1.0.7; host-operation opcodes (strings, JSON, file I/O, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) are rejected by name, so this is not yet full Windows/macOS parity — Linux x86_64/AArch64 remain the full 116-opcode targets. Four new SQLite opcodes (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) use the system <code>libsqlite3</code> via dlopen in the interpreter and Linux native binaries; query results are JSON arrays of objects (100,000-row cap). Pmd Web gains an RFC 6455 WebSocket echo endpoint at <code>/ws</code> (text/binary echo, ping→pong, close handshake; not a programmable pub/sub bus) and built-in TLS termination via the system OpenSSL (<code>pmd serve --tls-cert PEM --tls-key PEM</code>; missing libssl is a startup error, never a silent plaintext fallback). GitHub Actions now runs a macOS/Windows/Ubuntu (x86_64 + ARM64) matrix that executes the PE/Mach-O/ELF outputs natively. The <code>.pd</code> binary format version 1.2 is unchanged; the ISA grows to 116 opcodes and MCP stays at 16 tools.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
 <div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li><li><a href="/web/">Web</a></li><li><a href="/cloud/">Cloud</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

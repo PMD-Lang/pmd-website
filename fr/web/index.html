@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Pmd Web — Créer et déployer des sites web avec Pmd (.pd)</title>
-<meta name="description" content="Pmd Web dans Pmd 1.0.6 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.">
+<meta name="description" content="Pmd Web dans Pmd 1.0.7 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — Créer et déployer des sites web avec Pmd (.pd)">
-<meta property="og:description" content="Pmd Web dans Pmd 1.0.6 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.">
+<meta property="og:description" content="Pmd Web dans Pmd 1.0.7 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.">
 <meta property="og:url" content="https://pmdlang.com/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/fr/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/fr/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/fr/">Accueil</a>
 <a href="/fr/spec/">Spéc.</a>
@@ -118,12 +118,12 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>Gardez-le en marche avec systemd grâce à l'unité <code>pmd-website.service</code> fournie, ou placez Nginx devant en reverse proxy vers <code>127.0.0.1:8080</code>.</li>
 <li>Vérifiez avec curl : <code>/</code>, <code>/health</code> et <code>/api/hello</code>.</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.6_amd64.deb
-pmd --version   # pmd 1.0.6
+<pre><code>sudo apt install ./pmd_1.0.7_amd64.deb
+pmd --version   # pmd 1.0.7
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>Se lier directement au port 80 exige la capability <code>CAP_NET_BIND_SERVICE</code> ; la configuration la plus simple laisse Nginx gérer les ports 80/443 (et TLS) et faire reverse proxy vers Pmd sur 8080.</p>
 <h2>6. Limites honnêtes</h2>
-<p>Pmd Web 1.0.6 est un mini-framework, pas une plateforme web complète. Connaissez ces limites avant de vous y fier :</p>
+<p>Pmd Web 1.0.7 est un mini-framework, pas une plateforme web complète. Connaissez ces limites avant de vous y fier :</p>
 <ul>
 <li>Mono-thread et bloquant : les requêtes sont traitées une par une.</li>
 <li>Pas de TLS — terminez HTTPS sur Nginx ou un autre reverse proxy.</li>
@@ -136,13 +136,13 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <p>Pour cette version, les éléments suivants ont été contrôlés avec curl : <code>GET /</code>, <code>GET /health</code>, <code>GET /api/hello</code>, les fichiers statiques avec le bon <code>Content-Type</code>, et la réponse 404 pour les chemins inconnus.</p>
 <p>Des questions sur Pmd Web ? Écrivez à <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>. Pour obtenir Pmd lui-même, voir la page <a href="/fr/install/">Installer</a>.</p>
 
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — backends Windows/macOS, SQLite, WebSocket et TLS :</strong> <code>pmd build --target windows-x86_64</code> produit un exécutable console PE32+ (imports kernel32 : VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) et <code>--target macos-arm64</code> un exécutable Mach-O arm64 (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, signature ad hoc). Les deux ne couvrent en 1.0.7 que le sous-ensemble inline de 59 opcodes ; les opcodes d'opérations hôte (chaînes, JSON, fichiers, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) sont rejetés nommément — ce n'est donc pas encore une parité Windows/macOS complète ; Linux x86_64/AArch64 restent les cibles complètes à 116 opcodes. Quatre nouveaux opcodes SQLite (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) utilisent la <code>libsqlite3</code> système via dlopen dans l'interpréteur et les binaires natifs Linux ; les résultats sont des tableaux JSON d'objets (limite 100 000 lignes). Pmd Web gagne un endpoint WebSocket echo RFC 6455 sur <code>/ws</code> (écho texte/binaire, ping→pong, handshake de fermeture ; pas un bus pub/sub programmable) et une terminaison TLS intégrée via OpenSSL système (<code>pmd serve --tls-cert PEM --tls-key PEM</code> ; libssl absent = erreur de démarrage, jamais de repli silencieux en clair). GitHub Actions exécute désormais une matrice macOS/Windows/Ubuntu (x86_64 + ARM64) qui lance nativement les sorties PE/Mach-O/ELF. Le format binaire <code>.pd</code> version 1.2 est inchangé ; l'ISA passe à 116 opcodes et MCP reste à 16 outils.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Un langage de programmation binaire 128 bits pour agents IA.</p><p><a href="/fr/about/">À propos de Pmd</a> · <a href="/fr/install/">Installer</a></p></div>
 <div><h4>Documentation</h4><ul><li><a href="/fr/spec/">Spécification binaire v1.2</a></li><li><a href="/fr/isa/">Fiche de référence ISA</a></li><li><a href="/fr/cli/">Référence CLI</a></li><li><a href="/fr/mcp/">Serveur MCP</a></li><li><a href="/fr/stdlib/">Bibliothèque standard</a></li><li><a href="/fr/web/">Web</a></li><li><a href="/fr/cloud/">Cloud</a></li><li><a href="/fr/web/">Pmd Web</a></li></ul></div>
 <div><h4>Projet</h4><ul><li><a href="/fr/roadmap/">Feuille de route</a></li><li><a href="/fr/changelog/">Changelog</a></li><li><a href="/fr/benchmark/">Benchmarks</a></li><li><a href="/fr/whitepaper/">Livre blanc</a></li><li><a href="/fr/about/">Licence et attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

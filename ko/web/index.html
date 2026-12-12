@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Pmd Web — Pmd (.pd)로 웹사이트 구축 및 배포</title>
-<meta name="description" content="Pmd 1.0.6의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.">
+<meta name="description" content="Pmd 1.0.7의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — Pmd (.pd)로 웹사이트 구축 및 배포">
-<meta property="og:description" content="Pmd 1.0.6의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.">
+<meta property="og:description" content="Pmd 1.0.7의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.">
 <meta property="og:url" content="https://pmdlang.com/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/ko/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/">홈</a>
 <a href="/ko/spec/">사양</a>
@@ -118,12 +118,12 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>포함된 <code>pmd-website.service</code> 유닛으로 systemd 아래에서 계속 실행하거나, 앞에 Nginx를 두고 <code>127.0.0.1:8080</code>으로 리버스 프록시합니다.</li>
 <li>curl로 검증합니다: <code>/</code>, <code>/health</code>, <code>/api/hello</code>.</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.6_amd64.deb
-pmd --version   # pmd 1.0.6
+<pre><code>sudo apt install ./pmd_1.0.7_amd64.deb
+pmd --version   # pmd 1.0.7
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>포트 80에 직접 바인딩하려면 <code>CAP_NET_BIND_SERVICE</code> 권한이 필요합니다. 더 간단한 구성은 Nginx가 80/443 포트(와 TLS)를 맡고 8080의 Pmd로 리버스 프록시하는 것입니다.</p>
 <h2>6. 솔직한 한계</h2>
-<p>Pmd Web 1.0.6은 미니 프레임워크이며 완전한 웹 플랫폼이 아닙니다. 의존하기 전에 다음 한계를 알아 두세요:</p>
+<p>Pmd Web 1.0.7은 미니 프레임워크이며 완전한 웹 플랫폼이 아닙니다. 의존하기 전에 다음 한계를 알아 두세요:</p>
 <ul>
 <li>단일 스레드이며 블로킹 방식입니다: 요청을 하나씩 처리합니다.</li>
 <li>TLS가 없습니다 — HTTPS는 Nginx나 다른 리버스 프록시에서 종료하세요.</li>
@@ -136,13 +136,13 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <p>이 릴리스에서는 다음을 curl로 확인했습니다: <code>GET /</code>, <code>GET /health</code>, <code>GET /api/hello</code>, 올바른 <code>Content-Type</code>의 정적 파일 제공, 알 수 없는 경로에 대한 404 응답.</p>
 <p>Pmd Web에 대한 질문은 <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>으로 보내 주세요. Pmd 자체를 받으려면 <a href="/ko/install/">설치</a> 페이지를 보세요.</p>
 
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS 백엔드, SQLite, WebSocket, TLS:</strong> <code>pmd build --target windows-x86_64</code>는 PE32+ 콘솔 실행 파일(kernel32 임포트: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess)을, <code>--target macos-arm64</code>는 Mach-O arm64 실행 파일(libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, ad-hoc 코드 서명)을 만듭니다. 둘 다 1.0.7에서는 59개 인라인 코어 opcode 부분집합만 지원하며, 호스트 연산 opcode(문자열, JSON, 파일 I/O, FFI, SQLite, <code>print_str</code>/<code>print_f</code>)는 이름과 함께 거부됩니다. 즉 아직 완전한 Windows/macOS 동등성은 아니고, Linux x86_64/AArch64가 여전히 전체 116 opcode 대상입니다. 새 SQLite opcode 4개(<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>)는 인터프리터와 Linux 네이티브 바이너리에서 dlopen으로 시스템 <code>libsqlite3</code>를 사용합니다. 쿼리 결과는 객체들의 JSON 배열입니다(최대 100,000행). Pmd Web에는 RFC 6455 WebSocket echo 엔드포인트 <code>/ws</code>(텍스트/바이너리 에코, ping→pong, 종료 핸드셰이크; 프로그래밍 가능한 pub/sub 버스는 아님)와 시스템 OpenSSL 기반 내장 TLS 종료(<code>pmd serve --tls-cert PEM --tls-key PEM</code>; libssl이 없으면 시작 오류이며 조용히 평문으로 대체하지 않음)가 추가됐습니다. GitHub Actions는 이제 macOS/Windows/Ubuntu(x86_64 + ARM64) 매트릭스에서 PE/Mach-O/ELF 출력을 네이티브로 실행합니다. <code>.pd</code> 바이너리 형식 버전 1.2는 그대로이고, ISA는 116 opcode, MCP는 16개 도구입니다.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어.</p><p><a href="/ko/about/">Pmd 소개</a> · <a href="/ko/install/">설치</a></p></div>
 <div><h4>문서</h4><ul><li><a href="/ko/spec/">바이너리 사양 v1.2</a></li><li><a href="/ko/isa/">ISA 레퍼런스 카드</a></li><li><a href="/ko/cli/">CLI 레퍼런스</a></li><li><a href="/ko/mcp/">MCP 서버</a></li><li><a href="/ko/stdlib/">표준 라이브러리</a></li><li><a href="/ko/web/">Web</a></li><li><a href="/ko/cloud/">Cloud</a></li><li><a href="/ko/web/">Pmd Web</a></li></ul></div>
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

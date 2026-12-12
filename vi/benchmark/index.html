@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Benchmark — Pmd (.pd)</title>
-<meta name="description" content="Benchmark Pmd 1.0.6: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.">
+<meta name="description" content="Benchmark Pmd 1.0.7: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.">
 <link rel="canonical" href="https://pmdlang.com/benchmark/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/benchmark/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/benchmark/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Benchmark — Pmd (.pd)">
-<meta property="og:description" content="Benchmark Pmd 1.0.6: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.">
+<meta property="og:description" content="Benchmark Pmd 1.0.7: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.">
 <meta property="og:url" content="https://pmdlang.com/vi/benchmark/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -94,7 +94,7 @@
 <p>Verifier: chương trình 100k frame được kiểm tra trong <strong>171.4 ms</strong>. Thời gian biên dịch: <code>pmd build</code> biên dịch fib trong <strong>2.9 ms</strong> thành binary 4,104 byte, so với rustc 0.15 s, go build 0.11 s, gcc 0.13 s và zig 29.63 s.</p>
 <p>Lưu ý: JSON trong Rust/C/C++/Java dùng parser tối giản tự viết (không so sánh ngang hàng); các ngôn ngữ khác dùng hỗ trợ JSON thật. Thời gian Java gồm khởi động JVM và làm nóng JIT. File I/O chạy trên tmpfs. Số liệu từ VM dùng chung — chênh lệch nhỏ coi như hòa.</p>
 <h3>Các tối ưu trong 1.0.6</h3>
-<p><strong>Pmd 1.0.6 — hiệu năng vector, JSON và mảng nhỏ:</strong> AVX2 dispatch lúc chạy (CPUID/OSXSAVE/XCR0) với fallback SSE2 và fusion chuỗi binop/binop/cmp/select_zero/reduce_sum (một vòng lặp, không vector trung gian; NEON trên AArch64) đưa vector native 220.5 → 7.8 ms trong cùng phiên đo, nhanh nhất bảng 11 ngôn ngữ ở 7.5 ms. JSON có chuỗi zero-copy, stringify theo chunk, đường nhanh số nguyên và độ sâu lưu sẵn O(1) ở runtime native, cùng giá trị chia sẻ bằng Arc và move nguồn đã chết ở interpreter (JSON interpreter 575.8 → ~290 ms cùng phiên). Mảng set tại chỗ khi nguồn chứng minh được đã chết và mảng nhỏ không thoát ra ngoài dùng scratch stack 128 byte (mảng native 12.2 → 7.1 ms cùng phiên). AVX2 cmp/select_zero độc lập chưa phát riêng. Định dạng nhị phân .pd phiên bản 1.2, 112 opcode và 16 MCP tool không đổi.</p></section>
+<p><strong>Pmd 1.0.7 — hiệu năng vector, JSON và mảng nhỏ:</strong> AVX2 dispatch lúc chạy (CPUID/OSXSAVE/XCR0) với fallback SSE2 và fusion chuỗi binop/binop/cmp/select_zero/reduce_sum (một vòng lặp, không vector trung gian; NEON trên AArch64) đưa vector native 220.5 → 7.8 ms trong cùng phiên đo, nhanh nhất bảng 11 ngôn ngữ ở 7.5 ms. JSON có chuỗi zero-copy, stringify theo chunk, đường nhanh số nguyên và độ sâu lưu sẵn O(1) ở runtime native, cùng giá trị chia sẻ bằng Arc và move nguồn đã chết ở interpreter (JSON interpreter 575.8 → ~290 ms cùng phiên). Mảng set tại chỗ khi nguồn chứng minh được đã chết và mảng nhỏ không thoát ra ngoài dùng scratch stack 128 byte (mảng native 12.2 → 7.1 ms cùng phiên). AVX2 cmp/select_zero độc lập chưa phát riêng. Định dạng nhị phân .pd phiên bản 1.2, 116 opcode và 16 MCP tool không đổi.</p></section>
 <h2>Cách tái tạo</h2>
 <p>Tái tạo bằng <code>python3 benchmarks/bench.py</code> trong repo; phương pháp, phiên bản và lưu ý đầy đủ ở <code>benchmarks/RESULTS.md</code> và tóm tắt ở trên. Số liệu từ VM dùng chung — coi chênh lệch nhỏ là hòa, và chạy lại trên phần cứng của bạn trước khi kết luận.</p>
 </div></main>
@@ -104,6 +104,6 @@
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

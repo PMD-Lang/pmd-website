@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/" class="active">Spec</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Binaire Pmd-specificatie — binair formaat versie 1.2</h1>
-<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">binair formaat versie 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
-<p>Deze pagina vat de huidige specificatie samen (SPEC.md in de repository, toolchain 1.0.6). Programma's zijn binaire grafen die een AI-agent direct kan uitsturen: vaste SSA-frames van 16 bytes, getypeerde lanes, gedeclareerde capabilities en begrensde uitvoering, statisch geverifieerd vóór uitvoering, daarna gedraaid in de interpreter of AOT gecompileerd tot zelfstandige Linux-executables (x86_64 en AArch64).</p>
+<p><span class="badge green">Pmd 1.0.7</span> <span class="badge">binair formaat versie 1.2 · PMDC</span> <span class="badge">116 · 0x01–0xd6</span> <span class="badge">MCP 16</span></p>
+<p>Deze pagina vat de huidige specificatie samen (SPEC.md in de repository, toolchain 1.0.7). Programma's zijn binaire grafen die een AI-agent direct kan uitsturen: vaste SSA-frames van 16 bytes, getypeerde lanes, gedeclareerde capabilities en begrensde uitvoering, statisch geverifieerd vóór uitvoering, daarna gedraaid in de interpreter of AOT gecompileerd tot zelfstandige Linux-executables (x86_64 en AArch64).</p>
 <h2>Bestandsformaat</h2>
 <p>Alle gehele getallen zijn little-endian. Binair formaat versie 1.2 breidt 1.0/1.1 uit via eerder gereserveerde header-velden; decoders accepteren 1.0, 1.1 en 1.2 zonder brekende wijziging voor oude programma's. De header is 64 bytes en begint met de magic <code>PMDC</code>.</p>
 <h3>Header (64 bytes)</h3>
@@ -109,7 +109,7 @@ fn fact(i64) -&gt; i64 {
 %f = call fact %ten
 %p = print_i %f</code></pre>
 <h2>Native compilatie</h2>
-<p><code>pmd build --target x86_64|aarch64</code> geeft direct een zelfstandig ELF64-Linux-executable uit — alle 112 opcodes op beide doelen (60 inline, 52 via een ingebouwde native runtime). Programma's zonder FFI zijn volledig statisch (geen dynamische linker, geen libc); FFI-programma's zijn dynamische ELF's die <code>ld.so</code> en libc van het doel nodig hebben. De semantiek komt overeen met de interpreter, inclusief deterministische runtimefouten.</p>
+<p><code>pmd build --target x86_64|aarch64</code> geeft direct een zelfstandig ELF64-Linux-executable uit — alle 116 opcodes op beide doelen (60 inline, 52 via een ingebouwde native runtime). Programma's zonder FFI zijn volledig statisch (geen dynamische linker, geen libc); FFI-programma's zijn dynamische ELF's die <code>ld.so</code> en libc van het doel nodig hebben. De semantiek komt overeen met de interpreter, inclusief deterministische runtimefouten.</p>
 <h2>Web, Lambda en pakketten</h2>
 <p>Pmd Web: een handler <code>fn handle(str, str, str, str, str) -&gt; str</code> (methode, pad, query, body, headers) achter <code>cap net</code>, met host-eigen <code>/health</code> en <code>/metrics</code>, statische bestanden, keep-alive, chunked bodies en gzip; TLS eindigt bij een reverse proxy. Lambda gebruikt een custom runtime met JSON-handlercontract. Pakketten komen van lokale paden, een directory-registry of git, exact vastgepind en met checksum vergrendeld in <code>pmd.lock</code>.</p>
 <h2>MCP-server — 16 tools</h2>
@@ -118,14 +118,14 @@ fn fact(i64) -&gt; i64 {
 <p><code>pmd certify</code> geeft een JSON-bewijscertificaat uit voor een geverifieerd programma (canonieke vingerafdruk, SHA-256 van de .pd, gedeclareerde tegen gebruikte capabilities, effectplaatsen, limieten, verifier-versie, digest-zegel); <code>pmd verify-cert</code> verifieert opnieuw en herberekent elk veld, dus vervalsing of een ander programma/capability-set/limieten is ongeldig. Het is geen cryptografische handtekening — er is geen sleutel. <code>pmd record</code> neemt elk clock/random/bestand/FFI/print-effect op in een hash-geketende opname; <code>pmd replay</code> speelt de opgenomen uitvoer terug zonder klok, RNG, bestanden of FFI aan te raken, en divergentie eindigt met 1. Record/replay is alleen interpreter, en opnamen bevatten effectdata.</p>
 <h2>Eerlijke grenzen</h2>
 <p>Closures hebben één vaste signatuur; globals zijn i64/f64/bool/str met letterlijke initialiseerders en reset per run/request; <code>result_i64</code> is het enige result-type; FFI is alleen geheel getal/pointergrootte. Web, MCP, pakketten, debugger en Lambda draaien op interpreter/host-runtime. HTTP heeft geen ingebouwde TLS, HTTP/2 of WebSockets. Pakketten pinnen alleen exacte versies. De MCP-server is alleen stdio. Lambda is JSON-tekst, 6 MiB, alleen mock-geverifieerd. Bestandstoegang is capability-gestuurd, geen directory-sandbox.</p>
-<p><a href="/nl/isa/">ISA-referentiekaart — 112 opcodes</a> · <a href="https://github.com/PMD-Lang/pmd/blob/main/SPEC.md">SPEC.md</a></p>
-</div></main>
+<p><a href="/nl/isa/">ISA-referentiekaart — 116 opcodes</a> · <a href="https://github.com/PMD-Lang/pmd/blob/main/SPEC.md">SPEC.md</a></p>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS-backends, SQLite, WebSocket en TLS:</strong> <code>pmd build --target windows-x86_64</code> maakt een PE32+-consoleprogramma (kernel32-imports: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) en <code>--target macos-arm64</code> een Mach-O-arm64-programma (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, ad-hoc handtekening). Beide dekken in 1.0.7 alleen de inline kernset van 59 opcodes; host-operatie-opcodes (strings, JSON, bestanden, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) worden bij naam geweigerd — nog geen volledige Windows/macOS-pariteit dus; Linux x86_64/AArch64 blijven de volledige 116-opcode-doelen. Vier nieuwe SQLite-opcodes (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) gebruiken de systeem-<code>libsqlite3</code> via dlopen in de interpreter en Linux-native binaries; resultaten zijn JSON-arrays van objecten (limiet 100.000 rijen). Pmd Web krijgt een RFC 6455 WebSocket-echo-endpoint op <code>/ws</code> (tekst/binaire echo, ping→pong, close-handshake; geen programmeerbare pub/sub-bus) en ingebouwde TLS-terminatie via systeem-OpenSSL (<code>pmd serve --tls-cert PEM --tls-key PEM</code>; ontbrekende libssl is een startfout, nooit stille plaintext-fallback). GitHub Actions draait nu een macOS/Windows/Ubuntu-matrix (x86_64 + ARM64) die PE/Mach-O/ELF-uitvoer native uitvoert. Het <code>.pd</code>-binaire formaat versie 1.2 blijft ongewijzigd; de ISA groeit naar 116 opcodes en MCP blijft 16 tools.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Een binaire programmeertaal van 128 bit voor AI-agents.</p><p><a href="/nl/about/">Over Pmd</a> · <a href="/nl/install/">Installeren</a></p></div>
 <div><h4>Documentatie</h4><ul><li><a href="/nl/spec/">Binaire specificatie v1.2</a></li><li><a href="/nl/isa/">ISA-referentiekaart</a></li><li><a href="/nl/cli/">CLI-referentie</a></li><li><a href="/nl/mcp/">MCP-server</a></li><li><a href="/nl/stdlib/">Standaardbibliotheek</a></li><li><a href="/nl/web/">Web</a></li><li><a href="/nl/cloud/">Cloud</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

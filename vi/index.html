@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/" class="active">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -72,11 +72,11 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.6</span> <span class="badge green">Bản phát hành công khai đầu tiên</span> <span class="badge">ISA 112 opcode · định dạng nhị phân phiên bản 1.2</span></p>
+<p><span class="badge">Pmd 1.0.7</span> <span class="badge green">Bản phát hành công khai đầu tiên</span> <span class="badge">ISA 116 opcode · định dạng nhị phân phiên bản 1.2</span></p>
 <h1>Pmd (.pd) — ngôn ngữ lập trình nhị phân 128-bit cho AI agent</h1>
 <p class="tagline">AI agent phát ra lệnh nhị phân cố định 16 byte dạng SSA — lane có kiểu, capability khai báo, đệ quy có giới hạn — được xác minh tĩnh trước khi chạy, rồi chạy bằng interpreter hoặc biên dịch thành executable Linux độc lập.</p>
-<div class="cta"><a class="btn" href="/vi/install/">Cài đặt Pmd</a><a class="btn ghost" href="/vi/spec/">Đọc đặc tả v1.2</a><a class="btn ghost" href="/vi/isa/">ISA 112 opcode</a></div>
-<div class="stats"><div class="stat"><b>133,7 ms</b><span>thời gian verifier cho chương trình 100k frame (đo ở 1.0.6)</span></div><div class="stat"><b>16 byte</b><span>một frame lệnh SSA cố định</span></div><div class="stat"><b>112</b><span>opcode, 0x01–0xd2, định dạng nhị phân phiên bản 1.2</span></div><div class="stat"><b>2</b><span>target Linux native không cần LLVM: x86_64 và AArch64</span></div><div class="stat"><b>16</b><span>công cụ MCP cho AI agent</span></div><div class="stat"><b>9.564 req/s</b><span>Pmd Web /api/hello (Go net/http: 10.531)</span></div></div>
+<div class="cta"><a class="btn" href="/vi/install/">Cài đặt Pmd</a><a class="btn ghost" href="/vi/spec/">Đọc đặc tả v1.2</a><a class="btn ghost" href="/vi/isa/">ISA 116 opcode</a></div>
+<div class="stats"><div class="stat"><b>133,7 ms</b><span>thời gian verifier cho chương trình 100k frame (đo ở 1.0.7)</span></div><div class="stat"><b>16 byte</b><span>một frame lệnh SSA cố định</span></div><div class="stat"><b>116</b><span>opcode, 0x01–0xd6, định dạng nhị phân phiên bản 1.2</span></div><div class="stat"><b>2</b><span>target Linux native không cần LLVM: x86_64 và AArch64</span></div><div class="stat"><b>16</b><span>công cụ MCP cho AI agent</span></div><div class="stat"><b>9.564 req/s</b><span>Pmd Web /api/hello (Go net/http: 10.531)</span></div></div>
 </section>
 
 
@@ -114,19 +114,19 @@ fn fact(i64) -&gt; i64 {
 </section>
 <section>
 <h2>Đã đo, kèm lưu ý</h2>
-<p>1.0.6 được benchmark với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python trên cùng workload (tốt nhất trong 5, gồm khởi động, đầu ra đối chiếu). Native Pmd nhanh nhất ở khởi động và quét mảng, thứ hai ở file I/O sau Zig, ở giữa bảng ở chuỗi và JSON, và sau các ngôn ngữ biên dịch ở fib, vector và mảng; máy chủ HTTP của Go nhanh hơn ở mọi endpoint. Trang Benchmark có bảng đầy đủ và lưu ý.</p>
+<p>1.0.7 được benchmark với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python trên cùng workload (tốt nhất trong 5, gồm khởi động, đầu ra đối chiếu). Native Pmd nhanh nhất ở khởi động và quét mảng, thứ hai ở file I/O sau Zig, ở giữa bảng ở chuỗi và JSON, và sau các ngôn ngữ biên dịch ở fib, vector và mảng; máy chủ HTTP của Go nhanh hơn ở mọi endpoint. Trang Benchmark có bảng đầy đủ và lưu ý.</p>
 </section>
 <section class="faq">
 <h2>Câu hỏi thường gặp</h2>
 <details><summary>Pmd đã thay thế Rust hay Go chưa?</summary><p>Chưa. Nó là ngôn ngữ và lõi toolchain đang hoạt động, xây cho phần mềm do agent viết; trang Spec liệt kê giới hạn hiện tại một cách trung thực.</p></details><details><summary>Verifier bảo đảm gì?</summary><p>Thứ tự SSA, cách ly segment, lane toán hạng, chữ ký gọi, giới hạn gọi khai báo, nhảy chỉ về phía trước, vòng lặp có đếm và cấp capability — kiểm tra trước mọi thực thi.</p></details><details><summary>Biên dịch native nhắm nền tảng nào?</summary><p>Linux ELF64 trên x86_64 và AArch64, phát ra trực tiếp không LLVM hay linker ngoài. Chương trình FFI cần thêm dynamic linker và libc của target.</p></details><details><summary>Agent dùng Pmd thế nào?</summary><p>Qua máy chủ MCP (16 công cụ, resource và prompt nhúng), CLI, và tham chiếu máy đọc được llms.txt / llms-full.txt.</p></details>
 </section>
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — backend Windows/macOS, SQLite, WebSocket và TLS:</strong> <code>pmd build --target windows-x86_64</code> xuất file thực thi console PE32+ (import kernel32: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) và <code>--target macos-arm64</code> xuất file Mach-O arm64 (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, chữ ký ad-hoc). Cả hai mới phủ tập con lõi inline 59 opcode trong 1.0.7; các opcode host-operation (chuỗi, JSON, file I/O, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) bị từ chối theo tên, nên đây chưa phải parity đầy đủ cho Windows/macOS — Linux x86_64/AArch64 vẫn là đích đầy đủ 116 opcode. Bốn opcode SQLite mới (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) dùng <code>libsqlite3</code> hệ thống qua dlopen trong interpreter và binary native Linux; kết quả truy vấn là mảng JSON các object (giới hạn 100.000 dòng). Pmd Web có endpoint WebSocket echo RFC 6455 tại <code>/ws</code> (echo text/binary, ping→pong, bắt tay đóng; chưa phải bus pub/sub lập trình được) và TLS tích hợp qua OpenSSL hệ thống (<code>pmd serve --tls-cert PEM --tls-key PEM</code>; thiếu libssl là lỗi khởi động, không bao giờ âm thầm quay về plaintext). GitHub Actions nay chạy matrix macOS/Windows/Ubuntu (x86_64 + ARM64) thực thi native các output PE/Mach-O/ELF. Định dạng nhị phân <code>.pd</code> phiên bản 1.2 không đổi; ISA tăng lên 116 opcode và MCP vẫn 16 tool.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
 <div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.2</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li><li><a href="/vi/web/">Web</a></li><li><a href="/vi/cloud/">Cloud</a></li></ul></div>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

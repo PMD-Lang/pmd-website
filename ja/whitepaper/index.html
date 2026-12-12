@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>ホワイトペーパー — AIエージェント向けバイナリ言語の第一原理 — Pmd (.pd)</title>
-<meta name="description" content="Pmd (.pd) の第一原理：固定16バイトSSAフレーム、静的検証、宣言されたcapability、有界で決定的な実行、証明書とリプレイ。1.0.6の実測と正直な制限付き。">
+<meta name="description" content="Pmd (.pd) の第一原理：固定16バイトSSAフレーム、静的検証、宣言されたcapability、有界で決定的な実行、証明書とリプレイ。1.0.7の実測と正直な制限付き。">
 <link rel="canonical" href="https://pmdlang.com/whitepaper/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="ホワイトペーパー — AIエージェント向けバイナリ言語の第一原理 — Pmd (.pd)">
-<meta property="og:description" content="Pmd (.pd) の第一原理：固定16バイトSSAフレーム、静的検証、宣言されたcapability、有界で決定的な実行、証明書とリプレイ。1.0.6の実測と正直な制限付き。">
+<meta property="og:description" content="Pmd (.pd) の第一原理：固定16バイトSSAフレーム、静的検証、宣言されたcapability、有界で決定的な実行、証明書とリプレイ。1.0.7の実測と正直な制限付き。">
 <meta property="og:url" content="https://pmdlang.com/ja/whitepaper/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -71,14 +71,14 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>ホワイトペーパー — AIエージェント向けバイナリ言語の第一原理</h1>
-<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">バイナリ形式バージョン 1.2 · 112</span></p>
+<p><span class="badge green">Pmd 1.0.7</span> <span class="badge">バイナリ形式バージョン 1.2 · 112</span></p>
 <p>AIエージェントが新しいソフトウェアの大半を書くのに、主流言語は意図を人間向けテキストに直列化させ、コンパイラがグラフへ解析し直すのを待たせます。Pmdは逆側から始めます：プログラムは固定16バイトSSAフレームのバイナリグラフで、エージェントが直接発行でき、verifierが前方1パスで検査でき、人間はロスレスにテキストへ逆コンパイルして監査できます。</p>
 <h2>第一原理</h2>
 <div class="grid"><div class="card"><h3>バイナリがネイティブなインターフェース。</h3><p>固定サイズフレーム、型付きレーン、明示的オペランド：実行時のテキスト解析なし、作者の意図の推測なし。</p></div><div class="card"><h3>実行前の検証。</h3><p>SSA順序、境界、レーン、シグネチャ、呼び出し制限、capabilityを静的に証明します。検証に失敗したプログラムは実行されません。</p></div><div class="card"><h3>効果は宣言され、後から発見されない。</h3><p>ヘッダのcapability（<code>stdio</code>、<code>fs_read</code>、<code>fs_write</code>、<code>net</code>、<code>clock</code>、<code>random</code>、<code>ffi</code>）がプログラムの触れられるものを正確に示します。</p></div><div class="card"><h3>有界で決定的。</h3><p>前方のみのジャンプ、カウントループ、有界な呼び出し深度と予算、シード付き乱数。record/replayは実行を効果ごとに再現します。</p></div></div>
-<h2>実測結果（1.0.6）</h2>
+<h2>実測結果（1.0.7）</h2>
 <p>2026-12-12、AMD EPYC 9D64（4 vCPU、共有VM）で測定。プロセス起動込み5回中の最良値、出力は他の10言語と照合済み：ネイティブ vector 7.5 ms（表中最速）、起動 0.6 ms（最速）、配列スキャン 1.3 ms（最速）、ファイル書き+読み 93.6 ms（Zig 94.0 ms と同等）、fib(27) 8.0 ms、文字列 18.8 ms、JSON 201.5 ms、arrays 7.1 ms。Pmd Web の <code>/api/hello</code> は 4,964 req/s、Go <code>net/http</code> は 4,893。今回は 1.0.5 の記録とは別の、より混雑した共有ホストで測定したため、絶対値は直接比較できない。検証器は 100k フレームを 171.4 ms で検査した。完全な表と制限は Benchmarks ページにある。</p>
 <h2>正直な制限</h2>
-<p>Pmd 1.0.6は動作する言語とツールチェーンコアで、成熟したツールチェーンの完全な代替ではありません：クロージャは固定シグネチャ1つ、FFIは整数/ポインタサイズのみで完全な信頼境界、HTTPにTLS/HTTP2/WebSocket組み込みなし、パッケージは正確なピン、MCPサーバーはstdioのみ、証明書はダイジェスト封印の証拠で暗号署名ではありません。仕様ページに制限をすべて列挙しています。</p>
+<p>Pmd 1.0.7は動作する言語とツールチェーンコアで、成熟したツールチェーンの完全な代替ではありません：クロージャは固定シグネチャ1つ、FFIは整数/ポインタサイズのみで完全な信頼境界、HTTPにTLS/HTTP2/WebSocket組み込みなし、パッケージは正確なピン、MCPサーバーはstdioのみ、証明書はダイジェスト封印の証拠で暗号署名ではありません。仕様ページに制限をすべて列挙しています。</p>
 <h2>引用</h2>
 <pre><code>@misc{pmd2026,
   title = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
@@ -91,6 +91,6 @@
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

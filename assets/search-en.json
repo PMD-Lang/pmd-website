@@ -12,10 +12,10 @@
   "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "ISA Reference Card — 112 Opcodes",
-  "d": "Complete 112-opcode reference for Pmd (binary format version 1.2): constants and functions, arithmetic, strings, arrays, JSON, stdlib effects, closures, globals, result and FFI, with required capabilities.",
+  "t": "ISA Reference Card — 116 Opcodes",
+  "d": "Complete 116-opcode reference for Pmd (binary format version 1.2): constants and functions, arithmetic, strings, arrays, JSON, stdlib effects, closures, globals, result and FFI, with required capabilities.",
   "u": "/isa/",
-  "k": "isa opcode reference card 112 PMDC"
+  "k": "isa opcode reference card 116 PMDC"
  },
  {
   "t": "CLI Reference — pmd",
@@ -31,19 +31,19 @@
  },
  {
   "t": "Standard Library — Built-in Opcodes",
-  "d": "The Pmd standard library as built into the 112-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.",
+  "d": "The Pmd standard library as built into the 116-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.",
   "u": "/stdlib/",
   "k": "stdlib json strings arrays file io"
  },
  {
   "t": "Install Pmd",
-  "d": "Install Pmd 1.0.6 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
+  "d": "Install Pmd 1.0.7 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
   "u": "/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Build and deploy websites with Pmd",
-  "d": "Pmd Web in Pmd 1.0.6: pmd new --web scaffolds a site, pmd serve/dev runs a mini .pds framework with static files, /health and a JSON API — plus VPS deployment and honest limits.",
+  "d": "Pmd Web in Pmd 1.0.7: pmd new --web scaffolds a site, pmd serve/dev runs a mini .pds framework with static files, /health and a JSON API — plus VPS deployment and honest limits.",
   "u": "/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Roadmap",
-  "d": "Pmd 1.0.6 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.",
+  "d": "Pmd 1.0.7 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.",
   "u": "/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Pmd changelog: 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
+  "d": "Pmd changelog: 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
   "u": "/changelog/",
   "k": "changelog release history"
  },

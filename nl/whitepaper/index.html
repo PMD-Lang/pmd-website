@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Whitepaper — eerste principes van een binaire taal voor AI-agents — Pmd (.pd)</title>
-<meta name="description" content="Eerste principes van Pmd (.pd): vaste SSA-frames van 16 bytes, statische verificatie, gedeclareerde capabilities, begrensde deterministische uitvoering, bewijscertificaten en replay, met metingen 1.0.6 en eerlijke grenzen.">
+<meta name="description" content="Eerste principes van Pmd (.pd): vaste SSA-frames van 16 bytes, statische verificatie, gedeclareerde capabilities, begrensde deterministische uitvoering, bewijscertificaten en replay, met metingen 1.0.7 en eerlijke grenzen.">
 <link rel="canonical" href="https://pmdlang.com/whitepaper/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Whitepaper — eerste principes van een binaire taal voor AI-agents — Pmd (.pd)">
-<meta property="og:description" content="Eerste principes van Pmd (.pd): vaste SSA-frames van 16 bytes, statische verificatie, gedeclareerde capabilities, begrensde deterministische uitvoering, bewijscertificaten en replay, met metingen 1.0.6 en eerlijke grenzen.">
+<meta property="og:description" content="Eerste principes van Pmd (.pd): vaste SSA-frames van 16 bytes, statische verificatie, gedeclareerde capabilities, begrensde deterministische uitvoering, bewijscertificaten en replay, met metingen 1.0.7 en eerlijke grenzen.">
 <meta property="og:url" content="https://pmdlang.com/whitepaper/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -71,14 +71,14 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Whitepaper — eerste principes van een binaire taal voor AI-agents</h1>
-<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">binair formaat versie 1.2 · 112</span></p>
+<p><span class="badge green">Pmd 1.0.7</span> <span class="badge">binair formaat versie 1.2 · 112</span></p>
 <p>AI-agents schrijven het meeste nieuwe software, maar mainstreamtalen laten ze hun intentie serialiseren in mensentekst en wachten tot een compiler die terugparseert tot een graaf. Pmd begint aan het andere uiteinde: het programma is een binaire graaf van vaste SSA-frames van 16 bytes die een agent direct kan uitsturen, een verifier in één voorwaartse pas kan controleren en een mens kan auditen door verliesvrij naar tekst te decompileren.</p>
 <h2>Eerste principes</h2>
 <div class="grid"><div class="card"><h3>Binair is de native interface.</h3><p>Frames van vaste grootte, getypeerde lanes en expliciete operanden: geen tekstparsing tijdens uitvoering, geen raden naar auteursintentie.</p></div><div class="card"><h3>Verificatie vóór uitvoering.</h3><p>SSA-volgorde, grenzen, lanes, signaturen, aanroeplimieten en capabilities worden statisch bewezen; een programma dat verificatie niet haalt, draait nooit.</p></div><div class="card"><h3>Effecten worden gedeclareerd, niet ontdekt.</h3><p>Capabilities in de header (<code>stdio</code>, <code>fs_read</code>, <code>fs_write</code>, <code>net</code>, <code>clock</code>, <code>random</code>, <code>ffi</code>) zeggen precies wat een programma mag aanraken.</p></div><div class="card"><h3>Begrensd en deterministisch.</h3><p>Sprongen alleen vooruit, tellussen, begrensde aanroepdiepte en budget; willekeur met seed; record/replay reproduceert een run effect voor effect.</p></div></div>
-<h2>Gemeten resultaten (1.0.6)</h2>
+<h2>Gemeten resultaten (1.0.7)</h2>
 <p>Gemeten op 2026-12-12 op een AMD EPYC 9D64 (4 vCPU, gedeelde VM), beste van 5 inclusief processtart, uitvoer tegengecontroleerd met 10 andere talen: native vector 7,5 ms (snelste in de tabel), start 0,6 ms (snelste), array-scan 1,3 ms (snelste), bestand schrijven+lezen 93,6 ms (gelijk met Zig, 94,0 ms), fib(27) 8,0 ms, strings 18,8 ms, JSON 201,5 ms, arrays 7,1 ms. Pmd Web bediende <code>/api/hello</code> op 4.964 req/s tegen Go <code>net/http</code> op 4.893. Deze meting draaide op een andere, drukkere gedeelde host dan de 1.0.5-registratie, dus absolute cijfers zijn niet direct vergelijkbaar. De verifier controleerde 100k frames in 171,4 ms. Volledige tabellen en grenzen op de Benchmarks-pagina.</p>
 <h2>Eerlijke grenzen</h2>
-<p>Pmd 1.0.6 is een werkende taal en toolchain-kern, nog geen volledige vervanging van een volwassen toolchain: closures hebben één vaste signatuur, FFI is alleen geheel getal/pointergrootte en een volledige vertrouwensgrens, HTTP heeft geen ingebouwde TLS/HTTP2/WebSockets, pakketten pinnen exacte versies, de MCP-server is alleen stdio, en een bewijscertificaat is digest-verzegeld bewijs, geen cryptografische handtekening. De specificatiepagina lijst de grenzen volledig.</p>
+<p>Pmd 1.0.7 is een werkende taal en toolchain-kern, nog geen volledige vervanging van een volwassen toolchain: closures hebben één vaste signatuur, FFI is alleen geheel getal/pointergrootte en een volledige vertrouwensgrens, HTTP heeft geen ingebouwde TLS/HTTP2/WebSockets, pakketten pinnen exacte versies, de MCP-server is alleen stdio, en een bewijscertificaat is digest-verzegeld bewijs, geen cryptografische handtekening. De specificatiepagina lijst de grenzen volledig.</p>
 <h2>Citatie</h2>
 <pre><code>@misc{pmd2026,
   title = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
@@ -91,6 +91,6 @@
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

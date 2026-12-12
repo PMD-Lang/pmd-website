@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/" class="active">Đặc tả</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Đặc tả nhị phân Pmd — định dạng nhị phân phiên bản 1.2</h1>
-<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">định dạng nhị phân phiên bản 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
-<p>Trang này tóm tắt đặc tả hiện tại (SPEC.md trong repo, toolchain 1.0.6). Chương trình là đồ thị nhị phân mà AI agent có thể phát ra trực tiếp: frame SSA cố định 16 byte, lane có kiểu, capability khai báo và thực thi có giới hạn, được xác minh tĩnh trước khi chạy, rồi chạy bằng interpreter hoặc biên dịch AOT thành executable Linux độc lập (x86_64 và AArch64).</p>
+<p><span class="badge green">Pmd 1.0.7</span> <span class="badge">định dạng nhị phân phiên bản 1.2 · PMDC</span> <span class="badge">116 · 0x01–0xd6</span> <span class="badge">MCP 16</span></p>
+<p>Trang này tóm tắt đặc tả hiện tại (SPEC.md trong repo, toolchain 1.0.7). Chương trình là đồ thị nhị phân mà AI agent có thể phát ra trực tiếp: frame SSA cố định 16 byte, lane có kiểu, capability khai báo và thực thi có giới hạn, được xác minh tĩnh trước khi chạy, rồi chạy bằng interpreter hoặc biên dịch AOT thành executable Linux độc lập (x86_64 và AArch64).</p>
 <h2>Định dạng file</h2>
 <p>Mọi số nguyên đều little-endian. Định dạng nhị phân phiên bản 1.2 mở rộng 1.0/1.1 bằng các trường header trước đây dự trữ; decoder chấp nhận 1.0, 1.1 và 1.2 mà không phá vỡ chương trình cũ. Header dài 64 byte và bắt đầu bằng magic <code>PMDC</code>.</p>
 <h3>Header (64 byte)</h3>
@@ -109,7 +109,7 @@ fn fact(i64) -&gt; i64 {
 %f = call fact %ten
 %p = print_i %f</code></pre>
 <h2>Biên dịch native</h2>
-<p><code>pmd build --target x86_64|aarch64</code> phát ra executable ELF64 Linux độc lập trực tiếp — đủ 112 opcode trên cả hai target (60 inline, 52 qua runtime native nhúng). Chương trình không có FFI thì static hoàn toàn (không dynamic linker, không libc); chương trình FFI là ELF dynamic cần <code>ld.so</code> và libc của target. Ngữ nghĩa khớp interpreter, gồm cả lỗi runtime xác định.</p>
+<p><code>pmd build --target x86_64|aarch64</code> phát ra executable ELF64 Linux độc lập trực tiếp — đủ 116 opcode trên cả hai target (60 inline, 52 qua runtime native nhúng). Chương trình không có FFI thì static hoàn toàn (không dynamic linker, không libc); chương trình FFI là ELF dynamic cần <code>ld.so</code> và libc của target. Ngữ nghĩa khớp interpreter, gồm cả lỗi runtime xác định.</p>
 <h2>Web, Lambda và package</h2>
 <p>Pmd Web: handler <code>fn handle(str, str, str, str, str) -&gt; str</code> (method, path, query, body, headers) sau <code>cap net</code>, với <code>/health</code> và <code>/metrics</code> do host sở hữu, file tĩnh, keep-alive, body chunked và gzip; TLS kết thúc tại reverse proxy. Lambda dùng custom runtime với hợp đồng handler JSON. Package đến từ đường dẫn local, registry dạng thư mục, hoặc git, ghim phiên bản chính xác và khóa checksum trong <code>pmd.lock</code>.</p>
 <h2>Máy chủ MCP — 16 công cụ</h2>
@@ -118,14 +118,14 @@ fn fact(i64) -&gt; i64 {
 <p><code>pmd certify</code> cấp chứng chỉ chứng minh JSON cho chương trình qua xác minh (fingerprint chuẩn, SHA-256 của .pd, capability khai báo so với đã dùng, điểm hiệu ứng, giới hạn, phiên bản verifier, niêm phong digest); <code>pmd verify-cert</code> xác minh lại và tính lại mọi trường, nên sửa đổi hay chương trình/capability/giới hạn khác đều không hợp lệ. Nó không phải chữ ký mật mã — không có khóa. <code>pmd record</code> ghi mọi hiệu ứng clock/random/file/FFI/print vào bản ghi nối chuỗi hash; <code>pmd replay</code> phát lại đầu ra đã ghi mà không chạm clock, RNG, file hay FFI, và lệch thì thoát 1. Record/replay chỉ ở interpreter, và bản ghi chứa dữ liệu hiệu ứng.</p>
 <h2>Giới hạn trung thực</h2>
 <p>Closure có một chữ ký cố định; global là i64/f64/bool/str với giá trị khởi tạo literal và reset mỗi lần chạy/request; <code>result_i64</code> là kiểu result duy nhất; FFI chỉ số nguyên/kích thước con trỏ. Web, MCP, package, debugger và Lambda chạy trên interpreter/host runtime. HTTP không có TLS, HTTP/2 hay WebSocket tích hợp. Package chỉ ghim phiên bản chính xác. Máy chủ MCP chỉ stdio. Lambda là JSON-text, 6 MiB, mới kiểm chứng bằng mock. Truy cập file được kiểm soát bằng capability, không sandbox theo thư mục.</p>
-<p><a href="/vi/isa/">Thẻ tham chiếu ISA — 112 opcode</a> · <a href="https://github.com/PMD-Lang/pmd/blob/main/SPEC.md">SPEC.md</a></p>
-</div></main>
+<p><a href="/vi/isa/">Thẻ tham chiếu ISA — 116 opcode</a> · <a href="https://github.com/PMD-Lang/pmd/blob/main/SPEC.md">SPEC.md</a></p>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — backend Windows/macOS, SQLite, WebSocket và TLS:</strong> <code>pmd build --target windows-x86_64</code> xuất file thực thi console PE32+ (import kernel32: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) và <code>--target macos-arm64</code> xuất file Mach-O arm64 (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, chữ ký ad-hoc). Cả hai mới phủ tập con lõi inline 59 opcode trong 1.0.7; các opcode host-operation (chuỗi, JSON, file I/O, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) bị từ chối theo tên, nên đây chưa phải parity đầy đủ cho Windows/macOS — Linux x86_64/AArch64 vẫn là đích đầy đủ 116 opcode. Bốn opcode SQLite mới (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) dùng <code>libsqlite3</code> hệ thống qua dlopen trong interpreter và binary native Linux; kết quả truy vấn là mảng JSON các object (giới hạn 100.000 dòng). Pmd Web có endpoint WebSocket echo RFC 6455 tại <code>/ws</code> (echo text/binary, ping→pong, bắt tay đóng; chưa phải bus pub/sub lập trình được) và TLS tích hợp qua OpenSSL hệ thống (<code>pmd serve --tls-cert PEM --tls-key PEM</code>; thiếu libssl là lỗi khởi động, không bao giờ âm thầm quay về plaintext). GitHub Actions nay chạy matrix macOS/Windows/Ubuntu (x86_64 + ARM64) thực thi native các output PE/Mach-O/ELF. Định dạng nhị phân <code>.pd</code> phiên bản 1.2 không đổi; ISA tăng lên 116 opcode và MCP vẫn 16 tool.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Ngôn ngữ lập trình nhị phân 128-bit cho AI agent.</p><p><a href="/vi/about/">Giới thiệu về Pmd</a> · <a href="/vi/install/">Cài đặt</a></p></div>
 <div><h4>Tài liệu</h4><ul><li><a href="/vi/spec/">Đặc tả nhị phân v1.2</a></li><li><a href="/vi/isa/">Thẻ tham chiếu ISA</a></li><li><a href="/vi/cli/">Tham chiếu CLI</a></li><li><a href="/vi/mcp/">Máy chủ MCP</a></li><li><a href="/vi/stdlib/">Thư viện chuẩn</a></li><li><a href="/vi/web/">Web</a></li><li><a href="/vi/cloud/">Cloud</a></li></ul></div>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

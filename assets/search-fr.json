@@ -12,10 +12,10 @@
   "k": "spec binary format PMDC frame verifier capabilities"
  },
  {
-  "t": "Fiche de référence ISA — 112 opcodes",
-  "d": "Référence complète des 112 opcodes de Pmd (format binaire version 1.2) : constantes et fonctions, arithmétique, chaînes, tableaux, JSON, effets stdlib, fermetures, globales, result et FFI, avec les capabilities requises.",
+  "t": "Fiche de référence ISA — 116 opcodes",
+  "d": "Référence complète des 116 opcodes de Pmd (format binaire version 1.2) : constantes et fonctions, arithmétique, chaînes, tableaux, JSON, effets stdlib, fermetures, globales, result et FFI, avec les capabilities requises.",
   "u": "/fr/isa/",
-  "k": "isa opcode reference card 112 PMDC"
+  "k": "isa opcode reference card 116 PMDC"
  },
  {
   "t": "Référence CLI — pmd",
@@ -31,19 +31,19 @@
  },
  {
   "t": "Bibliothèque standard — opcodes intégrés",
-  "d": "La bibliothèque standard de Pmd est intégrée à l'ISA de 112 opcodes : JSON, chaînes et octets, tableaux, temps, aléatoire, E/S fichier et aides de routage, contrôlés par capabilities.",
+  "d": "La bibliothèque standard de Pmd est intégrée à l'ISA de 116 opcodes : JSON, chaînes et octets, tableaux, temps, aléatoire, E/S fichier et aides de routage, contrôlés par capabilities.",
   "u": "/fr/stdlib/",
   "k": "stdlib json strings arrays file io"
  },
  {
   "t": "Installer Pmd",
-  "d": "Installez Pmd 1.0.6 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.",
+  "d": "Installez Pmd 1.0.7 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.",
   "u": "/fr/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Créer et déployer des sites web avec Pmd",
-  "d": "Pmd Web dans Pmd 1.0.6 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.",
+  "d": "Pmd Web dans Pmd 1.0.7 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.",
   "u": "/fr/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,13 +55,13 @@
  },
  {
   "t": "Benchmarks",
-  "d": "Benchmarks Pmd 1.0.6 : tableau inter-langages contre Rust, Go, C, C++, Java, Zig, Node, Deno, Bun et Python, HTTP Pmd contre Go, méthode et réserves.",
+  "d": "Benchmarks Pmd 1.0.7 : tableau inter-langages contre Rust, Go, C, C++, Java, Zig, Node, Deno, Bun et Python, HTTP Pmd contre Go, méthode et réserves.",
   "u": "/fr/benchmark/",
   "k": "benchmark performance cross-language http"
  },
  {
   "t": "Feuille de route",
-  "d": "Pmd 1.0.6 livre l'ensemble de fonctions ci-dessous. Le travail à venir est profondeur et portée, dans cet ordre — rien n'est prétendu avant d'être mesuré.",
+  "d": "Pmd 1.0.7 livre l'ensemble de fonctions ci-dessous. Le travail à venir est profondeur et portée, dans cet ordre — rien n'est prétendu avant d'être mesuré.",
   "u": "/fr/roadmap/",
   "k": "roadmap milestones"
  },
@@ -73,7 +73,7 @@
  },
  {
   "t": "Livre blanc — principes premiers d'un langage binaire pour agents IA",
-  "d": "Principes premiers de Pmd (.pd) : trames SSA fixes de 16 octets, vérification statique, capabilities déclarées, exécution bornée et déterministe, certificats de preuve et rejeu, avec mesures 1.0.6 et limites honnêtes.",
+  "d": "Principes premiers de Pmd (.pd) : trames SSA fixes de 16 octets, vérification statique, capabilities déclarées, exécution bornée et déterministe, certificats de preuve et rejeu, avec mesures 1.0.7 et limites honnêtes.",
   "u": "/fr/whitepaper/",
   "k": "whitepaper first principles citation"
  },

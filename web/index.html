@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Pmd Web — Build and deploy websites with Pmd (.pd)</title>
-<meta name="description" content="Pmd Web in Pmd 1.0.6: pmd new --web scaffolds a site, pmd serve/dev runs a mini .pds framework with static files, /health and a JSON API — plus VPS deployment and honest limits.">
+<meta name="description" content="Pmd Web in Pmd 1.0.7: pmd new --web scaffolds a site, pmd serve/dev runs a mini .pds framework with static files, /health and a JSON API — plus VPS deployment and honest limits.">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — Build and deploy websites with Pmd (.pd)">
-<meta property="og:description" content="Pmd Web in Pmd 1.0.6: pmd new --web scaffolds a site, pmd serve/dev runs a mini .pds framework with static files, /health and a JSON API — plus VPS deployment and honest limits.">
+<meta property="og:description" content="Pmd Web in Pmd 1.0.7: pmd new --web scaffolds a site, pmd serve/dev runs a mini .pds framework with static files, /health and a JSON API — plus VPS deployment and honest limits.">
 <meta property="og:url" content="https://pmdlang.com/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/">Spec</a>
@@ -118,15 +118,15 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>Keep it running with systemd using the included <code>pmd-website.service</code> unit, or put Nginx in front as a reverse proxy to <code>127.0.0.1:8080</code>.</li>
 <li>Verify with curl: <code>/</code>, <code>/health</code> and <code>/api/hello</code>.</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.6_amd64.deb
-pmd --version   # pmd 1.0.6
+<pre><code>sudo apt install ./pmd_1.0.7_amd64.deb
+pmd --version   # pmd 1.0.7
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>Binding directly to port 80 needs the <code>CAP_NET_BIND_SERVICE</code> capability; the simpler setup is to let Nginx own ports 80/443 (and TLS) and reverse-proxy to Pmd on 8080.</p>
 <h2>6. Honest limits</h2>
-<p>Pmd Web 1.0.6 is a mini framework, not a full web platform. Know these limits before you rely on it:</p>
+<p>Pmd Web 1.0.7 is a mini framework, not a full web platform. Know these limits before you rely on it:</p>
 <ul>
 <li>Thread-per-connection HTTP/1.1 with keep-alive, chunked bodies, custom headers and gzip responses.</li>
-<li>No TLS — terminate HTTPS at Nginx or another reverse proxy.</li>
+<li>TLS needs system OpenSSL (<code>pmd serve --tls-cert PEM --tls-key PEM</code>); <code>/ws</code> is a WebSocket echo endpoint, not programmable pub/sub. No HTTP/2.</li>
 <li>Keep-alive connections and gzip response compression are supported.</li>
 <li>No percent-decoding of request paths.</li>
 <li>No path parameters; API routes match exactly (e.g. <code>/api/hello</code>, not <code>/api/:name</code>).</li>
@@ -136,13 +136,13 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <p>For this release the following were checked with curl: <code>GET /</code>, <code>GET /health</code>, <code>GET /api/hello</code>, static file serving with correct <code>Content-Type</code>, and the 404 response for unknown paths.</p>
 <p>Questions about Pmd Web? Mail <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>. To get Pmd itself, see <a href="/install/">Install</a>.</p>
 
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS backends, SQLite, WebSocket and TLS:</strong> <code>pmd build --target windows-x86_64</code> emits a PE32+ console executable (kernel32 imports: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) and <code>--target macos-arm64</code> emits a Mach-O arm64 executable (libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>, ad-hoc code signature). Both cover the 59-opcode inline core subset only in 1.0.7; host-operation opcodes (strings, JSON, file I/O, FFI, SQLite, <code>print_str</code>/<code>print_f</code>) are rejected by name, so this is not yet full Windows/macOS parity — Linux x86_64/AArch64 remain the full 116-opcode targets. Four new SQLite opcodes (<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>, 0xd3–0xd6, capability <code>db</code>) use the system <code>libsqlite3</code> via dlopen in the interpreter and Linux native binaries; query results are JSON arrays of objects (100,000-row cap). Pmd Web gains an RFC 6455 WebSocket echo endpoint at <code>/ws</code> (text/binary echo, ping→pong, close handshake; not a programmable pub/sub bus) and built-in TLS termination via the system OpenSSL (<code>pmd serve --tls-cert PEM --tls-key PEM</code>; missing libssl is a startup error, never a silent plaintext fallback). GitHub Actions now runs a macOS/Windows/Ubuntu (x86_64 + ARM64) matrix that executes the PE/Mach-O/ELF outputs natively. The <code>.pd</code> binary format version 1.2 is unchanged; the ISA grows to 116 opcodes and MCP stays at 16 tools.</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>A 128-bit binary programming language for AI agents.</p><p><a href="/about/">About Pmd</a> · <a href="/install/">Install</a></p></div>
 <div><h4>Documentation</h4><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li><li><a href="/web/">Web</a></li><li><a href="/cloud/">Cloud</a></li><li><a href="/web/">Pmd Web</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

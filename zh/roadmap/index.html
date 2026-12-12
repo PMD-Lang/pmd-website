@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>路线图 — Pmd (.pd)</title>
-<meta name="description" content="Pmd 1.0.6 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。">
+<meta name="description" content="Pmd 1.0.7 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。">
 <link rel="canonical" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="路线图 — Pmd (.pd)">
-<meta property="og:description" content="Pmd 1.0.6 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。">
+<meta property="og:description" content="Pmd 1.0.7 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。">
 <meta property="og:url" content="https://pmdlang.com/zh/roadmap/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -71,20 +71,20 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>路线图</h1>
-<p>Pmd 1.0.6 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。</p>
-<h2>1.0.6 已交付</h2>
-<table><tr><th>组</th><th>含义</th></tr><tr><td><strong>语言</strong></td><td>112 条操作码、二进制格式版本 1.2（魔数 PMDC）、16 字节 SSA 帧、类型通道、闭包、全局变量、result_i64、能力控制的 FFI。</td></tr><tr><td><strong>验证器</strong></td><td>一遍前向：SSA 顺序、段、通道、签名、限制、能力。证明证书与确定性重放（1.0.4）；repair/audit/diff/budget 分析（1.0.3）。</td></tr><tr><td><strong>后端</strong></td><td>解释器加 x86_64 与 AArch64 的 AOT 原生 Linux ELF64，全部 112 条操作码，无 LLVM。1.0.6 的 SIMD 向量代码生成与大页堆。</td></tr><tr><td><strong>智能体</strong></td><td>16 个工具的 MCP 服务器、嵌入资源与提示；llms.txt / llms-full.txt；AGENTS.md。</td></tr><tr><td><strong>生态</strong></td><td>Pmd Web（HTTP/1.1、keep-alive、gzip）、Lambda 自定义运行时、包（path/registry/git、校验和锁文件）、格式化器、LSP、帧调试器。</td></tr></table>
+<p>Pmd 1.0.7 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。</p>
+<h2>1.0.7 已交付</h2>
+<table><tr><th>组</th><th>含义</th></tr><tr><td><strong>语言</strong></td><td>112 条操作码、二进制格式版本 1.2（魔数 PMDC）、16 字节 SSA 帧、类型通道、闭包、全局变量、result_i64、能力控制的 FFI。</td></tr><tr><td><strong>验证器</strong></td><td>一遍前向：SSA 顺序、段、通道、签名、限制、能力。证明证书与确定性重放（1.0.4）；repair/audit/diff/budget 分析（1.0.3）。</td></tr><tr><td><strong>后端</strong></td><td>解释器加 x86_64 与 AArch64 的 AOT 原生 Linux ELF64，全部 112 条操作码，无 LLVM。1.0.7 的 SIMD 向量代码生成与大页堆。</td></tr><tr><td><strong>智能体</strong></td><td>16 个工具的 MCP 服务器、嵌入资源与提示；llms.txt / llms-full.txt；AGENTS.md。</td></tr><tr><td><strong>生态</strong></td><td>Pmd Web（HTTP/1.1、keep-alive、gzip）、Lambda 自定义运行时、包（path/registry/git、校验和锁文件）、格式化器、LSP、帧调试器。</td></tr></table>
 <h2>下一步</h2>
 <ul><li>泛型闭包与 result 签名。</li><li>AOT 的可释放分配器与 AVX2 分发。</li><li>AOT 编译的 Web 服务（今天宿主循环是解释的）。</li><li>包版本范围、托管注册表与按包命名空间。</li><li>LSP 重命名/引用/增量同步；MCP HTTP 传输；Lambda 流式与真实 AWS 验证。</li><li>HTTP/2 与 WebSocket（今天：反向代理处理 TLS 与 HTTP/2）。</li></ul>
 <h2>非目标</h2>
 <p>无垃圾回收、无静默回退——未知版本、操作码或能力都 fail closed——也不削弱验证器：安全保证的任何变化都需要带版本的格式变更与回归测试。</p>
-</div></main>
+</div><section class="card"><h2>Pmd 1.0.7</h2><p><strong>Pmd 1.0.7 — Windows/macOS 后端、SQLite、WebSocket 与 TLS：</strong> <code>pmd build --target windows-x86_64</code> 生成 PE32+ 控制台可执行文件（kernel32 导入：VirtualAlloc、GetStdHandle、WriteFile、ExitProcess），<code>--target macos-arm64</code> 生成 Mach-O arm64 可执行文件（libSystem <code>_mmap</code>/<code>_write</code>/<code>_exit</code>，ad-hoc 代码签名）。两者在 1.0.7 中仅覆盖 59 个内联核心 opcode；宿主操作 opcode（字符串、JSON、文件 I/O、FFI、SQLite、<code>print_str</code>/<code>print_f</code>）会被按名称拒绝，因此这还不是完整的 Windows/macOS 对等支持——Linux x86_64/AArch64 仍是完整的 116 opcode 目标。四个新的 SQLite opcode（<code>sqlite_open</code>/<code>sqlite_exec</code>/<code>sqlite_query</code>/<code>sqlite_close</code>，0xd3–0xd6，capability <code>db</code>）在解释器和 Linux 原生二进制中通过 dlopen 使用系统 <code>libsqlite3</code>；查询结果为对象组成的 JSON 数组（上限 100,000 行）。Pmd Web 新增 RFC 6455 WebSocket echo 端点 <code>/ws</code>（文本/二进制回显、ping→pong、关闭握手；不是可编程 pub/sub 总线），并通过系统 OpenSSL 提供内置 TLS 终止（<code>pmd serve --tls-cert PEM --tls-key PEM</code>；缺少 libssl 是启动错误，绝不静默回退明文）。GitHub Actions 现在运行 macOS/Windows/Ubuntu（x86_64 + ARM64）矩阵，原生执行 PE/Mach-O/ELF 输出。<code>.pd</code> 二进制格式版本 1.2 不变；ISA 增至 116 个 opcode，MCP 仍为 16 个工具。</p></section></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>面向 AI 智能体的 128 位二进制编程语言。</p><p><a href="/zh/about/">关于 Pmd</a> · <a href="/zh/install/">安装</a></p></div>
 <div><h4>文档</h4><ul><li><a href="/zh/spec/">二进制规范 v1.2</a></li><li><a href="/zh/isa/">ISA 参考卡</a></li><li><a href="/zh/cli/">CLI 参考</a></li><li><a href="/zh/mcp/">MCP 服务器</a></li><li><a href="/zh/stdlib/">标准库</a></li><li><a href="/zh/web/">Web</a></li><li><a href="/zh/cloud/">Cloud</a></li></ul></div>
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

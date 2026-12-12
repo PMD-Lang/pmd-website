@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Benchmarks — Pmd (.pd)</title>
-<meta name="description" content="Benchmarks Pmd 1.0.6: tabela entre linguagens contra Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contra Go, método e ressalvas.">
+<meta name="description" content="Benchmarks Pmd 1.0.7: tabela entre linguagens contra Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contra Go, método e ressalvas.">
 <link rel="canonical" href="https://pmdlang.com/benchmark/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/benchmark/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/benchmark/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Benchmarks — Pmd (.pd)">
-<meta property="og:description" content="Benchmarks Pmd 1.0.6: tabela entre linguagens contra Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contra Go, método e ressalvas.">
+<meta property="og:description" content="Benchmarks Pmd 1.0.7: tabela entre linguagens contra Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contra Go, método e ressalvas.">
 <meta property="og:url" content="https://pmdlang.com/benchmark/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Saltar para o conteúdo</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/pt/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
+<a class="brand" href="/pt/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.7</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/pt/">Início</a>
 <a href="/pt/spec/">Espec.</a>
@@ -94,7 +94,7 @@
 <p>Verificador: um programa gerado de 100k frames checado em <strong>171.4 ms</strong>. Tempo de compilação: <code>pmd build</code> compila o fib em <strong>2.9 ms</strong> para um binário de 4,104 bytes, contra rustc 0.15 s, go build 0.11 s, gcc 0.13 s e zig 29.63 s.</p>
 <p>Ressalvas: o JSON em Rust/C/C++/Java usa parsers mínimos feitos à mão (não é uma comparação equivalente); as outras linguagens usam suporte JSON real. Os tempos do Java incluem início da JVM e aquecimento do JIT. O I/O de arquivo rodou em tmpfs. Números de uma VM compartilhada — diferenças pequenas contam como empate.</p>
 <h3>Otimizações no 1.0.6</h3>
-<p><strong>Pmd 1.0.6 — desempenho de vector, JSON e arrays pequenos:</strong> dispatch AVX2 em tempo de execução (CPUID/OSXSAVE/XCR0) com fallback SSE2 e cadeia binop/binop/cmp/select_zero/reduce_sum fundida (um ciclo, sem vetores intermédios; NEON em AArch64): vector nativo 220.5 → 7.8 ms na mesma sessão, o mais rápido da tabela de 11 linguagens com 7.5 ms. O JSON recebeu slices de strings zero-copy, stringify por chunks, caminho rápido de inteiros e profundidade armazenada O(1) no runtime nativo, mais valores partilhados com Arc e movimento de fonte morta no interpretador (JSON interpretador 575.8 → ~290 ms mesma sessão). Arrays são alterados no local quando a fonte está comprovadamente morta e arrays pequenos que não escapam usam um scratch de pilha de 128 bytes (arrays nativo 12.2 → 7.1 ms mesma sessão). cmp/select_zero AVX2 independentes ainda não são emitidos separadamente. O formato binário .pd versão 1.2, os 112 opcodes e as 16 ferramentas MCP não mudam.</p></section>
+<p><strong>Pmd 1.0.7 — desempenho de vector, JSON e arrays pequenos:</strong> dispatch AVX2 em tempo de execução (CPUID/OSXSAVE/XCR0) com fallback SSE2 e cadeia binop/binop/cmp/select_zero/reduce_sum fundida (um ciclo, sem vetores intermédios; NEON em AArch64): vector nativo 220.5 → 7.8 ms na mesma sessão, o mais rápido da tabela de 11 linguagens com 7.5 ms. O JSON recebeu slices de strings zero-copy, stringify por chunks, caminho rápido de inteiros e profundidade armazenada O(1) no runtime nativo, mais valores partilhados com Arc e movimento de fonte morta no interpretador (JSON interpretador 575.8 → ~290 ms mesma sessão). Arrays são alterados no local quando a fonte está comprovadamente morta e arrays pequenos que não escapam usam um scratch de pilha de 128 bytes (arrays nativo 12.2 → 7.1 ms mesma sessão). cmp/select_zero AVX2 independentes ainda não são emitidos separadamente. O formato binário .pd versão 1.2, os 116 opcodes e as 16 ferramentas MCP não mudam.</p></section>
 <h2>Como reproduzir</h2>
 <p>Reproduza com <code>python3 benchmarks/bench.py</code> no repositório; o método completo, versões e ressalvas estão em <code>benchmarks/RESULTS.md</code> e resumidos acima. Números são de uma VM compartilhada — trate diferenças pequenas como empates e execute de novo no seu próprio hardware antes de concluir.</p>
 </div></main>
@@ -104,6 +104,6 @@
 <div><h4>Projeto</h4><ul><li><a href="/pt/roadmap/">Roteiro</a></li><li><a href="/pt/changelog/">Changelog</a></li><li><a href="/pt/benchmark/">Benchmarks</a></li><li><a href="/pt/whitepaper/">Whitepaper</a></li><li><a href="/pt/about/">Licença e atribuição</a></li></ul></div>
 <div><h4>Contato</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código-fonte</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.6 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.7 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -15,7 +15,7 @@
   "t": "ISA 参考卡 — 112 条操作码",
   "d": "Pmd (二进制格式版本 1.2) 格式的完整 112 条操作码参考：常量与函数、算术、字符串、数组、JSON、标准库效应、闭包、全局变量、result 与 FFI，以及所需能力。",
   "u": "/zh/isa/",
-  "k": "isa opcode reference card 112 PMDC"
+  "k": "isa opcode reference card 116 PMDC"
  },
  {
   "t": "CLI 参考 — pmd",
@@ -37,13 +37,13 @@
  },
  {
   "t": "安装 Pmd",
-  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.6——附 Web 服务器示例和 apt 仓库路线图。",
+  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.7——附 Web 服务器示例和 apt 仓库路线图。",
   "u": "/zh/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — 用 Pmd 构建和部署网站",
-  "d": "Pmd 1.0.6 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。",
+  "d": "Pmd 1.0.7 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。",
   "u": "/zh/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,25 +55,25 @@
  },
  {
   "t": "基准测试",
-  "d": "Pmd 1.0.6 基准测试：与 Rust、Go、C、C++、Java、Zig、Node、Deno、Bun 和 Python 的跨语言表格、HTTP Pmd 与 Go 对比、方法与注意事项。",
+  "d": "Pmd 1.0.7 基准测试：与 Rust、Go、C、C++、Java、Zig、Node、Deno、Bun 和 Python 的跨语言表格、HTTP Pmd 与 Go 对比、方法与注意事项。",
   "u": "/zh/benchmark/",
   "k": "benchmark performance cross-language http"
  },
  {
   "t": "路线图",
-  "d": "Pmd 1.0.6 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。",
+  "d": "Pmd 1.0.7 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。",
   "u": "/zh/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "更新日志",
-  "d": "Pmd 更新日志：1.0.6 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。",
+  "d": "Pmd 更新日志：1.0.7 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。",
   "u": "/zh/changelog/",
   "k": "changelog release history"
  },
  {
   "t": "白皮书——面向 AI 智能体的二进制语言的第一性原理",
-  "d": "Pmd (.pd) 的第一性原理：固定 16 字节 SSA 帧、静态验证、声明的能力、有界确定性执行、证明证书与重放，附 1.0.6 实测结果与诚实限制。",
+  "d": "Pmd (.pd) 的第一性原理：固定 16 字节 SSA 帧、静态验证、声明的能力、有界确定性执行、证明证书与重放，附 1.0.7 实测结果与诚实限制。",
   "u": "/zh/whitepaper/",
   "k": "whitepaper first principles citation"
  },
