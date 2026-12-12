@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Máy chủ MCP — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp: máy chủ MCP stdio JSON-RPC 2.0 với 11 công cụ và 14 tài nguyên nhúng cho AI agent.">
+<meta name="description" content="pmd mcp: máy chủ MCP stdio JSON-RPC 2.0 với 8 công cụ và 14 tài nguyên nhúng cho AI agent.">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Máy chủ MCP — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp: máy chủ MCP stdio JSON-RPC 2.0 với 11 công cụ và 14 tài nguyên nhúng cho AI agent.">
+<meta property="og:description" content="pmd mcp: máy chủ MCP stdio JSON-RPC 2.0 với 8 công cụ và 14 tài nguyên nhúng cho AI agent.">
 <meta property="og:url" content="https://pmdlang.com/vi/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>Máy chủ MCP — <code>pmd mcp</code></h1>
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 công cụ</span> <span class="badge">14 tài nguyên</span></p>
+<section class="card"><h2>Pmd 1.0.3 — MCP: 12 tool, chẩn đoán có cấu trúc, llms/AGENTS</h2><p>Máy chủ MCP nay có <strong>12 tool</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) với chẩn đoán có cấu trúc (mã lỗi ổn định, vị trí frame/dòng, gợi ý sửa), kèm <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> và các chương trình chạy được trong <code>examples/agent/</code> cho AI agent.</p></section>
+<section class="card"><p><strong>Pmd 1.0.3 — công cụ phân tích cho agent:</strong> <code>pmd repair</code> biến chương trình lỗi thành chẩn đoán có cấu trúc kèm patch máy đọc được, tự áp dụng sửa an toàn (thiếu capability, typo opcode/capability không mơ hồ) lặp tới khi verify pass; <code>pmd audit</code> báo cáo capability khai báo so với dùng thật và mọi điểm hiệu ứng, kèm verdict policy allow/deny cho CI; <code>pmd diff</code> so sánh hai chương trình bằng fingerprint SHA-256 chuẩn hoá (comment và đổi tên SSA không ảnh hưởng), kèm thay đổi opcode/capability/signature và cờ rủi ro hành vi; <code>pmd budget</code> ước tính frame thực thi (gấp vòng lặp hằng số), độ sâu/số lần gọi và bộ nhớ arena theo ngân sách người gọi đặt. Cả bốn đều là MCP tool (tổng 12), hỗ trợ <code>--json</code>, exit code cho CI, và không bao giờ chạy chương trình được phân tích.</p></section>
+
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">8 công cụ</span> <span class="badge">tài nguyên</span></p>
 <p><code>pmd mcp</code> là một máy chủ MCP stdio không phụ thuộc, cắm thẳng vào các client AI agent (Claude Code, Cursor, harness tương thích MCP). Agent lắp ráp, xác minh, kiểm thử, autotune và biên dịch chương trình <code>.pd</code> mà không cần rời khỏi cuộc trò chuyện — và mọi thao tác đều đi qua cùng một verifier O(N) như CLI. Manifest của máy chủ được công bố tại <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Cấu hình</h2>
 <pre><code>{
@@ -84,35 +87,39 @@
   }
 }</code></pre>
 <div class="notice"><b>Lưu ý:</b> <code>pmd mcp</code> không có cờ <code>--help</code> — nó là một máy chủ stdio và sẽ block chờ stdin. Hãy cấu hình nó trong một MCP client; đừng chạy nó trực tiếp trong terminal.</div>
-<h2>11 công cụ</h2>
+<h2>8 công cụ</h2>
 <table>
 <tr><th>Công cụ</th><th>Chức năng</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>Đọc thẻ ISA 112 opcode nhúng, lọc theo chủ đề hoặc tên opcode, hoặc xem bất kỳ module stdlib nào trong 11 module với template gọi sẵn sàng để dán.</td></tr>
-<tr><td><code>pmd_assemble_and_verify</code></td><td>Lắp ráp văn bản <code>.pds</code> thành một file nhị phân <code>.pd</code> và chạy verifier O(N) (&lt; 0,1 ms). Chế độ: executable / module; đầu ra text / JSON.</td></tr>
-<tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>Trả về một chẩn đoán JSON xác định với mã <code>PMD-E*</code> ổn định, ngữ cảnh expected/actual, gợi ý sửa lỗi và một ví dụ khắc phục cụ thể bằng <code>.pds</code> .</td></tr>
-<tr><td><code>pmd_link_modules</code></td><td>Xác minh và liên kết xác định 1–32 module <code>.pds</code> (stdlib có thể prepend), với thực thi không leo thang capability; hỗ trợ liên kết shared-library (<code>PDFX</code>) và đầu ra file <code>.pd</code> .</td></tr>
-<tr><td><code>pmd_decompile_and_inspect</code></td><td>Giải mã, xác minh và decompile không mất mát (<code>.pds</code>) hoặc disassemble (bảng NodeFrame) một file nhị phân <code>.pd</code> từ hex, path hoặc source <code>.pds</code> .</td></tr>
-<tr><td><code>pmd_test_differential</code></td><td>Chứng minh Tier 0 == AOT native (chương trình có cấu trúc) hoặc tương đương Tier 0/1/2 trên arena tổng hợp (pipeline dạng cột). Chấp nhận <code>.pds</code>, <code>.pd</code> path hoặc hex.</td></tr>
-<tr><td><code>pmd_autotune_schedule</code></td><td>Quét AutoL1Tile / SimdStream / MultiCore trên arena tổng hợp và trả về file <code>.pds</code>.</td></tr>
-<tr><td><code>pmd_compile_standalone</code></td><td>Biên dịch thành file thực thi native độc lập (Linux ELF64, macOS Mach-O 64, Windows PE32+ .exe) hoặc shared library C-ABI, tùy chọn kèm header C.</td></tr>
-<tr><td><code>pmd_trace</code></td><td>Trace white-box: min, max, sum/trues, số lượng NaN/Inf và sample theo từng node.</td></tr>
-<tr><td><code>pmd_cas_intrinsics</code></td><td>Liệt kê các intrinsic content-addressed 64-bit đã xác minh (I64 sort, hash join, group-by, U8 SIMD scan).</td></tr>
-<tr><td><code>pmd_report_issue</code></td><td>Báo cáo issue có xác nhận (mặc định chỉ xem trước; gửi cần token khớp và xác nhận tường minh).</td></tr>
+<tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
+<tr><td><code>run</code></td><td>Verify and execute in the interpreter; printed lines and duration.</td></tr>
+<tr><td><code>inspect</code></td><td>Counts, call limits, capabilities, function table.</td></tr>
+<tr><td><code>fmt</code></td><td>Format <code>.pds</code> source; formatted text and whether it changed.</td></tr>
+<tr><td><code>decompile</code></td><td>Re-assemblable <code>.pds</code> listing of a program.</td></tr>
+<tr><td><code>new</code></td><td>Scaffold a hello/web/lambda project; returns the files, or writes them to an explicit path.</td></tr>
+<tr><td><code>benchmark</code></td><td>Time interpreter vs native; min/median/mean ms, compile time, binary size, output match, median speedup.</td></tr>
+<tr><td><code>explain</code></td><td>Explain a program (functions, capabilities, limits, opcode mix) or an error (stable code, frame/line, fix hint).</td></tr>
+<tr><td><code>repair</code></td><td>Vòng lặp sửa lỗi: chẩn đoán + patch máy đọc được; tự áp dụng sửa an toàn tới khi verify pass.</td></tr>
+<tr><td><code>audit</code></td><td>Kiểm toán capability: khai báo so với dùng thật, điểm hiệu ứng, verdict policy allow/deny.</td></tr>
+<tr><td><code>diff</code></td><td>So sánh ngữ nghĩa bằng fingerprint SHA-256 chuẩn hoá, kèm cờ rủi ro hành vi.</td></tr>
+<tr><td><code>budget</code></td><td>Ước tính ngân sách tĩnh: frame thực thi, độ sâu/số lần gọi, bộ nhớ arena theo ngân sách người gọi.</td></tr>
 </table>
-<h2>Tài nguyên nhúng (14)</h2>
+<h2>Tài nguyên nhúng </h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> — thẻ ISA 112 opcode đầy đủ.</li>
-<li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> hướng dẫn chẩn đoán và vòng lặp sửa lỗi.</li>
-<li><code>pmd://stdlib/catalog</code> — tóm tắt toàn bộ 11 module stdlib.</li>
-<li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — source <code>.pds</code> nguyên văn của từng module.</li>
+<li><code>pmd://spec</code> — the full specification (SPEC.md, embedded).</li>
+<li><code>pmd://readme</code> — README.md (English + Vietnamese, embedded).</li>
+<li><code>pmd://opcodes</code> — all 112 opcodes with byte codes and required capabilities.</li>
+<li><code>pmd://llms</code> / <code>pmd://llms-full</code> — llms.txt / llms-full.txt agent references.</li>
+<li><code>pmd://agents</code> — AGENTS.md: how to write correct <code>.pds</code>, common errors and fixes.</li>
+<li><code>pmd://examples/*</code> and <code>pmd://examples/agent/{hello,web_handler,json_api,file_io}</code> — bundled runnable examples.</li>
 </ul>
 <h2>Quy trình làm việc điển hình của agent</h2>
-<pre><code>1. pmd_isa_reference(topic="isa_card")            # learn the format
-2. pmd_assemble_and_verify(pds_source="...")       # verify the draft
-3. pmd_diagnose_and_repair_hint(...)              # fix PMD-E* errors in one turn
-4. pmd_test_differential(...)                     # prove Tier 0 == AOT
-5. pmd_compile_standalone(...)                    # ship a native binary</code></pre>
-<p>Liên kết stdlib lớn có thể vượt quá bộ đệm đầu ra inline của tool: hãy ưu tiên handoff zero-token-copy <code>.pd</code> — <code>pmd_link_modules(output_pd_path=…)</code>, rồi truyền <code>.pd</code> path cho test / compile / trace.</p>
+<pre><code>1. read pmd://agents + pmd://opcodes   # ground before writing
+2. check(source=...)                  # assemble + verify the draft
+3. explain(error=...)                 # stable code, frame/line, fix hint
+4. run(source=...)                    # execute and compare output
+5. benchmark(source=...)              # interpreter vs native timing
+6. new(template="web", path=...)      # scaffold when shipping</code></pre>
+<p>Failed tool calls return <code>structuredContent</code> with <code>ok: false</code>, a stable diagnostic <code>code</code> (e.g. <code>PMD_CAPABILITY</code>, <code>PMD_SSA_ORDER</code>), <code>frame</code>/<code>line</code> position and a fix <code>hint</code> — apply the hint instead of retrying blindly. Prompts: <code>write-program</code>, <code>review-program</code>, <code>explain-program</code>, <code>fix-program</code>.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -121,6 +128,6 @@
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

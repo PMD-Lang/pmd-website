@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/" class="active">Spec</a>
@@ -72,7 +72,7 @@
 
 <h1>Binaire Pmd-specificatie v1.0 (bevroren)</h1>
 <p><span class="badge green">BEVROREN</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>Dit is de normatieve samenvatting van het bevroren <code>.pd</code> binaire v1.0-formaat (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), geleverd met Pmd 1.0.1. De volledige tekst staat in de repository als <code>docs/pmd_spec_v1.md</code> (en de pre-freeze-geschiedenis in <code>docs/pmd_spec_v0.md</code>). Kernvergelijking: <strong>artefact (.pd) = algoritme + schema + bewijs</strong>; compiler = lineaire verifier O(N) + gelaagde AOT-engine O(N).</p>
+<p>Dit is de normatieve samenvatting van het bevroren <code>.pd</code> binaire v1.0-formaat (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), geleverd met Pmd 1.0.3. De volledige tekst staat in de repository als <code>docs/pmd_spec_v1.md</code> (en de pre-freeze-geschiedenis in <code>docs/pmd_spec_v0.md</code>). Kernvergelijking: <strong>artefact (.pd) = algoritme + schema + bewijs</strong>; compiler = lineaire verifier O(N) + gelaagde AOT-engine O(N).</p>
 <div class="toc"><strong>Op deze pagina</strong><ul><li><a href="#layout">Containerlayout</a></li><li><a href="#header">PmdHeader (64 bytes)</a></li><li><a href="#frame">128-bits NodeFrame-layout</a></li><li><a href="#proofs">ProofEntry-soorten</a></li><li><a href="#sections">Secties 5a / 5b / 5c</a></li><li><a href="#verify">Verificatie en linking</a></li><li><a href="#compat">Compatibiliteitscontract</a></li></ul></div>
 <h2 id="layout">Containerlayout</h2>
 <p>Een <code>.pd</code> bestaat uit 4 verplichte secties gevolgd door 3 optionele afsluitende secties:</p>
@@ -177,6 +177,6 @@
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

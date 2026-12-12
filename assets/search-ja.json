@@ -37,7 +37,7 @@
  },
  {
   "t": "Pmdをインストール",
-  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.1 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
+  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.3 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
   "u": "/ja/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "ロードマップ",
-  "d": "Pmd ロードマップ：1.0.1 に含まれる機能と Pmd フェーズ 1〜5（公開、パッケージング、stdlib、ツール、証明）。",
+  "d": "Pmd ロードマップ：1.0.3 に含まれる機能と Pmd フェーズ 1〜5（公開、パッケージング、stdlib、ツール、証明）。",
   "u": "/ja/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "変更履歴",
-  "d": "Pmd 変更履歴：1.0.1 初の公開リリース。",
+  "d": "Pmd 変更履歴：1.0.3 初の公開リリース。",
   "u": "/ja/changelog/",
   "k": "changelog release history"
  },

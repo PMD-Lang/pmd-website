@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP 服务器 — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 11 个工具与 14 个内嵌资源。">
+<meta name="description" content="pmd mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 8 个工具与 14 个内嵌资源。">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="MCP 服务器 — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 11 个工具与 14 个内嵌资源。">
+<meta property="og:description" content="pmd mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 8 个工具与 14 个内嵌资源。">
 <meta property="og:url" content="https://pmdlang.com/zh/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>MCP 服务器 — <code>pmd mcp</code></h1>
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 个工具</span> <span class="badge">14 个资源</span></p>
+<section class="card"><h2>Pmd 1.0.3——MCP：12 个工具、结构化诊断、llms/AGENTS</h2><p>MCP 服务器现提供 <strong>12 个工具</strong>（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>、<code>repair</code>、<code>audit</code>、<code>diff</code>、<code>budget</code>），带结构化诊断（稳定的错误代码、帧/行位置、修复提示），另有 <code>llms.txt</code>、<code>llms-full.txt</code>、<code>AGENTS.md</code> 以及可运行的 <code>examples/agent/</code> 示例，供 AI 智能体使用。</p></section>
+<section class="card"><p><strong>Pmd 1.0.3——智能体分析工具：</strong> <code>pmd repair</code> 将出错程序转化为结构化诊断和机器可读的补丁，自动应用安全修复（缺失能力声明、无歧义的操作码/能力名拼写错误）并循环至验证通过；<code>pmd audit</code> 报告声明与实际使用的能力及每个副作用点，并给出 allow/deny 策略判定供 CI 使用；<code>pmd diff</code> 用规范化 SHA-256 指纹（注释与 SSA 重命名不可见）比较两个程序，列出操作码/能力/签名变化与行为风险标记；<code>pmd budget</code> 估算执行帧数（折叠常量循环）、调用深度/次数与 arena 内存并与调用方预算比较。四者也都是 MCP 工具（共 12 个），支持 <code>--json</code> 与 CI 退出码，且从不执行被分析的程序。</p></section>
+
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">12 个工具</span> <span class="badge">个资源</span></p>
 <p><code>pmd mcp</code> 是一个零依赖的 stdio MCP 服务器，可直接接入 AI 智能体客户端（Claude Code、Cursor、兼容 MCP 的工具链）。智能体无需离开对话即可组装、验证、测试、自动调优与编译 <code>.pd</code> 程序——每次操作都经过与 CLI 相同的 O(N) 验证器。服务器清单发布于 <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>配置</h2>
 <pre><code>{
@@ -84,35 +87,39 @@
   }
 }</code></pre>
 <div class="notice"><b>注意：</b> <code>pmd mcp</code> 没有 <code>--help</code> 标志——它是一个 stdio 服务器，会阻塞等待 stdin。请在 MCP 客户端中配置它；不要直接在终端中运行。</div>
-<h2>11 个工具</h2>
+<h2>12 个工具</h2>
 <table>
 <tr><th>工具</th><th>功能</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>读取内嵌的 112 条操作码 ISA 卡，按主题或操作码名称筛选，或查看 11 个标准库模块中的任意一个，附可直接粘贴的调用模板。</td></tr>
-<tr><td><code>pmd_assemble_and_verify</code></td><td>组装 <code>.pds</code> 文本为 <code>.pd</code> 二进制文件并运行 O(N) 验证器（&lt; 0.1 毫秒）。模式：executable / module；文本 / JSON 输出。</td></tr>
-<tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>返回确定性 JSON 诊断，包含稳定的 <code>PMD-E*</code> 代码、预期/实际上下文、修复提示与具体的 <code>.pds</code> 示例修复。</td></tr>
-<tr><td><code>pmd_link_modules</code></td><td>验证并确定性链接 1–32 个 <code>.pds</code> 模块（标准库可前置），强制零能力提升；支持共享库（<code>PDFX</code>）链接与 <code>.pd</code> 文件输出。</td></tr>
-<tr><td><code>pmd_decompile_and_inspect</code></td><td>解码、验证并无损反编译（<code>.pds</code>）或反汇编（NodeFrame 表）一个 <code>.pd</code> 二进制文件，来源为十六进制、路径或 <code>.pds</code> 源。</td></tr>
-<tr><td><code>pmd_test_differential</code></td><td>证明 Tier 0 == 原生 AOT（结构化程序）或合成 arena 上的 Tier 0/1/2 等价性（列式流水线）。接受 <code>.pds</code>, <code>.pd</code> 路径或十六进制。</td></tr>
-<tr><td><code>pmd_autotune_schedule</code></td><td>在合成 arena 上扫描 AutoL1Tile / SimdStream / MultiCore 并返回调优后的 <code>.pds</code>.</td></tr>
-<tr><td><code>pmd_compile_standalone</code></td><td>编译为独立原生可执行文件（Linux ELF64、macOS Mach-O 64、Windows PE32+ .exe）或 C-ABI 共享库，可选附带 C 头文件。</td></tr>
-<tr><td><code>pmd_trace</code></td><td>白盒追踪：每节点的最小值、最大值、总和/真值数、NaN/Inf 数量与采样。</td></tr>
-<tr><td><code>pmd_cas_intrinsics</code></td><td>列出已验证的 64 位内容寻址内在函数（I64 排序、哈希连接、分组、U8 SIMD 扫描）。</td></tr>
-<tr><td><code>pmd_report_issue</code></td><td>需确认的问题上报器（默认仅预览；提交需要匹配的令牌与明确确认）。</td></tr>
+<tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
+<tr><td><code>run</code></td><td>Verify and execute in the interpreter; printed lines and duration.</td></tr>
+<tr><td><code>inspect</code></td><td>Counts, call limits, capabilities, function table.</td></tr>
+<tr><td><code>fmt</code></td><td>Format <code>.pds</code> source; formatted text and whether it changed.</td></tr>
+<tr><td><code>decompile</code></td><td>Re-assemblable <code>.pds</code> listing of a program.</td></tr>
+<tr><td><code>new</code></td><td>Scaffold a hello/web/lambda project; returns the files, or writes them to an explicit path.</td></tr>
+<tr><td><code>benchmark</code></td><td>Time interpreter vs native; min/median/mean ms, compile time, binary size, output match, median speedup.</td></tr>
+<tr><td><code>explain</code></td><td>Explain a program (functions, capabilities, limits, opcode mix) or an error (stable code, frame/line, fix hint).</td></tr>
+<tr><td><code>repair</code></td><td>修复循环：诊断 + 机器可读补丁；自动应用安全修复直至验证通过。</td></tr>
+<tr><td><code>audit</code></td><td>能力审计：声明与实际使用、副作用点、allow/deny 策略判定。</td></tr>
+<tr><td><code>diff</code></td><td>按规范化 SHA-256 指纹做语义差异比较，带行为风险标记。</td></tr>
+<tr><td><code>budget</code></td><td>静态预算估算：执行帧数、调用深度/次数、arena 内存与调用方预算比较。</td></tr>
 </table>
 <h2>内嵌资源（14）</h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> ——完整的 112 条操作码 ISA 卡。</li>
-<li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> 诊断指南与修复循环。</li>
-<li><code>pmd://stdlib/catalog</code> ——全部 11 个标准库模块的摘要。</li>
-<li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> ——逐字 <code>.pds</code> 源代码。</li>
+<li><code>pmd://spec</code> — the full specification (SPEC.md, embedded).</li>
+<li><code>pmd://readme</code> — README.md (English + Vietnamese, embedded).</li>
+<li><code>pmd://opcodes</code> — all 112 opcodes with byte codes and required capabilities.</li>
+<li><code>pmd://llms</code> / <code>pmd://llms-full</code> — llms.txt / llms-full.txt agent references.</li>
+<li><code>pmd://agents</code> — AGENTS.md: how to write correct <code>.pds</code>, common errors and fixes.</li>
+<li><code>pmd://examples/*</code> and <code>pmd://examples/agent/{hello,web_handler,json_api,file_io}</code> — bundled runnable examples.</li>
 </ul>
 <h2>典型智能体工作流</h2>
-<pre><code>1. pmd_isa_reference(topic="isa_card")            # learn the format
-2. pmd_assemble_and_verify(pds_source="...")       # verify the draft
-3. pmd_diagnose_and_repair_hint(...)              # fix PMD-E* errors in one turn
-4. pmd_test_differential(...)                     # prove Tier 0 == AOT
-5. pmd_compile_standalone(...)                    # ship a native binary</code></pre>
-<p>大型标准库链接可能超出内联工具输出缓冲区：优先使用零 token 拷贝 <code>.pd</code> 交接—— <code>pmd_link_modules(output_pd_path=…)</code>，然后将 <code>.pd</code> 路径传给 test / compile / trace。</p>
+<pre><code>1. read pmd://agents + pmd://opcodes   # ground before writing
+2. check(source=...)                  # assemble + verify the draft
+3. explain(error=...)                 # stable code, frame/line, fix hint
+4. run(source=...)                    # execute and compare output
+5. benchmark(source=...)              # interpreter vs native timing
+6. new(template="web", path=...)      # scaffold when shipping</code></pre>
+<p>Failed tool calls return <code>structuredContent</code> with <code>ok: false</code>, a stable diagnostic <code>code</code> (e.g. <code>PMD_CAPABILITY</code>, <code>PMD_SSA_ORDER</code>), <code>frame</code>/<code>line</code> position and a fix <code>hint</code> — apply the hint instead of retrying blindly. Prompts: <code>write-program</code>, <code>review-program</code>, <code>explain-program</code>, <code>fix-program</code>.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -121,6 +128,6 @@
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

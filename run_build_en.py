@@ -59,10 +59,10 @@ def main():
           "Pmd benchmarks: reference measurements (filter-square-sum 51.53 GB/s, HTTP KV server, Pmd-50 96% pass@1) — not yet independently re-run for this release.",
           BENCHMARK, "benchmark performance GB/s Pmd-50")
     B.add("en", "roadmap", "Roadmap",
-          "Pmd roadmap: features shipped in 1.0.1, and Pmd phases 1–5 (publish, packaging, stdlib, tooling, proof).",
+          "Pmd roadmap: features shipped in 1.0.3, and Pmd phases 1–5 (publish, packaging, stdlib, tooling, proof).",
           ROADMAP, "roadmap milestones phases")
     B.add("en", "changelog", "Changelog",
-          "Pmd changelog: 1.0.1 first public release.",
+          "Pmd changelog: 1.0.3 first public release.",
           CHANGELOG, "changelog release history")
     B.add("en", "whitepaper", "Whitepaper — First Principles of a Binary Language for AI Agents",
           "Summary of the Pmd whitepaper v0.1: first principles, results and citation. The original Zenodo DOI belongs to the original publication.",
@@ -221,7 +221,7 @@ Contact: thuong@pmdlang.com — Repository: https://github.com/PMD-Lang/pmd
     mcp = {
         "schemaVersion": "1.0",
         "name": "pmd mcp",
-        "version": "1.0.1",
+        "version": "1.0.3",
         "description": "Pmd (.pd) MCP server — 11 tools for AI agents to assemble, verify, test, autotune and compile .pd programs. Pmd MCP server.",
         "transport": {"type": "stdio", "command": "pmd mcp"},
         "installCommand": "cargo install --git https://github.com/PMD-Lang/pmd.git pmd mcp",

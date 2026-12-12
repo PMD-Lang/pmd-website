@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lộ trình — Pmd (.pd)</title>
-<meta name="description" content="Lộ trình Pmd: tính năng đã có trong 1.0.1 và các giai đoạn Pmd 1–5 (phát hành, packaging, stdlib, tooling, proof).">
+<meta name="description" content="Lộ trình Pmd: tính năng đã có trong 1.0.3 và các giai đoạn Pmd 1–5 (phát hành, packaging, stdlib, tooling, proof).">
 <link rel="canonical" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Lộ trình — Pmd (.pd)">
-<meta property="og:description" content="Lộ trình Pmd: tính năng đã có trong 1.0.1 và các giai đoạn Pmd 1–5 (phát hành, packaging, stdlib, tooling, proof).">
+<meta property="og:description" content="Lộ trình Pmd: tính năng đã có trong 1.0.3 và các giai đoạn Pmd 1–5 (phát hành, packaging, stdlib, tooling, proof).">
 <meta property="og:url" content="https://pmdlang.com/vi/roadmap/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -71,8 +71,8 @@
 <main id="main"><div class="wrap">
 
 <h1>Lộ trình</h1>
-<p>Pmd 1.0.1 ra mắt với đầy đủ tính năng dưới đây. Công việc phía trước là packaging, chiều sâu stdlib, tooling và proof.</p>
-<h2>Đã có trong 1.0.1</h2>
+<p>Pmd 1.0.3 ra mắt với đầy đủ tính năng dưới đây. Công việc phía trước là packaging, chiều sâu stdlib, tooling và proof.</p>
+<h2>Đã có trong 1.0.3</h2>
 <table>
 <tr><th>Lĩnh vực</th><th>Đã hoàn thành</th></tr>
 <tr><td>ISA lõi</td><td>ISA v1.0 đóng băng 112 opcode, verifier một lần duyệt O(N), 14 ProofRuleKind.</td></tr>
@@ -85,7 +85,7 @@
 <h2>Các giai đoạn Pmd</h2>
 <table>
 <tr><th>Giai đoạn</th><th>Phiên bản</th><th>Công việc</th></tr>
-<tr><td>0 — xong</td><td>1.0.1</td><td>Bản phát hành công khai đầu tiên: build, smoke test, website này.</td></tr>
+<tr><td>0 — xong</td><td>1.0.3</td><td>Bản phát hành công khai đầu tiên: build, smoke test, website này.</td></tr>
 <tr><td>1 — phát hành</td><td>0.1.x</td><td>Tạo <code>PMD-Lang/pmd</code> trên GitHub, bật CI, hoàn thành toàn bộ test suite trên runner thường, cắt tarball phát hành đầu tiên, sửa <code>install.sh</code>.</td></tr>
 <tr><td>2 — packaging</td><td>0.2.0</td><td><code>pmd.toml</code> dependencies + lockfile + registry index; <code>pmd add</code> / <code>pmd publish</code>.</td></tr>
 <tr><td>3 — stdlib</td><td>0.3.0</td><td>Regex, time, rand, crypto, env/process, FS đầy đủ hơn; quyết định câu chuyện arity &gt; 4 (struct args so với versioned format bump — không bao giờ âm thầm).</td></tr>
@@ -108,6 +108,6 @@
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

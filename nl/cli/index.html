@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -69,6 +69,7 @@
 <div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal">Nederlands <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/" class="active" aria-current="true">Nederlands</a></div></div>
 </div></header>
 <main id="main"><div class="wrap">
+<section class="card"><p><strong>Pmd 1.0.3 — analysetools voor agents:</strong> <code>pmd repair</code> verandert een kapot programma in een gestructureerde diagnose plus machineleesbare patches en past veilige correcties (ontbrekende capability, ondubbelzinnige opcode-/capability-typo) in een lus toe tot verificatie slaagt; <code>pmd audit</code> rapporteert gedeclareerde versus werkelijk gebruikte capabilities en elke effectplek, met een allow/deny-policyoordeel voor CI; <code>pmd diff</code> vergelijkt twee programma's via een canonieke SHA-256-vingerafdruk (commentaar en SSA-hernoemingen zijn onzichtbaar), met opcode-/capability-/signatuurwijzigingen en gedragsrisicovlaggen; <code>pmd budget</code> schat uitgevoerde frames (constante lussen gevouwen), aanroepdiepte/-aantal en arena-geheugen tegen caller-budgetten. Alle vier zijn ook MCP-tools (12 in totaal), ondersteunen <code>--json</code> en CI-exitcodes, en voeren het geanalyseerde programma nooit uit.</p></section>
 
 <h1>CLI-referentie — <code>pmd</code></h1>
 <p>De zelfstandige <code>pmd</code> toolchain heeft na installatie geen Cargo of rustc nodig. Elk commando verifieert vóór uitvoering; fouten worden gerapporteerd als gestructureerde <code>PMD-E001..PMD-E093</code> diagnostiek (voeg toe <code>--json</code> waar ondersteund).</p>
@@ -147,7 +148,7 @@ $ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
 
 <h2 id="version">pmd version</h2>
 <pre><code>$ pmd --version
-pmd 1.0.1 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <p>Begeleidende binaries: <code>pmd mcp</code> (MCP-server — zie <a href="/nl/mcp/">MCP</a>) en <code>pmd bench</code> (benchmarks en fuzzing, waaronder <code>--fuzz</code>).</p>
 
 </div></main>
@@ -157,6 +158,6 @@ pmd 1.0.1 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

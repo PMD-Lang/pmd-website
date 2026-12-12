@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/de/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-Logo" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/de/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-Logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menü">☰</button>
 <nav aria-label="Hauptnavigation"><a href="/de/">Startseite</a>
 <a href="/de/spec/" class="active">Spezifikation</a>
@@ -72,7 +72,7 @@
 
 <h1>Pmd-Binärspezifikation v1.0 (eingefroren)</h1>
 <p><span class="badge green">EINGEFROREN</span> <span class="badge">112 Opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>Dies ist die normative Zusammenfassung des eingefrorenen <code>.pd</code> v1.0-Binärformats (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), ausgeliefert mit Pmd 1.0.1. Der vollständige Text liegt im Repository unter <code>docs/pmd_spec_v1.md</code> (und die Vorgeschichte vor dem Einfrieren in <code>docs/pmd_spec_v0.md</code>). Kerngleichung: <strong>Artefakt (.pd) = Algorithmus + Ablaufplan + Beweis</strong>; Compiler = linearer Verifizierer O(N) + gestufte AOT-Engine O(N).</p>
+<p>Dies ist die normative Zusammenfassung des eingefrorenen <code>.pd</code> v1.0-Binärformats (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), ausgeliefert mit Pmd 1.0.3. Der vollständige Text liegt im Repository unter <code>docs/pmd_spec_v1.md</code> (und die Vorgeschichte vor dem Einfrieren in <code>docs/pmd_spec_v0.md</code>). Kerngleichung: <strong>Artefakt (.pd) = Algorithmus + Ablaufplan + Beweis</strong>; Compiler = linearer Verifizierer O(N) + gestufte AOT-Engine O(N).</p>
 <div class="toc"><strong>Auf dieser Seite</strong><ul><li><a href="#layout">Container-Layout</a></li><li><a href="#header">PmdHeader (64 Bytes)</a></li><li><a href="#frame">128-Bit-NodeFrame-Layout</a></li><li><a href="#proofs">ProofEntry-Arten</a></li><li><a href="#sections">Abschnitte 5a / 5b / 5c</a></li><li><a href="#verify">Verifizierung und Linking</a></li><li><a href="#compat">Kompatibilitätsvertrag</a></li></ul></div>
 <h2 id="layout">Container-Layout</h2>
 <p>A <code>.pd</code> Image besteht aus 4 Pflichtabschnitten, gefolgt von 3 optionalen nachfolgenden Abschnitten:</p>
@@ -177,6 +177,6 @@
 <div><h4>Projekt</h4><ul><li><a href="/de/roadmap/">Roadmap</a></li><li><a href="/de/changelog/">Änderungsprotokoll</a></li><li><a href="/de/benchmark/">Benchmarks</a></li><li><a href="/de/whitepaper/">Whitepaper</a></li><li><a href="/de/about/">Lizenz und Attribution</a></li></ul></div>
 <div><h4>Kontakt</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Quellcode</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Benchmark-Zahlen auf dieser Website sind Referenzmessungen, für dieses Release noch nicht unabhängig erneut gemessen. Kontakt: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Benchmark-Zahlen auf dieser Website sind Referenzmessungen, für dieses Release noch nicht unabhängig erneut gemessen. Kontakt: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

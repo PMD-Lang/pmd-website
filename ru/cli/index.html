@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -69,6 +69,7 @@
 <div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">Русский <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/" class="active" aria-current="true">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div>
 </div></header>
 <main id="main"><div class="wrap">
+<section class="card"><p><strong>Pmd 1.0.3 — инструменты анализа для агентов:</strong> <code>pmd repair</code> превращает сломанную программу в структурированную диагностику и машиночитаемые патчи, применяя безопасные исправления (отсутствующая capability, однозначная опечатка в opcode/capability) в цикле до успешной верификации; <code>pmd audit</code> отчитывается о заявленных и реально используемых capability и каждой точке эффекта, с вердиктом политики allow/deny для CI; <code>pmd diff</code> сравнивает две программы по каноническому отпечатку SHA-256 (комментарии и переименования SSA невидимы), показывая изменения opcode/capability/сигнатур и флаги риска поведения; <code>pmd budget</code> оценивает выполняемые кадры (константные циклы свёрнуты), глубину/число вызовов и память arena относительно бюджетов вызывающего. Все четыре — также MCP-инструменты (всего 12), поддерживают <code>--json</code> и коды выхода для CI и никогда не выполняют анализируемую программу.</p></section>
 
 <h1>Справочник CLI — <code>pmd</code></h1>
 <p>Автономный <code>pmd</code> тулчейну не нужны Cargo или rustc после установки. Каждая команда проверяется перед выполнением; сбои сообщаются как структурированная <code>PMD-E001..PMD-E093</code> диагностика (добавьте <code>--json</code> где поддерживается).</p>
@@ -147,7 +148,7 @@ $ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
 
 <h2 id="version">pmd version</h2>
 <pre><code>$ pmd --version
-pmd 1.0.1 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <p>Сопутствующие бинарники: <code>pmd mcp</code> (MCP-сервер — см. <a href="/ru/mcp/">MCP</a>) и <code>pmd bench</code> (бенчмарки и фаззинг, включая <code>--fuzz</code>).</p>
 
 </div></main>
@@ -157,6 +158,6 @@ pmd 1.0.1 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

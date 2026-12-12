@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCPサーバー — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp：AI エージェント向けに 11 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
+<meta name="description" content="pmd mcp：AI エージェント向けに 8 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="MCPサーバー — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp：AI エージェント向けに 11 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
+<meta property="og:description" content="pmd mcp：AI エージェント向けに 8 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
 <meta property="og:url" content="https://pmdlang.com/ja/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>MCPサーバー — <code>pmd mcp</code></h1>
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11ツール</span> <span class="badge">14リソース</span></p>
+<section class="card"><h2>Pmd 1.0.3 — MCP：12 ツール、構造化診断、llms/AGENTS</h2><p>MCP サーバーは <strong>12 ツール</strong>（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>、<code>repair</code>、<code>audit</code>、<code>diff</code>、<code>budget</code>）を提供し、構造化診断（安定したエラーコード、フレーム/行位置、修正ヒント）に加え、AI エージェント向けに <code>llms.txt</code>、<code>llms-full.txt</code>、<code>AGENTS.md</code>、実行可能な <code>examples/agent/</code> を備えます。</p></section>
+<section class="card"><p><strong>Pmd 1.0.3 — エージェント向け分析ツール:</strong> <code>pmd repair</code> は壊れたプログラムを構造化診断と機械可読なパッチに変え、安全な修正（不足した capability、曖昧でない opcode/capability のタイプミス）を検証が通るまで繰り返し適用します。<code>pmd audit</code> は宣言済みと実際に使う capability と全ての副作用箇所を報告し、CI 向けに allow/deny ポリシーの判定を返します。<code>pmd diff</code> は正規化 SHA-256 フィンガープリント（コメントや SSA 名の変更は不可視）で2つのプログラムを比較し、opcode/capability/シグネチャの変更と挙動リスクを示します。<code>pmd budget</code> は実行フレーム数（定数ループを畳み込み）、呼び出し深度/回数、arena メモリを予算と比較します。4つとも MCP ツール（合計12）でもあり、<code>--json</code> と CI 向け終了コードに対応し、分析対象を実行しません。</p></section>
+
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">8ツール</span> <span class="badge">14リソース</span></p>
 <p><code>pmd mcp</code> は依存関係ゼロの stdio MCP サーバーで、AI エージェントクライアント（Claude Code、Cursor、MCP 対応ハーネス）に直接接続する。エージェントは会話を離れることなく <code>.pd</code> プログラムをアセンブル、検証、テスト、自動チューニング、コンパイルできる——すべての操作は CLI と同じ O(N) 検証器を通る。サーバーマニフェストは <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>設定</h2>
 <pre><code>{
@@ -84,35 +87,39 @@
   }
 }</code></pre>
 <div class="notice"><b>注：</b> <code>pmd mcp</code> には <code>--help</code> フラグはない——stdio サーバーであり、stdin を待ってブロックする。MCP クライアントで設定すること。ターミナルで直接実行しないこと。</div>
-<h2>11ツール</h2>
+<h2>8ツール</h2>
 <table>
 <tr><th>ツール</th><th>機能</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>組み込みの 112 オペコード ISA カードを読み、トピックやオペコード名で絞り込み、11 の stdlib モジュールのいずれかを貼り付け可能な呼び出しテンプレート付きで調べる。</td></tr>
-<tr><td><code>pmd_assemble_and_verify</code></td><td>アセンブルする <code>.pds</code> テキストを <code>.pd</code> バイナリに変換し、O(N) 検証器を実行する（&lt; 0.1 ms）。モード：executable / module、テキスト / JSON 出力。</td></tr>
-<tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>安定した <code>PMD-E*</code> コード、期待値/実測値のコンテキスト、修復ヒント、具体的な <code>.pds</code> 修正例を含む決定的 JSON 診断を返す。</td></tr>
-<tr><td><code>pmd_link_modules</code></td><td>1〜32 個の <code>.pds</code> モジュール（stdlib を前置可能）を検証して決定論的にリンクする。ケーパビリティ昇格ゼロを強制し、共有ライブラリ（<code>PDFX</code>）リンクと <code>.pd</code> ファイル出力をサポートする。</td></tr>
-<tr><td><code>pmd_decompile_and_inspect</code></td><td>デコード、検証し、ロスレスにデコンパイルする（<code>.pds</code>）、または逆アセンブルする（NodeFrame テーブル）。対象は <code>.pd</code> バイナリで、hex、パス、 <code>.pds</code> ソースから取得する。</td></tr>
-<tr><td><code>pmd_test_differential</code></td><td>Tier 0 == ネイティブ AOT（構造化プログラム）または合成 arena 上での Tier 0/1/2 等価性（列指向パイプライン）を証明する。受け付けるのは <code>.pds</code>, <code>.pd</code> パスまたは hex。</td></tr>
-<tr><td><code>pmd_autotune_schedule</code></td><td>合成 arena 上で AutoL1Tile / SimdStream / MultiCore を掃引し、チューニング済みの <code>.pds</code>.</td></tr>
-<tr><td><code>pmd_compile_standalone</code></td><td>独立したネイティブ実行ファイル（Linux ELF64、macOS Mach-O 64、Windows PE32+ .exe）または C-ABI 共有ライブラリにコンパイルする。C ヘッダも任意で付けられる。</td></tr>
-<tr><td><code>pmd_trace</code></td><td>ホワイトボックストレース：ノードごとの最小値、最大値、合計/真値数、NaN/Inf 件数、サンプル。</td></tr>
-<tr><td><code>pmd_cas_intrinsics</code></td><td>検証済みの 64 ビット・コンテンツアドレス型組み込み関数を一覧表示する（I64 ソート、ハッシュジョイン、グループ化、U8 SIMD スキャン）。</td></tr>
-<tr><td><code>pmd_report_issue</code></td><td>確認付き問題レポーター（デフォルトはプレビューのみ。送信には一致するトークンと明示的な確認が必要）。</td></tr>
+<tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
+<tr><td><code>run</code></td><td>Verify and execute in the interpreter; printed lines and duration.</td></tr>
+<tr><td><code>inspect</code></td><td>Counts, call limits, capabilities, function table.</td></tr>
+<tr><td><code>fmt</code></td><td>Format <code>.pds</code> source; formatted text and whether it changed.</td></tr>
+<tr><td><code>decompile</code></td><td>Re-assemblable <code>.pds</code> listing of a program.</td></tr>
+<tr><td><code>new</code></td><td>Scaffold a hello/web/lambda project; returns the files, or writes them to an explicit path.</td></tr>
+<tr><td><code>benchmark</code></td><td>Time interpreter vs native; min/median/mean ms, compile time, binary size, output match, median speedup.</td></tr>
+<tr><td><code>explain</code></td><td>Explain a program (functions, capabilities, limits, opcode mix) or an error (stable code, frame/line, fix hint).</td></tr>
+<tr><td><code>repair</code></td><td>修復ループ：診断＋機械可読パッチ；安全な修正を検証が通るまで自動適用。</td></tr>
+<tr><td><code>audit</code></td><td>capability 監査：宣言済みと実使用、副作用箇所、allow/deny ポリシー判定。</td></tr>
+<tr><td><code>diff</code></td><td>正規化 SHA-256 フィンガープリントによる意味的 diff、挙動リスク付き。</td></tr>
+<tr><td><code>budget</code></td><td>静的予算見積もり：実行フレーム数、呼び出し深度/回数、arena メモリと予算の比較。</td></tr>
 </table>
 <h2>組み込みリソース（14）</h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> ——完全な 112 オペコード ISA カード。</li>
-<li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> 診断ガイドと修復ループ。</li>
-<li><code>pmd://stdlib/catalog</code> ——全 11 stdlib モジュールの概要。</li>
-<li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> ——逐語的な <code>.pds</code> 各モジュールのソース。</li>
+<li><code>pmd://spec</code> — the full specification (SPEC.md, embedded).</li>
+<li><code>pmd://readme</code> — README.md (English + Vietnamese, embedded).</li>
+<li><code>pmd://opcodes</code> — all 112 opcodes with byte codes and required capabilities.</li>
+<li><code>pmd://llms</code> / <code>pmd://llms-full</code> — llms.txt / llms-full.txt agent references.</li>
+<li><code>pmd://agents</code> — AGENTS.md: how to write correct <code>.pds</code>, common errors and fixes.</li>
+<li><code>pmd://examples/*</code> and <code>pmd://examples/agent/{hello,web_handler,json_api,file_io}</code> — bundled runnable examples.</li>
 </ul>
 <h2>典型的なエージェントのワークフロー</h2>
-<pre><code>1. pmd_isa_reference(topic="isa_card")            # learn the format
-2. pmd_assemble_and_verify(pds_source="...")       # verify the draft
-3. pmd_diagnose_and_repair_hint(...)              # fix PMD-E* errors in one turn
-4. pmd_test_differential(...)                     # prove Tier 0 == AOT
-5. pmd_compile_standalone(...)                    # ship a native binary</code></pre>
-<p>大きな stdlib リンクはインラインのツール出力バッファを超えることがある。ゼロトークンコピーの <code>.pd</code> ハンドオフを使う—— <code>pmd_link_modules(output_pd_path=…)</code>、その後 <code>.pd</code> パスを test / compile / trace に渡す。</p>
+<pre><code>1. read pmd://agents + pmd://opcodes   # ground before writing
+2. check(source=...)                  # assemble + verify the draft
+3. explain(error=...)                 # stable code, frame/line, fix hint
+4. run(source=...)                    # execute and compare output
+5. benchmark(source=...)              # interpreter vs native timing
+6. new(template="web", path=...)      # scaffold when shipping</code></pre>
+<p>Failed tool calls return <code>structuredContent</code> with <code>ok: false</code>, a stable diagnostic <code>code</code> (e.g. <code>PMD_CAPABILITY</code>, <code>PMD_SSA_ORDER</code>), <code>frame</code>/<code>line</code> position and a fix <code>hint</code> — apply the hint instead of retrying blindly. Prompts: <code>write-program</code>, <code>review-program</code>, <code>explain-program</code>, <code>fix-program</code>.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -121,6 +128,6 @@
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

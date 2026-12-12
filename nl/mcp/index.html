@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP-server — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp: een stdio JSON-RPC 2.0 MCP-server met 11 tools en 14 ingebedde resources voor AI-agents.">
+<meta name="description" content="pmd mcp: een stdio JSON-RPC 2.0 MCP-server met 12 tools en 14 ingebedde resources voor AI-agents.">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="MCP-server — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp: een stdio JSON-RPC 2.0 MCP-server met 11 tools en 14 ingebedde resources voor AI-agents.">
+<meta property="og:description" content="pmd mcp: een stdio JSON-RPC 2.0 MCP-server met 12 tools en 14 ingebedde resources voor AI-agents.">
 <meta property="og:url" content="https://pmdlang.com/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>MCP-server — <code>pmd mcp</code></h1>
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 tools</span> <span class="badge">14 resources</span></p>
+<section class="card"><h2>Pmd 1.0.3 — MCP: 12 tools, gestructureerde diagnostiek, llms/AGENTS</h2><p>De MCP-server biedt nu <strong>12 tools</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) met gestructureerde diagnostiek (stabiele foutcode, frame-/regelpositie, hersteltip), plus <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> en uitvoerbare <code>examples/agent/</code>-programma's voor AI-agents.</p></section>
+<section class="card"><p><strong>Pmd 1.0.3 — analysetools voor agents:</strong> <code>pmd repair</code> verandert een kapot programma in een gestructureerde diagnose plus machineleesbare patches en past veilige correcties (ontbrekende capability, ondubbelzinnige opcode-/capability-typo) in een lus toe tot verificatie slaagt; <code>pmd audit</code> rapporteert gedeclareerde versus werkelijk gebruikte capabilities en elke effectplek, met een allow/deny-policyoordeel voor CI; <code>pmd diff</code> vergelijkt twee programma's via een canonieke SHA-256-vingerafdruk (commentaar en SSA-hernoemingen zijn onzichtbaar), met opcode-/capability-/signatuurwijzigingen en gedragsrisicovlaggen; <code>pmd budget</code> schat uitgevoerde frames (constante lussen gevouwen), aanroepdiepte/-aantal en arena-geheugen tegen caller-budgetten. Alle vier zijn ook MCP-tools (12 in totaal), ondersteunen <code>--json</code> en CI-exitcodes, en voeren het geanalyseerde programma nooit uit.</p></section>
+
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">12 tools</span> <span class="badge">resources</span></p>
 <p><code>pmd mcp</code> is een stdio MCP-server zonder afhankelijkheden die direct aansluit op AI-agentclients (Claude Code, Cursor, MCP-compatibele harnesses). Agents assembleren, verifiëren, testen, tunen automatisch en compileren <code>.pd</code> programma's zonder het gesprek te verlaten — en elke bewerking gaat door dezelfde O(N)-verifier als de CLI. Het servermanifest is gepubliceerd op <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Configuratie</h2>
 <pre><code>{
@@ -84,35 +87,39 @@
   }
 }</code></pre>
 <div class="notice"><b>Opmerking:</b> <code>pmd mcp</code> heeft geen <code>--help</code> vlag — het is een stdio-server die blokkerend op stdin wacht. Configureer hem in een MCP-client; voer hem niet kaal uit in een terminal.</div>
-<h2>De 11 tools</h2>
+<h2>De 12 tools</h2>
 <table>
 <tr><th>Tool</th><th>Wat het doet</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>Leest de ingebedde ISA-kaart met 112 opcodes, filtert op onderwerp of opcodenaam, of inspecteert een van de 11 stdlib-modules met kant-en-klare caller-templates.</td></tr>
-<tr><td><code>pmd_assemble_and_verify</code></td><td>Assembleer <code>.pds</code> tekst tot een <code>.pd</code> binair bestand en draai de O(N)-verifier (&lt; 0,1 ms). Modi: executable / module; tekst- / JSON-output.</td></tr>
-<tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>Geeft een deterministische JSON-diagnostiek met een stabiele <code>PMD-E*</code> code, verwachte/werkelijke context, een reparatiehint en een concrete <code>.pds</code> voorbeeldcorrectie.</td></tr>
-<tr><td><code>pmd_link_modules</code></td><td>Verifieer en link deterministisch 1–32 <code>.pds</code> modules (stdlib vooraan te plaatsen), met zero-escalation-capaciteitsafdwinging; ondersteunt shared-library-linking (<code>PDFX</code>) en <code>.pd</code> bestandsoutput.</td></tr>
-<tr><td><code>pmd_decompile_and_inspect</code></td><td>Decodeer, verifieer en decompileer verliesloos (<code>.pds</code>) of disassembleer (NodeFrame-tabel) een <code>.pd</code> binair bestand uit hex, pad of <code>.pds</code> bron.</td></tr>
-<tr><td><code>pmd_test_differential</code></td><td>Bewijs Tier 0 == native AOT (gestructureerde programma's) of Tier 0/1/2-equivalentie op synthetische arena's (kolompipelines). Accepteert <code>.pds</code>, <code>.pd</code> pad of hex.</td></tr>
-<tr><td><code>pmd_autotune_schedule</code></td><td>Test AutoL1Tile / SimdStream / MultiCore op synthetische arena's en geef de getunede <code>.pds</code>.</td></tr>
-<tr><td><code>pmd_compile_standalone</code></td><td>Compileer naar een zelfstandig native uitvoerbaar bestand (Linux ELF64, macOS Mach-O 64, Windows PE32+ .exe) of een C-ABI-shared-library, optioneel met een C-header.</td></tr>
-<tr><td><code>pmd_trace</code></td><td>White-box-trace: min, max, som/trues, NaN/Inf-aantal en samples per node.</td></tr>
-<tr><td><code>pmd_cas_intrinsics</code></td><td>Toont geverifieerde 64-bits content-addressed intrinsics (I64-sort, hash join, group-by, U8 SIMD-scan).</td></tr>
-<tr><td><code>pmd_report_issue</code></td><td>Issue-reporter met bevestiging (standaard voorbeeldweergave; indienen vereist een passend token en expliciete bevestiging).</td></tr>
+<tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
+<tr><td><code>run</code></td><td>Verify and execute in the interpreter; printed lines and duration.</td></tr>
+<tr><td><code>inspect</code></td><td>Counts, call limits, capabilities, function table.</td></tr>
+<tr><td><code>fmt</code></td><td>Format <code>.pds</code> source; formatted text and whether it changed.</td></tr>
+<tr><td><code>decompile</code></td><td>Re-assemblable <code>.pds</code> listing of a program.</td></tr>
+<tr><td><code>new</code></td><td>Scaffold a hello/web/lambda project; returns the files, or writes them to an explicit path.</td></tr>
+<tr><td><code>benchmark</code></td><td>Time interpreter vs native; min/median/mean ms, compile time, binary size, output match, median speedup.</td></tr>
+<tr><td><code>explain</code></td><td>Explain a program (functions, capabilities, limits, opcode mix) or an error (stable code, frame/line, fix hint).</td></tr>
+<tr><td><code>repair</code></td><td>Reparatielus: diagnose + machineleesbare patches; veilige correcties tot verificatie slaagt.</td></tr>
+<tr><td><code>audit</code></td><td>Capability-audit: gedeclareerd vs gebruikt, effectplekken, allow/deny-policyoordeel.</td></tr>
+<tr><td><code>diff</code></td><td>Semantische diff via canonieke SHA-256-vingerafdruk, met gedragsrisicovlaggen.</td></tr>
+<tr><td><code>budget</code></td><td>Statische budgetschatting: uitgevoerde frames, aanroepdiepte/-aantal, arena-geheugen vs budgetten.</td></tr>
 </table>
-<h2>Ingebedde resources (14)</h2>
+<h2>Ingebedde resources </h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> — complete ISA-kaart met 112 opcodes.</li>
-<li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> diagnostiekgids en reparatielus.</li>
-<li><code>pmd://stdlib/catalog</code> — samenvatting van alle 11 stdlib-modules.</li>
-<li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — verbatim <code>.pds</code> -bron van elke module.</li>
+<li><code>pmd://spec</code> — the full specification (SPEC.md, embedded).</li>
+<li><code>pmd://readme</code> — README.md (English + Vietnamese, embedded).</li>
+<li><code>pmd://opcodes</code> — all 112 opcodes with byte codes and required capabilities.</li>
+<li><code>pmd://llms</code> / <code>pmd://llms-full</code> — llms.txt / llms-full.txt agent references.</li>
+<li><code>pmd://agents</code> — AGENTS.md: how to write correct <code>.pds</code>, common errors and fixes.</li>
+<li><code>pmd://examples/*</code> and <code>pmd://examples/agent/{hello,web_handler,json_api,file_io}</code> — bundled runnable examples.</li>
 </ul>
 <h2>Typische agentworkflow</h2>
-<pre><code>1. pmd_isa_reference(topic="isa_card")            # learn the format
-2. pmd_assemble_and_verify(pds_source="...")       # verify the draft
-3. pmd_diagnose_and_repair_hint(...)              # fix PMD-E* errors in one turn
-4. pmd_test_differential(...)                     # prove Tier 0 == AOT
-5. pmd_compile_standalone(...)                    # ship a native binary</code></pre>
-<p>Grote stdlib-links kunnen inline tool-outputbuffers overschrijden: geef de voorkeur aan de zero-token-copy- <code>.pd</code> handoff — <code>pmd_link_modules(output_pd_path=…)</code>, geef daarna het <code>.pd</code> pad door aan test / compile / trace.</p>
+<pre><code>1. read pmd://agents + pmd://opcodes   # ground before writing
+2. check(source=...)                  # assemble + verify the draft
+3. explain(error=...)                 # stable code, frame/line, fix hint
+4. run(source=...)                    # execute and compare output
+5. benchmark(source=...)              # interpreter vs native timing
+6. new(template="web", path=...)      # scaffold when shipping</code></pre>
+<p>Failed tool calls return <code>structuredContent</code> with <code>ok: false</code>, a stable diagnostic <code>code</code> (e.g. <code>PMD_CAPABILITY</code>, <code>PMD_SSA_ORDER</code>), <code>frame</code>/<code>line</code> position and a fix <code>hint</code> — apply the hint instead of retrying blindly. Prompts: <code>write-program</code>, <code>review-program</code>, <code>explain-program</code>, <code>fix-program</code>.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -121,6 +128,6 @@
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

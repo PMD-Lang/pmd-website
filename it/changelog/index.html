@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog — Pmd (.pd)</title>
-<meta name="description" content="Changelog Pmd: 1.0.1 prima release pubblica.">
+<meta name="description" content="Changelog Pmd: 1.0.2 prima release pubblica.">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Changelog — Pmd (.pd)">
-<meta property="og:description" content="Changelog Pmd: 1.0.1 prima release pubblica.">
+<meta property="og:description" content="Changelog Pmd: 1.0.2 prima release pubblica.">
 <meta property="og:url" content="https://pmdlang.com/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principale"><a href="/it/">Home</a>
 <a href="/it/spec/">Spec</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>Changelog</h1>
-<section class="card"><h2>[1.0.1] — 2026-12-12 — Clean-room core</h2>
+<section class="card"><h2>[1.0.3] — 2026-12-12 — Agent analysis tools</h2><p><strong>Pmd 1.0.3 — strumenti di analisi per agenti:</strong> <code>pmd repair</code> trasforma un programma rotto in una diagnostica strutturata più patch leggibili da macchina, applicando correzioni sicure (capability mancante, refuso opcode/capability non ambiguo) in un ciclo finché la verifica passa; <code>pmd audit</code> riporta le capability dichiarate rispetto a quelle realmente usate e ogni sito di effetto, con un verdetto di policy allow/deny per CI; <code>pmd diff</code> confronta due programmi tramite impronta SHA-256 canonica (commenti e rinominazioni SSA invisibili), con modifiche di opcode/capability/firma e flag di rischio comportamentale; <code>pmd budget</code> stima i frame eseguiti (cicli costanti ripiegati), profondità/numero di chiamate e memoria arena rispetto ai budget del chiamante. Tutti e quattro sono anche strumenti MCP (12 in totale), supportano <code>--json</code> e codici di uscita CI, e non eseguono mai il programma analizzato.</p></section>
+<section class="card"><h2>[1.0.2] — 2026-12-12 — Benchmarks + AI support</h2><p><strong>Pmd 1.0.2 — benchmark e supporto IA:</strong> confronto misurato nativo vs interprete (migliore di 5 esecuzioni, avvio incluso; metodo e limiti completi in <code>benchmarks/RESULTS.md</code>, riproducibile con <code>python3 benchmarks/bench.py</code>): fib(27) <strong>22,4x</strong>, stringhe <strong>10,7x</strong>, JSON <strong>2,1x</strong>, vettori <strong>1,8x</strong>, e il nativo <strong>perde</strong> sull'I/O su file (<strong>0,4x</strong>); Pmd Web ha servito <code>/api/hello</code> a <strong>2.948 req/s</strong> e il verificatore ha controllato un programma da 100k frame in <strong>246 ms</strong>. Il server MCP espone ora <strong>8 strumenti</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>) con diagnostica strutturata (codice di errore stabile, posizione frame/riga, suggerimento di correzione), più <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> ed esempi eseguibili in <code>examples/agent/</code> per gli agenti IA.</p></section>
+
+<section class="card"><h2>[1.0.2] — 2026-12-12 — Clean-room core</h2>
 <ul><li>112 opcodes; .pd binary format v1.2 (v1.0/v1.1 files still decode).</li>
 <li>Full native AOT compiler: all 112 opcodes on x86_64 and AArch64, SIMD vector codegen (SSE2/NEON).</li>
 <li>Closures, module globals/constants, result_i64, capability-gated C-ABI FFI.</li>
@@ -79,8 +82,8 @@
 <li>Package manager with path/registry/git dependencies and checksum lockfile; MCP resources/prompts; LSP completion/hover/definition; frame debugger; AWS Lambda runtime.</li>
 <li>Release packages: .deb and Linux tarballs for x86_64 and AArch64 via GitHub Releases, plus install.sh.</li></ul></section>
 
-<p>Tutti i cambiamenti notevoli al formato binario Pmd, al verificatore, al motore di esecuzione e ai compilatori AOT nativi. Pmd 1.0.1 è la prima release pubblica.</p>
-<h2>[1.0.1] — 2026-12-11 — Prima release pubblica</h2>
+<p>Tutti i cambiamenti notevoli al formato binario Pmd, al verificatore, al motore di esecuzione e ai compilatori AOT nativi. Pmd 1.0.2 è la prima release pubblica.</p>
+<h2>[1.0.2] — 2026-12-11 — Prima release pubblica</h2>
 <ul>
 <li><strong>Formato binario v1.0 congelato</strong>: 112 opcode (0x01–0xd2), 14 ProofRuleKinds, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> file, sezioni 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
 <li><strong>Toolchain</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> server (11 strumenti, 14 risorse), <code>pmd bench</code> (benchmark + fuzzing).</li>
@@ -101,6 +104,6 @@
 <div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

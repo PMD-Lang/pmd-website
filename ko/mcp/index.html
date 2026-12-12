@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP 서버 — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp: 11개 도구와 14개 내장 리소스를 갖춘 stdio JSON-RPC 2.0 MCP 서버(AI 에이전트용).">
+<meta name="description" content="pmd mcp: 8개 도구와 14개 내장 리소스를 갖춘 stdio JSON-RPC 2.0 MCP 서버(AI 에이전트용).">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="MCP 서버 — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp: 11개 도구와 14개 내장 리소스를 갖춘 stdio JSON-RPC 2.0 MCP 서버(AI 에이전트용).">
+<meta property="og:description" content="pmd mcp: 8개 도구와 14개 내장 리소스를 갖춘 stdio JSON-RPC 2.0 MCP 서버(AI 에이전트용).">
 <meta property="og:url" content="https://pmdlang.com/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/">홈</a>
 <a href="/ko/spec/">사양</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>MCP 서버 — <code>pmd mcp</code></h1>
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11개 도구</span> <span class="badge">14개 리소스</span></p>
+<section class="card"><h2>Pmd 1.0.3 — MCP: 8개 도구, 구조화된 진단, llms/AGENTS</h2><p>MCP 서버는 이제 <strong>8개 도구</strong>(<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>)와 구조화된 진단(안정적인 오류 코드, 프레임/줄 위치, 수정 힌트)을 제공하며, AI 에이전트용 <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code>, 실행 가능한 <code>examples/agent/</code>도 함께 제공합니다.</p></section>
+<section class="card"><p><strong>Pmd 1.0.3 — 에이전트 분석 도구:</strong> <code>pmd repair</code>는 깨진 프로그램을 구조화된 진단과 기계 판독 가능한 패치로 바꾸고, 안전한 수정(누락된 capability, 모호하지 않은 opcode/capability 오타)을 검증 통과까지 반복 적용합니다. <code>pmd audit</code>는 선언된 capability와 실제 사용, 모든 부작용 지점을 보고하고 CI용 allow/deny 정책 판정을 반환합니다. <code>pmd diff</code>는 정규화된 SHA-256 지문(주석과 SSA 이름 변경은 보이지 않음)으로 두 프로그램을 비교해 opcode/capability/시그니처 변경과 동작 위험 표시를 제공합니다. <code>pmd budget</code>은 실행 프레임 수(상수 루프 접기), 호출 깊이/횟수, arena 메모리를 예산과 비교합니다. 네 가지 모두 MCP 도구(총 12개)이기도 하며 <code>--json</code>과 CI 종료 코드를 지원하고, 분석 대상을 실행하지 않습니다.</p></section>
+
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">8개 도구</span> <span class="badge">14개 리소스</span></p>
 <p><code>pmd mcp</code> 는 의존성 없는 stdio MCP 서버로, AI 에이전트 클라이언트(Claude Code, Cursor, MCP 호환 하네스)에 바로 연결됩니다. 에이전트는 <code>.pd</code> 프로그램을 대화에서 벗어나지 않고 — 모든 작업은 CLI와 동일한 O(N) 검증기를 거칩니다. 서버 매니페스트는 다음에 게시됩니다: <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>구성</h2>
 <pre><code>{
@@ -84,35 +87,39 @@
   }
 }</code></pre>
 <div class="notice"><b>참고:</b> <code>pmd mcp</code> 에는 <code>--help</code> 플래그 — stdio 서버이며 stdin을 기다리며 블록됩니다. MCP 클라이언트에서 구성하세요. 터미널에서 직접 실행하지 마세요.</div>
-<h2>11개 도구</h2>
+<h2>8개 도구</h2>
 <table>
 <tr><th>도구</th><th>기능</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>내장된 112개 옵코드 ISA 카드를 읽고, 주제나 옵코드 이름으로 필터링하거나, 바로 붙여넣을 수 있는 호출자 템플릿과 함께 11개 표준 라이브러리 모듈 중 어느 것이든 검사합니다.</td></tr>
-<tr><td><code>pmd_assemble_and_verify</code></td><td>어셈블하고 <code>.pds</code> 텍스트를 <code>.pd</code> 바이너리로 만들고 O(N) 검증기를 실행합니다(&lt; 0.1ms). 모드: executable / module, text / JSON 출력.</td></tr>
-<tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>결정적 JSON 진단을 안정적인 <code>PMD-E*</code> 코드, 예상/실제 컨텍스트, 복구 힌트 및 구체적인 <code>.pds</code> 수정 예시.</td></tr>
-<tr><td><code>pmd_link_modules</code></td><td>1–32개를 검증하고 결정적으로 링크합니다 <code>.pds</code> 모듈(stdlib을 앞에 추가 가능), 권한 상승 없는 권한 강제 적용, 공유 라이브러리 지원(<code>PDFX</code>) 링크 및 <code>.pd</code> 파일 출력.</td></tr>
-<tr><td><code>pmd_decompile_and_inspect</code></td><td>디코딩, 검증, 손실 없는 디컴파일(<code>.pds</code>) 또는 디스어셈블(NodeFrame 테이블)하는 <code>.pd</code> 16진수, 경로 또는 <code>.pds</code> 소스.</td></tr>
-<tr><td><code>pmd_test_differential</code></td><td>Tier 0 == 네이티브 AOT(구조적 프로그램) 또는 합성 아레나에서의 Tier 0/1/2 동등성(컬럼형 파이프라인)을 증명합니다. 허용: <code>.pds</code>, <code>.pd</code> 경로 또는 16진수.</td></tr>
-<tr><td><code>pmd_autotune_schedule</code></td><td>합성 아레나에서 AutoL1Tile / SimdStream / MultiCore를 스윕하고 튜닝된 <code>.pds</code>.</td></tr>
-<tr><td><code>pmd_compile_standalone</code></td><td>독립 실행형 네이티브 실행 파일(Linux ELF64, macOS Mach-O 64, Windows PE32+ .exe) 또는 C-ABI 공유 라이브러리로 컴파일합니다. 선택적으로 C 헤더도 생성합니다.</td></tr>
-<tr><td><code>pmd_trace</code></td><td>화이트박스 트레이스: 노드별 min, max, sum/trues, NaN/Inf 개수 및 샘플.</td></tr>
-<tr><td><code>pmd_cas_intrinsics</code></td><td>검증된 64비트 콘텐츠 주소 내장 함수 목록(I64 정렬, 해시 조인, group-by, U8 SIMD 스캔).</td></tr>
-<tr><td><code>pmd_report_issue</code></td><td>확인 게이트 이슈 리포터(기본값은 미리보기, 제출에는 일치하는 토큰과 명시적 확인이 필요).</td></tr>
+<tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
+<tr><td><code>run</code></td><td>Verify and execute in the interpreter; printed lines and duration.</td></tr>
+<tr><td><code>inspect</code></td><td>Counts, call limits, capabilities, function table.</td></tr>
+<tr><td><code>fmt</code></td><td>Format <code>.pds</code> source; formatted text and whether it changed.</td></tr>
+<tr><td><code>decompile</code></td><td>Re-assemblable <code>.pds</code> listing of a program.</td></tr>
+<tr><td><code>new</code></td><td>Scaffold a hello/web/lambda project; returns the files, or writes them to an explicit path.</td></tr>
+<tr><td><code>benchmark</code></td><td>Time interpreter vs native; min/median/mean ms, compile time, binary size, output match, median speedup.</td></tr>
+<tr><td><code>explain</code></td><td>Explain a program (functions, capabilities, limits, opcode mix) or an error (stable code, frame/line, fix hint).</td></tr>
+<tr><td><code>repair</code></td><td>복구 루프: 진단 + 기계 판독 패치; 안전한 수정을 검증 통과까지 자동 적용.</td></tr>
+<tr><td><code>audit</code></td><td>capability 감사: 선언과 실제 사용, 부작용 지점, allow/deny 정책 판정.</td></tr>
+<tr><td><code>diff</code></td><td>정규화된 SHA-256 지문 기반 의미 diff, 동작 위험 표시 포함.</td></tr>
+<tr><td><code>budget</code></td><td>정적 예산 추정: 실행 프레임, 호출 깊이/횟수, arena 메모리와 예산 비교.</td></tr>
 </table>
 <h2>내장 리소스(14개)</h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> — 완전한 112개 옵코드 ISA 카드.</li>
-<li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> 진단 가이드 및 복구 루프.</li>
-<li><code>pmd://stdlib/catalog</code> — 11개 표준 라이브러리 모듈 전체 요약.</li>
-<li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — 원문 그대로 <code>.pds</code> 각 모듈의 소스.</li>
+<li><code>pmd://spec</code> — the full specification (SPEC.md, embedded).</li>
+<li><code>pmd://readme</code> — README.md (English + Vietnamese, embedded).</li>
+<li><code>pmd://opcodes</code> — all 112 opcodes with byte codes and required capabilities.</li>
+<li><code>pmd://llms</code> / <code>pmd://llms-full</code> — llms.txt / llms-full.txt agent references.</li>
+<li><code>pmd://agents</code> — AGENTS.md: how to write correct <code>.pds</code>, common errors and fixes.</li>
+<li><code>pmd://examples/*</code> and <code>pmd://examples/agent/{hello,web_handler,json_api,file_io}</code> — bundled runnable examples.</li>
 </ul>
 <h2>일반적인 에이전트 워크플로</h2>
-<pre><code>1. pmd_isa_reference(topic="isa_card")            # learn the format
-2. pmd_assemble_and_verify(pds_source="...")       # verify the draft
-3. pmd_diagnose_and_repair_hint(...)              # fix PMD-E* errors in one turn
-4. pmd_test_differential(...)                     # prove Tier 0 == AOT
-5. pmd_compile_standalone(...)                    # ship a native binary</code></pre>
-<p>큰 표준 라이브러리 링크는 인라인 도구 출력 버퍼를 초과할 수 있습니다. 제로 토큰 복사 <code>.pd</code> 핸드오프 — <code>pmd_link_modules(output_pd_path=…)</code>, 그런 다음 <code>.pd</code> 테스트 / 컴파일 / 트레이스할 경로.</p>
+<pre><code>1. read pmd://agents + pmd://opcodes   # ground before writing
+2. check(source=...)                  # assemble + verify the draft
+3. explain(error=...)                 # stable code, frame/line, fix hint
+4. run(source=...)                    # execute and compare output
+5. benchmark(source=...)              # interpreter vs native timing
+6. new(template="web", path=...)      # scaffold when shipping</code></pre>
+<p>Failed tool calls return <code>structuredContent</code> with <code>ok: false</code>, a stable diagnostic <code>code</code> (e.g. <code>PMD_CAPABILITY</code>, <code>PMD_SSA_ORDER</code>), <code>frame</code>/<code>line</code> position and a fix <code>hint</code> — apply the hint instead of retrying blindly. Prompts: <code>write-program</code>, <code>review-program</code>, <code>explain-program</code>, <code>fix-program</code>.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -121,6 +128,6 @@
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

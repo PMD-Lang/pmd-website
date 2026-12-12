@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/" class="active">Спецификация</a>
@@ -72,7 +72,7 @@
 
 <h1>бинарная спецификация Pmd v1.0 (заморожена)</h1>
 <p><span class="badge green">ЗАМОРОЖЕН</span> <span class="badge">112 опкодов · 0x01–0xd2</span> <span class="badge">13 ProofRuleKind (+ v1.1 FuncProofBase)</span></p>
-<p>Это нормативное резюме замороженного бинарного формата <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), поставляется с Pmd 1.0.1. Полный текст находится в репозитории: <code>docs/pmd_spec_v1.md</code> (а история до заморозки — в <code>docs/pmd_spec_v0.md</code>). Основное уравнение: <strong>артефакт (.pd) = алгоритм + расписание + доказательство</strong>; компилятор = линейный верификатор O(N) + многоуровневый AOT-движок O(N).</p>
+<p>Это нормативное резюме замороженного бинарного формата <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), поставляется с Pmd 1.0.3. Полный текст находится в репозитории: <code>docs/pmd_spec_v1.md</code> (а история до заморозки — в <code>docs/pmd_spec_v0.md</code>). Основное уравнение: <strong>артефакт (.pd) = алгоритм + расписание + доказательство</strong>; компилятор = линейный верификатор O(N) + многоуровневый AOT-движок O(N).</p>
 <div class="toc"><strong>На этой странице</strong><ul><li><a href="#layout">Раскладка контейнера</a></li><li><a href="#header">PmdHeader (64 байта)</a></li><li><a href="#frame">128-битная раскладка NodeFrame</a></li><li><a href="#proofs">Виды ProofEntry</a></li><li><a href="#sections">Секции 5a / 5b / 5c</a></li><li><a href="#verify">Верификация и линковка</a></li><li><a href="#compat">Контракт совместимости</a></li></ul></div>
 <h2 id="layout">Раскладка контейнера</h2>
 <p>A <code>.pd</code> образ — это 4 обязательные секции и 3 опциональные завершающие секции:</p>
@@ -177,6 +177,6 @@
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

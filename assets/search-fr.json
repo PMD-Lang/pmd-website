@@ -37,7 +37,7 @@
  },
  {
   "t": "Installer Pmd",
-  "d": "Installez Pmd 1.0.1 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.",
+  "d": "Installez Pmd 1.0.3 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.",
   "u": "/fr/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Feuille de route",
-  "d": "Feuille de route Pmd : fonctionnalités livrées en 1.0.1, et phases Pmd 1–5 (publication, packaging, stdlib, outillage, preuve).",
+  "d": "Feuille de route Pmd : fonctionnalités livrées en 1.0.3, et phases Pmd 1–5 (publication, packaging, stdlib, outillage, preuve).",
   "u": "/fr/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "Journal des modifications",
-  "d": "Journal des modifications Pmd : 1.0.1, première version publique.",
+  "d": "Journal des modifications Pmd : 1.0.3, première version publique.",
   "u": "/fr/changelog/",
   "k": "changelog release history"
  },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pmd installieren — Pmd (.pd)</title>
-<meta name="description" content="Installieren Sie Pmd 1.0.1 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.">
+<meta name="description" content="Installieren Sie Pmd 1.0.3 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.">
 <link rel="canonical" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/install/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd installieren — Pmd (.pd)">
-<meta property="og:description" content="Installieren Sie Pmd 1.0.1 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.">
+<meta property="og:description" content="Installieren Sie Pmd 1.0.3 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.">
 <meta property="og:url" content="https://pmdlang.com/install/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/de/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-Logo" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/de/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-Logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menü">☰</button>
 <nav aria-label="Hauptnavigation"><a href="/de/">Startseite</a>
 <a href="/de/spec/">Spezifikation</a>
@@ -70,22 +70,22 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd installieren</h1>
-<p><b>Pmd 1.0.1 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.1_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.1-linux-x86_64.tar.gz</code>, <code>pmd-1.0.1-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
+<p><b>Pmd 1.0.3 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.3_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.3-linux-x86_64.tar.gz</code>, <code>pmd-1.0.3-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
 
-<p><span class="badge amber">Ubuntu-.deb + Linux-Tarball für 1.0.1 bereit</span></p>
-<div class="notice"><b>Status — vor der Installation lesen:</b> Die Pmd-1.0.1-Pakete sind gebaut: ein Debian/Ubuntu-Paket (<code>pmd_1.0.1_amd64.deb</code>) und ein Linux-Tarball (<code>pmd-1.0.1-linux-x86_64.tar.gz</code>). Öffentliche Downloads werden auf GitHub Releases unter <code>github.com/PMD-Lang/pmd</code> veröffentlicht; bis dieses Repository und das erste Release öffentlich sind, funktionieren der Download und der Einzeilen-Installer unten noch nicht. Pmd ist noch <strong>nicht</strong> im offiziellen Ubuntu-Archiv — siehe die apt-Roadmap am Ende dieser Seite. Der Build aus dem Quelltext funktioniert heute, wenn Sie den Quellbaum bereits haben.</div>
+<p><span class="badge amber">Ubuntu-.deb + Linux-Tarball für 1.0.3 bereit</span></p>
+<div class="notice"><b>Status — vor der Installation lesen:</b> Die Pmd-1.0.3-Pakete sind gebaut: ein Debian/Ubuntu-Paket (<code>pmd_1.0.3_amd64.deb</code>) und ein Linux-Tarball (<code>pmd-1.0.3-linux-x86_64.tar.gz</code>). Öffentliche Downloads werden auf GitHub Releases unter <code>github.com/PMD-Lang/pmd</code> veröffentlicht; bis dieses Repository und das erste Release öffentlich sind, funktionieren der Download und der Einzeilen-Installer unten noch nicht. Pmd ist noch <strong>nicht</strong> im offiziellen Ubuntu-Archiv — siehe die apt-Roadmap am Ende dieser Seite. Der Build aus dem Quelltext funktioniert heute, wenn Sie den Quellbaum bereits haben.</div>
 <h2>Option A — Ubuntu-/Debian-.deb (für einen VPS empfohlen)</h2>
-<p>Laden Sie <code>pmd_1.0.1_amd64.deb</code> von der GitHub-Releases-Seite herunter, kopieren Sie es auf Ihren Ubuntu- oder Debian-Server (amd64) und installieren Sie es mit apt, damit Abhängigkeiten automatisch aufgelöst werden:</p>
+<p>Laden Sie <code>pmd_1.0.3_amd64.deb</code> von der GitHub-Releases-Seite herunter, kopieren Sie es auf Ihren Ubuntu- oder Debian-Server (amd64) und installieren Sie es mit apt, damit Abhängigkeiten automatisch aufgelöst werden:</p>
 <pre><code>sudo apt update
-sudo apt install ./pmd_1.0.1_amd64.deb
-pmd --version   # pmd 1.0.1
+sudo apt install ./pmd_1.0.3_amd64.deb
+pmd --version   # pmd 1.0.3
 which pmd       # /usr/bin/pmd</code></pre>
 <p>Das Paket installiert <code>pmd</code>, <code>pmd mcp</code> und <code>pmd bench</code> nach <code>/usr/bin</code>, sodass <code>pmd</code> für jeden Benutzer im PATH liegt. Zum späteren Entfernen: <code>sudo apt remove pmd</code>.</p>
 <h2>Option B — Linux-Tarball (x86_64)</h2>
-<p>Wenn Sie kein Systempaket verwenden möchten, laden Sie <code>pmd-1.0.1-linux-x86_64.tar.gz</code> von GitHub Releases herunter, entpacken Sie es und legen Sie die Binärdateien in Ihren PATH:</p>
-<pre><code>tar -xzf pmd-1.0.1-linux-x86_64.tar.gz
-sudo install -m 0755 pmd-1.0.1-linux-x86_64/pmd /usr/local/bin/pmd
-pmd --version   # pmd 1.0.1</code></pre>
+<p>Wenn Sie kein Systempaket verwenden möchten, laden Sie <code>pmd-1.0.3-linux-x86_64.tar.gz</code> von GitHub Releases herunter, entpacken Sie es und legen Sie die Binärdateien in Ihren PATH:</p>
+<pre><code>tar -xzf pmd-1.0.3-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-1.0.3-linux-x86_64/pmd /usr/local/bin/pmd
+pmd --version   # pmd 1.0.3</code></pre>
 <h2>Option C — Einzeilen-Installer install.sh</h2>
 <p>Sobald das Repository und das erste GitHub Release existieren, lädt diese eine Zeile den passenden Build für Ihre Maschine herunter und installiert ihn. Bis dahin schlägt sie fehl, weil es noch nichts herunterzuladen gibt:</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PMD-Lang/pmd/main/install.sh | sh
@@ -102,7 +102,7 @@ cd pmd
 
 # 3. Build and check
 cargo build --release
-./target/release/pmd --version   # pmd 1.0.1
+./target/release/pmd --version   # pmd 1.0.3
 
 # 4. Optional: install to ~/.cargo/bin
 cargo install --path .</code></pre>
@@ -143,6 +143,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>Projekt</h4><ul><li><a href="/de/roadmap/">Roadmap</a></li><li><a href="/de/changelog/">Änderungsprotokoll</a></li><li><a href="/de/benchmark/">Benchmarks</a></li><li><a href="/de/whitepaper/">Whitepaper</a></li><li><a href="/de/about/">Lizenz und Attribution</a></li></ul></div>
 <div><h4>Kontakt</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Quellcode</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Benchmark-Zahlen auf dieser Website sind Referenzmessungen, für dieses Release noch nicht unabhängig erneut gemessen. Kontakt: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Benchmark-Zahlen auf dieser Website sind Referenzmessungen, für dieses Release noch nicht unabhängig erneut gemessen. Kontakt: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

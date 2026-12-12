@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pmd Web — создание и развёртывание сайтов на Pmd (.pd)</title>
-<meta name="description" content="Pmd Web в Pmd 1.0.1: pmd new --web создаёт проект сайта, pmd serve/dev запускает мини-фреймворк на .pds со статикой, /health и JSON API — плюс развёртывание на VPS и честные ограничения.">
+<meta name="description" content="Pmd Web в Pmd 1.0.3: pmd new --web создаёт проект сайта, pmd serve/dev запускает мини-фреймворк на .pds со статикой, /health и JSON API — плюс развёртывание на VPS и честные ограничения.">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — создание и развёртывание сайтов на Pmd (.pd)">
-<meta property="og:description" content="Pmd Web в Pmd 1.0.1: pmd new --web создаёт проект сайта, pmd serve/dev запускает мини-фреймворк на .pds со статикой, /health и JSON API — плюс развёртывание на VPS и честные ограничения.">
+<meta property="og:description" content="Pmd Web в Pmd 1.0.3: pmd new --web создаёт проект сайта, pmd serve/dev запускает мини-фреймворк на .pds со статикой, /health и JSON API — плюс развёртывание на VPS и честные ограничения.">
 <meta property="og:url" content="https://pmdlang.com/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -70,9 +70,9 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd Web</h1>
-<p><span class="badge green">Новое в Pmd 1.0.1</span></p>
+<p><span class="badge green">Новое в Pmd 1.0.3</span></p>
 <p>Pmd Web превращает Pmd в практичный способ создавать и обслуживать веб-сайт: одна команда генерирует проект, а небольшой фреймворк на <code>.pds</code> раздаёт статические файлы и JSON API. Отдельный веб-стек устанавливать не нужно — сервер запускает тот же бинарник <code>pmd</code>, который собирает ваши программы.</p>
-<div class="notice"><b>Статус:</b> Pmd Web — новая функция Pmd 1.0.1, проверенная через curl для <code>/</code>, <code>/health</code>, <code>/api/hello</code>, статических файлов и ответа 404. Пакет <code>.deb</code> и tarball для Linux готовы к использованию через GitHub Releases, когда репозиторий станет публичным; в официальном архиве apt Ubuntu Pmd пока нет — см. страницу <a href="/ru/install/">Установка</a>.</div>
+<div class="notice"><b>Статус:</b> Pmd Web — новая функция Pmd 1.0.3, проверенная через curl для <code>/</code>, <code>/health</code>, <code>/api/hello</code>, статических файлов и ответа 404. Пакет <code>.deb</code> и tarball для Linux готовы к использованию через GitHub Releases, когда репозиторий станет публичным; в официальном архиве apt Ubuntu Pmd пока нет — см. страницу <a href="/ru/install/">Установка</a>.</div>
 <h2>1. Создание веб-проекта</h2>
 <pre><code>pmd new --web my_site
 cd my_site
@@ -117,12 +117,12 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>Держите сервер запущенным через systemd с прилагаемым юнитом <code>pmd-website.service</code> или поставьте впереди Nginx как обратный прокси на <code>127.0.0.1:8080</code>.</li>
 <li>Проверьте через curl: <code>/</code>, <code>/health</code> и <code>/api/hello</code>.</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.1_amd64.deb
-pmd --version   # pmd 1.0.1
+<pre><code>sudo apt install ./pmd_1.0.3_amd64.deb
+pmd --version   # pmd 1.0.3
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>Для прямой привязки к порту 80 нужна возможность <code>CAP_NET_BIND_SERVICE</code>; проще отдать порты 80/443 (и TLS) Nginx и проксировать запросы на Pmd на порту 8080.</p>
 <h2>6. Честные ограничения</h2>
-<p>Pmd Web 1.0.1 — мини-фреймворк, а не полноценная веб-платформа. Учтите эти ограничения, прежде чем полагаться на него:</p>
+<p>Pmd Web 1.0.3 — мини-фреймворк, а не полноценная веб-платформа. Учтите эти ограничения, прежде чем полагаться на него:</p>
 <ul>
 <li>Однопоточный и блокирующий: запросы обрабатываются по одному.</li>
 <li>Нет TLS — завершайте HTTPS на Nginx или другом обратном прокси.</li>
@@ -142,6 +142,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/" class="active">规范</a>
@@ -72,7 +72,7 @@
 
 <h1>Pmd 二进制规范 v1.0（已冻结）</h1>
 <p><span class="badge green">已冻结</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>这是已冻结的 <code>.pd</code> v1.0 二进制格式（<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>，主版本 1，次版本 0），随 Pmd 1.0.1 一起发布。全文以 <code>docs/pmd_spec_v1.md</code> （冻结前的历史见 <code>docs/pmd_spec_v0.md</code>）。核心等式： <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<p>这是已冻结的 <code>.pd</code> v1.0 二进制格式（<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>，主版本 1，次版本 0），随 Pmd 1.0.3 一起发布。全文以 <code>docs/pmd_spec_v1.md</code> （冻结前的历史见 <code>docs/pmd_spec_v0.md</code>）。核心等式： <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
 <div class="toc"><strong>本页内容</strong><ul><li><a href="#layout">容器布局</a></li><li><a href="#header">PmdHeader（64 字节）</a></li><li><a href="#frame">128 位 NodeFrame 布局</a></li><li><a href="#proofs">ProofEntry 类型</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">验证 &amp; 链接</a></li><li><a href="#compat">兼容性契约</a></li></ul></div>
 <h2 id="layout">容器布局</h2>
 <p>一个 <code>.pd</code> 映像由 4 个必选节和 3 个可选尾部节组成：</p>
@@ -177,6 +177,6 @@
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

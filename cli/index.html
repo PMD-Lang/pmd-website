@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/">Spec</a>
@@ -69,6 +69,7 @@
 <div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">English <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/" class="active" aria-current="true">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div>
 </div></header>
 <main id="main"><div class="wrap">
+<section class="card"><p><strong>Pmd 1.0.3 — agent analysis tools:</strong> <code>pmd repair</code> turns a broken program into a structured diagnostic plus machine-readable patches, applying safe fixes (missing capability, unambiguous opcode/capability typo) in a loop until it verifies; <code>pmd audit</code> reports declared vs used capabilities and every effect site with an allow/deny policy verdict for CI; <code>pmd diff</code> compares two programs by canonical SHA-256 fingerprint (comments and SSA renames are invisible) with opcode/capability/signature changes and behavior-risk flags; <code>pmd budget</code> estimates executed frames (constant loops folded), call depth/calls, and arena memory against caller budgets. All four are also MCP tools (12 total), support <code>--json</code>, use CI exit codes, and never execute the analyzed program.</p></section>
 
 <h1>CLI reference — <code>pmd</code></h1>
 <p>The standalone <code>pmd</code> toolchain needs no Cargo or rustc once installed. Every command verifies before it executes; failures are reported as structured <code>PMD-E001..PMD-E093</code> diagnostics (add <code>--json</code> where supported).</p>
@@ -147,7 +148,7 @@ $ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
 
 <h2 id="version">pmd version</h2>
 <pre><code>$ pmd --version
-pmd 1.0.1 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <p>Companion binaries: <code>pmd mcp</code> (MCP server — see <a href="/mcp/">MCP</a>) and <code>pmd bench</code> (benchmarks and fuzzing, including <code>--fuzz</code>).</p>
 
 </div></main>
@@ -157,6 +158,6 @@ pmd 1.0.1 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Benchmark figures for Pmd 1.0.1 were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

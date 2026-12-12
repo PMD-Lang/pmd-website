@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "name": "pmd mcp",
-  "version": "1.0.1",
-  "description": "Pmd (.pd) MCP server \u2014 11 tools for AI agents to assemble, verify, test, autotune and compile .pd programs. Pmd MCP server.",
+  "version": "1.0.3",
+  "description": "Pmd (.pd) 1.0.3 MCP server — 12 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff and budget .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget analysis tools never execute the analyzed program.",
   "transport": {
     "type": "stdio",
     "command": "pmd mcp"
@@ -13,64 +13,64 @@
   "contact": "thuong@pmdlang.com",
   "tools": [
     {
-      "name": "pmd_isa_reference",
-      "description": "Read the embedded Pmd v1.0 112-opcode ISA Reference Card or inspect a stdlib module."
+      "name": "check",
+      "description": "Assemble and verify a .pds/.pd program; frame count, capabilities, function signatures."
     },
     {
-      "name": "pmd_assemble_and_verify",
-      "description": "Assemble .pds text into a .pd binary and run the O(N) linear verifier."
+      "name": "run",
+      "description": "Verify and execute a program in the interpreter; printed lines and duration."
     },
     {
-      "name": "pmd_diagnose_and_repair_hint",
-      "description": "Return a structured PMD-E* diagnostic with repair hint and example fix."
+      "name": "inspect",
+      "description": "Program structure: counts, call limits, capabilities, function table."
     },
     {
-      "name": "pmd_link_modules",
-      "description": "Verify and deterministically link 1-32 .pds modules (stdlib prependable)."
+      "name": "fmt",
+      "description": "Format .pds source; returns formatted text and whether it changed."
     },
     {
-      "name": "pmd_decompile_and_inspect",
-      "description": "Decompile (.pds) or disassemble (NodeFrame table) a .pd binary."
+      "name": "decompile",
+      "description": "Decompile a program to a re-assemblable .pds listing."
     },
     {
-      "name": "pmd_test_differential",
-      "description": "Prove Tier 0 == native AOT (structured) or Tier 0/1/2 equivalence (columnar)."
+      "name": "new",
+      "description": "Scaffold a hello/web/lambda project; returns files or writes to an explicit path."
     },
     {
-      "name": "pmd_autotune_schedule",
-      "description": "Sweep schedule hints and return the tuned .pds program."
+      "name": "benchmark",
+      "description": "Time interpreter vs native execution; min/median/mean, compile time, binary size, output match."
     },
     {
-      "name": "pmd_compile_standalone",
-      "description": "Compile to a standalone native executable or C-ABI shared library."
+      "name": "explain",
+      "description": "Explain a program's structure or an error (stable code, frame/line position, fix hint)."
     },
     {
-      "name": "pmd_trace",
-      "description": "White-box trace: per-node min, max, sum/trues, NaN/Inf count, samples."
+      "name": "repair",
+      "description": "Repair loop: diagnostic + machine-readable patches; safe fixes applied until it verifies."
     },
     {
-      "name": "pmd_cas_intrinsics",
-      "description": "List verified 64-bit content-addressed intrinsics."
+      "name": "audit",
+      "description": "Capability audit: declared vs used, effect sites, allow/deny policy verdict."
     },
     {
-      "name": "pmd_report_issue",
-      "description": "Confirmation-gated GitHub issue reporter (preview by default)."
+      "name": "diff",
+      "description": "Semantic diff by canonical SHA-256 fingerprint, with behavior-risk flags."
+    },
+    {
+      "name": "budget",
+      "description": "Static budget estimate: executed frames, call depth/calls, arena memory vs caller budgets."
     }
   ],
   "resources": [
-    "pmd://spec/isa-card",
-    "pmd://spec/diagnostics",
-    "pmd://stdlib/catalog",
-    "pmd://stdlib/vec",
-    "pmd://stdlib/string",
-    "pmd://stdlib/hashmap",
-    "pmd://stdlib/io",
-    "pmd://stdlib/http",
-    "pmd://stdlib/sqlite",
-    "pmd://stdlib/slab",
-    "pmd://stdlib/json_tape",
-    "pmd://stdlib/http_client",
-    "pmd://stdlib/ws_frame",
-    "pmd://stdlib/tls"
+    "pmd://spec",
+    "pmd://readme",
+    "pmd://opcodes",
+    "pmd://llms",
+    "pmd://llms-full",
+    "pmd://agents",
+    "pmd://examples/agent/hello",
+    "pmd://examples/agent/web_handler",
+    "pmd://examples/agent/json_api",
+    "pmd://examples/agent/file_io"
   ]
 }

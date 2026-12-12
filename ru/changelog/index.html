@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Журнал изменений — Pmd (.pd)</title>
-<meta name="description" content="Журнал изменений Pmd: 1.0.1, первый публичный релиз.">
+<meta name="description" content="Журнал изменений Pmd: 1.0.2, первый публичный релиз.">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Журнал изменений — Pmd (.pd)">
-<meta property="og:description" content="Журнал изменений Pmd: 1.0.1, первый публичный релиз.">
+<meta property="og:description" content="Журнал изменений Pmd: 1.0.2, первый публичный релиз.">
 <meta property="og:url" content="https://pmdlang.com/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>Журнал изменений</h1>
-<section class="card"><h2>[1.0.1] — 2026-12-12 — Clean-room core</h2>
+<section class="card"><h2>[1.0.3] — 2026-12-12 — Agent analysis tools</h2><p><strong>Pmd 1.0.3 — инструменты анализа для агентов:</strong> <code>pmd repair</code> превращает сломанную программу в структурированную диагностику и машиночитаемые патчи, применяя безопасные исправления (отсутствующая capability, однозначная опечатка в opcode/capability) в цикле до успешной верификации; <code>pmd audit</code> отчитывается о заявленных и реально используемых capability и каждой точке эффекта, с вердиктом политики allow/deny для CI; <code>pmd diff</code> сравнивает две программы по каноническому отпечатку SHA-256 (комментарии и переименования SSA невидимы), показывая изменения opcode/capability/сигнатур и флаги риска поведения; <code>pmd budget</code> оценивает выполняемые кадры (константные циклы свёрнуты), глубину/число вызовов и память arena относительно бюджетов вызывающего. Все четыре — также MCP-инструменты (всего 12), поддерживают <code>--json</code> и коды выхода для CI и никогда не выполняют анализируемую программу.</p></section>
+<section class="card"><h2>[1.0.2] — 2026-12-12 — Benchmarks + AI support</h2><p><strong>Pmd 1.0.2 — бенчмарки и поддержка ИИ:</strong> измеренное сравнение native и интерпретатора (лучший из 5 запусков, включая старт; полная методика и ограничения — в <code>benchmarks/RESULTS.md</code>, воспроизведение — <code>python3 benchmarks/bench.py</code>): fib(27) <strong>22,4x</strong>, строки <strong>10,7x</strong>, JSON <strong>2,1x</strong>, векторы <strong>1,8x</strong>, а в файловом I/O native <strong>проигрывает</strong> (<strong>0,4x</strong>); Pmd Web обслуживал <code>/api/hello</code> на <strong>2 948 req/s</strong>, а верификатор проверил программу из 100k кадров за <strong>246 мс</strong>. MCP-сервер теперь предоставляет <strong>8 инструментов</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>) со структурированной диагностикой (стабильный код ошибки, позиция кадра/строки, подсказка по исправлению), а также <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> и запускаемые примеры <code>examples/agent/</code> для ИИ-агентов.</p></section>
+
+<section class="card"><h2>[1.0.2] — 2026-12-12 — Clean-room core</h2>
 <ul><li>112 opcodes; .pd binary format v1.2 (v1.0/v1.1 files still decode).</li>
 <li>Full native AOT compiler: all 112 opcodes on x86_64 and AArch64, SIMD vector codegen (SSE2/NEON).</li>
 <li>Closures, module globals/constants, result_i64, capability-gated C-ABI FFI.</li>
@@ -79,8 +82,8 @@
 <li>Package manager with path/registry/git dependencies and checksum lockfile; MCP resources/prompts; LSP completion/hover/definition; frame debugger; AWS Lambda runtime.</li>
 <li>Release packages: .deb and Linux tarballs for x86_64 and AArch64 via GitHub Releases, plus install.sh.</li></ul></section>
 
-<p>Все заметные изменения бинарного формата Pmd, верификатора, движка выполнения и нативных AOT-компиляторов. Pmd 1.0.1 — первый публичный релиз.</p>
-<h2>[1.0.1] — 2026-12-11 — Первый публичный релиз</h2>
+<p>Все заметные изменения бинарного формата Pmd, верификатора, движка выполнения и нативных AOT-компиляторов. Pmd 1.0.2 — первый публичный релиз.</p>
+<h2>[1.0.2] — 2026-12-11 — Первый публичный релиз</h2>
 <ul>
 <li><strong>Замороженный бинарный формат v1.0</strong>: 112 опкодов (0x01–0xd2), 14 ProofRuleKind, <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> файлы, секции 5a–5d (<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
 <li><strong>Тулчейн</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> сервер (11 инструментов, 14 ресурсов), <code>pmd bench</code> (бенчмарки + фаззинг).</li>
@@ -101,6 +104,6 @@
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

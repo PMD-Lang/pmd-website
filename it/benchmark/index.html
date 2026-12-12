@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principale"><a href="/it/">Home</a>
 <a href="/it/spec/">Spec</a>
@@ -71,16 +71,21 @@
 <main id="main"><div class="wrap">
 
 <h1>Benchmark</h1>
-<section class="card"><h2>Pmd 1.0.1 — measured native AOT vs interpreter</h2>
-<p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU, release build, best of 5 runs including process start). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64).</p>
+<section class="card"><h2>Pmd 1.0.3 — measured native AOT vs interpreter</h2>
+<p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU shared VM, release build, best of 5 runs including process startup; startup row best of 20). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64). Reproduce with <code>python3 benchmarks/bench.py</code>.</p>
 <table><thead><tr><th>Program</th><th>Interpreter</th><th>AOT native</th><th>Speedup</th></tr></thead><tbody>
-<tr><td>Vector (arena 1M, 10 passes)</td><td>146.5 ms</td><td>46.4 ms</td><td>3.2x</td></tr>
-<tr><td>fib(27) recursion</td><td>435.6 ms</td><td>15.0 ms</td><td>29.0x</td></tr>
-<tr><td>JSON parse/get/stringify x200k</td><td>501.6 ms</td><td>180.4 ms</td><td>2.8x</td></tr>
-<tr><td>String concat/slice x200k</td><td>105.1 ms</td><td>9.8 ms</td><td>10.7x</td></tr>
+<tr><td>fib(27) recursion</td><td>457.0 ms</td><td>20.4 ms</td><td>22.4x</td></tr>
+<tr><td>strings slice/concat/len/index x200k</td><td>105.7 ms</td><td>9.9 ms</td><td>10.7x</td></tr>
+<tr><td>JSON parse/get/stringify x200k</td><td>501.0 ms</td><td>234.4 ms</td><td>2.1x</td></tr>
+<tr><td>vector arena 1M f64, 10 passes</td><td>154.0 ms</td><td>84.2 ms</td><td>1.8x</td></tr>
+<tr><td>arrays create/set/get x200k (size 16)</td><td>71.0 ms</td><td>9.6 ms</td><td>7.4x</td></tr>
+<tr><td>arrays scan get x100k (size 100k)</td><td>2508.5 ms</td><td>0.8 ms</td><td>2978.0x</td></tr>
+<tr><td>file write+read 44B x2000</td><td>35.1 ms</td><td>81.1 ms</td><td>0.4x</td></tr>
+<tr><td>startup (print hello)</td><td>1.5 ms</td><td>0.2 ms</td><td>6.7x</td></tr>
 </tbody></table></section>
+<p>Pmd Web <code>GET /api/hello</code>: <strong>2,948 req/s</strong> (p50 0.290 ms, p99 0.938 ms; single keep-alive connection, Python client, loopback). Verifier: a generated 100k-frame program checked in <strong>246 ms</strong> (~406k frames/s). <code>pmd build</code> compiles a small program to a static native binary in ~2 ms (8,200 B scalar-only, 98,312 B with the string runtime). Against Rust (<code>rustc -O</code>) Pmd native wins strings, startup, binary size and compile time, and loses fib, vector and small-array churn — see <code>benchmarks/RESULTS.md</code>.</p>
 
-<div class="notice"><b>Nota di onestà:</b> ogni dato in questa pagina è una <strong>misurazione di riferimento</strong> pubblicata con Pmd 1.0.1. <strong>Nessuno di essi è stato ancora rieseguito in modo indipendente per questa release.</strong> Tratta i numeri come risultati di riferimento, non come risultati Pmd verificati in modo indipendente. La rimisurazione su hardware neutro è tracciata sulla <a href="/it/roadmap/">roadmap</a>.</div>
+<div class="notice"><b>Misurato:</b> la tabella sopra è l'esecuzione registrata il 2026-12-12 di <code>benchmarks/bench.py</code> su una VM AMD EPYC condivisa (migliore di 5, avvio incluso) — tabelle complete, metodo, confronto tra linguaggi (Rust/Node/Python; Go non misurato, non installato) e limiti sono in <code>benchmarks/RESULTS.md</code> nel repository. Le piccole differenze (&lt;~20 %) su questa macchina sono pareggi, e il nativo perde onestamente sull'I/O su file (0,4x).</div>
 <h2>Filtro–quadrato–somma: un byte, 4,72×</h2>
 <p>Carico: 10.000.000 di valori f64 (80 MB) — filtro &gt; 1000.0, quadrato, somma. Cambiare solo il byte 2 (<code>schedule_hint</code>) del nodo di moltiplicazione:</p>
 <table>
@@ -113,6 +118,6 @@ pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 <div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

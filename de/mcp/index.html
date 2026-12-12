@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP-Server — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 11 Tools und 14 eingebetteten Ressourcen für KI-Agenten.">
+<meta name="description" content="pmd mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 12 Tools und 14 eingebetteten Ressourcen für KI-Agenten.">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="MCP-Server — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 11 Tools und 14 eingebetteten Ressourcen für KI-Agenten.">
+<meta property="og:description" content="pmd mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 12 Tools und 14 eingebetteten Ressourcen für KI-Agenten.">
 <meta property="og:url" content="https://pmdlang.com/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/de/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-Logo" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/de/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-Logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menü">☰</button>
 <nav aria-label="Hauptnavigation"><a href="/de/">Startseite</a>
 <a href="/de/spec/">Spezifikation</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>MCP-Server — <code>pmd mcp</code></h1>
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 Tools</span> <span class="badge">14 Ressourcen</span></p>
+<section class="card"><h2>Pmd 1.0.3 — MCP: 12 Tools, strukturierte Diagnose, llms/AGENTS</h2><p>Der MCP-Server bietet jetzt <strong>12 Tools</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) mit strukturierter Diagnose (stabiler Fehlercode, Frame-/Zeilenposition, Korrekturhinweis) plus <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> und lauffähigen <code>examples/agent/</code>-Programmen für KI-Agenten.</p></section>
+<section class="card"><p><strong>Pmd 1.0.3 — Analyse-Tools für Agenten:</strong> <code>pmd repair</code> verwandelt ein defektes Programm in eine strukturierte Diagnose plus maschinenlesbare Patches und wendet sichere Korrekturen (fehlende Capability, eindeutiger Opcode-/Capability-Tippfehler) in einer Schleife an, bis die Verifikation besteht; <code>pmd audit</code> meldet deklarierte gegenüber tatsächlich genutzten Capabilities und jede Effektstelle, mit Allow/Deny-Policy-Urteil für CI; <code>pmd diff</code> vergleicht zwei Programme per kanonischem SHA-256-Fingerabdruck (Kommentare und SSA-Umbenennungen sind unsichtbar), mit Opcode-/Capability-/Signaturänderungen und Verhaltensrisiko-Flags; <code>pmd budget</code> schätzt ausgeführte Frames (konstante Schleifen gefaltet), Aufruftiefe/-anzahl und Arena-Speicher gegen Caller-Budgets. Alle vier sind auch MCP-Tools (12 insgesamt), unterstützen <code>--json</code> und CI-Exit-Codes und führen das analysierte Programm nie aus.</p></section>
+
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">12 Tools</span> <span class="badge">Ressourcen</span></p>
 <p><code>pmd mcp</code> ist ein abhängigkeitsfreier stdio-MCP-Server, der sich direkt in KI-Agenten-Clients einklinkt (Claude Code, Cursor, MCP-kompatible Harnesses). Agenten assemblieren, verifizieren, testen, tunen automatisch und kompilieren <code>.pd</code> Programme, ohne das Gespräch zu verlassen — und jede Operation läuft durch denselben O(N)-Verifizierer wie die CLI. Das Server-Manifest ist veröffentlicht unter <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Konfiguration</h2>
 <pre><code>{
@@ -84,35 +87,39 @@
   }
 }</code></pre>
 <div class="notice"><b>Hinweis:</b> <code>pmd mcp</code> hat kein <code>--help</code> Flag — es ist ein stdio-Server und blockiert beim Warten auf stdin. Konfigurieren Sie ihn in einem MCP-Client; starten Sie ihn nicht direkt im Terminal.</div>
-<h2>Die 11 Tools</h2>
+<h2>Die 12 Tools</h2>
 <table>
 <tr><th>Tool</th><th>Was es tut</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>Lesen Sie die eingebettete ISA-Karte mit 112 Opcodes, filtern Sie nach Thema oder Opcode-Namen oder inspizieren Sie eines der 11 Standardbibliotheksmodule mit einsetzfertigen Caller-Templates.</td></tr>
-<tr><td><code>pmd_assemble_and_verify</code></td><td>Assembliert <code>.pds</code> Text in ein <code>.pd</code> Binary und führt den O(N)-Verifizierer aus (&lt; 0,1 ms). Modi: executable / module; Text-/JSON-Ausgabe.</td></tr>
-<tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>Liefert eine deterministische JSON-Diagnostik mit einem stabilen <code>PMD-E*</code> Code, erwarteter/ist Kontext, Reparaturhinweis und ein konkretes <code>.pds</code> Beispielfix.</td></tr>
-<tr><td><code>pmd_link_modules</code></td><td>Verifiziert und linkt deterministisch 1–32 <code>.pds</code> Module (Standardbibliothek voranstellbar), mit Null-Eskalations-Capability-Durchsetzung; unterstützt Shared-Library-(<code>PDFX</code>) Linken und <code>.pd</code> Dateiausgabe.</td></tr>
-<tr><td><code>pmd_decompile_and_inspect</code></td><td>Dekodiert, verifiziert und dekompiliert verlustfrei (<code>.pds</code>) oder disassemblieren (NodeFrame-Tabelle) <code>.pd</code> Binary aus Hex, Pfad oder <code>.pds</code> Quelltext.</td></tr>
-<tr><td><code>pmd_test_differential</code></td><td>Beweist Tier 0 == natives AOT (strukturierte Programme) oder Tier-0/1/2-Äquivalenz auf synthetischen Arenen (spaltenbasierte Pipelines). Akzeptiert <code>.pds</code>, <code>.pd</code> Pfad oder Hex.</td></tr>
-<tr><td><code>pmd_autotune_schedule</code></td><td>Sweept AutoL1Tile / SimdStream / MultiCore auf synthetischen Arenen und gibt den getunten zurück <code>.pds</code>.</td></tr>
-<tr><td><code>pmd_compile_standalone</code></td><td>Kompiliert zu einer eigenständigen nativen Executable (Linux ELF64, macOS Mach-O 64, Windows PE32+ .exe) oder einer C-ABI-Shared-Library, optional mit C-Header.</td></tr>
-<tr><td><code>pmd_trace</code></td><td>White-Box-Trace: min, max, sum/trues, NaN/Inf-Anzahl und Samples pro Knoten.</td></tr>
-<tr><td><code>pmd_cas_intrinsics</code></td><td>Liste verifizierter 64-Bit-Content-Addressed-Intrinsics (I64-Sort, Hash-Join, Group-By, U8-SIMD-Scan).</td></tr>
-<tr><td><code>pmd_report_issue</code></td><td>Bestätigungsgesteuerter Issue-Reporter (Standard ist Vorschau; zum Einreichen sind ein passendes Token und explizite Bestätigung nötig).</td></tr>
+<tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
+<tr><td><code>run</code></td><td>Verify and execute in the interpreter; printed lines and duration.</td></tr>
+<tr><td><code>inspect</code></td><td>Counts, call limits, capabilities, function table.</td></tr>
+<tr><td><code>fmt</code></td><td>Format <code>.pds</code> source; formatted text and whether it changed.</td></tr>
+<tr><td><code>decompile</code></td><td>Re-assemblable <code>.pds</code> listing of a program.</td></tr>
+<tr><td><code>new</code></td><td>Scaffold a hello/web/lambda project; returns the files, or writes them to an explicit path.</td></tr>
+<tr><td><code>benchmark</code></td><td>Time interpreter vs native; min/median/mean ms, compile time, binary size, output match, median speedup.</td></tr>
+<tr><td><code>explain</code></td><td>Explain a program (functions, capabilities, limits, opcode mix) or an error (stable code, frame/line, fix hint).</td></tr>
+<tr><td><code>repair</code></td><td>Reparaturschleife: Diagnose + maschinenlesbare Patches; sichere Korrekturen bis zur Verifikation.</td></tr>
+<tr><td><code>audit</code></td><td>Capability-Audit: deklariert vs. genutzt, Effektstellen, Allow/Deny-Policy-Urteil.</td></tr>
+<tr><td><code>diff</code></td><td>Semantischer Diff per kanonischem SHA-256-Fingerabdruck, mit Verhaltensrisiko-Flags.</td></tr>
+<tr><td><code>budget</code></td><td>Statische Budgetschätzung: ausgeführte Frames, Aufruftiefe/-anzahl, Arena-Speicher vs. Budgets.</td></tr>
 </table>
-<h2>Eingebettete Ressourcen (14)</h2>
+<h2>Eingebettete Ressourcen </h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> — vollständige 112-Opcode-ISA-Karte.</li>
-<li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> Diagnostik-Anleitung und Reparatur-Loop.</li>
-<li><code>pmd://stdlib/catalog</code> — Zusammenfassung aller 11 Standardbibliotheksmodule.</li>
-<li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — wörtlich <code>.pds</code> Quelltext jedes Moduls.</li>
+<li><code>pmd://spec</code> — the full specification (SPEC.md, embedded).</li>
+<li><code>pmd://readme</code> — README.md (English + Vietnamese, embedded).</li>
+<li><code>pmd://opcodes</code> — all 112 opcodes with byte codes and required capabilities.</li>
+<li><code>pmd://llms</code> / <code>pmd://llms-full</code> — llms.txt / llms-full.txt agent references.</li>
+<li><code>pmd://agents</code> — AGENTS.md: how to write correct <code>.pds</code>, common errors and fixes.</li>
+<li><code>pmd://examples/*</code> and <code>pmd://examples/agent/{hello,web_handler,json_api,file_io}</code> — bundled runnable examples.</li>
 </ul>
 <h2>Typischer Agenten-Workflow</h2>
-<pre><code>1. pmd_isa_reference(topic="isa_card")            # learn the format
-2. pmd_assemble_and_verify(pds_source="...")       # verify the draft
-3. pmd_diagnose_and_repair_hint(...)              # fix PMD-E* errors in one turn
-4. pmd_test_differential(...)                     # prove Tier 0 == AOT
-5. pmd_compile_standalone(...)                    # ship a native binary</code></pre>
-<p>Große Standardbibliotheks-Links können Inline-Tool-Output-Puffer überschreiten: Bevorzugen Sie die Zero-Token-Copy- <code>.pd</code> Übergabe — <code>pmd_link_modules(output_pd_path=…)</code>, dann übergeben Sie den/die/das <code>.pd</code> Pfad zum Testen / Kompilieren / Tracen.</p>
+<pre><code>1. read pmd://agents + pmd://opcodes   # ground before writing
+2. check(source=...)                  # assemble + verify the draft
+3. explain(error=...)                 # stable code, frame/line, fix hint
+4. run(source=...)                    # execute and compare output
+5. benchmark(source=...)              # interpreter vs native timing
+6. new(template="web", path=...)      # scaffold when shipping</code></pre>
+<p>Failed tool calls return <code>structuredContent</code> with <code>ok: false</code>, a stable diagnostic <code>code</code> (e.g. <code>PMD_CAPABILITY</code>, <code>PMD_SSA_ORDER</code>), <code>frame</code>/<code>line</code> position and a fix <code>hint</code> — apply the hint instead of retrying blindly. Prompts: <code>write-program</code>, <code>review-program</code>, <code>explain-program</code>, <code>fix-program</code>.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -121,6 +128,6 @@
 <div><h4>Projekt</h4><ul><li><a href="/de/roadmap/">Roadmap</a></li><li><a href="/de/changelog/">Änderungsprotokoll</a></li><li><a href="/de/benchmark/">Benchmarks</a></li><li><a href="/de/whitepaper/">Whitepaper</a></li><li><a href="/de/about/">Lizenz und Attribution</a></li></ul></div>
 <div><h4>Kontakt</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Quellcode</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Benchmark-Zahlen auf dieser Website sind Referenzmessungen, für dieses Release noch nicht unabhängig erneut gemessen. Kontakt: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Benchmark-Zahlen auf dieser Website sind Referenzmessungen, für dieses Release noch nicht unabhängig erneut gemessen. Kontakt: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

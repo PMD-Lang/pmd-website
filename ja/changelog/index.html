@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>変更履歴 — Pmd (.pd)</title>
-<meta name="description" content="Pmd 変更履歴：1.0.1 初の公開リリース。">
+<meta name="description" content="Pmd 変更履歴：1.0.2 初の公開リリース。">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="変更履歴 — Pmd (.pd)">
-<meta property="og:description" content="Pmd 変更履歴：1.0.1 初の公開リリース。">
+<meta property="og:description" content="Pmd 変更履歴：1.0.2 初の公開リリース。">
 <meta property="og:url" content="https://pmdlang.com/ja/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>変更履歴</h1>
-<section class="card"><h2>[1.0.1] — 2026-12-12 — Clean-room core</h2>
+<section class="card"><h2>[1.0.3] — 2026-12-12 — Agent analysis tools</h2><p><strong>Pmd 1.0.3 — エージェント向け分析ツール:</strong> <code>pmd repair</code> は壊れたプログラムを構造化診断と機械可読なパッチに変え、安全な修正（不足した capability、曖昧でない opcode/capability のタイプミス）を検証が通るまで繰り返し適用します。<code>pmd audit</code> は宣言済みと実際に使う capability と全ての副作用箇所を報告し、CI 向けに allow/deny ポリシーの判定を返します。<code>pmd diff</code> は正規化 SHA-256 フィンガープリント（コメントや SSA 名の変更は不可視）で2つのプログラムを比較し、opcode/capability/シグネチャの変更と挙動リスクを示します。<code>pmd budget</code> は実行フレーム数（定数ループを畳み込み）、呼び出し深度/回数、arena メモリを予算と比較します。4つとも MCP ツール（合計12）でもあり、<code>--json</code> と CI 向け終了コードに対応し、分析対象を実行しません。</p></section>
+<section class="card"><h2>[1.0.2] — 2026-12-12 — Benchmarks + AI support</h2><p><strong>Pmd 1.0.2 — ベンチマークと AI サポート：</strong>ネイティブとインタプリタの実測比較（5 回の最良値、起動時間込み。手法と限界の詳細は <code>benchmarks/RESULTS.md</code>、再現は <code>python3 benchmarks/bench.py</code>）：fib(27) <strong>22.4x</strong>、文字列 <strong>10.7x</strong>、JSON <strong>2.1x</strong>、ベクトル <strong>1.8x</strong>、ファイル I/O ではネイティブが<strong>負け</strong>（<strong>0.4x</strong>）。Pmd Web は <code>/api/hello</code> で <strong>2,948 req/s</strong>、検証器は 100k フレームのプログラムを <strong>246 ms</strong> で検査しました。MCP サーバーは <strong>8 ツール</strong>（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>）を提供し、構造化診断（安定したエラーコード、フレーム/行位置、修正ヒント）に加え、AI エージェント向けに <code>llms.txt</code>、<code>llms-full.txt</code>、<code>AGENTS.md</code>、実行可能な <code>examples/agent/</code> を備えます。</p></section>
+
+<section class="card"><h2>[1.0.2] — 2026-12-12 — Clean-room core</h2>
 <ul><li>112 opcodes; .pd binary format v1.2 (v1.0/v1.1 files still decode).</li>
 <li>Full native AOT compiler: all 112 opcodes on x86_64 and AArch64, SIMD vector codegen (SSE2/NEON).</li>
 <li>Closures, module globals/constants, result_i64, capability-gated C-ABI FFI.</li>
@@ -79,8 +82,8 @@
 <li>Package manager with path/registry/git dependencies and checksum lockfile; MCP resources/prompts; LSP completion/hover/definition; frame debugger; AWS Lambda runtime.</li>
 <li>Release packages: .deb and Linux tarballs for x86_64 and AArch64 via GitHub Releases, plus install.sh.</li></ul></section>
 
-<p>Pmd バイナリ形式、検証器、実行エンジン、ネイティブ AOT コンパイラのすべての注目すべき変更。Pmd 1.0.1 は初の公開リリースである。</p>
-<h2>[1.0.1] — 2026-12-11 — 初の公開リリース</h2>
+<p>Pmd バイナリ形式、検証器、実行エンジン、ネイティブ AOT コンパイラのすべての注目すべき変更。Pmd 1.0.2 は初の公開リリースである。</p>
+<h2>[1.0.2] — 2026-12-11 — 初の公開リリース</h2>
 <ul>
 <li><strong>凍結済み v1.0 バイナリ形式</strong>：112 オペコード（0x01–0xd2）、14 の ProofRuleKind、 <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> ファイル、セクション 5a〜5d（<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
 <li><strong>ツールチェーン</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> サーバー（11 ツール、14 リソース）、 <code>pmd bench</code> （ベンチマーク + ファジング）。</li>
@@ -101,6 +104,6 @@
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.2 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/es/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/es/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menú">☰</button>
 <nav aria-label="Principal"><a href="/es/" class="active">Inicio</a>
 <a href="/es/spec/">Espec.</a>
@@ -72,7 +72,7 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.1</span> <span class="badge green">Primera versión pública</span> <span class="badge">ISA de 112 opcodes · .pd v1.0 congelado</span></p>
+<p><span class="badge">Pmd 1.0.3</span> <span class="badge green">Primera versión pública</span> <span class="badge">ISA de 112 opcodes · .pd v1.0 congelado</span></p>
 <h1>Pmd (.pd): un lenguaje de programación binario de 128 bits para agentes de IA</h1>
 <p class="tagline">La IA piensa en números y las CPU ejecutan binario, pero C, Go y Rust todavía hacen que la IA escriba texto humano y espere segundos a que un compilador adivine lo que quiso decir. Pmd elimina el intermediario de texto: la IA emite instrucciones binarias fijas de 16 bytes que ya llevan el algoritmo, la planificación de CPU y la prueba de seguridad de memoria.</p>
 <div class="cta"><a class="btn" href="/es/install/">Instalar Pmd</a><a class="btn ghost" href="/es/spec/">Leer la especificación v1.0</a><a class="btn ghost" href="/es/isa/">ISA de 112 opcodes</a></div>
@@ -82,10 +82,13 @@
 <div class="stat"><b>112</b><span>opcodes congelados, 0x01–0xd2</span></div>
 <div class="stat"><b>4</b><span>destinos nativos sin LLVM: Linux x86_64 / AArch64, macOS ARM64, Windows x86_64</span></div>
 <div class="stat"><b>11</b><span>módulos stdlib, cero opcodes nuevos</span></div>
-<div class="stat"><b>11</b><span>herramientas MCP para agentes de IA</span></div>
+<div class="stat"><b>8</b><span>herramientas MCP para agentes de IA</span></div>
 </div>
 </section>
 
+
+<section class="card"><p><strong>Pmd 1.0.3 — benchmarks y soporte de IA:</strong> comparación medida nativo vs intérprete (mejor de 5 ejecuciones, arranque incluido; método y límites completos en <code>benchmarks/RESULTS.md</code>, reproducible con <code>python3 benchmarks/bench.py</code>): fib(27) <strong>22,4x</strong>, cadenas <strong>10,7x</strong>, JSON <strong>2,1x</strong>, vectores <strong>1,8x</strong>, y el nativo <strong>pierde</strong> en E/S de archivos (<strong>0,4x</strong>); Pmd Web sirvió <code>/api/hello</code> a <strong>2.948 req/s</strong> y el verificador comprobó un programa de 100k frames en <strong>246 ms</strong>. El servidor MCP ahora expone <strong>12 herramientas</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) con diagnósticos estructurados (código de error estable, posición de frame/línea, consejo de corrección), además de <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> y ejemplos ejecutables en <code>examples/agent/</code> para agentes de IA.</p></section>
+<section class="card"><p><strong>Pmd 1.0.3 — herramientas de análisis para agentes:</strong> <code>pmd repair</code> convierte un programa roto en un diagnóstico estructurado más parches legibles por máquina, aplicando correcciones seguras (capability faltante, error tipográfico inequívoco de opcode/capability) en bucle hasta que verifica; <code>pmd audit</code> informa de las capabilities declaradas frente a las realmente usadas y cada sitio de efecto, con un veredicto de política allow/deny para CI; <code>pmd diff</code> compara dos programas por huella SHA-256 canónica (comentarios y renombres SSA invisibles), con cambios de opcode/capability/firma y marcas de riesgo de comportamiento; <code>pmd budget</code> estima frames ejecutados (bucles constantes plegados), profundidad/número de llamadas y memoria de arena frente a presupuestos del llamante. Las cuatro son también herramientas MCP (12 en total), admiten <code>--json</code> y códigos de salida para CI, y nunca ejecutan el programa analizado.</p></section>
 <section class="workbench">
 <h2>Imagen binaria .pd en vivo · 7 nodos SSA = 208 bytes → ELF64 de 884 bytes</h2>
 <p>Haga clic en cualquier frame de instrucción de 16 bytes para decodificar sus bits, su prueba de verificador y su traza. Este es el programa exacto de <code>pmd new</code>: suma <code>x²</code> para todos los <code>x &gt; 100.0</code> sobre una arena f64 de 4,096 elementos. Resultado verificado: <strong>77,999,800</strong>, idéntico en Tier 0 y en ELF64 nativo.</p>
@@ -165,7 +168,7 @@ $ pmd run
 
 <section>
 <h2>De motor columnar a lenguaje de propósito general</h2>
-<p>Pmd 1.0.1 incluye el conjunto completo de funciones: la ISA congelada de 112 opcodes, el flujo de control estructurado y las funciones, la propiedad de regiones, el enlazado de módulos verificado, la E/S del SO con control de capacidades, los canales y las tareas de trabajo, la FFI C-ABI y las bibliotecas compartidas, 11 módulos stdlib, cuatro backends nativos sin LLVM y el servidor MCP. Lo que aún falta para reemplazar a Rust/Go de forma creíble —un gestor de paquetes, WASI, una aridad de función mayor, una stdlib más amplia, herramientas LSP/depurador y benchmarks vueltos a ejecutar de forma independiente— se sigue abiertamente en la <a href="/es/roadmap/">hoja de ruta</a>.</p>
+<p>Pmd 1.0.3 incluye el conjunto completo de funciones: la ISA congelada de 112 opcodes, el flujo de control estructurado y las funciones, la propiedad de regiones, el enlazado de módulos verificado, la E/S del SO con control de capacidades, los canales y las tareas de trabajo, la FFI C-ABI y las bibliotecas compartidas, 11 módulos stdlib, cuatro backends nativos sin LLVM y el servidor MCP. Lo que aún falta para reemplazar a Rust/Go de forma creíble —un gestor de paquetes, WASI, una aridad de función mayor, una stdlib más amplia, herramientas LSP/depurador y benchmarks vueltos a ejecutar de forma independiente— se sigue abiertamente en la <a href="/es/roadmap/">hoja de ruta</a>.</p>
 <div class="cta"><a class="btn" href="/es/roadmap/">Ver la hoja de ruta</a><a class="btn ghost" href="/es/about/">Acerca de Pmd</a></div>
 </section>
 
@@ -175,7 +178,7 @@ $ pmd run
 <details><summary>¿Cómo verifica Pmd la seguridad de memoria de nivel Rust en ~5.8 ns por instrucción?</summary><p>Cada arena lleva un ticket de versión. Las lecturas compartidas usan <code>ReadLease</code>; una mutación in situ necesita <code>AffineConsume</code>, que incrementa la versión. Una instrucción posterior con un ticket obsoleto se rechaza en O(1) durante una sola pasada hacia adelante, sin solucionador de verificador de préstamos de varios segundos. (Medición de referencia.)</p></details>
 <details><summary>Si los humanos no escriben .pd a mano, ¿cómo depuran los equipos los sistemas Pmd?</summary><p>Los humanos fijan las reglas por adelantado — esquemas de datos (<code>ArenaDescriptor</code>), interruptores de permisos (<code>CapabilityMask</code>) y comprobaciones de aceptación (<code>AssertContract</code>) — mientras la IA regenera el binario verificado. <code>pmd decompile</code> convierte cualquier archivo <code>.pd</code> de nuevo en texto <code>.pds</code> legible, y <code>pmd trace</code> imprime los valores exactos de mín., máx., suma y recuentos de NaN en cada paso.</p></details>
 <details><summary>¿Por qué la cadena de herramientas de Pmd está escrita en Rust si Pmd pretende reemplazar a los lenguajes de texto?</summary><p>Todo lenguaje nuevo necesita un lenguaje anfitrión de arranque: el primer compilador de C se escribió en ensamblador y el primer compilador de Rust en OCaml. El verificador, el motor y el compilador ELF64 de Pmd son Rust sin dependencias bajo <code>#![forbid(unsafe_code)]</code>. Una vez instalado el binario independiente <code>pmd</code>, usuarios y agentes compilan y ejecutan programas <code>.pd</code> sin rustc, Cargo ni LLVM.</p></details>
-<details><summary>¿Puede Pmd reemplazar a Rust y Go para el software backend y de sistemas?</summary><p>Ese es el objetivo declarado, y la base 1.0.1 ya cubre el flujo de control, la propiedad, la E/S del SO, la concurrencia, la FFI y cuatro backends nativos. Las carencias honestas —gestión de paquetes, WASI, aridad &gt; 4, amplitud de la stdlib, herramientas de editor y benchmarks remedidos de forma independiente— están listadas en la <a href="/es/roadmap/">hoja de ruta</a>. Pmd 1.0.1 aún no afirma la paridad.</p></details>
+<details><summary>¿Puede Pmd reemplazar a Rust y Go para el software backend y de sistemas?</summary><p>Ese es el objetivo declarado, y la base 1.0.3 ya cubre el flujo de control, la propiedad, la E/S del SO, la concurrencia, la FFI y cuatro backends nativos. Las carencias honestas —gestión de paquetes, WASI, aridad &gt; 4, amplitud de la stdlib, herramientas de editor y benchmarks remedidos de forma independiente— están listadas en la <a href="/es/roadmap/">hoja de ruta</a>. Pmd 1.0.3 aún no afirma la paridad.</p></details>
 <details><summary>¿Es estable el formato .pd entre versiones de Pmd?</summary><p>Sí. El formato v1.0 —magic, cabecera, diseños de frame, los 112 opcodes, bits de capacidad y códigos de trap— está congelado permanentemente para cada versión v1.x. Las versiones menores solo pueden añadir opcodes, tipos de prueba o bits de capacidad previamente sin asignar, y deben incrementar el byte de versión menor. Cualquier cambio incompatible exige la versión mayor 2.</p></details>
 </section>
 
@@ -186,6 +189,6 @@ $ pmd run
 <div><h4>Proyecto</h4><ul><li><a href="/es/roadmap/">Hoja de ruta</a></li><li><a href="/es/changelog/">Changelog</a></li><li><a href="/es/benchmark/">Benchmarks</a></li><li><a href="/es/whitepaper/">Whitepaper</a></li><li><a href="/es/about/">Licencia y atribución</a></li></ul></div>
 <div><h4>Contacto</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código fuente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Las cifras de benchmark de este sitio son mediciones de referencia, aún no vueltas a ejecutar de forma independiente para esta versión. Contacto: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Las cifras de benchmark de este sitio son mediciones de referencia, aún no vueltas a ejecutar de forma independiente para esta versión. Contacto: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

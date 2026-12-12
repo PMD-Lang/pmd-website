@@ -21,7 +21,7 @@ Trên máy local (đã có sẵn thư mục `pmd-website/`):
 cd pmd-website
 git init
 git add .
-git commit -m "Pmd website 1.0.1 — first public release"
+git commit -m "Pmd website 1.0.3 — first public release"
 git branch -M main
 git remote add origin https://github.com/PMD-Lang/pmd-website.git
 git push -u origin main

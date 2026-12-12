@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/">홈</a>
 <a href="/ko/spec/">사양</a>
@@ -71,16 +71,21 @@
 <main id="main"><div class="wrap">
 
 <h1>벤치마크</h1>
-<section class="card"><h2>Pmd 1.0.1 — measured native AOT vs interpreter</h2>
-<p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU, release build, best of 5 runs including process start). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64).</p>
+<section class="card"><h2>Pmd 1.0.3 — measured native AOT vs interpreter</h2>
+<p>Measured 2026-12-12 (AMD EPYC 9D25, 4 vCPU shared VM, release build, best of 5 runs including process startup; startup row best of 20). Native AOT covers all 112 opcodes on x86_64 and AArch64, with SIMD vector codegen (SSE2 on x86_64, NEON on AArch64). Reproduce with <code>python3 benchmarks/bench.py</code>.</p>
 <table><thead><tr><th>Program</th><th>Interpreter</th><th>AOT native</th><th>Speedup</th></tr></thead><tbody>
-<tr><td>Vector (arena 1M, 10 passes)</td><td>146.5 ms</td><td>46.4 ms</td><td>3.2x</td></tr>
-<tr><td>fib(27) recursion</td><td>435.6 ms</td><td>15.0 ms</td><td>29.0x</td></tr>
-<tr><td>JSON parse/get/stringify x200k</td><td>501.6 ms</td><td>180.4 ms</td><td>2.8x</td></tr>
-<tr><td>String concat/slice x200k</td><td>105.1 ms</td><td>9.8 ms</td><td>10.7x</td></tr>
+<tr><td>fib(27) recursion</td><td>457.0 ms</td><td>20.4 ms</td><td>22.4x</td></tr>
+<tr><td>strings slice/concat/len/index x200k</td><td>105.7 ms</td><td>9.9 ms</td><td>10.7x</td></tr>
+<tr><td>JSON parse/get/stringify x200k</td><td>501.0 ms</td><td>234.4 ms</td><td>2.1x</td></tr>
+<tr><td>vector arena 1M f64, 10 passes</td><td>154.0 ms</td><td>84.2 ms</td><td>1.8x</td></tr>
+<tr><td>arrays create/set/get x200k (size 16)</td><td>71.0 ms</td><td>9.6 ms</td><td>7.4x</td></tr>
+<tr><td>arrays scan get x100k (size 100k)</td><td>2508.5 ms</td><td>0.8 ms</td><td>2978.0x</td></tr>
+<tr><td>file write+read 44B x2000</td><td>35.1 ms</td><td>81.1 ms</td><td>0.4x</td></tr>
+<tr><td>startup (print hello)</td><td>1.5 ms</td><td>0.2 ms</td><td>6.7x</td></tr>
 </tbody></table></section>
+<p>Pmd Web <code>GET /api/hello</code>: <strong>2,948 req/s</strong> (p50 0.290 ms, p99 0.938 ms; single keep-alive connection, Python client, loopback). Verifier: a generated 100k-frame program checked in <strong>246 ms</strong> (~406k frames/s). <code>pmd build</code> compiles a small program to a static native binary in ~2 ms (8,200 B scalar-only, 98,312 B with the string runtime). Against Rust (<code>rustc -O</code>) Pmd native wins strings, startup, binary size and compile time, and loses fib, vector and small-array churn — see <code>benchmarks/RESULTS.md</code>.</p>
 
-<div class="notice"><b>솔직한 안내:</b> 이 페이지의 모든 수치는 <strong>참조 측정값</strong> Pmd 1.0.1과 함께 게시됩니다. <strong>이 중 어느 것도 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다.</strong> 이 수치는 참조 결과로 받아들이고, 독립적으로 검증된 Pmd 결과가 아니라는 점을 유의하세요. 중립 하드웨어에서의 재측정은 다음에서 추적합니다: <a href="/ko/roadmap/">로드맵</a>.</div>
+<div class="notice"><b>실측:</b> 위 표는 2026-12-12 공유 AMD EPYC VM에서 실행한 <code>benchmarks/bench.py</code> 기록입니다(5회 중 최고, 시작 시간 포함). 전체 표, 방법, 언어 간 비교(Rust/Node/Python; Go는 설치되지 않아 미측정)와 한계는 저장소의 <code>benchmarks/RESULTS.md</code>에 있습니다. 이 머신에서는 작은 차이(&lt;~20%)를 동률로 보며, 파일 I/O에서는 네이티브가 솔직히 패배합니다(0.4x).</div>
 <h2>필터-제곱-합: 1바이트, 4.72×</h2>
 <p>워크로드: 10,000,000개 f64 값(80MB) — filter &gt; 1000.0, square, sum. 바이트 2만 바꾸면(<code>schedule_hint</code>)의 경우:</p>
 <table>
@@ -113,6 +118,6 @@ pmd bench                         # Pmd-50 + service benchmarks</code></pre>
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

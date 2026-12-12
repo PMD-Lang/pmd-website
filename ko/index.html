@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/" class="active">홈</a>
 <a href="/ko/spec/">사양</a>
@@ -72,7 +72,7 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.1</span> <span class="badge green">첫 공개 릴리스</span> <span class="badge">112개 옵코드 ISA · 동결된 .pd v1.0</span></p>
+<p><span class="badge">Pmd 1.0.3</span> <span class="badge green">첫 공개 릴리스</span> <span class="badge">112개 옵코드 ISA · 동결된 .pd v1.0</span></p>
 <h1>Pmd (.pd) — AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어</h1>
 <p class="tagline">AI는 숫자로 생각하고 CPU는 바이너리를 실행합니다. 그런데 C, Go, Rust는 여전히 AI에게 인간의 텍스트를 입력하게 하고 컴파일러가 그 의미를 추측할 때까지 수 초를 기다리게 합니다. Pmd는 텍스트라는 중간자를 없앱니다. AI는 알고리즘, CPU 스케줄, 메모리 안전성 증명을 이미 담은 고정 16바이트 바이너리 명령어를 내보냅니다.</p>
 <div class="cta"><a class="btn" href="/ko/install/">Pmd 설치</a><a class="btn ghost" href="/ko/spec/">v1.0 사양 읽기</a><a class="btn ghost" href="/ko/isa/">112개 옵코드 ISA</a></div>
@@ -82,10 +82,13 @@
 <div class="stat"><b>112</b><span>동결된 옵코드, 0x01–0xd2</span></div>
 <div class="stat"><b>4</b><span>LLVM 없는 네이티브 타깃: Linux x86_64 / AArch64, macOS ARM64, Windows x86_64</span></div>
 <div class="stat"><b>11</b><span>표준 라이브러리 모듈, 새로운 옵코드 없음</span></div>
-<div class="stat"><b>11</b><span>AI 에이전트용 MCP 도구</span></div>
+<div class="stat"><b>8</b><span>AI 에이전트용 MCP 도구</span></div>
 </div>
 </section>
 
+
+<section class="card"><p><strong>Pmd 1.0.3 — 벤치마크와 AI 지원:</strong> 네이티브와 인터프리터의 실측 비교(5회 중 최고, 시작 시간 포함; 전체 방법과 한계는 <code>benchmarks/RESULTS.md</code>, 재현은 <code>python3 benchmarks/bench.py</code>): fib(27) <strong>22.4x</strong>, 문자열 <strong>10.7x</strong>, JSON <strong>2.1x</strong>, 벡터 <strong>1.8x</strong>, 파일 I/O에서는 네이티브가 <strong>패배</strong>(<strong>0.4x</strong>); Pmd Web은 <code>/api/hello</code>에서 <strong>2,948 req/s</strong>를 기록했고 검증기는 100k 프레임 프로그램을 <strong>246 ms</strong>에 검사했습니다. MCP 서버는 이제 <strong>8개 도구</strong>(<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>)와 구조화된 진단(안정적인 오류 코드, 프레임/줄 위치, 수정 힌트)을 제공하며, AI 에이전트용 <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code>, 실행 가능한 <code>examples/agent/</code>도 함께 제공합니다.</p></section>
+<section class="card"><p><strong>Pmd 1.0.3 — 에이전트 분석 도구:</strong> <code>pmd repair</code>는 깨진 프로그램을 구조화된 진단과 기계 판독 가능한 패치로 바꾸고, 안전한 수정(누락된 capability, 모호하지 않은 opcode/capability 오타)을 검증 통과까지 반복 적용합니다. <code>pmd audit</code>는 선언된 capability와 실제 사용, 모든 부작용 지점을 보고하고 CI용 allow/deny 정책 판정을 반환합니다. <code>pmd diff</code>는 정규화된 SHA-256 지문(주석과 SSA 이름 변경은 보이지 않음)으로 두 프로그램을 비교해 opcode/capability/시그니처 변경과 동작 위험 표시를 제공합니다. <code>pmd budget</code>은 실행 프레임 수(상수 루프 접기), 호출 깊이/횟수, arena 메모리를 예산과 비교합니다. 네 가지 모두 MCP 도구(총 12개)이기도 하며 <code>--json</code>과 CI 종료 코드를 지원하고, 분석 대상을 실행하지 않습니다.</p></section>
 <section class="workbench">
 <h2>실시간 .pd 바이너리 이미지 · 7개 SSA 노드 = 208바이트 → 884바이트 ELF64</h2>
 <p>아래의 16바이트 명령어 프레임을 클릭하면 비트, 검증기 증명, 트레이스를 디코딩할 수 있습니다. 이것은 다음의 정확한 프로그램입니다: <code>pmd new</code>: 다음을 합산합니다 <code>x²</code> 모든 <code>x &gt; 100.0</code> 4,096개 요소 f64 아레나에 대해. 검증된 결과: <strong>77,999,800</strong> — Tier 0와 네이티브 ELF64에서 동일합니다.</p>
@@ -165,7 +168,7 @@ $ pmd run
 
 <section>
 <h2>컬럼형 엔진에서 범용 언어로</h2>
-<p>Pmd 1.0.1은 완전한 기능 집합을 제공합니다. 112개 옵코드 동결 ISA, 구조적 제어 흐름과 함수, 리전 소유권, 검증된 모듈 링크, 권한 제어 OS I/O, 채널과 워커 태스크, C-ABI FFI와 공유 라이브러리, 11개 표준 라이브러리 모듈, LLVM 없는 네이티브 백엔드 4개, MCP 서버입니다. Rust/Go를 믿을 만하게 대체하기 위해 아직 부족한 패키지 관리자, WASI, 더 넓은 함수 arity, 더 두꺼운 표준 라이브러리, LSP/디버거 툴링, 독립적으로 재실행된 벤치마크는 다음에서 공개적으로 추적합니다: <a href="/ko/roadmap/">로드맵</a>.</p>
+<p>Pmd 1.0.3은 완전한 기능 집합을 제공합니다. 112개 옵코드 동결 ISA, 구조적 제어 흐름과 함수, 리전 소유권, 검증된 모듈 링크, 권한 제어 OS I/O, 채널과 워커 태스크, C-ABI FFI와 공유 라이브러리, 11개 표준 라이브러리 모듈, LLVM 없는 네이티브 백엔드 4개, MCP 서버입니다. Rust/Go를 믿을 만하게 대체하기 위해 아직 부족한 패키지 관리자, WASI, 더 넓은 함수 arity, 더 두꺼운 표준 라이브러리, LSP/디버거 툴링, 독립적으로 재실행된 벤치마크는 다음에서 공개적으로 추적합니다: <a href="/ko/roadmap/">로드맵</a>.</p>
 <div class="cta"><a class="btn" href="/ko/roadmap/">로드맵 보기</a><a class="btn ghost" href="/ko/about/">Pmd 소개</a></div>
 </section>
 
@@ -175,7 +178,7 @@ $ pmd run
 <details><summary>Pmd는 명령어당 약 5.8ns로 어떻게 Rust급 메모리 안전성을 검증할까?</summary><p>각 아레나는 버전 티켓을 가집니다. 공유 읽기는 <code>ReadLease</code>; 제자리 변경에는 <code>AffineConsume</code>으로, 버전을 올립니다. 오래된 티켓을 가진 이후 명령어는 단일 순방향 패스 중에 O(1)로 거부됩니다. 수 초가 걸리는 빌림 검사기 솔버는 없습니다.(참조 측정값.)</p></details>
 <details><summary>인간이 .pd를 손으로 쓰지 않는다면 팀은 Pmd 시스템을 어떻게 디버깅할까?</summary><p>인간은 규칙을 미리 정합니다. 데이터 스키마(<code>ArenaDescriptor</code>), 권한 스위치(<code>CapabilityMask</code>)와 승인 검사(<code>AssertContract</code>) — AI가 검증된 바이너리를 재생성하는 동안. <code>pmd decompile</code> 어떤 <code>.pd</code> 파일을 읽을 수 있는 <code>.pds</code> 텍스트, 그리고 <code>pmd trace</code> 매 단계마다 정확한 min, max, sum, NaN 개수를 출력합니다.</p></details>
 <details><summary>Pmd가 텍스트 언어를 대체하려는 것이라면, 왜 Pmd 툴체인은 Rust로 작성됐을까?</summary><p>모든 새 언어에는 부트스트랩 호스트 언어가 필요합니다. 첫 C 컴파일러는 어셈블리로, 첫 Rust 컴파일러는 OCaml로 작성됐습니다. Pmd 검증기, 엔진, ELF64 컴파일러는 의존성 없는 Rust로 작성됐으며 다음을 따릅니다: <code>#![forbid(unsafe_code)]</code>. 독립 실행형 <code>pmd</code> 바이너리가 설치되면 사용자와 에이전트는 <code>.pd</code> rustc, Cargo, LLVM 없이 프로그램을.</p></details>
-<details><summary>Pmd는 백엔드 및 시스템 소프트웨어에서 Rust와 Go를 대체할 수 있을까?</summary><p>그것이 명시된 목표이며, 1.0.1 기반은 이미 제어 흐름, 소유권, OS I/O, 동시성, FFI, 4개의 네이티브 백엔드를 다룹니다. 솔직한 부족함 — 패키지 관리, WASI, arity &gt; 4, 표준 라이브러리 폭, 에디터 툴링, 독립적으로 재측정된 벤치마크 — 은 다음에 나열돼 있습니다: <a href="/ko/roadmap/">로드맵</a>. Pmd 1.0.1은 아직 동등성을 주장하지 않습니다.</p></details>
+<details><summary>Pmd는 백엔드 및 시스템 소프트웨어에서 Rust와 Go를 대체할 수 있을까?</summary><p>그것이 명시된 목표이며, 1.0.3 기반은 이미 제어 흐름, 소유권, OS I/O, 동시성, FFI, 4개의 네이티브 백엔드를 다룹니다. 솔직한 부족함 — 패키지 관리, WASI, arity &gt; 4, 표준 라이브러리 폭, 에디터 툴링, 독립적으로 재측정된 벤치마크 — 은 다음에 나열돼 있습니다: <a href="/ko/roadmap/">로드맵</a>. Pmd 1.0.3은 아직 동등성을 주장하지 않습니다.</p></details>
 <details><summary>.pd 형식은 Pmd 버전 간에 안정적인가?</summary><p>그렇습니다. v1.0 형식 — 매직, 헤더, 프레임 레이아웃, 112개 옵코드 전체, 권한 비트, 트랩 코드 — 은 모든 v1.x 릴리스에 대해 영구적으로 동결됩니다. 마이너 릴리스는 이전에 할당되지 않은 옵코드, 증명 종류, 권한 비트만 추가할 수 있으며, 마이너 버전 바이트를 올려야 합니다. 호환되지 않는 변경은 메이저 버전 2가 필요합니다.</p></details>
 </section>
 
@@ -186,6 +189,6 @@ $ pmd run
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

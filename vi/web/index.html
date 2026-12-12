@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pmd Web — Xây dựng và triển khai website bằng Pmd (.pd)</title>
-<meta name="description" content="Pmd Web trong Pmd 1.0.1: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.">
+<meta name="description" content="Pmd Web trong Pmd 1.0.3: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — Xây dựng và triển khai website bằng Pmd (.pd)">
-<meta property="og:description" content="Pmd Web trong Pmd 1.0.1: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.">
+<meta property="og:description" content="Pmd Web trong Pmd 1.0.3: pmd new --web tạo project web, pmd serve/dev chạy mini framework .pds với file tĩnh, /health và API JSON — kèm hướng dẫn deploy VPS và giới hạn trung thực.">
 <meta property="og:url" content="https://pmdlang.com/vi/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -70,9 +70,9 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd Web</h1>
-<p><span class="badge green">Tính năng mới của Pmd 1.0.1</span></p>
+<p><span class="badge green">Tính năng mới của Pmd 1.0.3</span></p>
 <p>Pmd Web biến Pmd thành cách thực tế để xây dựng và phục vụ một website: một lệnh tạo sẵn project, và một mini framework viết bằng <code>.pds</code> phục vụ file tĩnh cùng API JSON. Không cần cài thêm web stack riêng — chính binary <code>pmd</code> build chương trình của bạn cũng chạy server.</p>
-<div class="notice"><b>Trạng thái:</b> Pmd Web là tính năng mới của Pmd 1.0.1, đã kiểm chứng bằng curl với <code>/</code>, <code>/health</code>, <code>/api/hello</code>, file tĩnh và phản hồi 404. Gói <code>.deb</code> và tarball Linux dùng ngay qua GitHub Releases khi repo public; Pmd chưa có trong kho apt chính thức của Ubuntu — xem trang <a href="/vi/install/">Cài đặt</a>.</div>
+<div class="notice"><b>Trạng thái:</b> Pmd Web là tính năng mới của Pmd 1.0.3, đã kiểm chứng bằng curl với <code>/</code>, <code>/health</code>, <code>/api/hello</code>, file tĩnh và phản hồi 404. Gói <code>.deb</code> và tarball Linux dùng ngay qua GitHub Releases khi repo public; Pmd chưa có trong kho apt chính thức của Ubuntu — xem trang <a href="/vi/install/">Cài đặt</a>.</div>
 <h2>1. Tạo project web</h2>
 <pre><code>pmd new --web my_site
 cd my_site
@@ -117,12 +117,12 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>Giữ server chạy bằng systemd với unit <code>pmd-website.service</code> có sẵn, hoặc đặt Nginx phía trước làm reverse proxy về <code>127.0.0.1:8080</code>.</li>
 <li>Kiểm chứng bằng curl: <code>/</code>, <code>/health</code> và <code>/api/hello</code>.</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.1_amd64.deb
-pmd --version   # pmd 1.0.1
+<pre><code>sudo apt install ./pmd_1.0.3_amd64.deb
+pmd --version   # pmd 1.0.3
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>Bind trực tiếp vào cổng 80 cần capability <code>CAP_NET_BIND_SERVICE</code>; cách đơn giản hơn là để Nginx giữ cổng 80/443 (và TLS) rồi reverse-proxy về Pmd ở cổng 8080.</p>
 <h2>6. Giới hạn trung thực</h2>
-<p>Pmd Web 1.0.1 là mini framework, chưa phải nền tảng web đầy đủ. Hãy biết các giới hạn này trước khi dựa vào nó:</p>
+<p>Pmd Web 1.0.3 là mini framework, chưa phải nền tảng web đầy đủ. Hãy biết các giới hạn này trước khi dựa vào nó:</p>
 <ul>
 <li>Đơn luồng và blocking: request được xử lý lần lượt từng cái một.</li>
 <li>Không có TLS — kết thúc HTTPS tại Nginx hoặc reverse proxy khác.</li>
@@ -142,6 +142,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

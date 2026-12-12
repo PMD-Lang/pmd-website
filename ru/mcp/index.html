@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP-сервер — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 11 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
+<meta name="description" content="pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 8 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="MCP-сервер — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 11 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
+<meta property="og:description" content="pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 8 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
 <meta property="og:url" content="https://pmdlang.com/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>MCP-сервер — <code>pmd mcp</code></h1>
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">11 инструментов</span> <span class="badge">14 ресурсов</span></p>
+<section class="card"><h2>Pmd 1.0.3 — MCP: 12 инструментов, структурированная диагностика, llms/AGENTS</h2><p>MCP-сервер теперь предоставляет <strong>12 инструментов</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) со структурированной диагностикой (стабильный код ошибки, позиция кадра/строки, подсказка по исправлению), а также <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> и запускаемые примеры <code>examples/agent/</code> для ИИ-агентов.</p></section>
+<section class="card"><p><strong>Pmd 1.0.3 — инструменты анализа для агентов:</strong> <code>pmd repair</code> превращает сломанную программу в структурированную диагностику и машиночитаемые патчи, применяя безопасные исправления (отсутствующая capability, однозначная опечатка в opcode/capability) в цикле до успешной верификации; <code>pmd audit</code> отчитывается о заявленных и реально используемых capability и каждой точке эффекта, с вердиктом политики allow/deny для CI; <code>pmd diff</code> сравнивает две программы по каноническому отпечатку SHA-256 (комментарии и переименования SSA невидимы), показывая изменения opcode/capability/сигнатур и флаги риска поведения; <code>pmd budget</code> оценивает выполняемые кадры (константные циклы свёрнуты), глубину/число вызовов и память arena относительно бюджетов вызывающего. Все четыре — также MCP-инструменты (всего 12), поддерживают <code>--json</code> и коды выхода для CI и никогда не выполняют анализируемую программу.</p></section>
+
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">12 инструментов</span> <span class="badge">ресурсов</span></p>
 <p><code>pmd mcp</code> — это stdio MCP-сервер без зависимостей, который подключается напрямую к клиентам ИИ-агентов (Claude Code, Cursor, MCP-совместимые среды). Агенты собирают, проверяют, тестируют, автонастраивают и компилируют <code>.pd</code> программы, не покидая разговор, — и каждая операция проходит через тот же верификатор O(N), что и CLI. Манифест сервера опубликован по адресу <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Конфигурация</h2>
 <pre><code>{
@@ -84,35 +87,39 @@
   }
 }</code></pre>
 <div class="notice"><b>Примечание:</b> <code>pmd mcp</code> не имеет <code>--help</code> флаг — это stdio-сервер, блокирующийся в ожидании stdin. Настройте его в MCP-клиенте; не запускайте его напрямую в терминале.</div>
-<h2>11 инструментов</h2>
+<h2>12 инструментов</h2>
 <table>
 <tr><th>Инструмент</th><th>Что делает</th></tr>
-<tr><td><code>pmd_isa_reference</code></td><td>Читайте встроенную карту ISA из 112 опкодов, фильтруйте по теме или имени опкода или проверяйте любой из 11 модулей стандартной библиотеки с готовыми шаблонами вызывающего кода.</td></tr>
-<tr><td><code>pmd_assemble_and_verify</code></td><td>Собирает <code>.pds</code> текст в <code>.pd</code> бинарник и запускает верификатор O(N) (&lt; 0,1 мс). Режимы: executable / module; вывод text / JSON.</td></tr>
-<tr><td><code>pmd_diagnose_and_repair_hint</code></td><td>Возвращает детерминированную JSON-диагностику со стабильным <code>PMD-E*</code> код, ожидаемый/фактический контекст, подсказка по исправлению и конкретный <code>.pds</code> пример исправления.</td></tr>
-<tr><td><code>pmd_link_modules</code></td><td>Проверяет и детерминированно линкует 1–32 <code>.pds</code> модулей (stdlib можно подставить в начало), с запретом повышения возможностей; поддерживает линковку разделяемых библиотек (<code>PDFX</code>) линковка и <code>.pd</code> вывод в файл.</td></tr>
-<tr><td><code>pmd_decompile_and_inspect</code></td><td>Декодирует, проверяет и декомпилирует без потерь (<code>.pds</code>) или дизассемблировать (таблица NodeFrame) <code>.pd</code> бинарник из hex, пути или <code>.pds</code> исходник.</td></tr>
-<tr><td><code>pmd_test_differential</code></td><td>Доказывает Tier 0 == нативный AOT (структурированные программы) или эквивалентность Tier 0/1/2 на синтетических аренах (колоночные конвейеры). Принимает <code>.pds</code>, <code>.pd</code> путь или hex.</td></tr>
-<tr><td><code>pmd_autotune_schedule</code></td><td>Перебирает AutoL1Tile / SimdStream / MultiCore на синтетических аренах и возвращает настроенный <code>.pds</code>.</td></tr>
-<tr><td><code>pmd_compile_standalone</code></td><td>Компилирует в автономный нативный исполняемый файл (Linux ELF64, macOS Mach-O 64, Windows PE32+ .exe) или разделяемую библиотеку C-ABI, опционально с C-заголовком.</td></tr>
-<tr><td><code>pmd_trace</code></td><td>Трассировка по белому ящику: min, max, sum/trues, счётчики NaN/Inf и образцы на узел.</td></tr>
-<tr><td><code>pmd_cas_intrinsics</code></td><td>Список проверенных 64-битных контентно-адресуемых интринсиков (сортировка I64, hash join, group-by, U8 SIMD-скан).</td></tr>
-<tr><td><code>pmd_report_issue</code></td><td>Репортёр issue с подтверждением (по умолчанию предпросмотр; для отправки нужны совпадающий токен и явное подтверждение).</td></tr>
+<tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
+<tr><td><code>run</code></td><td>Verify and execute in the interpreter; printed lines and duration.</td></tr>
+<tr><td><code>inspect</code></td><td>Counts, call limits, capabilities, function table.</td></tr>
+<tr><td><code>fmt</code></td><td>Format <code>.pds</code> source; formatted text and whether it changed.</td></tr>
+<tr><td><code>decompile</code></td><td>Re-assemblable <code>.pds</code> listing of a program.</td></tr>
+<tr><td><code>new</code></td><td>Scaffold a hello/web/lambda project; returns the files, or writes them to an explicit path.</td></tr>
+<tr><td><code>benchmark</code></td><td>Time interpreter vs native; min/median/mean ms, compile time, binary size, output match, median speedup.</td></tr>
+<tr><td><code>explain</code></td><td>Explain a program (functions, capabilities, limits, opcode mix) or an error (stable code, frame/line, fix hint).</td></tr>
+<tr><td><code>repair</code></td><td>Цикл ремонта: диагностика + машиночитаемые патчи; безопасные исправления применяются до верификации.</td></tr>
+<tr><td><code>audit</code></td><td>Аудит capability: заявленные и используемые, точки эффекта, вердикт политики allow/deny.</td></tr>
+<tr><td><code>diff</code></td><td>Семантический diff по каноническому отпечатку SHA-256, с флагами риска поведения.</td></tr>
+<tr><td><code>budget</code></td><td>Статическая оценка бюджета: выполняемые кадры, глубина/число вызовов, память arena и бюджеты.</td></tr>
 </table>
-<h2>Встроенные ресурсы (14)</h2>
+<h2>Встроенные ресурсы </h2>
 <ul>
-<li><code>pmd://spec/isa-card</code> — полная карта ISA из 112 опкодов.</li>
-<li><code>pmd://spec/diagnostics</code> — <code>PMD-E001..PMD-E093</code> руководство по диагностике и цикл исправления.</li>
-<li><code>pmd://stdlib/catalog</code> — резюме всех 11 модулей стандартной библиотеки.</li>
-<li><code>pmd://stdlib/{vec,string,hashmap,io,http,sqlite,slab,json_tape,http_client,ws_frame,tls}</code> — дословно <code>.pds</code> исходник каждого модуля.</li>
+<li><code>pmd://spec</code> — the full specification (SPEC.md, embedded).</li>
+<li><code>pmd://readme</code> — README.md (English + Vietnamese, embedded).</li>
+<li><code>pmd://opcodes</code> — all 112 opcodes with byte codes and required capabilities.</li>
+<li><code>pmd://llms</code> / <code>pmd://llms-full</code> — llms.txt / llms-full.txt agent references.</li>
+<li><code>pmd://agents</code> — AGENTS.md: how to write correct <code>.pds</code>, common errors and fixes.</li>
+<li><code>pmd://examples/*</code> and <code>pmd://examples/agent/{hello,web_handler,json_api,file_io}</code> — bundled runnable examples.</li>
 </ul>
 <h2>Типичный рабочий процесс агента</h2>
-<pre><code>1. pmd_isa_reference(topic="isa_card")            # learn the format
-2. pmd_assemble_and_verify(pds_source="...")       # verify the draft
-3. pmd_diagnose_and_repair_hint(...)              # fix PMD-E* errors in one turn
-4. pmd_test_differential(...)                     # prove Tier 0 == AOT
-5. pmd_compile_standalone(...)                    # ship a native binary</code></pre>
-<p>Большие линковки стандартной библиотеки могут превышать встроенные буферы вывода инструментов: предпочитайте копирование без токенов <code>.pd</code> передача — <code>pmd_link_modules(output_pd_path=…)</code>, затем передайте <code>.pd</code> путь для тестирования / компиляции / трассировки.</p>
+<pre><code>1. read pmd://agents + pmd://opcodes   # ground before writing
+2. check(source=...)                  # assemble + verify the draft
+3. explain(error=...)                 # stable code, frame/line, fix hint
+4. run(source=...)                    # execute and compare output
+5. benchmark(source=...)              # interpreter vs native timing
+6. new(template="web", path=...)      # scaffold when shipping</code></pre>
+<p>Failed tool calls return <code>structuredContent</code> with <code>ok: false</code>, a stable diagnostic <code>code</code> (e.g. <code>PMD_CAPABILITY</code>, <code>PMD_SSA_ORDER</code>), <code>frame</code>/<code>line</code> position and a fix <code>hint</code> — apply the hint instead of retrying blindly. Prompts: <code>write-program</code>, <code>review-program</code>, <code>explain-program</code>, <code>fix-program</code>.</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -121,6 +128,6 @@
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.3 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

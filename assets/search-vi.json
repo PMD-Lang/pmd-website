@@ -37,7 +37,7 @@
  },
  {
   "t": "Cài đặt Pmd",
-  "d": "Cài Pmd 1.0.1 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.",
+  "d": "Cài Pmd 1.0.3 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.",
   "u": "/vi/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -61,13 +61,13 @@
  },
  {
   "t": "Lộ trình",
-  "d": "Lộ trình Pmd: tính năng đã có trong 1.0.1 và các giai đoạn Pmd 1–5 (phát hành, packaging, stdlib, tooling, proof).",
+  "d": "Lộ trình Pmd: tính năng đã có trong 1.0.3 và các giai đoạn Pmd 1–5 (phát hành, packaging, stdlib, tooling, proof).",
   "u": "/vi/roadmap/",
   "k": "roadmap milestones phases"
  },
  {
   "t": "Thay đổi",
-  "d": "Nhật ký thay đổi Pmd: 1.0.1 là bản phát hành công khai đầu tiên.",
+  "d": "Nhật ký thay đổi Pmd: 1.0.3 là bản phát hành công khai đầu tiên.",
   "u": "/vi/changelog/",
   "k": "changelog release history"
  },

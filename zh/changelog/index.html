@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 — Pmd (.pd)</title>
-<meta name="description" content="Pmd 更新日志：1.0.1 首个公开版本。">
+<meta name="description" content="Pmd 更新日志：1.0.2 首个公开版本。">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="更新日志 — Pmd (.pd)">
-<meta property="og:description" content="Pmd 更新日志：1.0.1 首个公开版本。">
+<meta property="og:description" content="Pmd 更新日志：1.0.2 首个公开版本。">
 <meta property="og:url" content="https://pmdlang.com/zh/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.1</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -71,7 +71,10 @@
 <main id="main"><div class="wrap">
 
 <h1>更新日志</h1>
-<section class="card"><h2>[1.0.1] — 2026-12-12 — Clean-room core</h2>
+<section class="card"><h2>[1.0.3] — 2026-12-12 — Agent analysis tools</h2><p><strong>Pmd 1.0.3——智能体分析工具：</strong> <code>pmd repair</code> 将出错程序转化为结构化诊断和机器可读的补丁，自动应用安全修复（缺失能力声明、无歧义的操作码/能力名拼写错误）并循环至验证通过；<code>pmd audit</code> 报告声明与实际使用的能力及每个副作用点，并给出 allow/deny 策略判定供 CI 使用；<code>pmd diff</code> 用规范化 SHA-256 指纹（注释与 SSA 重命名不可见）比较两个程序，列出操作码/能力/签名变化与行为风险标记；<code>pmd budget</code> 估算执行帧数（折叠常量循环）、调用深度/次数与 arena 内存并与调用方预算比较。四者也都是 MCP 工具（共 12 个），支持 <code>--json</code> 与 CI 退出码，且从不执行被分析的程序。</p></section>
+<section class="card"><h2>[1.0.2] — 2026-12-12 — Benchmarks + AI support</h2><p><strong>Pmd 1.0.2——基准测试与 AI 支持：</strong>实测原生代码与解释器对比（5 次运行取最佳，含启动时间；完整方法与局限见 <code>benchmarks/RESULTS.md</code>，可用 <code>python3 benchmarks/bench.py</code> 复现）：fib(27) <strong>22.4x</strong>、字符串 <strong>10.7x</strong>、JSON <strong>2.1x</strong>、向量 <strong>1.8x</strong>，而原生代码在文件 I/O 上<strong>落败</strong>（<strong>0.4x</strong>）；Pmd Web 的 <code>/api/hello</code> 达到 <strong>2,948 req/s</strong>，验证器在 <strong>246 ms</strong> 内检查了 100k 帧程序。MCP 服务器现提供 <strong>8 个工具</strong>（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>），带结构化诊断（稳定的错误代码、帧/行位置、修复提示），另有 <code>llms.txt</code>、<code>llms-full.txt</code>、<code>AGENTS.md</code> 以及可运行的 <code>examples/agent/</code> 示例，供 AI 智能体使用。</p></section>
+
+<section class="card"><h2>[1.0.2] — 2026-12-12 — Clean-room core</h2>
 <ul><li>112 opcodes; .pd binary format v1.2 (v1.0/v1.1 files still decode).</li>
 <li>Full native AOT compiler: all 112 opcodes on x86_64 and AArch64, SIMD vector codegen (SSE2/NEON).</li>
 <li>Closures, module globals/constants, result_i64, capability-gated C-ABI FFI.</li>
@@ -79,8 +82,8 @@
 <li>Package manager with path/registry/git dependencies and checksum lockfile; MCP resources/prompts; LSP completion/hover/definition; frame debugger; AWS Lambda runtime.</li>
 <li>Release packages: .deb and Linux tarballs for x86_64 and AArch64 via GitHub Releases, plus install.sh.</li></ul></section>
 
-<p>Pmd 二进制格式、验证器、执行引擎与原生 AOT 编译器的所有重要变更。Pmd 1.0.1 是首个公开版本。</p>
-<h2>[1.0.1] — 2026-12-11 — 首个公开版本</h2>
+<p>Pmd 二进制格式、验证器、执行引擎与原生 AOT 编译器的所有重要变更。Pmd 1.0.2 是首个公开版本。</p>
+<h2>[1.0.2] — 2026-12-11 — 首个公开版本</h2>
 <ul>
 <li><strong>已冻结的 v1.0 二进制格式</strong>：112 条操作码（0x01–0xd2）、14 种 ProofRuleKind， <code>PD_MAGIC</code>, <code>.pd</code> / <code>.pds</code> 文件，第 5a–5d 节（<code>const_data</code>, <code>PDMK</code>, <code>PDFF</code>, <code>PDFX</code>).</li>
 <li><strong>工具链</strong>: <code>pmd</code> CLI (<code>new/check/link/build/run/autotune/trace/inspect/decompile/report-issue/version</code>), <code>pmd mcp</code> 服务器（11 个工具、14 个资源）， <code>pmd bench</code> （基准测试 + 模糊测试）。</li>
@@ -101,6 +104,6 @@
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.1 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.2 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>
