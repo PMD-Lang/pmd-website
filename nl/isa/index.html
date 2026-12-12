@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>ISA-referentiekaart — 112 opcodes</h1>
-<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">binair formaat versie 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span></p>
-<p>Pmd 1.0.5 gebruikt het binair formaat versie 1.2 (magic <code>PMDC</code>). Elke instructie is een vast frame van 16 bytes in SSA-vorm: de doelslot is de eigen index van het frame, en operanden mogen alleen eerdere frames van hetzelfde segment (functielichaam of main) refereren. De tabel lijst alle 112 opcodes, 0x01–0xd2, gegroepeerd als in SPEC.md, met de capability van elke effect-opcode.</p>
+<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">binair formaat versie 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span></p>
+<p>Pmd 1.0.6 gebruikt het binair formaat versie 1.2 (magic <code>PMDC</code>). Elke instructie is een vast frame van 16 bytes in SSA-vorm: de doelslot is de eigen index van het frame, en operanden mogen alleen eerdere frames van hetzelfde segment (functielichaam of main) refereren. De tabel lijst alle 112 opcodes, 0x01–0xd2, gegroepeerd als in SPEC.md, met de capability van elke effect-opcode.</p>
 <p>Frame-indeling: byte 0 opcode, byte 1 resultaat-lane, byte 2 flags, byte 3 gereserveerd, bytes 4–7 frame-index bron A (i32, -1 = geen), bytes 8–11 bron B, bytes 12–15 immediate (index, derde operand of sprongdoel). Alle gehele getallen zijn little-endian.</p>
 <div class="toc"><strong>Groep</strong><ul><li><a href="#g-core">Constanten, arena en functies — 0x01–0x0b (11)</a></li><li><a href="#g-arith">Rekenkunde — 0x10–0x1b (9)</a></li><li><a href="#g-cmp">Vergelijking — 0x20–0x25 (6)</a></li><li><a href="#g-select">Selectie en reductie — 0x30–0x41 (4)</a></li><li><a href="#g-print">Assertions en afdrukken — 0x50–0x52 (3)</a></li><li><a href="#g-control">Controleflow — 0x60–0x63 (4)</a></li><li><a href="#g-strings">Strings en bytes — 0x70–0x82 (19)</a></li><li><a href="#g-arrays">Arrays — 0x88–0x8e (7)</a></li><li><a href="#g-convert">Conversies en logica — 0x90–0x94 (5)</a></li><li><a href="#g-json">JSON — 0xa0–0xb0 (17)</a></li><li><a href="#g-stdlib">Tijd, willekeur en bestands-I/O — 0xb8–0xc0 (9)</a></li><li><a href="#g-routing">Routinghelpers — 0xc1–0xc4 (4)</a></li><li><a href="#g-closure">Closures, globals, result en FFI — 0xc5–0xd2 (14)</a></li></ul></div>
 <p><label>Opcodes filteren: <input id="isa-filter" class="filter-input" type="search" placeholder="const_f64, 0x63, json…"></label></p>
@@ -125,6 +125,6 @@ document.getElementById('isa-filter').addEventListener('input',function(e){var q
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

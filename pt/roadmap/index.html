@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Roteiro — Pmd (.pd)</title>
-<meta name="description" content="O Pmd 1.0.5 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.">
+<meta name="description" content="O Pmd 1.0.6 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.">
 <link rel="canonical" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Roadmap — Pmd (.pd)">
-<meta property="og:description" content="O Pmd 1.0.5 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.">
+<meta property="og:description" content="O Pmd 1.0.6 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.">
 <meta property="og:url" content="https://pmdlang.com/roadmap/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Saltar para o conteúdo</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/pt/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/pt/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/pt/">Início</a>
 <a href="/pt/spec/">Espec.</a>
@@ -71,9 +71,9 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Roteiro</h1>
-<p>O Pmd 1.0.5 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.</p>
-<h2>Entregado no 1.0.5</h2>
-<table><tr><th>Grupo</th><th>Significado</th></tr><tr><td><strong>Linguagem</strong></td><td>112 opcodes, formato binário versão 1.2 (magia PMDC), quadros SSA de 16 bytes, vias tipadas, closures, globais, result_i64, FFI controlado por capabilities.</td></tr><tr><td><strong>Verificador</strong></td><td>Uma passagem para frente: ordem SSA, segmentos, vias, assinaturas, limites, capabilities. Certificados de prova e repetição determinística (1.0.4); análise repair/audit/diff/budget (1.0.3).</td></tr><tr><td><strong>Backends</strong></td><td>Interpretador mais AOT nativo Linux ELF64 para x86_64 e AArch64, os 112 opcodes, sem LLVM. Geração de código vetor SIMD e heap huge-page no 1.0.5.</td></tr><tr><td><strong>Agentes</strong></td><td>Servidor MCP com 16 ferramentas, recursos e prompts integrados; llms.txt / llms-full.txt; AGENTS.md.</td></tr><tr><td><strong>Ecossistema</strong></td><td>Pmd Web (HTTP/1.1, keep-alive, gzip), runtime personalizado Lambda, pacotes (path/registry/git, lockfile com soma de verificação), formatador, LSP, depurador de quadros.</td></tr></table>
+<p>O Pmd 1.0.6 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.</p>
+<h2>Entregado no 1.0.6</h2>
+<table><tr><th>Grupo</th><th>Significado</th></tr><tr><td><strong>Linguagem</strong></td><td>112 opcodes, formato binário versão 1.2 (magia PMDC), quadros SSA de 16 bytes, vias tipadas, closures, globais, result_i64, FFI controlado por capabilities.</td></tr><tr><td><strong>Verificador</strong></td><td>Uma passagem para frente: ordem SSA, segmentos, vias, assinaturas, limites, capabilities. Certificados de prova e repetição determinística (1.0.4); análise repair/audit/diff/budget (1.0.3).</td></tr><tr><td><strong>Backends</strong></td><td>Interpretador mais AOT nativo Linux ELF64 para x86_64 e AArch64, os 112 opcodes, sem LLVM. Geração de código vetor SIMD e heap huge-page no 1.0.6.</td></tr><tr><td><strong>Agentes</strong></td><td>Servidor MCP com 16 ferramentas, recursos e prompts integrados; llms.txt / llms-full.txt; AGENTS.md.</td></tr><tr><td><strong>Ecossistema</strong></td><td>Pmd Web (HTTP/1.1, keep-alive, gzip), runtime personalizado Lambda, pacotes (path/registry/git, lockfile com soma de verificação), formatador, LSP, depurador de quadros.</td></tr></table>
 <h2>A seguir</h2>
 <ul><li>Assinaturas genéricas de closure e result.</li><li>Um alocador que libera e dispatch AVX2 para código AOT.</li><li>Serviço web compilado AOT (hoje o laço hospedeiro é interpretado).</li><li>Faixas de versões de pacotes, registro hospedado e namespaces por pacote.</li><li>LSP renomear/referências/sincronização incremental; transporte HTTP MCP; streaming Lambda e verificação AWS real.</li><li>HTTP/2 e WebSocket (hoje: proxy reverso para TLS e HTTP/2).</li></ul>
 <h2>Não-objetivos</h2>
@@ -85,6 +85,6 @@
 <div><h4>Projeto</h4><ul><li><a href="/pt/roadmap/">Roteiro</a></li><li><a href="/pt/changelog/">Changelog</a></li><li><a href="/pt/benchmark/">Benchmarks</a></li><li><a href="/pt/whitepaper/">Whitepaper</a></li><li><a href="/pt/about/">Licença e atribuição</a></li></ul></div>
 <div><h4>Contato</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código-fonte</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

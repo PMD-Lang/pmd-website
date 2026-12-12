@@ -5,7 +5,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://pmdlang.com"
-VER = "1.0.5"
+VER = "1.0.6"
 
 LOCALES = [
     ("en", "English", ""), ("vi", "Tiếng Việt", "vi"), ("zh", "中文", "zh"),

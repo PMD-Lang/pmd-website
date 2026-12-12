@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>更新日志 — Pmd (.pd)</title>
-<meta name="description" content="Pmd 更新日志：1.0.5 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。">
+<meta name="description" content="Pmd 更新日志：1.0.6 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="更新日志 — Pmd (.pd)">
-<meta property="og:description" content="Pmd 更新日志：1.0.5 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。">
+<meta property="og:description" content="Pmd 更新日志：1.0.6 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。">
 <meta property="og:url" content="https://pmdlang.com/zh/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -72,6 +72,7 @@
 <main id="main"><div class="wrap">
 
 <h1>更新日志</h1>
+<section class="card"><h2>[1.0.6] — 2026-12-12</h2><p><strong>Pmd 1.0.6 — vector、JSON 与小数组性能：</strong>AVX2 运行时分发（CPUID/OSXSAVE/XCR0）带 SSE2 回退，并融合 binop/binop/cmp/select_zero/reduce_sum 链（单循环、无中间向量；AArch64 用 NEON），同一会话内 vector 原生 220.5 → 7.8 ms，以 7.5 ms 为 11 语言表中最快。JSON 在原生运行时获得零拷贝字符串切片、分块 stringify、整数快速路径和 O(1) 存储深度，解释器获得 Arc 共享值与死源移动（JSON 解释器同一会话 575.8 → ~290 ms）。源可证明已死时数组原地 set，小型非逃逸数组使用 128 字节栈 scratch（arrays 原生同一会话 12.2 → 7.1 ms）。独立 AVX2 cmp/select_zero 尚未单独发出。.pd 二进制格式版本 1.2、112 个 opcode 和 16 个 MCP 工具不变。</p></section>
 <section class="card"><h2>[1.0.5] — 2026-12-12 — 11 语言基准测试与优化</h2><p><strong>Pmd 1.0.5 — 11 语言基准测试与优化:</strong> 同一组工作负载现已在 Pmd（解释器 + 原生）、Rust、Go、C、C++、Java、Zig、Node、Deno、Bun 和 Python 上运行（best-of-5，含启动时间，输出已交叉核对；完整表格见基准测试页）。原生文件 I/O：44B 写入+读取 x2000 从 81.1 ms（0.4x）降至 30.2 ms——仅次于 Zig（28.7），领先 Rust（31.3）、C（34.1）、解释器（38.0）和 Go（53.2）。解释器数组扫描从 2,508.5 ms 降至 17.2 ms（约 146x；读取时不再克隆数组）。AOT 有效性检查消除加上栈参数列表，使原生 fib(27) 从 20.4 ms 降至 4.9 ms。HTTP 直接处理程序将 Pmd Web 的 <code>/api/hello</code> 从 3,244 提升到 9,564 req/s（Go <code>net/http</code> 为 10,531——Go 在三个端点上仍更快，最接近的是 <code>/health</code>，10,201 对 11,064）。另外新增：<code>rep movsb</code> 块拷贝和向量展开（后者不宣称有实测收益）。验证器在 133.7 ms 内检查了 100k 帧。 编译时间：<code>pmd build</code> 用 <strong>2.4 ms</strong> 将 fib 编译为 4,104 字节的二进制文件，相比 rustc 0.12 s、go build 0.09 s、gcc 0.09 s 和 zig 24.05 s。</p><p>网站：全部 169 页支持浅色/深色主题（页眉切换、记住选择、默认跟随系统），ISA、Spec、Stdlib 与 Whitepaper 页已按当前规范以全部 12 种语言重写。</p></section>
 <section class="card"><h2>[1.0.4] — 2026-12-12 — Proof certificates + deterministic replay</h2><p><strong>Pmd 1.0.4 — 证明证书与确定性重放:</strong> <code>pmd certify</code> 为已验证程序签发 JSON 证明证书（规范指纹、.pd 文件的 SHA-256、声明与实际使用的能力、效应位置、限制、验证器版本、摘要封印）；<code>pmd verify-cert</code> 通过重新验证程序并重算每个字段来独立检查，因此篡改、换成其他程序或提高限制都会被发现并以 exit 1 失败。它不是密码学签名——没有密钥，任何人都能为真正通过验证的程序签发证书，但证书无法对其他程序、能力集合或限制生效。<code>pmd record</code> 将每个 clock/random/file/FFI/print 效应记录到哈希链式记录中（包括通过 <code>--call</code> 调用的处理程序）；<code>pmd replay</code> 使用已记录的输出重跑，不读取时钟/RNG、不触碰文件、不调用 FFI，出现分歧时 exit 1。重放仅支持解释器（原生二进制不支持 record/replay），且记录包含效应数据，应视为敏感信息。四者也都是 MCP 工具——共 16 个（新增 <code>certify</code>、<code>verify_cert</code>、<code>record</code>、<code>replay</code>）。</p></section>
 <section class="card"><h2>[1.0.3] — 2026-12-12 — Agent analysis tools</h2><p><strong>Pmd 1.0.3——智能体分析工具：</strong> <code>pmd repair</code> 将出错程序转化为结构化诊断和机器可读的补丁，自动应用安全修复（缺失能力声明、无歧义的操作码/能力名拼写错误）并循环至验证通过；<code>pmd audit</code> 报告声明与实际使用的能力及每个副作用点，并给出 allow/deny 策略判定供 CI 使用；<code>pmd diff</code> 用规范化 SHA-256 指纹（注释与 SSA 重命名不可见）比较两个程序，列出操作码/能力/签名变化与行为风险标记；<code>pmd budget</code> 估算执行帧数（折叠常量循环）、调用深度/次数与 arena 内存并与调用方预算比较。四者也都是 MCP 工具（共 12 个），支持 <code>--json</code> 与 CI 退出码，且从不执行被分析的程序。</p></section>

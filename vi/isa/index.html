@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Thẻ tham chiếu ISA — 112 opcode</h1>
-<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">định dạng nhị phân phiên bản 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span></p>
-<p>Pmd 1.0.5 dùng định dạng nhị phân phiên bản 1.2 (magic <code>PMDC</code>). Mỗi lệnh là một frame cố định 16 byte dạng SSA: ô đích là chính chỉ số của frame, và toán hạng chỉ được tham chiếu các frame trước đó trong cùng một segment (thân hàm hoặc main). Bảng dưới liệt kê đủ 112 opcode, 0x01–0xd2, nhóm theo SPEC.md, kèm capability mà mỗi opcode hiệu ứng yêu cầu.</p>
+<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">định dạng nhị phân phiên bản 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span></p>
+<p>Pmd 1.0.6 dùng định dạng nhị phân phiên bản 1.2 (magic <code>PMDC</code>). Mỗi lệnh là một frame cố định 16 byte dạng SSA: ô đích là chính chỉ số của frame, và toán hạng chỉ được tham chiếu các frame trước đó trong cùng một segment (thân hàm hoặc main). Bảng dưới liệt kê đủ 112 opcode, 0x01–0xd2, nhóm theo SPEC.md, kèm capability mà mỗi opcode hiệu ứng yêu cầu.</p>
 <p>Bố cục frame: byte 0 opcode, byte 1 lane kết quả, byte 2 flags, byte 3 dự trữ, byte 4–7 chỉ số frame nguồn A (i32, -1 = không có), byte 8–11 nguồn B, byte 12–15 immediate (chỉ số, toán hạng thứ ba, hoặc đích nhảy). Mọi số nguyên đều little-endian.</p>
 <div class="toc"><strong>Nhóm</strong><ul><li><a href="#g-core">Hằng số, arena và hàm — 0x01–0x0b (11)</a></li><li><a href="#g-arith">Số học — 0x10–0x1b (9)</a></li><li><a href="#g-cmp">So sánh — 0x20–0x25 (6)</a></li><li><a href="#g-select">Lựa chọn và rút gọn — 0x30–0x41 (4)</a></li><li><a href="#g-print">Kiểm tra và in — 0x50–0x52 (3)</a></li><li><a href="#g-control">Luồng điều khiển — 0x60–0x63 (4)</a></li><li><a href="#g-strings">Chuỗi và bytes — 0x70–0x82 (19)</a></li><li><a href="#g-arrays">Mảng — 0x88–0x8e (7)</a></li><li><a href="#g-convert">Chuyển đổi và logic — 0x90–0x94 (5)</a></li><li><a href="#g-json">JSON — 0xa0–0xb0 (17)</a></li><li><a href="#g-stdlib">Thời gian, random và file I/O — 0xb8–0xc0 (9)</a></li><li><a href="#g-routing">Helper định tuyến — 0xc1–0xc4 (4)</a></li><li><a href="#g-closure">Closure, global, result và FFI — 0xc5–0xd2 (14)</a></li></ul></div>
 <p><label>Lọc opcode: <input id="isa-filter" class="filter-input" type="search" placeholder="const_f64, 0x63, json…"></label></p>
@@ -125,6 +125,6 @@ document.getElementById('isa-filter').addEventListener('input',function(e){var q
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

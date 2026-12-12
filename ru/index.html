@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/ru/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/" class="active">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -72,11 +72,11 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.5</span> <span class="badge green">Первый публичный релиз</span> <span class="badge">ISA 112 опкодов · бинарный формат версии 1.2</span></p>
+<p><span class="badge">Pmd 1.0.6</span> <span class="badge green">Первый публичный релиз</span> <span class="badge">ISA 112 опкодов · бинарный формат версии 1.2</span></p>
 <h1>Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов</h1>
 <p class="tagline">ИИ-агенты выдают фиксированные бинарные инструкции SSA 16 байт — типизированные полосы, объявленные capability, ограниченная рекурсия — статически верифицируемые перед выполнением, затем исполняемые в интерпретаторе или компилируемые в автономные файлы Linux.</p>
 <div class="cta"><a class="btn" href="/ru/install/">Установить Pmd</a><a class="btn ghost" href="/ru/spec/">Читать спецификацию v1.2</a><a class="btn ghost" href="/ru/isa/">ISA из 112 опкодов</a></div>
-<div class="stats"><div class="stat"><b>133,7 мс</b><span>время верификатора для программы из 100k кадров (измерение 1.0.5)</span></div><div class="stat"><b>16 байт</b><span>один фиксированный кадр инструкции SSA</span></div><div class="stat"><b>112</b><span>опкодов, 0x01–0xd2, бинарный формат версии 1.2</span></div><div class="stat"><b>2</b><span>нативные цели Linux без LLVM: x86_64 и AArch64</span></div><div class="stat"><b>16</b><span>MCP-инструментов для ИИ-агентов</span></div><div class="stat"><b>9 564 req/s</b><span>Pmd Web /api/hello (Go net/http: 10 531)</span></div></div>
+<div class="stats"><div class="stat"><b>133,7 мс</b><span>время верификатора для программы из 100k кадров (измерение 1.0.6)</span></div><div class="stat"><b>16 байт</b><span>один фиксированный кадр инструкции SSA</span></div><div class="stat"><b>112</b><span>опкодов, 0x01–0xd2, бинарный формат версии 1.2</span></div><div class="stat"><b>2</b><span>нативные цели Linux без LLVM: x86_64 и AArch64</span></div><div class="stat"><b>16</b><span>MCP-инструментов для ИИ-агентов</span></div><div class="stat"><b>9 564 req/s</b><span>Pmd Web /api/hello (Go net/http: 10 531)</span></div></div>
 </section>
 
 
@@ -114,7 +114,7 @@ fn fact(i64) -&gt; i64 {
 </section>
 <section>
 <h2>Измерено, с оговорками</h2>
-<p>1.0.5 сравнивалась с Rust, Go, C, C++, Java, Zig, Node, Deno, Bun и Python на тех же нагрузках (лучшее из 5, с запуском, выходы сверены). Нативный Pmd быстрее всех на запуске и сканировании массива, второй на файловом вводе-выводе после Zig, в середине таблицы на строках и JSON и отстаёт от компилируемых языков на fib, векторе и массивах; HTTP-сервер Go быстрее на каждой конечной точке. На странице Benchmark полная таблица и оговорки.</p>
+<p>1.0.6 сравнивалась с Rust, Go, C, C++, Java, Zig, Node, Deno, Bun и Python на тех же нагрузках (лучшее из 5, с запуском, выходы сверены). Нативный Pmd быстрее всех на запуске и сканировании массива, второй на файловом вводе-выводе после Zig, в середине таблицы на строках и JSON и отстаёт от компилируемых языков на fib, векторе и массивах; HTTP-сервер Go быстрее на каждой конечной точке. На странице Benchmark полная таблица и оговорки.</p>
 </section>
 <section class="faq">
 <h2>Частые вопросы</h2>
@@ -127,6 +127,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/" class="active">规范</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd 二进制规范 — 二进制格式版本 1.2</h1>
-<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">二进制格式版本 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
-<p>本页摘要当前规范（仓库中的 SPEC.md，工具链 1.0.5）。程序是 AI 智能体可直接发出的二进制图：固定 16 字节 SSA 帧、类型通道、声明的能力与有界执行，执行前静态验证，然后在解释器中运行或提前编译为独立的 Linux 可执行文件（x86_64 与 AArch64）。</p>
+<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">二进制格式版本 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
+<p>本页摘要当前规范（仓库中的 SPEC.md，工具链 1.0.6）。程序是 AI 智能体可直接发出的二进制图：固定 16 字节 SSA 帧、类型通道、声明的能力与有界执行，执行前静态验证，然后在解释器中运行或提前编译为独立的 Linux 可执行文件（x86_64 与 AArch64）。</p>
 <h2>文件格式</h2>
 <p>所有整数均为小端。二进制格式版本 1.2利用此前保留的头字段扩展 1.0/1.1；解码器接受 1.0、1.1 与 1.2，旧程序无破坏性变化。头长 64 字节，以魔数 <code>PMDC</code> 开头。</p>
 <h3>头（64 字节）</h3>
@@ -126,6 +126,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

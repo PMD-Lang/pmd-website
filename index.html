@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/" class="active">Home</a>
 <a href="/spec/">Spec</a>
@@ -72,11 +72,11 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.5</span> <span class="badge green">First public release</span> <span class="badge">112-opcode ISA · binary format version 1.2</span></p>
+<p><span class="badge">Pmd 1.0.6</span> <span class="badge green">First public release</span> <span class="badge">112-opcode ISA · binary format version 1.2</span></p>
 <h1>Pmd (.pd) — a 128-bit binary programming language for AI agents</h1>
 <p class="tagline">AI agents emit fixed 16-byte binary instructions in SSA form — typed lanes, declared capabilities, bounded recursion — verified statically before execution, then run in an interpreter or compiled to standalone Linux executables.</p>
 <div class="cta"><a class="btn" href="/install/">Install Pmd</a><a class="btn ghost" href="/spec/">Read the v1.2 spec</a><a class="btn ghost" href="/isa/">112-opcode ISA</a></div>
-<div class="stats"><div class="stat"><b>133.7 ms</b><span>verifier time for a 100k-frame program (1.0.5 measurement)</span></div><div class="stat"><b>16 bytes</b><span>one fixed SSA instruction frame</span></div><div class="stat"><b>112</b><span>opcodes, 0x01–0xd2, binary format version 1.2</span></div><div class="stat"><b>2</b><span>native Linux targets without LLVM: x86_64 and AArch64</span></div><div class="stat"><b>16</b><span>MCP tools for AI agents</span></div><div class="stat"><b>9,564 req/s</b><span>Pmd Web /api/hello (Go net/http: 10,531)</span></div></div>
+<div class="stats"><div class="stat"><b>171.4 ms</b><span>verifier time for a 100k-frame program (1.0.6 measurement)</span></div><div class="stat"><b>16 bytes</b><span>one fixed SSA instruction frame</span></div><div class="stat"><b>112</b><span>opcodes, 0x01–0xd2, binary format version 1.2</span></div><div class="stat"><b>2</b><span>native Linux targets without LLVM: x86_64 and AArch64</span></div><div class="stat"><b>16</b><span>MCP tools for AI agents</span></div><div class="stat"><b>4,964 req/s</b><span>Pmd Web /api/hello (Go net/http: 4,893)</span></div></div>
 </section>
 
 
@@ -114,7 +114,7 @@ fn fact(i64) -&gt; i64 {
 </section>
 <section>
 <h2>Measured, with caveats</h2>
-<p>1.0.5 was benchmarked against Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python on the same workloads (best of 5, startup included, outputs cross-checked). Native Pmd is fastest at startup and array scan, second at file I/O behind Zig, mid-pack on strings and JSON, and behind the compiled languages on fib, vector and arrays; Go's HTTP server is faster on every endpoint. The Benchmarks page has the full table and the caveats.</p>
+<p>1.0.6 was benchmarked against Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python on the same workloads (best of 5, startup included, outputs cross-checked). Native Pmd is fastest at startup and array scan, second at file I/O behind Zig, mid-pack on strings and JSON, and behind the compiled languages on fib, vector and arrays; Go's HTTP server is faster on every endpoint. The Benchmarks page has the full table and the caveats.</p>
 </section>
 <section class="faq">
 <h2>Frequently asked questions</h2>
@@ -127,6 +127,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

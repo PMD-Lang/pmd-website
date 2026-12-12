@@ -21,11 +21,11 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 - Website: <https://pmdlang.com>
 - Mã nguồn: <https://github.com/PMD-Lang/pmd>
 - Liên hệ: <thuong@pmdlang.com>
-- Bản phát hành hiện tại: **Pmd 1.0.5**
+- Bản phát hành hiện tại: **Pmd 1.0.6**
 - Giấy phép: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.5](https://img.shields.io/badge/Version-1.0.5-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.6](https://img.shields.io/badge/Version-1.0.6-informational.svg)](./CHANGELOG.md)
 [![Spec: 112 opcodes](https://img.shields.io/badge/Spec-112%20opcodes-success.svg)](./SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -34,7 +34,7 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 | Hạng mục | Giá trị |
 | :--- | :--- |
 | Ngôn ngữ | Pmd |
-| Định dạng nhị phân | `.pd` v1.2 — frame lệnh cố định 16 byte (128 bit), magic `PMDC` |
+| Định dạng nhị phân | `.pd`, phiên bản định dạng nhị phân 1.2 — frame lệnh cố định 16 byte (128 bit), magic `PMDC` |
 | Định dạng văn bản | `.pds` — bản liệt kê ký hiệu dễ đọc, chuyển đổi qua lại với `.pd` không mất thông tin |
 | Tập lệnh | 112 opcode |
 | Bộ kiểm chứng | Kiểm chứng tĩnh một lượt (thứ tự SSA, giới hạn, làn kiểu, chữ ký hàm, giới hạn gọi, capability) |
@@ -100,20 +100,34 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   syscall trực tiếp; chương trình dùng FFI thì liên kết động qua
   `dlopen`/`dlsym`.
 - **Mã vector SIMD** — phép toán và rút gọn vector biên dịch thành lệnh
-  SSE2 (x86_64) hoặc NEON (AArch64) với phần đuôi vô hướng.
-- **Hiệu năng đo thật** (Pmd 1.0.3, tốt nhất trong năm lần chạy, tính cả
-  khởi động tiến trình, VM AMD EPYC dùng chung; bảng đầy đủ, phương pháp
-  và giới hạn ở [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md)):
-  native so với interpreter — đệ quy **92,4x**, chuỗi **5,2x**, mảng nhỏ
-  tạo/sửa/đọc **5,3x**, JSON **2,4x**, vector **1,6x**, và native nay
-  **thắng** ở file I/O (**1,3x**, 30,2 ms — thứ hai trong 11 ngôn ngữ, sau Zig
-  đã đo: Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python). Pmd
-  native còn thắng khởi động (0,2 ms) và thời gian biên dịch (1,8 ms so
-  với rustc 0,10 s), nhưng thua fib và vector trước Rust/C/Zig. Pmd Web
-  phục vụ `/api/hello` ở **9,564 req/s** (Go `net/http`: 10.531 — Go
-  nhanh hơn ở cả ba endpoint, sát nhất là `/health`), và bộ kiểm chứng
-  kiểm tra chương trình sinh tự động 100k frame trong **133,7 ms**. Tái
-  tạo bằng `python3 benchmarks/bench.py`.
+  AVX2 (x86_64, dispatch theo CPU lúc chạy với fallback SSE2) hoặc NEON
+  (AArch64) với phần đuôi vô hướng; chuỗi phổ biến
+  binop/binop/cmp/select_zero/reduce_sum được fusion thành một vòng lặp
+  không vector trung gian.
+- **Hiệu năng đo thật (1.0.6)** — cùng workload trên 11 ngôn ngữ
+  (Pmd interpreter/native, Rust, Go, C, C++, Java, Zig, Node, Deno,
+  Bun, Python; tốt nhất trong năm lần chạy, tính cả khởi động tiến
+  trình; bảng đầy đủ, phương pháp và giới hạn ở
+  [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md), tóm tắt ở mục
+  [Benchmark](#benchmark) bên dưới). Đợt đo này chạy trên host dùng
+  chung khác và bận hơn (AMD EPYC 9D64) so với bản ghi 1.0.6, nên
+  số tuyệt đối không so trực tiếp giữa hai bản; RESULTS.md có thêm
+  số đo trước/sau trong cùng một phiên cho các tối ưu 1.0.6.
+  Chênh lệch dưới ~20% coi như hòa. Pmd native nhanh nhất ở vector
+  (7.5 ms), khởi động (0.6 ms) và quét mảng (1.3 ms), hòa Zig ở
+  ghi+đọc file (93.6 so với 94.0 ms); fib (8.0 ms) thua
+  C/C++/Zig/Rust/Go, thắng Bun/Java/Node/Deno/Python; chuỗi
+  (18.8 ms) thua Go/C/Zig/Bun, thắng Rust/C++/Java/Node/Deno/Python;
+  JSON (201.5 ms) thắng Go/Zig/Java/Node/Deno/Python, thua Bun và
+  các parser viết tay Rust/C/C++; mảng (7.1 ms) thua Rust/Go/C/Zig.
+  Native so với interpreter: vector **30.6x**, quét mảng **16.9x**,
+  mảng **11.2x**, fib **68.7x**, chuỗi **5.6x**, khởi động
+  **5.0x**, JSON **1.5x**, file I/O **1.2x**. Pmd Web phục vụ
+  `/api/hello` ở **4964 req/s** so với Go `net/http` **4893 req/s**
+  (một kết nối keep-alive; `/health` 5790 so với 4996, `/` 3713 so
+  với 4649), và bộ kiểm chứng kiểm tra chương trình sinh tự động
+  100k frame trong **171.4 ms**. Tái tạo bằng
+  `python3 benchmarks/bench.py`.
 - **Pmd Web** — `pmd new --web <dir>` tạo sẵn một website hoàn chỉnh mà
   handler xử lý yêu cầu viết bằng chính Pmd, và `pmd serve` / `pmd dev`
   chạy nó: HTTP/1.1 keep-alive, body chunked, header tùy chỉnh từ handler,
@@ -128,8 +142,8 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
 - **Công cụ cho agent và trình soạn thảo** — `pmd mcp` mở toolchain qua
   Model Context Protocol với **16 tool** (`check`, `run`, `inspect`,
   `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`,
-  `diff`, `budget`, `certify`, `verify_cert`,
-  `record`, `replay`), resources và prompts; lời gọi thất bại trả chẩn
+  `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`),
+  resources và prompts; lời gọi thất bại trả chẩn
   đoán có cấu trúc (mã lỗi ổn định, vị trí frame/dòng, gợi ý sửa).
   `llms.txt`, `llms-full.txt`, `AGENTS.md` và `examples/agent/` giúp AI
   agent nắm nền trước khi viết mã. `pmd lsp` phục vụ trình soạn thảo với
@@ -149,14 +163,124 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   signature và cờ rủi ro hành vi; `pmd budget` ước tính frame thực thi
   (gấp vòng lặp hằng số), độ sâu/số lần gọi và bộ nhớ arena theo ngân
   sách người gọi đặt. Cả bốn hỗ trợ `--json` và exit code cho CI.
-- **Pmd 1.0.5 — benchmark 11 ngôn ngữ và các tối ưu** — cùng một bộ workload nay chạy trên Pmd (interpreter + native), Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python (best-of-5, gồm startup, output đã đối chiếu chéo; bảng đầy đủ ở trang Benchmark). File I/O native: ghi+đọc 44B x2000 từ 81.1 ms (0.4x) xuống 30.2 ms — chỉ sau Zig (28.7), hơn Rust (31.3), C (34.1), interpreter (38.0) và Go (53.2). Quét mảng của interpreter từ 2,508.5 ms xuống 17.2 ms (~146x; không còn clone mảng mỗi lần đọc). Loại bỏ kiểm tra validity trong AOT cộng danh sách đối số trên stack giúp fib(27) native từ 20.4 ms xuống 4.9 ms. HTTP direct handler nâng Pmd Web `/api/hello` từ 3,244 lên 9,564 req/s (Go `net/http`: 10,531 — Go vẫn nhanh hơn ở cả ba endpoint, sát nhất là `/health`, 10,201 so với 11,064). Bổ sung thêm: sao chép khối bằng `rep movsb` và vector unrolling (không tuyên bố mức tăng đo được cho mục sau). Verifier kiểm tra 100k frame trong 133.7 ms.
-- **Chứng chỉ bằng chứng và replay xác định (1.0.4)** — `pmd certify` cấp chứng chỉ bằng chứng dạng JSON cho chương trình đã verify (fingerprint chuẩn hoá, SHA-256 của file .pd, capability khai báo so với dùng thật, các điểm hiệu ứng, giới hạn, phiên bản verifier, niêm phong digest); `pmd verify-cert` kiểm tra độc lập bằng cách verify lại chương trình và tính lại mọi trường, nên giả mạo, chương trình khác hay nâng giới hạn đều bị phát hiện với exit 1. Đây không phải chữ ký mật mã — không có khóa, ai cũng cấp được chứng chỉ cho chương trình thật sự verify, nhưng chứng chỉ không thể hợp lệ cho chương trình, tập capability hay giới hạn khác. `pmd record` ghi mọi hiệu ứng clock/random/file/FFI/print vào bản ghi nối chuỗi hash (kể cả handler qua `--call`); `pmd replay` chạy lại bằng output đã ghi mà không đọc clock/RNG, không chạm file, không gọi FFI, và exit 1 khi lệch. Replay chỉ dành cho interpreter (binary native không record/replay), và bản ghi chứa dữ liệu hiệu ứng nên hãy coi là nhạy cảm. Cả bốn cũng là MCP tool — tổng 16 tool (mới: `certify`, `verify_cert`, `record`, `replay`).
+- **Chứng chỉ chứng minh và phát lại xác định (1.0.4)** — hai cách trao
+  bằng chứng về một chương trình thay vì bắt người khác tin lời bạn.
+  `pmd certify <file> [--out FILE] [--json]` cấp chứng chỉ chứng minh
+  dạng JSON (`pmd-proof-certificate/1`, mặc định `<file>.cert.json`) cho
+  chương trình verify pass: fingerprint ngữ nghĩa SHA-256, digest và
+  kích thước `.pd`, số frame, chữ ký hàm, biến toàn cục/arena,
+  capability khai báo/dùng thật/không dùng, mọi điểm hiệu ứng, thư viện
+  FFI, giới hạn độ sâu và ngân sách gọi, tóm tắt ngân sách, và niêm
+  phong digest SHA-256 trên JSON chuẩn hoá. `pmd verify-cert <file>
+  <cert.json> [--json]` không tin người cấp: nó tự verify lại chương
+  trình và tính lại mọi trường, thoát mã 1 khi có bất kỳ sai lệch nào —
+  trường bị sửa, capability giả mạo, chương trình khác hay giới hạn bị
+  nâng đều không thể hợp lệ. Giới hạn trung thực: chứng chỉ **không
+  phải chữ ký mật mã** (không có khóa); ai cũng cấp được chứng chỉ cho
+  chương trình thật sự verify với đúng các capability đó, nhưng không
+  ai làm chứng chỉ hợp lệ cho chương trình khác, capability rộng hơn,
+  giới hạn cao hơn hay chương trình bị bộ kiểm chứng từ chối, và
+  `certify` từ chối chương trình không verify. `pmd record <file>
+  [--out FILE] [--json] [--call FN --arg S ...]` chạy chương trình
+  trong interpreter và ghi mọi hiệu ứng capability theo thứ tự — đồng
+  hồ, ngẫu nhiên (seed/next/range/f64), đọc/ghi/nối thêm/kiểm tra tồn
+  tại file, FFI và in — thành bản ghi JSON nối chuỗi băm
+  (`pmd-replay-recording/1`); `--call` ghi một lần gọi handler
+  web/Lambda cùng đối số của nó. `pmd replay <file> <recording.json>
+  [--json]` chạy lại chương trình bằng cách cấp lại đầu ra đã ghi: nó
+  không đọc đồng hồ hay RNG, không chạm hệ thống file (lệnh ghi chỉ
+  được khớp và đếm, không thực hiện) và không gọi FFI, thoát mã 1 khi
+  có bất kỳ sai lệch nào — hiệu ứng hay đầu vào khác, sự kiện thừa/
+  thiếu/đổi thứ tự, đầu ra, kết quả hay lỗi khác, hoặc bản ghi bị sửa
+  (digest và chuỗi băm). Lần chạy lỗi cũng ghi và phát lại đúng lỗi đó.
+  Phát lại chỉ có ở interpreter (binary native AOT không ghi/phát lại),
+  và bản ghi chứa dữ liệu hiệu ứng trả về (nội dung file, kết quả FFI)
+  nên phải coi nhạy cảm như dữ liệu chương trình đã chạm. Cả bốn cũng
+  là MCP tool (`certify`, `verify_cert`, `record`, `replay`).
 - **Không phụ thuộc ngoài** — toolchain chỉ cần Cargo để build; runtime
   native nhúng được biên dịch từ `runtime/pmd_rt.rs` và đi kèm trong repo.
 
+## Benchmark
+
+Ghi nhận ngày 2026-12-12 cho Pmd 1.0.6 trên VM AMD EPYC 9D64 dùng
+chung (4 vCPU, 7.8 GiB, Ubuntu 24.04.5): tốt nhất trong 5 lần chạy
+tính cả khởi động tiến trình (hàng khởi động tốt nhất trong 20),
+output đối chiếu bằng nhau giữa các bản cài đặt, chênh lệch dưới
+~20% coi như hòa. Host này khác và bận hơn host của bản ghi 1.0.6
+(EPYC 9D25), nên số tuyệt đối không so trực tiếp giữa hai bản;
+bảng trước/sau trong cùng một phiên ở RESULTS.md mới là bằng
+chứng tối ưu của 1.0.6. Phiên bản: rustc 1.100.1 (`-O`), Go
+1.27.5, gcc/g++ 13.3.0 (`-O2`), OpenJDK 25.0.5.1, Zig 0.17.1
+(ReleaseFast), Node v24.22.1, Deno 2.9.9, Bun 1.4.4, Python
+3.12.3. Phương pháp đầy đủ, bảng HTTP/verifier/biên dịch và giới
+hạn: [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md). Tái tạo
+bằng `python3 benchmarks/bench.py`.
+
+Mili-giây, thấp hơn là tốt hơn:
+
+| Workload | Pmd interp | Pmd native | Rust -O | Go | C -O2 | C++ -O2 | Java | Zig | Node | Deno | Bun | Python |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fib(27) | 548.4 | 8.0 | 3.1 | 5.4 | 2.1 | 2.1 | 57.0 | 2.2 | 115.9 | 49.5 | 18.3 | 77.4 |
+| strings x200k | 105.8 | 18.8 | 31.5 | 10.4 | 8.8 | 19.8 | 127.5 | 10.0 | 133.1 | 52.1 | 17.3 | 138.1 |
+| json x200k | 294.1 | 201.5 | 77.9 | 1271.4 | 93.9 | 111.1 | 379.9 | 1197.1 | 351.1 | 211.1 | 115.9 | 1542.1 |
+| vector 1M f64 x10 | 229.1 | 7.5 | 14.9 | 28.2 | 23.9 | 28.6 | 119.6 | 13.0 | 148.0 | 71.4 | 37.5 | 1726.2 |
+| arrays create/set/get x200k | 79.5 | 7.1 | 2.5 | 5.8 | 5.3 | 9.1 | 79.3 | 3.7 | 139.8 | 61.1 | 31.5 | 108.8 |
+| arrays scan x100k | 21.9 | 1.3 | 2.1 | 4.5 | 2.4 | 3.9 | 51.1 | 2.2 | 111.0 | 36.2 | 12.7 | 49.3 |
+| file write+read 44B x2000 | 111.5 | 93.6 | 101.2 | 141.3 | 106.5 | 100.6 | 231.1 | 94.0 | 217.3 | 149.3 | 97.6 | 197.0 |
+| startup | 2.7 | 0.6 | 2.0 | 3.6 | 1.5 | 1.5 | 47.2 | 1.3 | 110.2 | 30.9 | 9.6 | 33.3 |
+
+Đọc trung thực: Pmd native nhanh nhất ở vector (7.5 ms), khởi
+động (0.6 ms) và quét mảng (1.3 ms), hòa Zig ở ghi+đọc file
+(93.6 so với 94.0 ms, thắng Rust 101.2, C++ 100.6, C 106.5, Bun
+97.6 và Go 141.3). Fib (8.0 ms) thua C (2.1), C++ (2.1), Zig
+(2.2), Rust (3.1) và Go (5.4), thắng Bun (18.3), Deno (49.5),
+Java (57.0), Python (77.4) và Node (115.9). Chuỗi (18.8 ms) thua
+Go (10.4), C (8.8), Zig (10.0) và Bun (17.3), thắng Rust (31.5),
+C++ (19.8), Java, Node, Deno và Python. JSON (201.5 ms) thắng
+Go/Zig/Java/Node/Deno/Python, thua Bun (115.9) — và thua
+Rust/C/C++, mà mục JSON của chúng (như Java) là parser tối thiểu
+viết tay cho document cố định, không phải thư viện JSON tổng
+quát, nên hàng đó không cùng điều kiện; Go/Zig/Node/Deno/Bun/
+Python/Pmd dùng JSON thật. Mảng (7.1 ms) thua Rust (2.5), Go
+(5.8), C (5.3) và Zig (3.7). Java tính cả khởi động JVM và JIT
+warmup. Vì sao fib/chuỗi/JSON/mảng còn thua một phần nhóm native:
+fib là chuỗi gọi theo frame dispatch, chưa cấp phát thanh ghi qua
+các lần gọi; chuỗi native đi qua mô hình cấp phát theo thao tác
+của runtime nhúng; JSON vẫn cấp phát một node cho mỗi giá trị
+(1.0.6 bỏ copy chuỗi và duyệt độ sâu, chưa bỏ node); mảng vẫn
+cấp phát heap khi quá 16 phần tử và copy khi nguồn còn sống.
+
+Tối ưu 1.0.6, đo trước/sau trong cùng một phiên (chỉ Pmd, tốt
+nhất trong 9 lần, khởi động tốt nhất trong 20; bảng đầy đủ ở
+RESULTS.md): vector native 220.5 → 7.8 ms (AVX2 dispatch lúc chạy
+với fallback SSE2, fusion chuỗi binop/binop/cmp/select_zero/
+reduce_sum không vector trung gian, unroll 16; NEON trên
+AArch64), JSON native ~280 → ~117-186 ms tùy tải (chuỗi zero-copy,
+stringify theo chunk, đường nhanh số nguyên, độ sâu lưu sẵn O(1))
+và interpreter 575.8 → ~290 ms (giá trị chia sẻ bằng Arc, move
+nguồn đã chết, parser/stringify theo chunk), mảng native 12.2 →
+7.1 ms (set tại chỗ khi nguồn chứng minh được đã chết, scratch
+stack 128 byte cho mảng nhỏ không thoát ra ngoài) và chuỗi
+interpreter 122.4 → ~102 ms. Fib native không đổi trong noise
+(8.0 ms cả hai phía của phiên đo).
+
+HTTP, request tuần tự trên một kết nối keep-alive, tốt nhất trong
+3 × 2000: Pmd `/api/hello` **4964 req/s** (p50 0.177 ms),
+`/health` 5790 req/s, `/` 3713 req/s; Go `net/http` phục vụ cùng
+body: `/api/hello` **4893 req/s**, `/health` 4996 req/s, `/`
+4649 req/s — Pmd dẫn ở `/api/hello` và `/health`, Go dẫn ở `/`,
+tất cả trong noise host dùng chung. Bộ kiểm chứng kiểm tra 100k
+frame trong 171.4 ms (583,554 frame/s). `pmd build` biên dịch
+fib(27) trong 2.9 ms thành binary 4,104 B và hello trong 3.3 ms
+thành 98,312 B (rustc `-O`: 0.15 s, 4,493,088 B; `go build`:
+0.11 s, 2,346,618 B; gcc `-O2`: 0.13 s, 16,000 B; Zig
+ReleaseFast: 29.63 s, 4,138,816 B; javac: 1.14 s, 515 B .class;
+binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
+40.8 s).
+
 ## Cài đặt
 
-> **Trạng thái:** Pmd 1.0.5 là bản phát hành ổn định hiện tại. Pmd **chưa
+> **Trạng thái:** Pmd 1.0.6 là bản phát hành ổn định hiện tại. Pmd **chưa
 > có trong kho gói Ubuntu chính thức** — `sudo apt install pmd` hiện chưa
 > dùng được. Các đường hỗ trợ là gói `.deb`, tarball phát hành, script cài
 > đặt, hoặc build từ mã nguồn bằng Cargo. Kho APT riêng và, dài hạn, đưa
@@ -166,12 +290,12 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
 
 ### Ubuntu / Debian (gói `.deb`)
 
-Tải `pmd_1.0.5_amd64.deb` từ trang phát hành tại
+Tải `pmd_1.0.6_amd64.deb` từ trang phát hành tại
 <https://github.com/PMD-Lang/pmd/releases> (hoặc từ <https://pmdlang.com>),
 rồi cài bằng APT để phụ thuộc được xử lý tự động:
 
 ```bash
-sudo apt install ./pmd_1.0.5_amd64.deb
+sudo apt install ./pmd_1.0.6_amd64.deb
 pmd --version
 ```
 
@@ -181,14 +305,14 @@ việc hoặc VPS.
 ### Tarball Linux
 
 Tarball phát hành có cho `x86_64` và `AArch64`
-(`pmd-1.0.5-linux-x86_64.tar.gz`, `pmd-1.0.5-linux-aarch64.tar.gz`), kèm
+(`pmd-1.0.6-linux-x86_64.tar.gz`, `pmd-1.0.6-linux-aarch64.tar.gz`), kèm
 `SHA256SUMS` để kiểm tra. Archive giải nén thành thư mục con
-`pmd-1.0.5-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
+`pmd-1.0.6-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
 cài đặt:
 
 ```bash
-tar -xzf pmd-1.0.5-linux-x86_64.tar.gz
-cd pmd-1.0.5-linux-x86_64
+tar -xzf pmd-1.0.6-linux-x86_64.tar.gz
+cd pmd-1.0.6-linux-x86_64
 ./install.sh            # mặc định cài vào ~/.local
 pmd --version
 ```
@@ -200,8 +324,8 @@ hoặc tải archive phát hành phù hợp từ GitHub Releases:
 
 ```bash
 ./install.sh                          # từ thư mục này / tarball
-PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.5 từ GitHub
-PMD_VERSION=1.0.5 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.6 từ GitHub
+PMD_VERSION=1.0.6 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 Script nằm ở [`install.sh`](./install.sh) trong repo; hãy đọc trước khi
@@ -217,7 +341,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.5
+# pmd 1.0.6
 ```
 
 Build chính Pmd chỉ cần Cargo — không có crate ngoài nào. Cài binary vào
@@ -353,10 +477,14 @@ Toolchain là một binary duy nhất, `pmd`:
 | `pmd install [dir] [--locked]` | Giải quyết phụ thuộc path/registry/git, ghi `pmd.lock` |
 | `pmd publish [dir] --registry <dir>` | Xuất bản một phiên bản gói bất biến vào thư mục registry |
 | `pmd fmt [file...] [--check]` | Định dạng mã nguồn `.pds` |
-| `pmd certify <file> [--out FILE] [--json]` | Cấp chứng chỉ bằng chứng JSON cho chương trình đã verify: fingerprint chuẩn hoá, SHA-256 của .pd, capability khai báo so với dùng thật, điểm hiệu ứng, giới hạn, phiên bản verifier, niêm phong digest (mặc định ghi ra `<file>.cert.json`). Không phải chữ ký mật mã — không có khóa, ai cũng cấp được cho chương trình thật sự verify. |
-| `pmd verify-cert <file> <cert.json> [--json]` | Kiểm tra chứng chỉ một cách độc lập: verify lại chương trình và tính lại mọi trường. Giả mạo, chương trình khác, tập capability khác hay nâng giới hạn đều không hợp lệ và exit 1. |
-| `pmd record <file> [--out FILE] [--json] [--call FN --arg S ...]` | Chạy trong interpreter và ghi mọi hiệu ứng clock/random/file/FFI/print vào bản ghi nối chuỗi hash (mặc định ghi ra `<file>.recording.json`); `--call FN --arg S ...` ghi một lần gọi handler/hàm. Bản ghi chứa dữ liệu hiệu ứng — hãy coi là nhạy cảm. |
-| `pmd replay <file> <recording.json> [--json]` | Replay xác định từ bản ghi: output hiệu ứng đã ghi được đưa lại mà không đọc clock/RNG, không chạm file, không gọi FFI; lệch thì exit 1. Chỉ dành cho interpreter — binary native không record/replay. |
+| `pmd repair <file> [--json] [--max-rounds N] [--write] [--out FILE]` | Vòng lặp sửa lỗi: chẩn đoán + patch máy đọc được; tự áp dụng sửa an toàn tới khi verify pass (thoát mã 1 nếu không sửa được) |
+| `pmd audit <file> [--json] [--allow a,b] [--deny a,b] [--fail-on-unused]` | Kiểm tra capability: khai báo so với dùng thật, điểm hiệu ứng, verdict policy (thoát mã 1 khi vi phạm) |
+| `pmd diff <a> <b> [--json] [--fail-on-diff]` | So sánh ngữ nghĩa bằng fingerprint chuẩn hoá, kèm cờ rủi ro hành vi |
+| `pmd budget <file> [--json] [--max-* N] [--strict-unknown]` | Ước tính ngân sách tĩnh: frame thực thi, độ sâu/số lần gọi, bộ nhớ arena (thoát mã 1 khi vượt ngân sách) |
+| `pmd certify <file> [--out FILE] [--json]` | Cấp chứng chỉ chứng minh JSON cho chương trình verify pass (mặc định `<file>.cert.json`); từ chối chương trình không verify |
+| `pmd verify-cert <file> <cert.json> [--json]` | Tự verify lại chương trình và tính lại mọi trường của chứng chỉ (thoát mã 1 nếu không hợp lệ) |
+| `pmd record <file> [--out FILE] [--json] [--call FN --arg S ...]` | Chạy trong interpreter, ghi mọi hiệu ứng capability theo thứ tự (JSON nối chuỗi băm) |
+| `pmd replay <file> <recording.json> [--json]` | Phát lại xác định một bản ghi, không chạm đồng hồ/RNG/file/FFI (thoát mã 1 khi sai lệch) |
 | `pmd debug <file>` | Debugger tương tác theo từng frame |
 | `pmd trace <file>` | Chạy và in từng frame khi nó thực thi |
 | `pmd inspect <file>` | Tóm tắt module: header, capability, hàm, frame |
@@ -448,10 +576,10 @@ theo vòng lặp), `audit` (capability khai báo so với dùng thật, điểm
 hiệu ứng, verdict policy allow/deny), `diff` (so sánh ngữ nghĩa bằng
 fingerprint chuẩn hoá) và `budget` (ước tính tĩnh frame thực thi/lần
 gọi/bộ nhớ theo ngân sách người gọi) — cả bốn đều không chạy chương
-trình được phân tích — cùng các tool 1.0.5 `certify` (chứng chỉ bằng
-chứng JSON), `verify_cert` (kiểm tra độc lập; giả mạo hay nâng giới
-hạn đều không hợp lệ), `record` (bản ghi hiệu ứng nối chuỗi hash) và
-`replay` (replay xác định, chỉ interpreter); **resources** giúp agent
+trình được phân tích — và bốn công cụ chứng minh/phát lại 1.0.4
+`certify` (cấp chứng chỉ chứng minh JSON), `verify_cert` (tính lại và
+kiểm tra độc lập), `record` (chạy và ghi mọi hiệu ứng capability) và
+`replay` (chạy lại xác định từ bản ghi, không chạm gì bên ngoài); **resources** giúp agent
 nắm nền trước khi viết mã (`pmd://spec`, `pmd://readme`,
 `pmd://opcodes` với cả 112 opcode và capability yêu cầu của chúng,
 `pmd://llms`, `pmd://llms-full`, `pmd://agents`, cùng các ví dụ đi kèm
@@ -516,10 +644,10 @@ Hướng dẫn cloud nằm trên website tại <https://pmdlang.com/cloud/>.
 
 ## Trạng thái dự án và lộ trình
 
-Pmd 1.0.5 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
+Pmd 1.0.6 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
 trình biên dịch native, framework web, runtime Lambda, quản lý gói, máy
 chủ MCP/LSP, trình định dạng và debugger đều hoàn chỉnh và đã kiểm tra —
-156 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build
+169 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build
 AArch64 ở mỗi lần push. Gói phát hành (`.deb`, tarball `x86_64` và
 `AArch64`, `SHA256SUMS`) được xuất bản trên GitHub Releases, và website
 chính thức <https://pmdlang.com> đang hoạt động. Các giới hạn đã biết được

@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/fr/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/fr/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/fr/" class="active">Accueil</a>
 <a href="/fr/spec/">Spéc.</a>
@@ -72,11 +72,11 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.5</span> <span class="badge green">Première version publique</span> <span class="badge">ISA 112 opcodes · format binaire version 1.2</span></p>
+<p><span class="badge">Pmd 1.0.6</span> <span class="badge green">Première version publique</span> <span class="badge">ISA 112 opcodes · format binaire version 1.2</span></p>
 <h1>Pmd (.pd) — un langage de programmation binaire 128 bits pour agents IA</h1>
 <p class="tagline">Les agents IA émettent des instructions binaires fixes de 16 octets en forme SSA — voies typées, capabilities déclarées, récursion bornée — vérifiées statiquement avant exécution, puis exécutées dans un interpréteur ou compilées en exécutables Linux autonomes.</p>
 <div class="cta"><a class="btn" href="/fr/install/">Installer Pmd</a><a class="btn ghost" href="/fr/spec/">Lire la spécification v1.2</a><a class="btn ghost" href="/fr/isa/">ISA à 112 opcodes</a></div>
-<div class="stats"><div class="stat"><b>133,7 ms</b><span>temps du vérificateur pour un programme de 100k trames (mesure 1.0.5)</span></div><div class="stat"><b>16 octets</b><span>une trame d'instruction SSA fixe</span></div><div class="stat"><b>112</b><span>opcodes, 0x01–0xd2, format binaire version 1.2</span></div><div class="stat"><b>2</b><span>cibles Linux natives sans LLVM : x86_64 et AArch64</span></div><div class="stat"><b>16</b><span>outils MCP pour agents IA</span></div><div class="stat"><b>9 564 req/s</b><span>Pmd Web /api/hello (Go net/http : 10 531)</span></div></div>
+<div class="stats"><div class="stat"><b>133,7 ms</b><span>temps du vérificateur pour un programme de 100k trames (mesure 1.0.6)</span></div><div class="stat"><b>16 octets</b><span>une trame d'instruction SSA fixe</span></div><div class="stat"><b>112</b><span>opcodes, 0x01–0xd2, format binaire version 1.2</span></div><div class="stat"><b>2</b><span>cibles Linux natives sans LLVM : x86_64 et AArch64</span></div><div class="stat"><b>16</b><span>outils MCP pour agents IA</span></div><div class="stat"><b>9 564 req/s</b><span>Pmd Web /api/hello (Go net/http : 10 531)</span></div></div>
 </section>
 
 
@@ -114,7 +114,7 @@ fn fact(i64) -&gt; i64 {
 </section>
 <section>
 <h2>Mesuré, avec réserves</h2>
-<p>1.0.5 a été benchmarké contre Rust, Go, C, C++, Java, Zig, Node, Deno, Bun et Python sur les mêmes charges (meilleur de 5, démarrage inclus, sorties contre-vérifiées). Pmd natif est le plus rapide au démarrage et au balayage de tableau, deuxième aux E/S fichier derrière Zig, en milieu de tableau sur les chaînes et JSON, et derrière les langages compilés sur fib, vecteur et tableaux ; le serveur HTTP de Go est plus rapide sur chaque point de terminaison. La page Benchmark a le tableau complet et les réserves.</p>
+<p>1.0.6 a été benchmarké contre Rust, Go, C, C++, Java, Zig, Node, Deno, Bun et Python sur les mêmes charges (meilleur de 5, démarrage inclus, sorties contre-vérifiées). Pmd natif est le plus rapide au démarrage et au balayage de tableau, deuxième aux E/S fichier derrière Zig, en milieu de tableau sur les chaînes et JSON, et derrière les langages compilés sur fib, vecteur et tableaux ; le serveur HTTP de Go est plus rapide sur chaque point de terminaison. La page Benchmark a le tableau complet et les réserves.</p>
 </section>
 <section class="faq">
 <h2>Questions fréquentes</h2>
@@ -127,6 +127,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>Projet</h4><ul><li><a href="/fr/roadmap/">Feuille de route</a></li><li><a href="/fr/changelog/">Changelog</a></li><li><a href="/fr/benchmark/">Benchmarks</a></li><li><a href="/fr/whitepaper/">Livre blanc</a></li><li><a href="/fr/about/">Licence et attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

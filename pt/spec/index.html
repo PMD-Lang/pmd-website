@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Saltar para o conteúdo</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/pt/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/pt/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/pt/">Início</a>
 <a href="/pt/spec/" class="active">Espec.</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Especificação binária do Pmd — formato binário versão 1.2</h1>
-<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">formato binário versão 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
-<p>Esta página resume a especificação atual (SPEC.md no repositório, cadeia de ferramentas 1.0.5). Programas são grafos binários que um agente de IA pode emitir diretamente: quadros SSA fixos de 16 bytes, vias tipadas, capabilities declaradas e execução limitada, verificados estaticamente antes de executar, depois executados no interpretador ou compilados AOT para executáveis Linux autônomos (x86_64 e AArch64).</p>
+<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">formato binário versão 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
+<p>Esta página resume a especificação atual (SPEC.md no repositório, cadeia de ferramentas 1.0.6). Programas são grafos binários que um agente de IA pode emitir diretamente: quadros SSA fixos de 16 bytes, vias tipadas, capabilities declaradas e execução limitada, verificados estaticamente antes de executar, depois executados no interpretador ou compilados AOT para executáveis Linux autônomos (x86_64 e AArch64).</p>
 <h2>Formato de arquivo</h2>
 <p>Todos os inteiros são little-endian. O formato binário versão 1.2 estende 1.0/1.1 usando campos de cabeçalho antes reservados; decodificadores aceitam 1.0, 1.1 e 1.2 sem quebra para programas antigos. O cabeçalho tem 64 bytes e começa com a magia <code>PMDC</code>.</p>
 <h3>Cabeçalho (64 bytes)</h3>
@@ -126,6 +126,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>Projeto</h4><ul><li><a href="/pt/roadmap/">Roteiro</a></li><li><a href="/pt/changelog/">Changelog</a></li><li><a href="/pt/benchmark/">Benchmarks</a></li><li><a href="/pt/whitepaper/">Whitepaper</a></li><li><a href="/pt/about/">Licença e atribuição</a></li></ul></div>
 <div><h4>Contato</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código-fonte</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

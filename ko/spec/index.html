@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/ko/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/">홈</a>
 <a href="/ko/spec/" class="active">사양</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd 바이너리 사양 — 바이너리 포맷 버전 1.2</h1>
-<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">바이너리 포맷 버전 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
-<p>이 페이지는 현재 사양(저장소의 SPEC.md, 툴체인 1.0.5)을 요약합니다. 프로그램은 AI 에이전트가 직접 발행할 수 있는 바이너리 그래프입니다: 고정 16바이트 SSA 프레임, 타입 레인, 선언된 capability, 제한된 실행. 실행 전에 정적으로 검증된 뒤 인터프리터에서 실행되거나 독립 Linux 실행 파일(x86_64와 AArch64)로 AOT 컴파일됩니다.</p>
+<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">바이너리 포맷 버전 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
+<p>이 페이지는 현재 사양(저장소의 SPEC.md, 툴체인 1.0.6)을 요약합니다. 프로그램은 AI 에이전트가 직접 발행할 수 있는 바이너리 그래프입니다: 고정 16바이트 SSA 프레임, 타입 레인, 선언된 capability, 제한된 실행. 실행 전에 정적으로 검증된 뒤 인터프리터에서 실행되거나 독립 Linux 실행 파일(x86_64와 AArch64)로 AOT 컴파일됩니다.</p>
 <h2>파일 포맷</h2>
 <p>모든 정수는 리틀 엔디언입니다. 바이너리 포맷 버전 1.2는 이전에 예약된 헤더 필드를 이용해 1.0/1.1을 확장합니다. 디코더는 1.0, 1.1, 1.2를 받아들이며 이전 프로그램에 대한 파괴적 변경은 없습니다. 헤더는 64바이트이고 매직 <code>PMDC</code>로 시작합니다.</p>
 <h3>헤더 (64바이트)</h3>
@@ -126,6 +126,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

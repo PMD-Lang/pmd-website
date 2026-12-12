@@ -22,11 +22,11 @@ linker.
 - Website: <https://pmdlang.com>
 - Source repository: <https://github.com/PMD-Lang/pmd>
 - Contact: <thuong@pmdlang.com>
-- Current release: **Pmd 1.0.5**
+- Current release: **Pmd 1.0.6**
 - License: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.5](https://img.shields.io/badge/Version-1.0.5-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.6](https://img.shields.io/badge/Version-1.0.6-informational.svg)](./CHANGELOG.md)
 [![Spec: 112 opcodes](https://img.shields.io/badge/Spec-112%20opcodes-success.svg)](./SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -35,7 +35,7 @@ linker.
 | Item | Value |
 | :--- | :--- |
 | Language | Pmd |
-| Binary format | `.pd` v1.2 — fixed 16-byte (128-bit) instruction frames, magic `PMDC` |
+| Binary format | `.pd`, binary format version 1.2 — fixed 16-byte (128-bit) instruction frames, magic `PMDC` |
 | Text format | `.pds` — human-readable symbolic listing, losslessly convertible to/from `.pd` |
 | Instruction set | 112 opcodes |
 | Verifier | Single-pass static verification (SSA order, bounds, type lanes, signatures, call limits, capabilities) |
@@ -101,21 +101,36 @@ Pmd removes that text layer from the machine-facing side of programming:
   network access, closures, and web handlers. Output is a static ELF64
   executable with direct syscalls; FFI programs link dynamically through
   `dlopen`/`dlsym` instead.
-- **SIMD vector code** — vector arithmetic and reductions compile to SSE2
-  (x86_64) or NEON (AArch64) instructions with scalar tails.
-- **Measured performance** (best of five runs, process startup
-  included, shared AMD EPYC VM; full tables, method, and limitations in
-  [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md)): native vs
-  interpreter — recursion **92.4x**, strings **5.2x**, small-array churn
-  **5.3x**, JSON **2.4x**, vectors **1.6x**, and native now **wins** file
-  I/O (**1.3x**, 30.2 ms — second of 11 languages measured, behind Zig: Rust, Go,
-  C, C++, Java, Zig, Node, Deno, Bun, Python). Pmd native also wins
-  startup (0.2 ms) and compile time (2.4 ms vs rustc 0.12 s), but loses
-  fib and vector to Rust/C/Zig. Pmd Web served `/api/hello` at
-  **9,564 req/s** (Go `net/http`: 10,531 — Go is faster on all three
-  endpoints, closest on `/health`), and the verifier checked a
-  generated 100k-frame program in **133.7 ms**. Reproduce with
-  `python3 benchmarks/bench.py`.
+- **SIMD vector code** — vector arithmetic and reductions compile to AVX2
+  (x86_64, runtime CPU dispatch with SSE2 fallback) or NEON (AArch64)
+  instructions with scalar tails; the common
+  binop/binop/cmp/select_zero/reduce_sum chain fuses into one loop with
+  no intermediate vectors.
+- **Measured performance (1.0.6)** — the same workloads across
+  11 languages (Pmd interpreter/native, Rust, Go, C, C++, Java, Zig,
+  Node, Deno, Bun, Python; best of five runs, process startup
+  included; full tables, method, and caveats in
+  [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md), summarized in
+  [Benchmarks](#benchmarks) below). This run was on a different,
+  busier shared host (AMD EPYC 9D64) than the 1.0.5 record, so
+  absolute numbers are not comparable across releases; RESULTS.md
+  also records same-session before/after measurements for the
+  1.0.6 optimizations. Differences under ~20% are ties. Pmd native
+  is fastest at vector (7.5 ms), startup (0.6 ms) and array scan
+  (1.3 ms), and ties Zig on file write+read (93.6 vs 94.0 ms);
+  fib (8.0 ms) loses to C/C++/Zig/Rust/Go and beats
+  Bun/Java/Node/Deno/Python; strings (18.8 ms) lose to Go/C/Zig/Bun
+  and beat Rust/C++/Java/Node/Deno/Python; JSON (201.5 ms) beats
+  Go/Zig/Java/Node/Deno/Python and loses to Bun and the hand-rolled
+  Rust/C/C++ parsers; arrays (7.1 ms) lose to Rust/Go/C/Zig.
+  Native vs interpreter: vector **30.6x**, array scan **16.9x**,
+  arrays **11.2x**, fib **68.7x**, strings **5.6x**, startup
+  **5.0x**, JSON **1.5x**, file I/O **1.2x**. Pmd Web served
+  `/api/hello` at **4964 req/s** against Go `net/http` at
+  **4893 req/s** (single keep-alive connection; `/health` 5790 vs
+  4996, `/` 3713 vs 4649), and the verifier checked a generated
+  100k-frame program in **171.4 ms**.
+  Reproduce with `python3 benchmarks/bench.py`.
 - **Pmd Web** — `pmd new --web <dir>` scaffolds a complete website whose
   request handler is written in Pmd itself, and `pmd serve` / `pmd dev` runs
   it: HTTP/1.1 keep-alive, chunked bodies, custom handler headers, gzip,
@@ -129,8 +144,8 @@ Pmd removes that text layer from the machine-facing side of programming:
 - **Agent and editor tooling** — `pmd mcp` exposes the toolchain over the
   Model Context Protocol with **16 tools** (`check`, `run`, `inspect`,
   `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`,
-  `diff`, `budget`, `certify`, `verify_cert`,
-  `record`, `replay`), resources, and prompts; failed calls return
+  `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`),
+  resources, and prompts; failed calls return
   structured diagnostics (stable error code, frame/line position, fix
   hint). `llms.txt`, `llms-full.txt`, `AGENTS.md`, and `examples/agent/`
   ground AI agents before they write code. `pmd lsp` serves editors with
@@ -151,15 +166,126 @@ Pmd removes that text layer from the machine-facing side of programming:
   `pmd budget` estimates executed frames (constant loops folded),
   call depth/calls, and arena memory against caller-supplied budgets.
   All four support `--json` and CI exit codes.
-- **Pmd 1.0.5 — 11-language benchmarks and optimizations** — the same workloads now run in Pmd (interpreter + native), Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python (best of 5, startup included, outputs cross-checked; full table on the Benchmarks page). Native file I/O: write+read 44B x2000 went from 81.1 ms (0.4x) to 30.2 ms — second only to Zig (28.7), ahead of Rust (31.3), C (34.1), the interpreter (38.0) and Go (53.2). Interpreter array scan went from 2,508.5 ms to 17.2 ms (~146x; arrays are no longer cloned on every read). AOT validity-check elision plus stack argument lists cut native fib(27) from 20.4 ms to 4.9 ms. An HTTP direct handler lifted Pmd Web `/api/hello` from 3,244 to 9,564 req/s (Go `net/http`: 10,531 — Go is still faster on all three endpoints, closest on `/health`, 10,201 vs 11,064). Also added: `rep movsb` bulk copies and vector unrolling (no measured gain claimed for the latter). The verifier checked 100k frames in 133.7 ms.
-- **Proof certificates and deterministic replay (1.0.4)** — `pmd certify` issues a JSON proof certificate for a verified program (canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal); `pmd verify-cert` independently re-verifies the program and recomputes every field, so tampering, a different program, or raised limits fail with exit 1. It is not a cryptographic signature — there is no key, so anyone can certify a program that truly verifies, but the certificate cannot validate for a different program, capability set, or limits. `pmd record` records every clock/random/file/FFI/print effect into a hash-chained recording (including handlers via `--call`); `pmd replay` re-runs from the recorded outputs without reading the clock/RNG, touching files, or calling FFI, and exits 1 on divergence. Replay is interpreter-only (native binaries do not record/replay), and recordings contain effect data, so treat them as sensitive. All four are also MCP tools — 16 total (new: `certify`, `verify_cert`, `record`, `replay`).
+- **Proof certificates and deterministic replay (1.0.4)** — two ways to
+  hand someone evidence about a program instead of asking them to trust
+  you. `pmd certify <file> [--out FILE] [--json]` issues a JSON proof
+  certificate (`pmd-proof-certificate/1`, default `<file>.cert.json`) for
+  a program that verifies: semantic SHA-256 fingerprint, `.pd` digest and
+  size, frame counts, function signatures, globals/arenas, capabilities
+  declared/used/unused, every effect site, FFI libraries, call-depth and
+  call-budget limits, a budget summary, and a SHA-256 digest seal over
+  the canonical JSON. `pmd verify-cert <file> <cert.json> [--json]`
+  trusts nothing from the issuer: it re-verifies the program and
+  recomputes every field, exiting 1 on any mismatch — an edited field, a
+  forged capability, a different program, or raised limits cannot
+  validate. Honest limit: a certificate is **not a cryptographic
+  signature** (there is no key); anyone can certify a program that truly
+  verifies with exactly those capabilities, but nobody can make one
+  validate for a different program, wider capabilities, higher limits,
+  or a program the verifier rejects, and `certify` refuses programs that
+  do not verify. `pmd record <file> [--out FILE] [--json] [--call FN
+  --arg S ...]` runs a program in the interpreter and records every
+  capability effect in order — clock, random (seed/next/range/f64), file
+  read/write/append/exists, FFI, and print — as a hash-chained JSON
+  recording (`pmd-replay-recording/1`); `--call` records a web/Lambda
+  handler invocation with its arguments. `pmd replay <file>
+  <recording.json> [--json]` re-runs the program feeding back the
+  recorded outputs: it never reads the clock or RNG, never touches the
+  filesystem (writes are matched and counted, not performed), and never
+  calls FFI, exiting 1 on any divergence — a different effect or input,
+  extra/missing/reordered events, different output, result, or error,
+  or an edited recording (digest and hash chain). A failing run records
+  and replays its error faithfully. Replay is interpreter-only (native
+  AOT binaries do not record or replay), and a recording contains the
+  data effects returned (file contents, FFI results), so treat it as
+  sensitively as the data the program touched. All four are also MCP
+  tools (`certify`, `verify_cert`, `record`, `replay`).
 - **No external dependencies** — the toolchain builds with Cargo alone; the
   embedded native runtime is compiled from `runtime/pmd_rt.rs` and shipped
   in-tree.
 
+## Benchmarks
+
+Recorded 2026-12-12 for Pmd 1.0.6 on a shared AMD EPYC 9D64 VM
+(4 vCPU, 7.8 GiB, Ubuntu 24.04.5): best of 5 runs including process
+startup (startup row best of 20), outputs cross-checked equal
+across implementations, differences under ~20% are ties. This host
+was different and busier than the 1.0.5 record's (EPYC 9D25), so
+absolute numbers are not comparable across releases; the
+same-session before/after table in RESULTS.md is the 1.0.6
+optimization evidence. Versions:
+rustc 1.100.1 (`-O`), Go 1.27.5, gcc/g++ 13.3.0 (`-O2`), OpenJDK
+25.0.5.1, Zig 0.17.1 (ReleaseFast), Node v24.22.1, Deno 2.9.9,
+Bun 1.4.4, Python 3.12.3. Full method, HTTP/verifier/compile
+tables, and limitations: [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md).
+Reproduce with `python3 benchmarks/bench.py`.
+
+Milliseconds, lower is better:
+
+| Workload | Pmd interp | Pmd native | Rust -O | Go | C -O2 | C++ -O2 | Java | Zig | Node | Deno | Bun | Python |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fib(27) | 548.4 | 8.0 | 3.1 | 5.4 | 2.1 | 2.1 | 57.0 | 2.2 | 115.9 | 49.5 | 18.3 | 77.4 |
+| strings x200k | 105.8 | 18.8 | 31.5 | 10.4 | 8.8 | 19.8 | 127.5 | 10.0 | 133.1 | 52.1 | 17.3 | 138.1 |
+| json x200k | 294.1 | 201.5 | 77.9 | 1271.4 | 93.9 | 111.1 | 379.9 | 1197.1 | 351.1 | 211.1 | 115.9 | 1542.1 |
+| vector 1M f64 x10 | 229.1 | 7.5 | 14.9 | 28.2 | 23.9 | 28.6 | 119.6 | 13.0 | 148.0 | 71.4 | 37.5 | 1726.2 |
+| arrays create/set/get x200k | 79.5 | 7.1 | 2.5 | 5.8 | 5.3 | 9.1 | 79.3 | 3.7 | 139.8 | 61.1 | 31.5 | 108.8 |
+| arrays scan x100k | 21.9 | 1.3 | 2.1 | 4.5 | 2.4 | 3.9 | 51.1 | 2.2 | 111.0 | 36.2 | 12.7 | 49.3 |
+| file write+read 44B x2000 | 111.5 | 93.6 | 101.2 | 141.3 | 106.5 | 100.6 | 231.1 | 94.0 | 217.3 | 149.3 | 97.6 | 197.0 |
+| startup | 2.7 | 0.6 | 2.0 | 3.6 | 1.5 | 1.5 | 47.2 | 1.3 | 110.2 | 30.9 | 9.6 | 33.3 |
+
+Honest reading: Pmd native is fastest at vector (7.5 ms),
+startup (0.6 ms) and array scan (1.3 ms), and ties Zig on file
+write+read (93.6 vs 94.0 ms, ahead of Rust 101.2, C++ 100.6,
+C 106.5, Bun 97.6 and Go 141.3). Fib (8.0 ms) loses to C (2.1),
+C++ (2.1), Zig (2.2), Rust (3.1) and Go (5.4), and beats Bun
+(18.3), Deno (49.5), Java (57.0), Python (77.4) and Node (115.9).
+Strings (18.8 ms) lose to Go (10.4), C (8.8), Zig (10.0) and Bun
+(17.3), and beat Rust (31.5), C++ (19.8), Java, Node, Deno and
+Python. JSON (201.5 ms) beats Go/Zig/Java/Node/Deno/Python and
+loses to Bun (115.9) — and to Rust/C/C++, whose JSON entries (like
+Java's) are hand-rolled minimal parsers for the fixed document,
+not a general JSON library, so that row is not like-for-like;
+Go/Zig/Node/Deno/Bun/Python/Pmd use real JSON. Arrays (7.1 ms)
+lose to Rust (2.5), Go (5.8), C (5.3) and Zig (3.7). Java includes
+JVM startup and JIT warmup. Why fib/strings/JSON/arrays still
+trail parts of the native group: fib is a frame-dispatch call
+sequence with no register allocation across calls; native strings
+go through the embedded runtime's allocation-per-operation model;
+JSON still allocates a node per value (1.0.6 removed string copies
+and depth walks, not nodes); arrays still heap-allocate past 16
+elements and copy when the source is still live.
+
+1.0.6 optimizations, measured before/after in the same session
+(Pmd-only, best of 9, startup best of 20; full table in
+RESULTS.md): vector native 220.5 → 7.8 ms (AVX2 runtime dispatch
+with SSE2 fallback, fused binop/binop/cmp/select_zero/reduce_sum
+chain with no intermediate vectors, 16-wide unroll; NEON on
+AArch64), JSON native ~280 → ~117-186 ms depending on load
+(zero-copy string slices, chunked stringify, integer fast path,
+O(1) stored depth) and interpreter 575.8 → ~290 ms (Arc-shared
+values, dead-source move, chunked parser/stringify), arrays
+native 12.2 → 7.1 ms (in-place set for provably dead sources,
+128-byte stack scratch for small non-escaping arrays) and strings
+interpreter 122.4 → ~102 ms. Fib native was unchanged within
+noise (8.0 ms both sides of the session).
+
+HTTP, sequential requests on a single keep-alive connection, best
+of 3 × 2000: Pmd `/api/hello` **4964 req/s** (p50 0.177 ms),
+`/health` 5790 req/s, `/` 3713 req/s; Go `net/http` serving the
+same bodies: `/api/hello` **4893 req/s**, `/health` 4996 req/s,
+`/` 4649 req/s — Pmd ahead on `/api/hello` and `/health`, Go ahead
+on `/`, all within shared-host noise. The verifier checked 100k
+frames in 171.4 ms (583,554 frames/s). `pmd build` compiles
+fib(27) in 2.9 ms to a 4,104 B binary and hello in 3.3 ms to
+98,312 B (rustc `-O`: 0.15 s, 4,493,088 B; `go build`: 0.11 s,
+2,346,618 B; gcc `-O2`: 0.13 s, 16,000 B; Zig ReleaseFast:
+29.63 s, 4,138,816 B; javac: 1.14 s, 515 B .class; the `pmd`
+toolchain binary is 3,131,864 B; a clean toolchain build takes
+40.8 s).
+
 ## Installation
 
-> **Status:** Pmd 1.0.5 is the current stable release. Pmd is **not yet in
+> **Status:** Pmd 1.0.6 is the current stable release. Pmd is **not yet in
 > the official Ubuntu package archive** — `sudo apt install pmd` does not
 > work today. The supported routes are the `.deb` package, the release
 > tarball, the install script, or building from source with Cargo. A
@@ -170,12 +296,12 @@ Pmd removes that text layer from the machine-facing side of programming:
 
 ### Ubuntu / Debian (`.deb` package)
 
-Download `pmd_1.0.5_amd64.deb` from the release page at
+Download `pmd_1.0.6_amd64.deb` from the release page at
 <https://github.com/PMD-Lang/pmd/releases> (or from <https://pmdlang.com>),
 then install it with APT so dependencies are resolved automatically:
 
 ```bash
-sudo apt install ./pmd_1.0.5_amd64.deb
+sudo apt install ./pmd_1.0.6_amd64.deb
 pmd --version
 ```
 
@@ -185,14 +311,14 @@ or a VPS.
 ### Linux tarball
 
 Release tarballs are published for `x86_64` and `AArch64`
-(`pmd-1.0.5-linux-x86_64.tar.gz`, `pmd-1.0.5-linux-aarch64.tar.gz`),
+(`pmd-1.0.6-linux-x86_64.tar.gz`, `pmd-1.0.6-linux-aarch64.tar.gz`),
 together with `SHA256SUMS` for verification. The archive extracts into a
-`pmd-1.0.5-linux-x86_64/` subdirectory containing the `pmd` binary, the
+`pmd-1.0.6-linux-x86_64/` subdirectory containing the `pmd` binary, the
 license files, and an install script:
 
 ```bash
-tar -xzf pmd-1.0.5-linux-x86_64.tar.gz
-cd pmd-1.0.5-linux-x86_64
+tar -xzf pmd-1.0.6-linux-x86_64.tar.gz
+cd pmd-1.0.6-linux-x86_64
 ./install.sh            # installs to ~/.local by default
 pmd --version
 ```
@@ -205,8 +331,8 @@ Releases:
 
 ```bash
 ./install.sh                          # from this directory / tarball
-PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.5 from GitHub
-PMD_VERSION=1.0.5 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.6 from GitHub
+PMD_VERSION=1.0.6 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 The script is [`install.sh`](./install.sh) in this repository; read it
@@ -222,7 +348,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.5
+# pmd 1.0.6
 ```
 
 Building Pmd itself needs only Cargo — there are no external crates.
@@ -364,10 +490,10 @@ The toolchain is a single binary, `pmd`:
 | `pmd audit <file> [--json] [--allow a,b] [--deny a,b] [--fail-on-unused]` | Capability audit: declared vs used, effect sites, policy verdict (exit 1 on violation) |
 | `pmd diff <a> <b> [--json] [--fail-on-diff]` | Semantic diff by canonical fingerprint, with behavior-risk flags |
 | `pmd budget <file> [--json] [--max-* N] [--strict-unknown]` | Static budget estimate: executed frames, call depth/calls, arena memory (exit 1 over budget) |
-| `pmd certify <file> [--out FILE] [--json]` | Issue a JSON proof certificate for a verified program: canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal (default out: `<file>.cert.json`). Not a cryptographic signature — there is no key, so anyone can certify a program that truly verifies. |
-| `pmd verify-cert <file> <cert.json> [--json]` | Independently check a certificate: re-verify the program and recompute every field. Tampering, a different program, a different capability set, or raised limits are invalid and exit 1. |
-| `pmd record <file> [--out FILE] [--json] [--call FN --arg S ...]` | Run in the interpreter recording every clock/random/file/FFI/print effect into a hash-chained recording (default out: `<file>.recording.json`); `--call FN --arg S ...` records one handler/function call. Recordings contain effect data — treat them as sensitive. |
-| `pmd replay <file> <recording.json> [--json]` | Deterministic replay from a recording: recorded effect outputs are fed back without reading the clock/RNG, touching files, or calling FFI; divergence exits 1. Interpreter-only — native binaries do not record/replay. |
+| `pmd certify <file> [--out FILE] [--json]` | Issue a JSON proof certificate for a verifying program (default `<file>.cert.json`); refuses programs that do not verify |
+| `pmd verify-cert <file> <cert.json> [--json]` | Independently re-verify the program and recompute every certificate field (exit 1 if invalid) |
+| `pmd record <file> [--out FILE] [--json] [--call FN --arg S ...]` | Run in the interpreter, recording every capability effect in order (hash-chained JSON) |
+| `pmd replay <file> <recording.json> [--json]` | Deterministically replay a recording without clock/RNG/files/FFI (exit 1 on divergence) |
 | `pmd debug <file>` | Interactive frame-level debugger |
 | `pmd trace <file>` | Run and print every frame as it executes |
 | `pmd inspect <file>` | Summarize a module: header, capabilities, functions, frames |
@@ -460,10 +586,11 @@ applied in a loop), `audit` (declared vs used capabilities, effect
 sites, allow/deny policy verdict), `diff` (semantic diff by canonical
 fingerprint), and `budget` (static executed-frame/call/memory estimate
 against caller budgets) — none of the four executes the analyzed
-program — and the 1.0.5 tools `certify` (JSON proof certificate),
-`verify_cert` (independent re-verification; tampering or raised
-limits are invalid), `record` (hash-chained effect recording) and
-`replay` (deterministic replay, interpreter-only); **resources** that ground the
+program — and the 1.0.4 proof/replay tools `certify` (issue a JSON
+proof certificate), `verify_cert` (recompute and check one
+independently), `record` (run, recording every capability effect), and
+`replay` (deterministic re-run from a recording, touching nothing
+outside); **resources** that ground the
 agent before it writes code (`pmd://spec`, `pmd://readme`,
 `pmd://opcodes` with all 112 opcodes and their required capabilities,
 `pmd://llms`, `pmd://llms-full`, `pmd://agents`, and bundled examples
@@ -530,9 +657,9 @@ The cloud guide is on the website at <https://pmdlang.com/cloud/>.
 
 ## Project Status and Roadmap
 
-Pmd 1.0.5 is the current stable release: the language, verifier, native
+Pmd 1.0.6 is the current stable release: the language, verifier, native
 compiler, web framework, Lambda runtime, package manager, MCP/LSP servers,
-formatter, and debugger are complete and tested — 156 tests, with CI
+formatter, and debugger are complete and tested — 169 tests, with CI
 running format, clippy, the full test suite, and an AArch64 build check on
 every push. Release packages (`.deb`, `x86_64` and `AArch64` tarballs,
 `SHA256SUMS`) are published on GitHub Releases, and the official website,

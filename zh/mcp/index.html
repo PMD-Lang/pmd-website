@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -72,7 +72,7 @@
 <main id="main"><div class="wrap">
 
 <h1>MCP 服务器 — <code>pmd mcp</code></h1>
-<section class="card"><h2>Pmd 1.0.5 — MCP：16 个工具、证明证书、确定性重放</h2><p>MCP 服务器现提供 <strong>16 个工具</strong>——原有 12 个（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>、<code>repair</code>、<code>audit</code>、<code>diff</code>、<code>budget</code>）加上 <code>certify</code>（签发 JSON 证明证书：指纹、.pd 的 SHA-256、声明与实际使用的能力、效应位置、限制、验证器版本、摘要封印）、<code>verify_cert</code>（独立重新验证并重算每个字段；篡改、其他程序或提高限制均无效）、<code>record</code>（哈希链式记录每个 clock/random/file/FFI/print 效应，包括通过 <code>--call</code> 调用的处理程序）和 <code>replay</code>（用已记录输出确定性重跑——不读时钟/RNG、不碰文件、不调用 FFI；分歧即报错）。诚实说明局限：证书不是密码学签名（没有密钥——任何人都能为真正通过验证的程序签发，但对其他程序、能力集合或限制无效）；record/replay 仅在解释器中运行，不支持原生二进制；记录包含效应数据，应视为敏感信息。</p></section>
+<section class="card"><h2>Pmd 1.0.6 — MCP：16 个工具、证明证书、确定性重放</h2><p>MCP 服务器现提供 <strong>16 个工具</strong>——原有 12 个（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>、<code>repair</code>、<code>audit</code>、<code>diff</code>、<code>budget</code>）加上 <code>certify</code>（签发 JSON 证明证书：指纹、.pd 的 SHA-256、声明与实际使用的能力、效应位置、限制、验证器版本、摘要封印）、<code>verify_cert</code>（独立重新验证并重算每个字段；篡改、其他程序或提高限制均无效）、<code>record</code>（哈希链式记录每个 clock/random/file/FFI/print 效应，包括通过 <code>--call</code> 调用的处理程序）和 <code>replay</code>（用已记录输出确定性重跑——不读时钟/RNG、不碰文件、不调用 FFI；分歧即报错）。诚实说明局限：证书不是密码学签名（没有密钥——任何人都能为真正通过验证的程序签发，但对其他程序、能力集合或限制无效）；record/replay 仅在解释器中运行，不支持原生二进制；记录包含效应数据，应视为敏感信息。</p></section>
 <section class="card"><h2>Pmd 1.0.3——MCP：12 个工具、结构化诊断、llms/AGENTS</h2><p>MCP 服务器现提供 <strong>12 个工具</strong>（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>、<code>repair</code>、<code>audit</code>、<code>diff</code>、<code>budget</code>），带结构化诊断（稳定的错误代码、帧/行位置、修复提示），另有 <code>llms.txt</code>、<code>llms-full.txt</code>、<code>AGENTS.md</code> 以及可运行的 <code>examples/agent/</code> 示例，供 AI 智能体使用。</p></section>
 <section class="card"><p><strong>Pmd 1.0.3——智能体分析工具：</strong> <code>pmd repair</code> 将出错程序转化为结构化诊断和机器可读的补丁，自动应用安全修复（缺失能力声明、无歧义的操作码/能力名拼写错误）并循环至验证通过；<code>pmd audit</code> 报告声明与实际使用的能力及每个副作用点，并给出 allow/deny 策略判定供 CI 使用；<code>pmd diff</code> 用规范化 SHA-256 指纹（注释与 SSA 重命名不可见）比较两个程序，列出操作码/能力/签名变化与行为风险标记；<code>pmd budget</code> 估算执行帧数（折叠常量循环）、调用深度/次数与 arena 内存并与调用方预算比较。四者也都是 MCP 工具（共 12 个），支持 <code>--json</code> 与 CI 退出码，且从不执行被分析的程序。</p></section>
 
@@ -134,6 +134,6 @@
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

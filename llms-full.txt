@@ -1,6 +1,6 @@
 # Pmd — full reference for AI agents
 
-> Pmd (`.pd`) 1.0.5: a general-purpose programming language designed
+> Pmd (`.pd`) 1.0.6: a general-purpose programming language designed
 > for software written by AI agents. Fixed 16-byte (128-bit) binary
 > instruction frames in SSA form, 112 opcodes, typed lanes, declared
 > capabilities, bounded recursion, single-pass static verification,
@@ -314,13 +314,11 @@ pmd budget <file> [--json] [--max-frames N] [--max-executed-frames N]
 pmd certify <file> [--out FILE] [--json]
                               # JSON proof certificate (below)
 pmd verify-cert <file> <cert.json> [--json]
-                              # independently re-verify + recompute
-                              # every field (exit 1 when invalid)
+                              # independently check a certificate (exit 1)
 pmd record <file> [--out FILE] [--json] [--call FN --arg S ...]
-                              # hash-chained effect recording (below)
+                              # run + record every capability effect
 pmd replay <file> <recording.json> [--json]
-                              # deterministic replay (exit 1 on
-                              # divergence)
+                              # deterministic replay (exit 1 diverged)
 pmd debug <file>              # interactive frame debugger (stdin commands)
 pmd trace <file>              # run and print every frame as it executes
 pmd mcp                       # MCP server over stdio
@@ -333,7 +331,8 @@ Workflow: write `.pds` → `pmd check` → `pmd run` → `pmd build`
 source, the source line, and end with `; hint: ...` giving the fix.
 Broken program: `pmd repair` (below). Before shipping: `pmd audit`
 (capability policy) and `pmd budget` (static cost); to review an
-edit: `pmd diff`.
+edit: `pmd diff`. To hand over evidence: `pmd certify` +
+`pmd verify-cert`; to reproduce a run: `pmd record` + `pmd replay`.
 
 ## Agent analysis tools (1.0.3)
 
@@ -390,64 +389,107 @@ MCP tools. None executes the analyzed program.
 
 ## Proof certificates and deterministic replay (1.0.4)
 
-- `certify` — issue a JSON proof certificate for a program that
-  verifies: canonical fingerprint, SHA-256 of the encoded `.pd`,
-  declared vs used capabilities, every effect site, declared limits,
-  verifier version, sealed with a digest (default out:
-  `<file>.cert.json`). Does not execute the program. MCP: `certify`.
-- `verify-cert` — independently check a certificate against a program:
-  re-verify the program and recompute every field. Tampering, a
-  different program, a different capability set, or raised limits are
-  invalid; exit 1. MCP: `verify_cert`. Honest limit: a certificate is
-  not a cryptographic signature — there is no key, so anyone can
-  certify a program that truly verifies; what it proves is that this
-  exact program, capability set, and limits verify, and it cannot be
-  made to validate for anything else.
-- `record` — run in the interpreter recording every
-  clock/random/file/FFI/print effect into a hash-chained recording
-  (default out: `<file>.recording.json`); `--call FN --arg S ...`
-  records one handler/function call with string arguments. MCP:
-  `record`. Recordings contain effect data (file contents, FFI
-  results, printed lines) — treat them as sensitive.
-- `replay` — deterministic replay: recorded effect outputs are fed
-  back without reading the clock/RNG, touching files, or calling FFI;
-  divergence exits 1. MCP: `replay`. Interpreter-only: native
-  binaries do not record or replay.
+- `certify` — `pmd certify <file> [--out FILE] [--json]` (default
+  `<file>.cert.json`) issues a `pmd-proof-certificate/1` JSON
+  certificate for a program that verifies; a program that does not
+  verify is refused. Fields: semantic SHA-256 `fingerprint` (as in
+  `diff`), `pdSha256`/`pdBytes`, `frames`/`mainFrames`, `functions`
+  (name/params/returns/captures/frames), `globals`, `arenas`,
+  `capabilitiesDeclared`/`capabilitiesUsed`/`capabilitiesUnused`,
+  `effectSites` (frame/op/capability/detail), `ffiLibraries`,
+  `maxCallDepth`, `callBudget`, a `budget` summary
+  (estimatedExecutedFrames/Calls/arenaBytes/unknowns), `formatVersion`
+  (1.2), `pmdVersion`/`verifierVersion`, a `claim`, and a `digest`
+  SHA-256 seal over the canonical JSON.
+- `verify-cert` — `pmd verify-cert <file> <cert.json> [--json]`
+  trusts nothing from the issuer: it re-verifies the program and
+  recomputes every field, exiting 1 if invalid. Edited fields, forged
+  capabilities, a different program, and raised limits are all
+  detected. **Not a cryptographic signature** (no key): anyone can
+  certify a program that truly verifies with exactly those
+  capabilities, but no certificate can be made to validate for a
+  different program, wider capabilities, higher limits, or a program
+  the verifier rejects.
+- `record` — `pmd record <file> [--out FILE] [--json] [--call FN
+  --arg S ...]` executes in the interpreter like `run` and writes a
+  `pmd-replay-recording/1` JSON recording of every capability effect
+  in order: clock, random (seed/next/range/f64), file
+  read/write/append/exists, FFI, and print. Fields: `fingerprint`,
+  `entry` (main, or call + args — record web/Lambda handlers with
+  `--call`), `events` (seq/frame/op/input/output/chain hash-chain),
+  `finalChain`, `lines`, `last`, `error`, and a `digest` seal. A run
+  that fails records its error faithfully.
+- `replay` — `pmd replay <file> <recording.json> [--json]` re-runs
+  the program feeding back recorded outputs. It never reads the
+  clock or RNG, never touches the filesystem (writes are matched and
+  counted, not performed), and never calls FFI. Exit 1 on divergence:
+  a different effect or input, extra/missing/reordered events,
+  different output/`last`/`error`, or an edited recording (digest +
+  hash chain). Interpreter-only — native AOT binaries do not record
+  or replay. Recordings contain returned effect data (file contents,
+  FFI results); treat them as sensitive.
+- MCP: `certify`, `verify_cert`, `record`, `replay` (16 tools total).
+  `record` executes like `run`; `replay` touches nothing outside.
 
-## Benchmarks (1.0.5)
+## Performance and benchmarks (1.0.6)
 
-Cross-language, measured 2026-12-12 on an AMD EPYC 9D25 (4 vCPU,
-Ubuntu 24.04.5, shared VM), best of 5 including process startup,
-outputs cross-checked. Versions: rustc 1.100.1, Go 1.27.5,
-gcc/g++ 13.3.0 -O2, OpenJDK 25.0.5.1, Zig 0.17.1, Node v24.22.1,
-Deno 2.9.9, Bun 1.4.4, Python 3.12.3. Milliseconds, lower is better:
+Recorded 2026-12-12, shared AMD EPYC 9D25 VM (4 vCPU, 7.8 GiB,
+Ubuntu 24.04.5), best of 5 including process startup (startup
+best of 20), outputs cross-checked equal; differences under ~20%
+are ties, and the vector/strings numbers move between runs with
+shared memory-bandwidth/CPU contention. Full tables, method, and
+limitations: `benchmarks/RESULTS.md`; reproduce with
+`python3 benchmarks/bench.py`. Milliseconds, lower is better:
 
-| Workload | Pmd interp | Pmd native | Rust | Go | C | C++ | Java | Zig | Node | Deno | Bun | Python |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| fib(27) | 457.0 | 4.9 | 2.1 | 4.2 | 1.3 | 1.5 | 36.2 | 1.9 | 87.1 | 26.6 | 9.8 | 59.6 |
-| strings x200k | 109.8 | 20.9 | 22.5 | 8.2 | 6.9 | 13.2 | 108.8 | 7.8 | 97.6 | 53.8 | 11.3 | 112.0 |
-| json x200k | 490.2 | 202.7 | 61.2 | 1094.6 | 77.8 | 78.7 | 306.5 | 744.5 | 259.5 | 182.0 | 81.3 | 1328.2 |
-| vector 1M f64 x10 | 142.7 | 90.7 | 11.3 | 21.7 | 16.7 | 19.1 | 94.9 | 8.8 | 110.5 | 70.9 | 27.8 | 1281.3 |
-| arrays create/set/get x200k | 61.9 | 11.7 | 1.9 | 3.4 | 3.4 | 5.7 | 55.2 | 6.4 | 106.4 | 56.7 | 20.4 | 84.7 |
-| arrays scan x100k | 17.2 | 1.0 | 1.1 | 2.7 | 1.4 | 2.6 | 36.1 | 1.1 | 87.0 | 41.1 | 10.0 | 39.1 |
-| file write+read x2000 | 38.0 | 30.2 | 31.3 | 53.2 | 34.1 | 33.1 | 127.5 | 28.7 | 118.4 | 85.7 | 37.4 | 93.9 |
-| startup | 1.5 | 0.2 | 1.2 | 2.0 | 0.8 | 0.8 | 31.7 | 0.6 | 78.3 | 22.2 | 5.1 | 24.2 |
+| Workload | Pmd interp | Pmd native | Rust -O | Go | C -O2 | C++ -O2 | Java | Zig | Node | Deno | Bun | Python |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fib(27) | 548.4 | 8.0 | 3.1 | 5.4 | 2.1 | 2.1 | 57.0 | 2.2 | 115.9 | 49.5 | 18.3 | 77.4 |
+| strings x200k | 105.8 | 18.8 | 31.5 | 10.4 | 8.8 | 19.8 | 127.5 | 10.0 | 133.1 | 52.1 | 17.3 | 138.1 |
+| json x200k | 294.1 | 201.5 | 77.9 | 1271.4 | 93.9 | 111.1 | 379.9 | 1197.1 | 351.1 | 211.1 | 115.9 | 1542.1 |
+| vector 1M f64 x10 | 229.1 | 7.5 | 14.9 | 28.2 | 23.9 | 28.6 | 119.6 | 13.0 | 148.0 | 71.4 | 37.5 | 1726.2 |
+| arrays create/set/get x200k | 79.5 | 7.1 | 2.5 | 5.8 | 5.3 | 9.1 | 79.3 | 3.7 | 139.8 | 61.1 | 31.5 | 108.8 |
+| arrays scan x100k | 21.9 | 1.3 | 2.1 | 4.5 | 2.4 | 3.9 | 51.1 | 2.2 | 111.0 | 36.2 | 12.7 | 49.3 |
+| file write+read 44B x2000 | 111.5 | 93.6 | 101.2 | 141.3 | 106.5 | 100.6 | 231.1 | 94.0 | 217.3 | 149.3 | 97.6 | 197.0 |
+| startup | 2.7 | 0.6 | 2.0 | 3.6 | 1.5 | 1.5 | 47.2 | 1.3 | 110.2 | 30.9 | 9.6 | 33.3 |
 
-Optimizations in 1.0.5: native file I/O 81.1 ms (0.4x) → 30.2 ms
-(second only to Zig, 28.7 ms; ahead of Rust 31.3, C 34.1, the
-interpreter 38.0 and Go 53.2); interpreter array scan 2,508.5 ms →
-17.2 ms (~146x, no array clone on read); AOT validity-check elision
-plus stack argument lists, native fib(27) 20.4 ms → 4.9 ms; HTTP
-direct handler, Pmd Web `/api/hello` 3,244 → 9,564 req/s; `rep movsb`
-bulk copies; vector unrolling (no measured gain claimed). HTTP:
-Pmd Web `/api/hello` 9,564 req/s, `/health` 10,201, `/` 7,991 vs Go
-`net/http` 10,531 / 11,064 / 11,139 (Go faster on all three, closest
-on `/health`). Verifier: 100k frames in 133.7 ms. Compile: `pmd build`
-fib in 2.4 ms (4,104-byte binary) vs rustc 0.12 s, go build 0.09 s,
-gcc 0.09 s, zig 24.05 s. Caveats: JSON in Rust/C/C++/Java uses
-hand-rolled minimal parsers (not like-for-like), other languages use
-real JSON; Java includes JVM startup + JIT; file I/O on tmpfs;
-shared-VM noise, small differences are ties.
+Pmd native is fastest at vector (7.5 ms), startup (0.6 ms) and
+array scan (1.3 ms), and ties Zig on file write+read (93.6 vs
+94.0 ms); fib (8.0 ms) loses to C/C++/Zig/Rust/Go and beats
+Bun/Java/Node/Deno/Python; strings (18.8 ms) lose to Go/C/Zig/Bun
+and beat Rust/C++/Java/Node/Deno/Python; JSON (201.5 ms) beats
+Go/Zig/Java/Node/Deno/Python and loses to Bun; arrays (7.1 ms)
+lose to Rust/Go/C/Zig. This run was on a different, busier shared
+host (AMD EPYC 9D64) than the 1.0.5 record, so absolute numbers
+are not comparable across releases; RESULTS.md also records
+same-session before/after measurements. Caveats: Rust/C/C++/Java
+JSON is a hand-rolled minimal parser for the fixed document (less
+work, not like-for-like) while Go/Zig/Node/Deno/Bun/Python/Pmd use
+real JSON; Java includes JVM startup + JIT warmup; Deno ran
+`--quiet -A` with synchronous file APIs. Native vs interpreter
+speedups: vector 30.6x, fib 68.7x, array scan 16.9x, arrays
+11.2x, strings 5.6x, startup 5.0x, JSON 1.5x, file I/O 1.2x. The
+1.0.6 optimizations: AVX2 runtime dispatch with SSE2 fallback and
+a fused binop/binop/cmp/select_zero/reduce_sum vector chain (no
+intermediate vectors; vector native 220.5 → 7.8 ms same-session),
+JSON zero-copy string slices + chunked stringify + integer fast
+path + O(1) stored depth in the native runtime and Arc-shared
+values with dead-source move in the interpreter (JSON interpreter
+575.8 → ~290 ms same-session), in-place array set for provably
+dead sources plus 128-byte stack scratch for small non-escaping
+arrays (arrays native 12.2 → 7.1 ms same-session). Standalone AVX2
+vec_cmp/select_zero are not separately emitted; the fused chain
+covers the benchmark pattern, other shapes use SSE2/NEON. HTTP,
+single keep-alive connection, best of 3 × 2000: Pmd `/api/hello`
+4964 req/s (p50 0.177 ms), `/health` 5790, `/` 3713; Go
+`net/http` same bodies: 4893 / 4996 / 4649. Verifier: 100k frames
+in 171.4 ms (583,554 frames/s). Compile/size: `pmd build` fib
+2.9 ms / 4,104 B, hello 3.3 ms / 98,312 B; rustc `-O` 0.15 s /
+4,493,088 B; `go build` 0.11 s / 2,346,618 B; gcc `-O2` 0.13 s /
+16,000 B; Zig ReleaseFast 29.63 s / 4,138,816 B; javac 1.14 s /
+515 B .class; toolchain binary 3,131,864 B; clean toolchain build
+40.8 s. Versions: rustc 1.100.1, Go 1.27.5, gcc/g++ 13.3.0,
+OpenJDK 25.0.5.1, Zig 0.17.1, Node v24.22.1, Deno 2.9.9, Bun
+1.4.4, Python 3.12.3.
 
 ## MCP server (`pmd mcp`)
 
@@ -488,10 +530,9 @@ nearest `pmd.toml`):
   assemble/verify, explains the failure instead.
 - `repair` / `audit` / `diff` / `budget` — the agent analysis tools
   above; none executes the analyzed program.
-- `certify` / `verify_cert` / `record` / `replay` — proof certificates
-  and deterministic replay (above; 16 tools total). `certify` and
-  `verify_cert` do not execute the program; `record` executes it in
-  the interpreter; `replay` re-runs from recorded outputs only.
+- `certify` / `verify_cert` / `record` / `replay` — proof
+  certificates and deterministic replay above (16 tools total);
+  `record` executes like `run`, `replay` touches nothing outside.
 
 Resources (read-only, bundled): `pmd://spec`, `pmd://readme`,
 `pmd://opcodes`, `pmd://llms`, `pmd://llms-full`, `pmd://agents`,
@@ -502,10 +543,9 @@ file_io}`. Prompts: `write-program`, `review-program`,
 
 Security: a stdio MCP server runs with the user's privileges and the
 `run`/`benchmark`/`record` tools execute the program they are given,
-including file I/O its capabilities allow (`repair`/`audit`/`diff`/
-`budget`/`certify`/`verify_cert` do not execute anything; `replay`
-feeds back recorded outputs without file/FFI/clock/RNG access, but
-recordings themselves contain sensitive effect data). Connect only
+including file I/O its capabilities allow
+(`repair`/`audit`/`diff`/`budget`/`certify`/`verify_cert`/`replay` do
+not execute effects; `replay` touches nothing outside). Connect only
 trusted local clients.
 
 ## Pmd Web contract
@@ -546,7 +586,7 @@ fn handle(str, str, str, str, str) -> str
 is also accepted. Payloads up to 6 MiB, JSON text only, one
 invocation at a time per process. `main` runs only under `pmd run`.
 
-## Binary format (binary format version 1.2) in brief
+## Binary format (.pd, binary format version 1.2) in brief
 
 64-byte header (magic `PMDC`, format version, frame/constant/arena/
 string/function/global counts, capability mask, FNV-1a body
@@ -784,6 +824,9 @@ cap stdio, fs_read, fs_write
   arenas 16,777,216 elements, JSON depth 128, parameters/captures 8,
   globals 128, FFI arguments 4, call depth 256, call budget
   1,000,000. JSON numbers are f64.
+- Proof certificates are digest-sealed, not cryptographic signatures
+  (no key/issuer identity). Record/replay is interpreter-only, and
+  recordings contain returned effect data — treat as sensitive.
 - There is no garbage collector to tune and no async runtime;
   concurrency is the host's (HTTP connections, Lambda invocations),
   not the language's.

@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/" class="active">Spec</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmd binary specification — binary format version 1.2</h1>
-<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">binary format version 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
-<p>This page summarizes the current specification (SPEC.md in the repository, toolchain 1.0.5). Programs are binary graphs an AI agent can emit directly: fixed 16-byte SSA frames, typed lanes, declared capabilities and bounded execution, verified statically before any execution, then run in the interpreter or compiled ahead-of-time to standalone Linux executables (x86_64 and AArch64).</p>
+<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">binary format version 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
+<p>This page summarizes the current specification (SPEC.md in the repository, toolchain 1.0.6). Programs are binary graphs an AI agent can emit directly: fixed 16-byte SSA frames, typed lanes, declared capabilities and bounded execution, verified statically before any execution, then run in the interpreter or compiled ahead-of-time to standalone Linux executables (x86_64 and AArch64).</p>
 <h2>File format</h2>
 <p>All integers are little-endian. Binary format version 1.2 extends 1.0/1.1 using previously reserved header fields; decoders accept 1.0, 1.1 and 1.2 with no breaking change for earlier programs. The header is 64 bytes and starts with the magic <code>PMDC</code>.</p>
 <h3>Header (64 bytes)</h3>
@@ -126,6 +126,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -9,6 +9,26 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-12
+
+### Changed
+
+- **Benchmark pages updated to the 1.0.6 recorded run** in all 12
+  languages: AVX2 dispatch + vector loop fusion (vector native
+  7.5 ms, fastest in the 11-language table), JSON zero-copy/chunked
+  fast paths, small-array in-place set + stack scratch. The run
+  was on a different, busier shared host (AMD EPYC 9D64) than the
+  1.0.5 record, so absolute numbers are not comparable across
+  releases; the Benchmarks page and `benchmarks/RESULTS.md` in
+  the code repository state this and record same-session
+  before/after measurements. Homepage, Changelog and Whitepaper
+  pages carry the same numbers, including where Pmd still loses
+  (fib, strings, JSON vs Bun, arrays vs Rust/Go/C/Zig).
+- **Version synchronized to 1.0.6** across all 169 pages, README
+  in 12 languages, `llms.txt`/`llms-full.txt`, CITATION and the
+  MCP well-known manifest. Historical 1.0.5 sections remain as
+  release history.
+
 ## [1.0.5] - 2026-12-12
 
 ### Added

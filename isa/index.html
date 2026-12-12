@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/">Spec</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>ISA reference card — 112 opcodes</h1>
-<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">binary format version 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span></p>
-<p>Pmd 1.0.5 uses the binary format version 1.2 (magic <code>PMDC</code>). Every instruction is a fixed 16-byte frame in SSA form: the destination slot is the frame's own index, and operands may only reference earlier frames of the same segment (a function body or main). The table below lists all 112 opcodes, 0x01–0xd2, grouped as in SPEC.md, with the capability each effect opcode requires.</p>
+<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">binary format version 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span></p>
+<p>Pmd 1.0.6 uses the binary format version 1.2 (magic <code>PMDC</code>). Every instruction is a fixed 16-byte frame in SSA form: the destination slot is the frame's own index, and operands may only reference earlier frames of the same segment (a function body or main). The table below lists all 112 opcodes, 0x01–0xd2, grouped as in SPEC.md, with the capability each effect opcode requires.</p>
 <p>Frame layout: byte 0 opcode, byte 1 result lane, byte 2 flags, byte 3 reserved, bytes 4–7 source A frame index (i32, -1 = none), bytes 8–11 source B, bytes 12–15 immediate (index, third operand, or jump target). All integers are little-endian.</p>
 <div class="toc"><strong>Group</strong><ul><li><a href="#g-core">Constants, arena and functions — 0x01–0x0b (11)</a></li><li><a href="#g-arith">Arithmetic — 0x10–0x1b (9)</a></li><li><a href="#g-cmp">Comparison — 0x20–0x25 (6)</a></li><li><a href="#g-select">Selection and reduction — 0x30–0x41 (4)</a></li><li><a href="#g-print">Assertions and printing — 0x50–0x52 (3)</a></li><li><a href="#g-control">Control flow — 0x60–0x63 (4)</a></li><li><a href="#g-strings">Strings and bytes — 0x70–0x82 (19)</a></li><li><a href="#g-arrays">Arrays — 0x88–0x8e (7)</a></li><li><a href="#g-convert">Conversions and logic — 0x90–0x94 (5)</a></li><li><a href="#g-json">JSON — 0xa0–0xb0 (17)</a></li><li><a href="#g-stdlib">Time, random and file I/O — 0xb8–0xc0 (9)</a></li><li><a href="#g-routing">Routing helpers — 0xc1–0xc4 (4)</a></li><li><a href="#g-closure">Closures, globals, result and FFI — 0xc5–0xd2 (14)</a></li></ul></div>
 <p><label>Filter opcodes: <input id="isa-filter" class="filter-input" type="search" placeholder="const_f64, 0x63, json…"></label></p>
@@ -125,6 +125,6 @@ document.getElementById('isa-filter').addEventListener('input',function(e){var q
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

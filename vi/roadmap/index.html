@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Lộ trình — Pmd (.pd)</title>
-<meta name="description" content="Pmd 1.0.5 có tập tính năng dưới đây. Việc phía trước là độ sâu và tầm với, theo thứ tự đó — không khẳng định điều gì trước khi đo.">
+<meta name="description" content="Pmd 1.0.6 có tập tính năng dưới đây. Việc phía trước là độ sâu và tầm với, theo thứ tự đó — không khẳng định điều gì trước khi đo.">
 <link rel="canonical" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Lộ trình — Pmd (.pd)">
-<meta property="og:description" content="Pmd 1.0.5 có tập tính năng dưới đây. Việc phía trước là độ sâu và tầm với, theo thứ tự đó — không khẳng định điều gì trước khi đo.">
+<meta property="og:description" content="Pmd 1.0.6 có tập tính năng dưới đây. Việc phía trước là độ sâu và tầm với, theo thứ tự đó — không khẳng định điều gì trước khi đo.">
 <meta property="og:url" content="https://pmdlang.com/vi/roadmap/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/vi/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -71,9 +71,9 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Lộ trình</h1>
-<p>Pmd 1.0.5 có tập tính năng dưới đây. Việc phía trước là độ sâu và tầm với, theo thứ tự đó — không khẳng định điều gì trước khi đo.</p>
-<h2>Đã có trong 1.0.5</h2>
-<table><tr><th>Nhóm</th><th>Ý nghĩa</th></tr><tr><td><strong>Ngôn ngữ</strong></td><td>112 opcode, định dạng nhị phân phiên bản 1.2 (magic PMDC), frame SSA 16 byte, lane có kiểu, closure, global, result_i64, FFI kiểm soát bằng capability.</td></tr><tr><td><strong>Verifier</strong></td><td>Một lượt xuôi: thứ tự SSA, segment, lane, chữ ký, giới hạn, capability. Chứng chỉ chứng minh và replay xác định (1.0.4); phân tích repair/audit/diff/budget (1.0.3).</td></tr><tr><td><strong>Backend</strong></td><td>Interpreter và AOT native Linux ELF64 cho x86_64 và AArch64, đủ 112 opcode, không LLVM. Codegen vector SIMD và heap huge-page trong 1.0.5.</td></tr><tr><td><strong>Agent</strong></td><td>Máy chủ MCP 16 công cụ, resource và prompt nhúng; llms.txt / llms-full.txt; AGENTS.md.</td></tr><tr><td><strong>Hệ sinh thái</strong></td><td>Pmd Web (HTTP/1.1, keep-alive, gzip), Lambda custom runtime, package (path/registry/git, lockfile checksum), formatter, LSP, debugger frame.</td></tr></table>
+<p>Pmd 1.0.6 có tập tính năng dưới đây. Việc phía trước là độ sâu và tầm với, theo thứ tự đó — không khẳng định điều gì trước khi đo.</p>
+<h2>Đã có trong 1.0.6</h2>
+<table><tr><th>Nhóm</th><th>Ý nghĩa</th></tr><tr><td><strong>Ngôn ngữ</strong></td><td>112 opcode, định dạng nhị phân phiên bản 1.2 (magic PMDC), frame SSA 16 byte, lane có kiểu, closure, global, result_i64, FFI kiểm soát bằng capability.</td></tr><tr><td><strong>Verifier</strong></td><td>Một lượt xuôi: thứ tự SSA, segment, lane, chữ ký, giới hạn, capability. Chứng chỉ chứng minh và replay xác định (1.0.4); phân tích repair/audit/diff/budget (1.0.3).</td></tr><tr><td><strong>Backend</strong></td><td>Interpreter và AOT native Linux ELF64 cho x86_64 và AArch64, đủ 112 opcode, không LLVM. Codegen vector SIMD và heap huge-page trong 1.0.6.</td></tr><tr><td><strong>Agent</strong></td><td>Máy chủ MCP 16 công cụ, resource và prompt nhúng; llms.txt / llms-full.txt; AGENTS.md.</td></tr><tr><td><strong>Hệ sinh thái</strong></td><td>Pmd Web (HTTP/1.1, keep-alive, gzip), Lambda custom runtime, package (path/registry/git, lockfile checksum), formatter, LSP, debugger frame.</td></tr></table>
 <h2>Tiếp theo</h2>
 <ul><li>Chữ ký closure và result tổng quát.</li><li>Allocator có giải phóng và dispatch AVX2 cho code AOT.</li><li>Phục vụ web biên dịch AOT (hiện vòng lặp host là interpreter).</li><li>Khoảng phiên bản package, registry hosted, và namespace theo package.</li><li>LSP rename/references/incremental sync; MCP HTTP transport; Lambda streaming và kiểm chứng AWS thật.</li><li>HTTP/2 và WebSocket (hiện tại: reverse proxy cho TLS và HTTP/2).</li></ul>
 <h2>Không làm</h2>
@@ -85,6 +85,6 @@
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

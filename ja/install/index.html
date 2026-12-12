@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Pmdのインストール — Pmd (.pd)</title>
-<meta name="description" content="Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.5 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。">
+<meta name="description" content="Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.6 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。">
 <link rel="canonical" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/install/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmdのインストール — Pmd (.pd)">
-<meta property="og:description" content="Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.5 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。">
+<meta property="og:description" content="Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.6 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。">
 <meta property="og:url" content="https://pmdlang.com/ja/install/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -71,22 +71,22 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmdをインストール</h1>
-<p><b>Pmd 1.0.5 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.5_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.5-linux-x86_64.tar.gz</code>, <code>pmd-1.0.5-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
+<p><b>Pmd 1.0.6 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.6_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.6-linux-x86_64.tar.gz</code>, <code>pmd-1.0.6-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
 
-<p><span class="badge amber">1.0.5 用 Ubuntu .deb + Linux tarball 準備完了</span></p>
-<div class="notice"><b>ステータス — インストール前に読んでください：</b> Pmd 1.0.5 のパッケージはビルド済みです：Debian/Ubuntu パッケージ（<code>pmd_1.0.5_amd64.deb</code>）と Linux tarball（<code>pmd-1.0.5-linux-x86_64.tar.gz</code>）。公開ダウンロードは <code>github.com/PMD-Lang/pmd</code> の GitHub Releases で配布されます。そのリポジトリと最初のリリースが公開されるまでは、ダウンロードと下のワンラインインストーラはまだ使えません。Pmd はまだ Ubuntu 公式アーカイブに<strong>入っていません</strong> — このページ下部の apt ロードマップを見てください。ソースツリーが手元にあれば、今日からソースビルドできます。</div>
+<p><span class="badge amber">1.0.6 用 Ubuntu .deb + Linux tarball 準備完了</span></p>
+<div class="notice"><b>ステータス — インストール前に読んでください：</b> Pmd 1.0.6 のパッケージはビルド済みです：Debian/Ubuntu パッケージ（<code>pmd_1.0.6_amd64.deb</code>）と Linux tarball（<code>pmd-1.0.6-linux-x86_64.tar.gz</code>）。公開ダウンロードは <code>github.com/PMD-Lang/pmd</code> の GitHub Releases で配布されます。そのリポジトリと最初のリリースが公開されるまでは、ダウンロードと下のワンラインインストーラはまだ使えません。Pmd はまだ Ubuntu 公式アーカイブに<strong>入っていません</strong> — このページ下部の apt ロードマップを見てください。ソースツリーが手元にあれば、今日からソースビルドできます。</div>
 <h2>オプション A — Ubuntu / Debian .deb（VPS 推奨）</h2>
-<p>GitHub Releases ページから <code>pmd_1.0.5_amd64.deb</code> をダウンロードし、Ubuntu または Debian サーバー（amd64）にコピーして、apt でインストールしてください。依存関係は自動で解決されます：</p>
+<p>GitHub Releases ページから <code>pmd_1.0.6_amd64.deb</code> をダウンロードし、Ubuntu または Debian サーバー（amd64）にコピーして、apt でインストールしてください。依存関係は自動で解決されます：</p>
 <pre><code>sudo apt update
-sudo apt install ./pmd_1.0.5_amd64.deb
-pmd --version   # pmd 1.0.5
+sudo apt install ./pmd_1.0.6_amd64.deb
+pmd --version   # pmd 1.0.6
 which pmd       # /usr/bin/pmd</code></pre>
 <p>このパッケージは <code>pmd</code>、<code>pmd mcp</code>、<code>pmd bench</code> を <code>/usr/bin</code> にインストールするので、全ユーザーの PATH に <code>pmd</code> が入ります。後で削除するには <code>sudo apt remove pmd</code> を実行してください。</p>
 <h2>オプション B — Linux tarball（x86_64）</h2>
-<p>システムパッケージを使いたくない場合は、GitHub Releases から <code>pmd-1.0.5-linux-x86_64.tar.gz</code> をダウンロードして展開し、バイナリを PATH に置いてください：</p>
-<pre><code>tar -xzf pmd-1.0.5-linux-x86_64.tar.gz
-sudo install -m 0755 pmd-1.0.5-linux-x86_64/pmd /usr/local/bin/pmd
-pmd --version   # pmd 1.0.5</code></pre>
+<p>システムパッケージを使いたくない場合は、GitHub Releases から <code>pmd-1.0.6-linux-x86_64.tar.gz</code> をダウンロードして展開し、バイナリを PATH に置いてください：</p>
+<pre><code>tar -xzf pmd-1.0.6-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-1.0.6-linux-x86_64/pmd /usr/local/bin/pmd
+pmd --version   # pmd 1.0.6</code></pre>
 <h2>オプション C — ワンラインインストーラ install.sh</h2>
 <p>リポジトリと最初の GitHub Release が存在するようになれば、この一行であなたのマシンに合ったビルドをダウンロードしてインストールできます。それまではダウンロード対象がないため失敗します：</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PMD-Lang/pmd/main/install.sh | sh
@@ -103,7 +103,7 @@ cd pmd
 
 # 3. Build and check
 cargo build --release
-./target/release/pmd --version   # pmd 1.0.5
+./target/release/pmd --version   # pmd 1.0.6
 
 # 4. Optional: install to ~/.cargo/bin
 cargo install --path .</code></pre>
@@ -144,6 +144,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

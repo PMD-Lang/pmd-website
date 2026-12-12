@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Whitepaper — princípios fundamentais de uma linguagem binária para agentes de IA — Pmd (.pd)</title>
-<meta name="description" content="Princípios fundamentais do Pmd (.pd): quadros SSA fixos de 16 bytes, verificação estática, capabilities declaradas, execução limitada e determinística, certificados de prova e repetição, com medidas 1.0.5 e limites honestos.">
+<meta name="description" content="Princípios fundamentais do Pmd (.pd): quadros SSA fixos de 16 bytes, verificação estática, capabilities declaradas, execução limitada e determinística, certificados de prova e repetição, com medidas 1.0.6 e limites honestos.">
 <link rel="canonical" href="https://pmdlang.com/whitepaper/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/whitepaper/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/whitepaper/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Whitepaper — princípios fundamentais de uma linguagem binária para agentes de IA — Pmd (.pd)">
-<meta property="og:description" content="Princípios fundamentais do Pmd (.pd): quadros SSA fixos de 16 bytes, verificação estática, capabilities declaradas, execução limitada e determinística, certificados de prova e repetição, com medidas 1.0.5 e limites honestos.">
+<meta property="og:description" content="Princípios fundamentais do Pmd (.pd): quadros SSA fixos de 16 bytes, verificação estática, capabilities declaradas, execução limitada e determinística, certificados de prova e repetição, com medidas 1.0.6 e limites honestos.">
 <meta property="og:url" content="https://pmdlang.com/whitepaper/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Saltar para o conteúdo</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/pt/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/pt/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/pt/">Início</a>
 <a href="/pt/spec/">Espec.</a>
@@ -71,18 +71,18 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Whitepaper — princípios fundamentais de uma linguagem binária para agentes de IA</h1>
-<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">formato binário versão 1.2 · 112</span></p>
+<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">formato binário versão 1.2 · 112</span></p>
 <p>Agentes de IA escrevem a maior parte do software novo, mas linguagens dominantes os fazem serializar a intenção em texto humano e esperar um compilador analisar de volta num grafo. O Pmd começa pela outra ponta: o programa é um grafo binário de quadros SSA fixos de 16 bytes que um agente pode emitir diretamente, um verificador pode conferir numa passagem para frente e um humano pode auditar descompilando sem perda para texto.</p>
 <h2>Princípios fundamentais</h2>
 <div class="grid"><div class="card"><h3>Binário é a interface nativa.</h3><p>Quadros de tamanho fixo, vias tipadas e operandos explícitos: sem análise de texto em execução, sem adivinhar a intenção do autor.</p></div><div class="card"><h3>Verificação antes da execução.</h3><p>Ordem SSA, limites, vias, assinaturas, limites de chamada e capabilities são provados estaticamente; um programa que falha na verificação nunca executa.</p></div><div class="card"><h3>Efeitos são declarados, não descobertos.</h3><p>Capabilities do cabeçalho (<code>stdio</code>, <code>fs_read</code>, <code>fs_write</code>, <code>net</code>, <code>clock</code>, <code>random</code>, <code>ffi</code>) dizem exatamente o que um programa pode tocar.</p></div><div class="card"><h3>Limitado e determinístico.</h3><p>Saltos só para frente, laços contados, profundidade e orçamento de chamada limitados; aleatório com semente; record/replay reproduz uma execução efeito a efeito.</p></div></div>
-<h2>Resultados medidos (1.0.5)</h2>
-<p>Medido em 2026-12-12 num AMD EPYC 9D25 (4 vCPU, VM compartilhada), melhor de 5 incluindo início de processo, saídas conferidas com 10 outras linguagens: nativo fib(27) 4,9 ms, strings 20,9 ms, JSON 202,7 ms, vetor 90,7 ms, escrita+leitura de arquivo 30,2 ms (só atrás do Zig, 28,7 ms), início 0,2 ms. O Pmd Web serviu <code>/api/hello</code> a 9.564 req/s contra Go <code>net/http</code> a 10.531 — Go é mais rápido nos três endpoints. O verificador conferiu 100k quadros em 133,7 ms. Tabelas completas e ressalvas na página Benchmark.</p>
+<h2>Resultados medidos (1.0.6)</h2>
+<p>Medido em 2026-12-12 num AMD EPYC 9D64 (4 vCPU, VM compartilhada), melhor de 5 incluindo início de processo, saídas conferidas com 10 outras linguagens: nativo vetor 7,5 ms (o mais rápido da tabela), início 0,6 ms (o mais rápido), varredura de arrays 1,3 ms (o mais rápido), escrita+leitura de arquivo 93,6 ms (empate com Zig, 94,0 ms), fib(27) 8,0 ms, strings 18,8 ms, JSON 201,5 ms, arrays 7,1 ms. O Pmd Web serviu <code>/api/hello</code> a 4.964 req/s contra Go <code>net/http</code> a 4.893. Esta medição correu num host partilhado diferente e mais ocupado do que o registo 1.0.5, por isso os números absolutos não são diretamente comparáveis. O verificador verificou 100k frames em 171,4 ms. Tabelas completas e limites na página Benchmarks.</p>
 <h2>Limites honestos</h2>
-<p>O Pmd 1.0.5 é uma linguagem e núcleo de cadeia de ferramentas funcionais, ainda não uma substituição completa de uma cadeia madura: closures têm uma assinatura fixa, FFI é só inteiro/tamanho de ponteiro e uma fronteira de confiança completa, HTTP não tem TLS/HTTP2/WebSocket integrados, pacotes fixam versões exatas, o servidor MCP é só stdio, e um certificado de prova é evidência selada com digest, não assinatura criptográfica. A página de especificação lista os limites por completo.</p>
+<p>O Pmd 1.0.6 é uma linguagem e núcleo de cadeia de ferramentas funcionais, ainda não uma substituição completa de uma cadeia madura: closures têm uma assinatura fixa, FFI é só inteiro/tamanho de ponteiro e uma fronteira de confiança completa, HTTP não tem TLS/HTTP2/WebSocket integrados, pacotes fixam versões exatas, o servidor MCP é só stdio, e um certificado de prova é evidência selada com digest, não assinatura criptográfica. A página de especificação lista os limites por completo.</p>
 <h2>Citação</h2>
 <pre><code>@misc{pmd2026,
   title = {Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents},
-  note = {Pmd Language, version 1.0.5, https://pmdlang.com}
+  note = {Pmd Language, version 1.0.6, https://pmdlang.com}
 }</code></pre>
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
@@ -91,6 +91,6 @@
 <div><h4>Projeto</h4><ul><li><a href="/pt/roadmap/">Roteiro</a></li><li><a href="/pt/changelog/">Changelog</a></li><li><a href="/pt/benchmark/">Benchmarks</a></li><li><a href="/pt/whitepaper/">Whitepaper</a></li><li><a href="/pt/about/">Licença e atribuição</a></li></ul></div>
 <div><h4>Contato</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código-fonte</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Os números de benchmark deste site são medições de referência, ainda não executados novamente de forma independente para esta versão. Contato: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

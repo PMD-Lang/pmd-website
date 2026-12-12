@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Установка Pmd — Pmd (.pd)</title>
-<meta name="description" content="Установите Pmd 1.0.5 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.">
+<meta name="description" content="Установите Pmd 1.0.6 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.">
 <link rel="canonical" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/install/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/install/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Установка Pmd — Pmd (.pd)">
-<meta property="og:description" content="Установите Pmd 1.0.5 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.">
+<meta property="og:description" content="Установите Pmd 1.0.6 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.">
 <meta property="og:url" content="https://pmdlang.com/install/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/ru/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -71,22 +71,22 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Установить Pmd</h1>
-<p><b>Pmd 1.0.5 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.5_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.5-linux-x86_64.tar.gz</code>, <code>pmd-1.0.5-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
+<p><b>Pmd 1.0.6 is available now</b> from <a href="https://github.com/PMD-Lang/pmd/releases">GitHub Releases (PMD-Lang/pmd)</a>: a Debian/Ubuntu package (<code>pmd_1.0.6_amd64.deb</code>), Linux tarballs for x86_64 and AArch64 (<code>pmd-1.0.6-linux-x86_64.tar.gz</code>, <code>pmd-1.0.6-linux-aarch64.tar.gz</code>), SHA256SUMS, and the one-line <code>install.sh</code> installer.</p>
 
-<p><span class="badge amber">Ubuntu .deb + tarball для Linux готовы для 1.0.5</span></p>
-<div class="notice"><b>Статус — прочитайте перед установкой:</b> Пакеты Pmd 1.0.5 собраны: пакет Debian/Ubuntu (<code>pmd_1.0.5_amd64.deb</code>) и tarball для Linux (<code>pmd-1.0.5-linux-x86_64.tar.gz</code>). Публичные загрузки будут опубликованы в GitHub Releases на <code>github.com/PMD-Lang/pmd</code>; пока этот репозиторий и первый релиз не станут публичными, загрузка и однострочный установщик ниже ещё не будут работать. Pmd пока <strong>нет</strong> в официальном архиве Ubuntu — смотрите дорожную карту apt внизу этой страницы. Сборка из исходников работает уже сегодня, если дерево исходников у вас есть.</div>
+<p><span class="badge amber">Ubuntu .deb + tarball для Linux готовы для 1.0.6</span></p>
+<div class="notice"><b>Статус — прочитайте перед установкой:</b> Пакеты Pmd 1.0.6 собраны: пакет Debian/Ubuntu (<code>pmd_1.0.6_amd64.deb</code>) и tarball для Linux (<code>pmd-1.0.6-linux-x86_64.tar.gz</code>). Публичные загрузки будут опубликованы в GitHub Releases на <code>github.com/PMD-Lang/pmd</code>; пока этот репозиторий и первый релиз не станут публичными, загрузка и однострочный установщик ниже ещё не будут работать. Pmd пока <strong>нет</strong> в официальном архиве Ubuntu — смотрите дорожную карту apt внизу этой страницы. Сборка из исходников работает уже сегодня, если дерево исходников у вас есть.</div>
 <h2>Вариант A — .deb для Ubuntu / Debian (рекомендуется для VPS)</h2>
-<p>Скачайте <code>pmd_1.0.5_amd64.deb</code> со страницы GitHub Releases, скопируйте на свой сервер Ubuntu или Debian (amd64) и установите через apt, чтобы зависимости разрешились автоматически:</p>
+<p>Скачайте <code>pmd_1.0.6_amd64.deb</code> со страницы GitHub Releases, скопируйте на свой сервер Ubuntu или Debian (amd64) и установите через apt, чтобы зависимости разрешились автоматически:</p>
 <pre><code>sudo apt update
-sudo apt install ./pmd_1.0.5_amd64.deb
-pmd --version   # pmd 1.0.5
+sudo apt install ./pmd_1.0.6_amd64.deb
+pmd --version   # pmd 1.0.6
 which pmd       # /usr/bin/pmd</code></pre>
 <p>Пакет устанавливает <code>pmd</code>, <code>pmd mcp</code> и <code>pmd bench</code> в <code>/usr/bin</code>, поэтому <code>pmd</code> доступен в PATH каждому пользователю. Чтобы удалить позже: <code>sudo apt remove pmd</code>.</p>
 <h2>Вариант B — tarball для Linux (x86_64)</h2>
-<p>Если вы не хотите использовать системный пакет, скачайте <code>pmd-1.0.5-linux-x86_64.tar.gz</code> из GitHub Releases, распакуйте и поместите бинарники в PATH:</p>
-<pre><code>tar -xzf pmd-1.0.5-linux-x86_64.tar.gz
-sudo install -m 0755 pmd-1.0.5-linux-x86_64/pmd /usr/local/bin/pmd
-pmd --version   # pmd 1.0.5</code></pre>
+<p>Если вы не хотите использовать системный пакет, скачайте <code>pmd-1.0.6-linux-x86_64.tar.gz</code> из GitHub Releases, распакуйте и поместите бинарники в PATH:</p>
+<pre><code>tar -xzf pmd-1.0.6-linux-x86_64.tar.gz
+sudo install -m 0755 pmd-1.0.6-linux-x86_64/pmd /usr/local/bin/pmd
+pmd --version   # pmd 1.0.6</code></pre>
 <h2>Вариант C — однострочный установщик install.sh</h2>
 <p>Когда репозиторий и первый GitHub Release появятся, эта одна строка скачает и установит подходящую сборку для вашей машины. До тех пор она будет завершаться ошибкой, потому что скачивать пока нечего:</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PMD-Lang/pmd/main/install.sh | sh
@@ -103,7 +103,7 @@ cd pmd
 
 # 3. Build and check
 cargo build --release
-./target/release/pmd --version   # pmd 1.0.5
+./target/release/pmd --version   # pmd 1.0.6
 
 # 4. Optional: install to ~/.cargo/bin
 cargo install --path .</code></pre>
@@ -144,6 +144,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

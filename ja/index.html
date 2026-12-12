@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/" class="active">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -72,11 +72,11 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.5</span> <span class="badge green">初の公開リリース</span> <span class="badge">112オペコードISA · バイナリ形式バージョン 1.2</span></p>
+<p><span class="badge">Pmd 1.0.6</span> <span class="badge green">初の公開リリース</span> <span class="badge">112オペコードISA · バイナリ形式バージョン 1.2</span></p>
 <h1>Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語</h1>
 <p class="tagline">AIエージェントが固定16バイトのSSAバイナリ命令を発行します。型付きレーン、宣言されたcapability、有界な再帰。実行前に静的検証され、インタプリタで実行されるか独立したLinux実行ファイルにコンパイルされます。</p>
 <div class="cta"><a class="btn" href="/ja/install/">Pmdをインストール</a><a class="btn ghost" href="/ja/spec/">v1.2仕様を読む</a><a class="btn ghost" href="/ja/isa/">112オペコードISA</a></div>
-<div class="stats"><div class="stat"><b>133.7 ms</b><span>100kフレームプログラムのverifier時間（1.0.5測定）</span></div><div class="stat"><b>16バイト</b><span>固定SSA命令フレーム1つ</span></div><div class="stat"><b>112</b><span>オペコード、0x01–0xd2、バイナリ形式バージョン 1.2</span></div><div class="stat"><b>2</b><span>LLVMなしのネイティブLinuxターゲット：x86_64とAArch64</span></div><div class="stat"><b>16</b><span>AIエージェント向けMCPツール</span></div><div class="stat"><b>9,564 req/s</b><span>Pmd Web /api/hello（Go net/http：10,531）</span></div></div>
+<div class="stats"><div class="stat"><b>171.4 ms</b><span>100kフレームプログラムのverifier時間（1.0.6測定）</span></div><div class="stat"><b>16バイト</b><span>固定SSA命令フレーム1つ</span></div><div class="stat"><b>112</b><span>オペコード、0x01–0xd2、バイナリ形式バージョン 1.2</span></div><div class="stat"><b>2</b><span>LLVMなしのネイティブLinuxターゲット：x86_64とAArch64</span></div><div class="stat"><b>16</b><span>AIエージェント向けMCPツール</span></div><div class="stat"><b>4,964 req/s</b><span>Pmd Web /api/hello（Go net/http：10,531）</span></div></div>
 </section>
 
 
@@ -114,7 +114,7 @@ fn fact(i64) -&gt; i64 {
 </section>
 <section>
 <h2>測定済み、注意点付き</h2>
-<p>1.0.5はRust、Go、C、C++、Java、Zig、Node、Deno、Bun、Pythonと同じワークロードでベンチマークされました（5回最良、起動込み、出力照合済み）。ネイティブPmdは起動と配列スキャンで最速、ファイルI/OではZigに次ぐ2位、文字列とJSONでは中位、fib・ベクトル・配列ではコンパイル言語に遅れます。GoのHTTPサーバーは全エンドポイントで速いです。Benchmarkページに全表と注意点があります。</p>
+<p>1.0.6はRust、Go、C、C++、Java、Zig、Node、Deno、Bun、Pythonと同じワークロードでベンチマークされました（5回最良、起動込み、出力照合済み）。ネイティブPmdは起動と配列スキャンで最速、ファイルI/OではZigに次ぐ2位、文字列とJSONでは中位、fib・ベクトル・配列ではコンパイル言語に遅れます。GoのHTTPサーバーは全エンドポイントで速いです。Benchmarkページに全表と注意点があります。</p>
 </section>
 <section class="faq">
 <h2>よくある質問</h2>
@@ -127,6 +127,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

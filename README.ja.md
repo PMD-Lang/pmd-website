@@ -13,30 +13,43 @@
 **Pmd は、AI エージェントが書き、検証し、実行するために設計されたバイナリプログラミング言語です。** プログラムは固定 16 バイトの命令フレームのグラフです。静的検証器が実行前に構造、境界、型、呼び出し制限、能力の許可を検査し、シンボリックアセンブリ形式（`.pds`）により人間にもエージェントにも読みやすくなっています。
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.5](https://img.shields.io/badge/Version-1.0.5-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.6](https://img.shields.io/badge/Version-1.0.6-informational.svg)](./CHANGELOG.md)
 [![Spec: 112 opcodes](https://img.shields.io/badge/Spec-112%20opcodes-success.svg)](./SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
 
 ## 主な機能
 
-- 112 個のオペコード、統一された固定フレーム形式（`.pd` v1.2）、実行前の検証
+- 112 個のオペコード、統一された固定フレーム形式（`.pd`, バイナリ形式バージョン 1.2）、実行前の検証
 - Linux x86_64 と AArch64 を完全にカバーするネイティブ AOT コンパイラ、SIMD ベクトルコード生成
 - Pmd Web：ハンドラを Pmd 自体で書く HTTP/1.1 サーバー
 - AWS Lambda カスタムランタイム、パッケージマネージャ、MCP・LSP サーバー、フォーマッタ、フレーム単位のデバッガ
 - 外部クレートなし。ビルドには Cargo のみが必要
 
-**ベンチマークと AI サポート：**ネイティブとインタプリタの実測比較（5 回の最良値、起動時間込み。手法と限界の詳細は `benchmarks/RESULTS.md`、再現は `python3 benchmarks/bench.py`）：fib(27) **92.4x**、文字列 **5.2x**、JSON **2.4x**、ベクトル **1.6x**、ファイル I/O ではネイティブが**勝ち**（**1.3x**）。Pmd Web は `/api/hello` で **9,564 req/s**、検証器は 100k フレームのプログラムを **133.7 ms** で検査しました。MCP サーバーは **16 ツール**（`check`、`run`、`inspect`、`fmt`、`decompile`、`new`、`benchmark`、`explain`、`repair`、`audit`、`diff`、`budget`、`certify`、`verify_cert`、`record`、`replay`）を提供し、構造化診断（安定したエラーコード、フレーム/行位置、修正ヒント）に加え、AI エージェント向けに `llms.txt`、`llms-full.txt`、`AGENTS.md`、実行可能な `examples/agent/` を備えます。
+**ベンチマークと AI サポート（1.0.6）：**同じワークロードを 11 言語で測定（Pmd インタプリタ/ネイティブ、Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python；起動込み best of 5、起動行は best of 20、出力は一致を相互確認；完全な手法・表・制限は `benchmarks/RESULTS.md`、`python3 benchmarks/bench.py` で再現可能）。今回は 1.0.6 の記録とは別の、より混雑した共有ホスト（AMD EPYC 9D64）で測定したため、絶対値はリリース間で直接比較できない；`benchmarks/RESULTS.md` には同一セッションでの最適化前後の測定も記録している。~20% 未満の差は同等とみなす。Pmd ネイティブは vector（7.5 ms）、起動（0.6 ms）、配列スキャン（1.3 ms）で最速、ファイル書き込み+読み取りは Zig と同等（93.6 対 94.0 ms）；fib（8.0 ms）は C/C++/Zig/Rust/Go に負け、Bun/Java/Node/Deno/Python に勝つ；文字列（18.8 ms）は Go/C/Zig/Bun に負け、Rust/C++/Java/Node/Deno/Python に勝つ；JSON（201.5 ms）は Go/Zig/Java/Node/Deno/Python に勝ち、Bun と手書き Rust/C/C++ パーサに負ける（同条件ではない——RESULTS.md 参照）；arrays（7.1 ms）は Rust/Go/C/Zig に負ける。単一 keep-alive 接続の HTTP：Pmd `/api/hello` 4964 req/s 対 Go `net/http` 4893（`/health` 5790 対 4996、`/` 3713 対 4649）。検証器は 100k フレームのプログラムを 171.4 ms で検査した。MCP サーバは **16 ツール** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`) を構造化診断（安定したエラーコード、フレーム/行位置、修正ヒント）とともに提供し、`llms.txt`、`llms-full.txt`、`AGENTS.md`、実行可能な `examples/agent/` プログラムも AI エージェント向けに備える。
+
+| Workload | Pmd interp | Pmd native | Rust -O | Go | C -O2 | C++ -O2 | Java | Zig | Node | Deno | Bun | Python |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fib(27) | 548.4 | 8.0 | 3.1 | 5.4 | 2.1 | 2.1 | 57.0 | 2.2 | 115.9 | 49.5 | 18.3 | 77.4 |
+| strings x200k | 105.8 | 18.8 | 31.5 | 10.4 | 8.8 | 19.8 | 127.5 | 10.0 | 133.1 | 52.1 | 17.3 | 138.1 |
+| json x200k | 294.1 | 201.5 | 77.9 | 1271.4 | 93.9 | 111.1 | 379.9 | 1197.1 | 351.1 | 211.1 | 115.9 | 1542.1 |
+| vector 1M f64 x10 | 229.1 | 7.5 | 14.9 | 28.2 | 23.9 | 28.6 | 119.6 | 13.0 | 148.0 | 71.4 | 37.5 | 1726.2 |
+| arrays create/set/get x200k | 79.5 | 7.1 | 2.5 | 5.8 | 5.3 | 9.1 | 79.3 | 3.7 | 139.8 | 61.1 | 31.5 | 108.8 |
+| arrays scan x100k | 21.9 | 1.3 | 2.1 | 4.5 | 2.4 | 3.9 | 51.1 | 2.2 | 111.0 | 36.2 | 12.7 | 49.3 |
+| file write+read 44B x2000 | 111.5 | 93.6 | 101.2 | 141.3 | 106.5 | 100.6 | 231.1 | 94.0 | 217.3 | 149.3 | 97.6 | 197.0 |
+| startup | 2.7 | 0.6 | 2.0 | 3.6 | 1.5 | 1.5 | 47.2 | 1.3 | 110.2 | 30.9 | 9.6 | 33.3 |
 
 **Pmd 1.0.3 — エージェント向け分析ツール:** `pmd repair` は壊れたプログラムを構造化診断と機械可読なパッチに変え、安全な修正（不足した capability、曖昧でない opcode/capability のタイプミス）を検証が通るまで繰り返し適用します。`pmd audit` は宣言済みと実際に使う capability と全ての副作用箇所を報告し、CI 向けに allow/deny ポリシーの判定を返します。`pmd diff` は正規化 SHA-256 フィンガープリント（コメントや SSA 名の変更は不可視）で2つのプログラムを比較し、opcode/capability/シグネチャの変更と挙動リスクを示します。`pmd budget` は実行フレーム数（定数ループを畳み込み）、呼び出し深度/回数、arena メモリを予算と比較します。4つとも MCP ツール（合計12）でもあり、`--json` と CI 向け終了コードに対応し、分析対象を実行しません。
 
-**Pmd 1.0.5 — 11言語ベンチマークと最適化:** 同じワークロードを Pmd（インタプリタ + ネイティブ）、Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python で実行しました（best-of-5、起動時間込み、出力は相互照合済み。完全な表はベンチマークページ）。ネイティブのファイル I/O：44B 書き込み+読み取り x2000 が 81.1 ms（0.4x）から 30.2 ms へ——Zig（28.7）に次ぐ2位で、Rust（31.3）、C（34.1）、インタプリタ（38.0）、Go（53.2）を上回ります。インタプリタの配列スキャンは 2,508.5 ms から 17.2 ms へ（約146x。読み取りのたびの配列クローンを廃止）。AOT の妥当性チェック除去とスタック引数リストにより、ネイティブ fib(27) は 20.4 ms から 4.9 ms へ。HTTP 直接ハンドラにより Pmd Web の `/api/hello` は 3,244 から 9,564 req/s へ向上しました（Go `net/http` は 10,531——Go が3エンドポイントすべてで依然速く、最も近いのは `/health` の 10,201 対 11,064）。さらに `rep movsb` によるブロックコピーとベクトルアンローリングを追加（後者については実測の改善を主張しません）。検証器は 100k フレームを 133.7 ms で検査しました。
+**Pmd 1.0.4 — 証明証明書と決定的リプレイ:** `pmd certify` は検証を通ったプログラムに JSON 証明証明書（`pmd-proof-certificate/1`）を発行します。意味的フィンガープリント、宣言済み／使用中の capability、副作用箇所、呼び出し制限、予算の要約を含み、SHA-256 ダイジェストで封印されます。`pmd verify-cert` はプログラムを独立に再検証し全フィールドを再計算するため（無効なら終了コード 1）、証明書が別のプログラム、より広い capability、より高い制限を正当化することはありません。暗号署名ではありません。その capability で実際に検証を通るプログラムには誰でも証明書を発行できます。`pmd record` はインタプリタでプログラムを実行し、全ての capability 副作用（時計、乱数、ファイル、FFI、表示）を順序どおりハッシュチェーン付きで記録します。`pmd replay` は記録された出力を与え直して再実行し、時計や乱数を読まず、ファイルに触れず、FFI も呼ばず、乖離があれば終了コード 1 で終わります。記録には副作用が返したデータが含まれるため、機密として扱ってください。4 つとも MCP ツールでもあります（`certify`、`verify_cert`、`record`、`replay`、合計 16）。
 
-**Pmd 1.0.4 — 証明書と決定的リプレイ:** `pmd certify` は検証済みプログラムに対して JSON 証明書を発行します（正規フィンガープリント、.pd の SHA-256、宣言された capability と実際に使われた capability、エフェクト箇所、制限、verifier のバージョン、ダイジェストシール）。`pmd verify-cert` はプログラムを再検証し全フィールドを再計算して独立に確認するため、改ざん、別プログラムへの差し替え、制限の引き上げは exit 1 で検出されます。これは暗号署名ではありません——鍵がないため、本当に検証を通るプログラムには誰でも証明書を発行できますが、別のプログラム・capability 集合・制限に対しては有効になりません。`pmd record` は clock/random/file/FFI/print の全エフェクトをハッシュチェーン付き記録に残し（`--call` 経由のハンドラも含む）、`pmd replay` は記録された出力で再実行します。時計/RNG を読まず、ファイルに触れず、FFI も呼ばず、乖離があれば exit 1 です。リプレイはインタプリタ専用で（ネイティブバイナリは record/replay 不可）、記録にはエフェクトデータが含まれるため機密として扱ってください。4 つとも MCP ツールでもあり、合計 16 ツールです（新規：`certify`、`verify_cert`、`record`、`replay`）。
+**Pmd 1.0.5 — ベンチマーク拡張と性能修正：**スイートは Go `net/http` との HTTP 比較を含む 11 言語に拡大し、測定済み最適化を 2 ラウンド含む。ラウンド 1：ネイティブファイル I/O は `fstat` サイズちょうどを読み、パスバッファはスタック上（以前：64 KiB 確保して倍増、小さな読み取りごとにヒープ ~192 KiB 増加）、44B 書き込み+読み取り x2000 ネイティブ 81.1 ms（1.0.2、インタプリタより遅い）→ 30.2 ms；インタプリタの `array_len`/`array_i64_get`/`array_f64_get` は読み取りごとに配列全体を複製せずスロットを借用し、x100k 配列スキャン（インタプリタ）2508.5 → 17.2 ms（~146x）；AOT は証明済みオペランドの妥当性検査を省略（x86_64 + AArch64）。ラウンド 2：引数リストは呼び出しごとにヒープではなくスタックに確保——妥当性検査省略と合わせて fib(27) ネイティブ 20.4 ms（1.0.2）→ 4.9 ms；HTTP ハンドラは接続スレッド上で直接呼ばれ、256 MB スタックのスレッド起動もリクエストごとの再検証もない——`/api/hello` は ~2.9x の 9564 req/s、`/` は ~2.3x の 7991 req/s で、Go の 10531/11139 に近い；配列 copy-on-write は `rep movsb` を使用；ベクトルループは SSE2 4 ペアに展開（8 f64/反復）——最後の 2 つは共有 VM ノイズに埋もれるため利得を主張しない。vector/JSON/arrays がネイティブ群に遅れる理由：vector は AVX2 ではなく SSE2 2-wide で、融合なしの 4 パス；JSON はノードごとに確保；配列は set ごとに copy-on-write。`.pd` バイナリ形式バージョン 1.2、112 オペコード、16 MCP ツールは不変。
+
+**Pmd 1.0.6 — vector、JSON、小配列の性能：**AVX2 ランタイムディスパッチ（CPUID/OSXSAVE/XCR0、SSE2 フォールバック）と binop/binop/cmp/select_zero/reduce_sum チェーンの融合（単一ループ、中間ベクトルなし；AArch64 は NEON）により、同一セッションで vector ネイティブが 220.5 → 7.8 ms、11 言語表で最速の 7.5 ms になった。JSON はネイティブランタイムでゼロコピー文字列スライス、チャンク化 stringify、整数高速パス、O(1) の保存済み深さを得て、インタプリタでは Arc 共有値と死んだソースのムーブを得た（JSON インタプリタ同一セッション 575.8 → ~290 ms）。ソースが死んでいることが証明できる場合は配列をその場で set し、小さな非エスケープ配列は 128 バイトのスタック scratch を使う（arrays ネイティブ同一セッション 12.2 → 7.1 ms）。単独の AVX2 cmp/select_zero はまだ個別に発行されない。`.pd` バイナリ形式バージョン 1.2、112 opcode、16 MCP ツールは不変。
 
 ## インストール
 
-[GitHub Releases](https://github.com/PMD-Lang/pmd/releases) から Pmd 1.0.5 をダウンロードしてください。Linux x86_64 / AArch64 向け tarball と Debian パッケージがあり、`SHA256SUMS` で検証できます。
+[GitHub Releases](https://github.com/PMD-Lang/pmd/releases) から Pmd 1.0.6 をダウンロードしてください。Linux x86_64 / AArch64 向け tarball と Debian パッケージがあり、`SHA256SUMS` で検証できます。
 
 ```sh
 ./install.sh
@@ -46,6 +59,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-現在の安定版は 1.0.5 です。完全な仕様は [SPEC.md](SPEC.md)（英語）をご覧ください。本ページは要約です。
+現在の安定版は 1.0.6 です。完全な仕様は [SPEC.md](SPEC.md)（英語）をご覧ください。本ページは要約です。
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

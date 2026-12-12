@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/" class="active">仕様</a>
@@ -71,8 +71,8 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Pmdバイナリ仕様 — バイナリ形式バージョン 1.2</h1>
-<p><span class="badge green">Pmd 1.0.5</span> <span class="badge">バイナリ形式バージョン 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
-<p>このページは現在の仕様（リポジトリのSPEC.md、ツールチェーン1.0.5）を要約します。プログラムはAIエージェントが直接発行できるバイナリグラフです：固定16バイトSSAフレーム、型付きレーン、宣言されたcapability、有界な実行。実行前に静的検証され、インタプリタで実行されるか、独立したLinux実行ファイル（x86_64とAArch64）にAOTコンパイルされます。</p>
+<p><span class="badge green">Pmd 1.0.6</span> <span class="badge">バイナリ形式バージョン 1.2 · PMDC</span> <span class="badge">112 · 0x01–0xd2</span> <span class="badge">MCP 16</span></p>
+<p>このページは現在の仕様（リポジトリのSPEC.md、ツールチェーン1.0.6）を要約します。プログラムはAIエージェントが直接発行できるバイナリグラフです：固定16バイトSSAフレーム、型付きレーン、宣言されたcapability、有界な実行。実行前に静的検証され、インタプリタで実行されるか、独立したLinux実行ファイル（x86_64とAArch64）にAOTコンパイルされます。</p>
 <h2>ファイルフォーマット</h2>
 <p>整数はすべてリトルエンディアンです。バイナリ形式バージョン 1.2は以前予約されていたヘッダフィールドを使って1.0/1.1を拡張します。デコーダは1.0、1.1、1.2を受け付け、旧プログラムへの破壊的変更はありません。ヘッダは64バイトで、マジック<code>PMDC</code>で始まります。</p>
 <h3>ヘッダ（64バイト）</h3>
@@ -126,6 +126,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/nl/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/" class="active">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -72,11 +72,11 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.5</span> <span class="badge green">Eerste openbare release</span> <span class="badge">ISA met 112 opcodes · binair formaat versie 1.2</span></p>
+<p><span class="badge">Pmd 1.0.6</span> <span class="badge green">Eerste openbare release</span> <span class="badge">ISA met 112 opcodes · binair formaat versie 1.2</span></p>
 <h1>Pmd (.pd) — een binaire programmeertaal van 128 bit voor AI-agents</h1>
 <p class="tagline">AI-agents sturen vaste binaire instructies van 16 bytes in SSA-vorm uit — getypeerde lanes, gedeclareerde capabilities, begrensde recursie — statisch geverifieerd vóór uitvoering, daarna gedraaid in een interpreter of gecompileerd tot zelfstandige Linux-executables.</p>
 <div class="cta"><a class="btn" href="/nl/install/">Installeer Pmd</a><a class="btn ghost" href="/nl/spec/">Lees de v1.2-specificatie</a><a class="btn ghost" href="/nl/isa/">ISA met 112 opcodes</a></div>
-<div class="stats"><div class="stat"><b>133,7 ms</b><span>verifier-tijd voor een programma van 100k frames (meting 1.0.5)</span></div><div class="stat"><b>16 bytes</b><span>één vast SSA-instructieframe</span></div><div class="stat"><b>112</b><span>opcodes, 0x01–0xd2, binair formaat versie 1.2</span></div><div class="stat"><b>2</b><span>native Linux-doelen zonder LLVM: x86_64 en AArch64</span></div><div class="stat"><b>16</b><span>MCP-tools voor AI-agents</span></div><div class="stat"><b>9.564 req/s</b><span>Pmd Web /api/hello (Go net/http: 10.531)</span></div></div>
+<div class="stats"><div class="stat"><b>133,7 ms</b><span>verifier-tijd voor een programma van 100k frames (meting 1.0.6)</span></div><div class="stat"><b>16 bytes</b><span>één vast SSA-instructieframe</span></div><div class="stat"><b>112</b><span>opcodes, 0x01–0xd2, binair formaat versie 1.2</span></div><div class="stat"><b>2</b><span>native Linux-doelen zonder LLVM: x86_64 en AArch64</span></div><div class="stat"><b>16</b><span>MCP-tools voor AI-agents</span></div><div class="stat"><b>9.564 req/s</b><span>Pmd Web /api/hello (Go net/http: 10.531)</span></div></div>
 </section>
 
 
@@ -114,7 +114,7 @@ fn fact(i64) -&gt; i64 {
 </section>
 <section>
 <h2>Gemeten, met voorbehouden</h2>
-<p>1.0.5 is gebenchmarkt tegen Rust, Go, C, C++, Java, Zig, Node, Deno, Bun en Python op dezelfde workloads (beste van 5, start inbegrepen, uitvoer tegengecontroleerd). Native Pmd is snelst bij start en array-scan, tweede bij bestands-I/O achter Zig, in het midden bij strings en JSON, en achter de gecompileerde talen bij fib, vector en arrays; Go's HTTP-server is sneller op elk endpoint. De Benchmark-pagina heeft de volledige tabel en voorbehouden.</p>
+<p>1.0.6 is gebenchmarkt tegen Rust, Go, C, C++, Java, Zig, Node, Deno, Bun en Python op dezelfde workloads (beste van 5, start inbegrepen, uitvoer tegengecontroleerd). Native Pmd is snelst bij start en array-scan, tweede bij bestands-I/O achter Zig, in het midden bij strings en JSON, en achter de gecompileerde talen bij fib, vector en arrays; Go's HTTP-server is sneller op elk endpoint. De Benchmark-pagina heeft de volledige tabel en voorbehouden.</p>
 </section>
 <section class="faq">
 <h2>Veelgestelde vragen</h2>
@@ -127,6 +127,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

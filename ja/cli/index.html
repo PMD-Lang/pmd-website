@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/ja/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -75,7 +75,7 @@
 
 <h1>CLIリファレンス — pmd</h1>
 <p>独立したpmdツールチェーンはインストール後Cargoやrustcを必要としません。プログラムを実行するコマンドは先に検証し、失敗には安定した診断コード、フレーム/行位置、修正ヒントが付き、対応箇所では--jsonが使えます。</p>
-<table><tr><th>コマンド</th><th>役割</th></tr><tr><td><code>pmd new &lt;dir&gt; [--web|--lambda]</code></td><td>hello、web、Lambdaプロジェクトの雛形を作成。</td></tr><tr><td><code>pmd check &lt;file&gt;</code></td><td>アセンブルして静的検証。実行はしません。</td></tr><tr><td><code>pmd run &lt;file&gt;</code></td><td>検証してインタプリタで実行。</td></tr><tr><td><code>pmd build &lt;file&gt; [-o out] [--target pd|x86_64|aarch64]</code></td><td>.pdバイトコード（既定）または独立ネイティブLinux ELF。</td></tr><tr><td><code>pmd serve [dir] / pmd dev</code></td><td>Pmd Web HTTPサーバー（既定127.0.0.1:8080）。devは別名。</td></tr><tr><td><code>pmd inspect / decompile</code></td><td>ヘッダと関数テーブル。再アセンブル可能な.pdsリスト。</td></tr><tr><td><code>pmd fmt [file...] [--check]</code></td><td>正規.pdsフォーマット。冪等。</td></tr><tr><td><code>pmd install [--locked] / publish</code></td><td>path/registry/git依存を解決。pmd.lockチェックサム。</td></tr><tr><td><code>pmd repair / audit / diff / budget</code></td><td>エージェント分析ツール。分析対象は実行しません。</td></tr><tr><td><code>pmd certify / verify-cert</code></td><td>証明書の発行と独立検査。</td></tr><tr><td><code>pmd record / replay</code></td><td>capability効果の記録と決定的リプレイ。</td></tr><tr><td><code>pmd debug / trace</code></td><td>フレームデバッガ（stdinコマンド）とフレーム単位トレーサ。</td></tr><tr><td><code>pmd mcp / lsp</code></td><td>MCPサーバー（16ツール）と言語サーバー。どちらもstdio。</td></tr><tr><td><code>pmd lambda-run</code></td><td>AWS Lambdaカスタムランタイムループ。</td></tr><tr><td><code>pmd --version</code></td><td>ツールチェーンバージョンを表示（1.0.5）。</td></tr></table>
+<table><tr><th>コマンド</th><th>役割</th></tr><tr><td><code>pmd new &lt;dir&gt; [--web|--lambda]</code></td><td>hello、web、Lambdaプロジェクトの雛形を作成。</td></tr><tr><td><code>pmd check &lt;file&gt;</code></td><td>アセンブルして静的検証。実行はしません。</td></tr><tr><td><code>pmd run &lt;file&gt;</code></td><td>検証してインタプリタで実行。</td></tr><tr><td><code>pmd build &lt;file&gt; [-o out] [--target pd|x86_64|aarch64]</code></td><td>.pdバイトコード（既定）または独立ネイティブLinux ELF。</td></tr><tr><td><code>pmd serve [dir] / pmd dev</code></td><td>Pmd Web HTTPサーバー（既定127.0.0.1:8080）。devは別名。</td></tr><tr><td><code>pmd inspect / decompile</code></td><td>ヘッダと関数テーブル。再アセンブル可能な.pdsリスト。</td></tr><tr><td><code>pmd fmt [file...] [--check]</code></td><td>正規.pdsフォーマット。冪等。</td></tr><tr><td><code>pmd install [--locked] / publish</code></td><td>path/registry/git依存を解決。pmd.lockチェックサム。</td></tr><tr><td><code>pmd repair / audit / diff / budget</code></td><td>エージェント分析ツール。分析対象は実行しません。</td></tr><tr><td><code>pmd certify / verify-cert</code></td><td>証明書の発行と独立検査。</td></tr><tr><td><code>pmd record / replay</code></td><td>capability効果の記録と決定的リプレイ。</td></tr><tr><td><code>pmd debug / trace</code></td><td>フレームデバッガ（stdinコマンド）とフレーム単位トレーサ。</td></tr><tr><td><code>pmd mcp / lsp</code></td><td>MCPサーバー（16ツール）と言語サーバー。どちらもstdio。</td></tr><tr><td><code>pmd lambda-run</code></td><td>AWS Lambdaカスタムランタイムループ。</td></tr><tr><td><code>pmd --version</code></td><td>ツールチェーンバージョンを表示（1.0.6）。</td></tr></table>
 <pre><code>cap stdio
 limit call_depth 64
 limit call_budget 10000
@@ -102,6 +102,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

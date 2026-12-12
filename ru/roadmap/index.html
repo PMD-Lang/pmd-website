@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("pmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>Дорожная карта — Pmd (.pd)</title>
-<meta name="description" content="Pmd 1.0.5 поставляется с набором функций ниже. Работа впереди — глубина и охват, в этом порядке; ничего не утверждается до измерения.">
+<meta name="description" content="Pmd 1.0.6 поставляется с набором функций ниже. Работа впереди — глубина и охват, в этом порядке; ничего не утверждается до измерения.">
 <link rel="canonical" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/roadmap/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/roadmap/">
@@ -40,7 +40,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Дорожная карта — Pmd (.pd)">
-<meta property="og:description" content="Pmd 1.0.5 поставляется с набором функций ниже. Работа впереди — глубина и охват, в этом порядке; ничего не утверждается до измерения.">
+<meta property="og:description" content="Pmd 1.0.6 поставляется с набором функций ниже. Работа впереди — глубина и охват, в этом порядке; ничего не утверждается до измерения.">
 <meta property="og:url" content="https://pmdlang.com/roadmap/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/ru/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -71,9 +71,9 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Дорожная карта</h1>
-<p>Pmd 1.0.5 поставляется с набором функций ниже. Работа впереди — глубина и охват, в этом порядке; ничего не утверждается до измерения.</p>
-<h2>Поставлено в 1.0.5</h2>
-<table><tr><th>Группа</th><th>Значение</th></tr><tr><td><strong>Язык</strong></td><td>112 опкодов, бинарный формат версии 1.2 (магия PMDC), кадры SSA 16 байт, типизированные полосы, замыкания, глобальные, result_i64, FFI под контролем capability.</td></tr><tr><td><strong>Верификатор</strong></td><td>Один прямой проход: порядок SSA, сегменты, полосы, сигнатуры, лимиты, capability. Сертификаты доказательства и детерминированный повтор (1.0.4); анализ repair/audit/diff/budget (1.0.3).</td></tr><tr><td><strong>Бэкенды</strong></td><td>Интерпретатор и AOT нативный Linux ELF64 для x86_64 и AArch64, все 112 опкодов, без LLVM. Векторная кодогенерация SIMD и куча с большими страницами в 1.0.5.</td></tr><tr><td><strong>Агенты</strong></td><td>MCP-сервер с 16 инструментами, встроенные ресурсы и подсказки; llms.txt / llms-full.txt; AGENTS.md.</td></tr><tr><td><strong>Экосистема</strong></td><td>Pmd Web (HTTP/1.1, keep-alive, gzip), кастомный рантайм Lambda, пакеты (path/registry/git, lockfile с контрольной суммой), форматтер, LSP, отладчик кадров.</td></tr></table>
+<p>Pmd 1.0.6 поставляется с набором функций ниже. Работа впереди — глубина и охват, в этом порядке; ничего не утверждается до измерения.</p>
+<h2>Поставлено в 1.0.6</h2>
+<table><tr><th>Группа</th><th>Значение</th></tr><tr><td><strong>Язык</strong></td><td>112 опкодов, бинарный формат версии 1.2 (магия PMDC), кадры SSA 16 байт, типизированные полосы, замыкания, глобальные, result_i64, FFI под контролем capability.</td></tr><tr><td><strong>Верификатор</strong></td><td>Один прямой проход: порядок SSA, сегменты, полосы, сигнатуры, лимиты, capability. Сертификаты доказательства и детерминированный повтор (1.0.4); анализ repair/audit/diff/budget (1.0.3).</td></tr><tr><td><strong>Бэкенды</strong></td><td>Интерпретатор и AOT нативный Linux ELF64 для x86_64 и AArch64, все 112 опкодов, без LLVM. Векторная кодогенерация SIMD и куча с большими страницами в 1.0.6.</td></tr><tr><td><strong>Агенты</strong></td><td>MCP-сервер с 16 инструментами, встроенные ресурсы и подсказки; llms.txt / llms-full.txt; AGENTS.md.</td></tr><tr><td><strong>Экосистема</strong></td><td>Pmd Web (HTTP/1.1, keep-alive, gzip), кастомный рантайм Lambda, пакеты (path/registry/git, lockfile с контрольной суммой), форматтер, LSP, отладчик кадров.</td></tr></table>
 <h2>Далее</h2>
 <ul><li>Обобщённые сигнатуры замыканий и result.</li><li>Освобождающий аллокатор и диспетчеризация AVX2 для AOT.</li><li>AOT-компилируемое веб-обслуживание (сегодня хост-цикл интерпретируется).</li><li>Диапазоны версий пакетов, хостинговый реестр и пространства имён по пакетам.</li><li>LSP rename/references/инкрементная синхронизация; MCP HTTP-транспорт; стриминг Lambda и проверка на настоящем AWS.</li><li>HTTP/2 и WebSocket (сегодня: обратный прокси для TLS и HTTP/2).</li></ul>
 <h2>Не цели</h2>
@@ -85,6 +85,6 @@
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.5</small></a>
+<a class="brand" href="/zh/"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="32" height="32">Pmd <small>.pd · v1.0.6</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/" class="active">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -72,11 +72,11 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.5</span> <span class="badge green">首个公开版本</span> <span class="badge">112 条操作码 ISA · 二进制格式版本 1.2</span></p>
+<p><span class="badge">Pmd 1.0.6</span> <span class="badge green">首个公开版本</span> <span class="badge">112 条操作码 ISA · 二进制格式版本 1.2</span></p>
 <h1>Pmd (.pd) — 面向 AI 智能体的 128 位二进制编程语言</h1>
 <p class="tagline">AI 智能体发出固定 16 字节的 SSA 二进制指令——类型通道、声明的能力、有界递归——执行前静态验证，然后在解释器中运行或编译为独立的 Linux 可执行文件。</p>
 <div class="cta"><a class="btn" href="/zh/install/">安装 Pmd</a><a class="btn ghost" href="/zh/spec/">阅读 v1.2 规范</a><a class="btn ghost" href="/zh/isa/">112 条操作码 ISA</a></div>
-<div class="stats"><div class="stat"><b>133.7 ms</b><span>100k 帧程序的验证器时间（1.0.5 测量）</span></div><div class="stat"><b>16 字节</b><span>一条固定 SSA 指令帧</span></div><div class="stat"><b>112</b><span>条操作码，0x01–0xd2，二进制格式版本 1.2</span></div><div class="stat"><b>2</b><span>个无 LLVM 的原生 Linux 目标：x86_64 与 AArch64</span></div><div class="stat"><b>16</b><span>个面向 AI 智能体的 MCP 工具</span></div><div class="stat"><b>9,564 req/s</b><span>Pmd Web /api/hello（Go net/http：10,531）</span></div></div>
+<div class="stats"><div class="stat"><b>171.4 ms</b><span>100k 帧程序的验证器时间（1.0.6 测量）</span></div><div class="stat"><b>16 字节</b><span>一条固定 SSA 指令帧</span></div><div class="stat"><b>112</b><span>条操作码，0x01–0xd2，二进制格式版本 1.2</span></div><div class="stat"><b>2</b><span>个无 LLVM 的原生 Linux 目标：x86_64 与 AArch64</span></div><div class="stat"><b>16</b><span>个面向 AI 智能体的 MCP 工具</span></div><div class="stat"><b>4,964 req/s</b><span>Pmd Web /api/hello（Go net/http：10,531）</span></div></div>
 </section>
 
 
@@ -114,7 +114,7 @@ fn fact(i64) -&gt; i64 {
 </section>
 <section>
 <h2>已测量，附注意事项</h2>
-<p>1.0.5 与 Rust、Go、C、C++、Java、Zig、Node、Deno、Bun 和 Python 在相同工作负载上基准测试（5 次最佳、含启动、输出交叉核对）。原生 Pmd 在启动和数组扫描最快，文件 I/O 次于 Zig 居第二，字符串与 JSON 居中，fib、向量和数组落后于编译型语言；Go 的 HTTP 服务器在每个端点都更快。Benchmark 页有完整表格与注意事项。</p>
+<p>1.0.6 与 Rust、Go、C、C++、Java、Zig、Node、Deno、Bun 和 Python 在相同工作负载上基准测试（5 次最佳、含启动、输出交叉核对）。原生 Pmd 在启动和数组扫描最快，文件 I/O 次于 Zig 居第二，字符串与 JSON 居中，fib、向量和数组落后于编译型语言；Go 的 HTTP 服务器在每个端点都更快。Benchmark 页有完整表格与注意事项。</p>
 </section>
 <section class="faq">
 <h2>常见问题</h2>
@@ -127,6 +127,6 @@ fn fact(i64) -&gt; i64 {
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.5 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.6 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>
