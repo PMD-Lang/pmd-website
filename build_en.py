@@ -70,15 +70,29 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{url}">
 {hreflang_links(slug)}
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261212c">
-<link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=20261212c">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261212c">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=20261212d" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261212d">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/android-chrome-192x192.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="167x167" href="/assets/apple-touch-icon-167x167.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="152x152" href="/assets/apple-touch-icon-152x152.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="120x120" href="/assets/apple-touch-icon-120x120.png?v=20261212d">
+<link rel="manifest" href="/assets/site.webmanifest">
+<link rel="mask-icon" href="/assets/safari-pinned-tab.svg" color="#31BEF7">
+<meta name="theme-color" content="#040812">
+<meta name="msapplication-TileColor" content="#040812">
+<meta name="msapplication-TileImage" content="/assets/mstile-144x144.png">
+<meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="{html.escape(title)} — Pmd (.pd)">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}{url}">
-<meta property="og:image" content="{SITE}/assets/og-image.png?v=20261212c">
+<meta property="og:image" content="{SITE}/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/style.css?v=20261212b">
 <script src="/assets/site.js?v=20261212b" defer></script>
@@ -86,7 +100,7 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="{page_url(lang, 'index')}"><img src="/assets/logo.svg?v=20261212c" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v{VER}</small></a>
+<a class="brand" href="{page_url(lang, 'index')}"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v{VER}</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main">{nav_html(lang, slug)}</nav>
 <div class="searchbox"><input id="site-search" data-index="/assets/search-{lang}.json" type="search" placeholder="Search…" aria-label="Search"><div class="search-results" id="search-results"></div></div>

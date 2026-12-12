@@ -19,15 +19,29 @@
 <link rel="alternate" hreflang="it" href="https://pmdlang.com/it/">
 <link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/">
 <link rel="alternate" hreflang="x-default" href="https://pmdlang.com/">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261212c">
-<link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=20261212c">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261212c">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=20261212d" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261212d">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/android-chrome-192x192.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="167x167" href="/assets/apple-touch-icon-167x167.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="152x152" href="/assets/apple-touch-icon-152x152.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="120x120" href="/assets/apple-touch-icon-120x120.png?v=20261212d">
+<link rel="manifest" href="/assets/site.webmanifest">
+<link rel="mask-icon" href="/assets/safari-pinned-tab.svg" color="#31BEF7">
+<meta name="theme-color" content="#040812">
+<meta name="msapplication-TileColor" content="#040812">
+<meta name="msapplication-TileImage" content="/assets/mstile-144x144.png">
+<meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd (.pd) — 面向 AI 智能体的 128 位二进制编程语言 — Pmd (.pd)">
 <meta property="og:description" content="Pmd（.pd）是面向 AI 智能体的 128 位二进制编程语言：固定的 16 字节指令携带算法、CPU 调度方案与内存安全证明。">
 <meta property="og:url" content="https://pmdlang.com/zh/">
-<meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212c">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/style.css?v=20261212b">
 <script type="application/json" id="wb-data">{"0":{"t":"Node #0 — ArenaInput f64x8","b":"opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)\n从 arena 0 加载 4,096 个元素的 f64 列。纯列式输入，无需边界检查（已由形状证明）。"},"1":{"t":"Node #1 — ConstF64 100.0","b":"opcode 0x02 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n64 位 IEEE-754 常量 100.0，广播到 8 个通道进行比较。"},"2":{"t":"Node #2 — CmpGt maskx8","b":"opcode 0x14 · type_lane maskx8 · schedule simd · proof 0 · tok=pure\n无分支谓词：mask[i] = (x[i] > 100.0)。4,096 个通道中有 2,400 个为真。"},"3":{"t":"Node #3 — Mul f64x8","b":"opcode 0x12 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\n逐元素平方：x[i] * x[i]，融合在 AVX2 YMM 寄存器中。将字节 2（schedule_hint）从 0x11 SimdStream 改为 0x12 MultiCore，可在不改动算法的情况下让该节点跨核并行。"},"4":{"t":"Node #4 — SelectZero f64x8","b":"opcode 0x15 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\n无分支选择：mask ? x² : 0.0。选中平方和 = 77,999,800。"},"5":{"t":"Node #5 — ReduceSum f64x1","b":"opcode 0x21 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n标准左配对 8 通道横向归约——在 Tier 0、Tier 1、Tier 2、x86_64 AVX2 和 AArch64 NEON 上位完全相同。"},"6":{"t":"Node #6 — AssertContract f64x1","b":"opcode 0x40 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n输出契约：结果必须有限且非 NaN（否则以 exit 70 陷阱退出）。最终输出：77,999,800。"}}</script>
@@ -36,7 +50,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212c" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/" class="active">首页</a>
 <a href="/zh/spec/">规范</a>

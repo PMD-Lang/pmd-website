@@ -19,15 +19,29 @@
 <link rel="alternate" hreflang="it" href="https://pmdlang.com/it/">
 <link rel="alternate" hreflang="nl" href="https://pmdlang.com/nl/">
 <link rel="alternate" hreflang="x-default" href="https://pmdlang.com/">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261212c">
-<link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=20261212c">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261212c">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=20261212d" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261212d">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png?v=20261212d">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/android-chrome-192x192.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="167x167" href="/assets/apple-touch-icon-167x167.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="152x152" href="/assets/apple-touch-icon-152x152.png?v=20261212d">
+<link rel="apple-touch-icon" sizes="120x120" href="/assets/apple-touch-icon-120x120.png?v=20261212d">
+<link rel="manifest" href="/assets/site.webmanifest">
+<link rel="mask-icon" href="/assets/safari-pinned-tab.svg" color="#31BEF7">
+<meta name="theme-color" content="#040812">
+<meta name="msapplication-TileColor" content="#040812">
+<meta name="msapplication-TileImage" content="/assets/mstile-144x144.png">
+<meta name="msapplication-config" content="/assets/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd (.pd) — AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어 — Pmd (.pd)">
 <meta property="og:description" content="Pmd (.pd)는 AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어입니다. 알고리즘, CPU 스케줄, 메모리 안전성 증명을 담은 고정 16바이트 명령어.">
 <meta property="og:url" content="https://pmdlang.com/">
-<meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212c">
+<meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/style.css?v=20261212b">
 <script type="application/json" id="wb-data">{"0":{"t":"노드 #0 — ArenaInput f64x8","b":"opcode 0x01 · type_lane f64x8 · schedule simd (fg=1) · proof 0 · tok=read(0,1)\n아레나 0에서 4,096개 요소 f64 컬럼을 로드합니다. 순수 컬럼형 입력이며, 경계 검사가 필요 없습니다(형태로 증명됨)."},"1":{"t":"노드 #1 — ConstF64 100.0","b":"opcode 0x02 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n64비트 IEEE-754 상수 100.0을 비교를 위해 8개 레ーン으로 브로드캐스트합니다。"},"2":{"t":"노드 #2 — CmpGt maskx8","b":"opcode 0x14 · type_lane maskx8 · schedule simd · proof 0 · tok=pure\n분기 없는 술어: mask[i] = (x[i] > 100.0). 4,096개 레ーン 중 2,400개가 참입니다."},"3":{"t":"노드 #3 — Mul f64x8","b":"opcode 0x12 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\n원소별 제곱: x[i] * x[i], AVX2 YMM 레지스터에 융합. 바이트 2(schedule_hint)를 0x11 SimdStream에서 0x12 MultiCore로 바꾸면 알고리즘을 건드리지 않고 이 노드를 코어 간에 병렬화할 수 있습니다."},"4":{"t":"노드 #4 — SelectZero f64x8","b":"opcode 0x15 · type_lane f64x8 · schedule simd · proof 0 · tok=pure\n분기 없는 선택: mask ? x² : 0.0. 선택된 제곱합 = 77,999,800."},"5":{"t":"노드 #5 — ReduceSum f64x1","b":"opcode 0x21 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n표준 좌측 쌍 8레인 수평 축소 — Tier 0, Tier 1, Tier 2, x86_64 AVX2, AArch64 NEON에서 비트 동일."},"6":{"t":"노드 #6 — AssertContract f64x1","b":"opcode 0x40 · type_lane f64x1 · schedule simd · proof 0 · tok=pure\n출력 계약: 결과는 유한하고 NaN이 아니어야 합니다(위반 시 exit 70으로 트랩). 최종 출력: 77,999,800."}}</script>
@@ -36,7 +50,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212c" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
+<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v0.1.0</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/" class="active">홈</a>
 <a href="/ko/spec/">사양</a>
