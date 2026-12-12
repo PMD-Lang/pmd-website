@@ -467,3 +467,10 @@ main ul,main ol{max-width:76ch;padding-left:1.35em}
 /* Byte hover preview: instant decode, stable decoder height, no layout jump */
 .byte.preview{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-ring) inset,0 4px 14px var(--accent-ring);transform:translateY(-2px)}
 .wb-detail{min-height:7.2em}
+/* Two-way workbench link: hovering a byte emphasizes its whole field and
+   the current frame's assembly/tracer lines (amber link accent, distinct
+   from the blue selection); hovering a line below previews its bytes. */
+.byte.field-preview{background:color-mix(in srgb,var(--amber) 14%,var(--surface));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--amber) 65%,transparent) inset;transform:translateY(-1px)}
+.byte-grid.frame-preview .byte{border-color:var(--accent-ring)}
+.duo-row.field-link{border-left-color:var(--amber);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--amber) 70%,transparent)}
+.frame-row.field-link{border-color:var(--amber);box-shadow:0 0 0 2px color-mix(in srgb,var(--amber) 55%,transparent)}

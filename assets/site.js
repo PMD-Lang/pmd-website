@@ -130,10 +130,13 @@
   var frames; try{frames=JSON.parse(el.textContent);}catch(e){return;}
   var detail=document.getElementById("wb-detail"), name=document.getElementById("wb-sel-name"), hex=document.getElementById("wb-sel-hex");
   var rows=[].slice.call(document.querySelectorAll(".frame-row,.duo-row"));
+  var byteGrid=document.querySelector(".byte-grid");
   var byteBoxes=[].slice.call(document.querySelectorAll(".byte-grid .byte"));
-  var cur=8, curByte=-1, previewByte=-1;
+  var cur=8, curByte=-1, previewByte=-1, previewFrame=-1;
   function lane(n){return ["void","i64","f64","bool","str","bytes","array","json"][n]||("lane "+n);}
   function fieldOf(b){return b<1?"opcode":b<2?"lane":b<3?"flags":b<4?"reserved":b<8?"src A":b<12?"src B":"immediate";}
+  /* Byte range of the field a byte belongs to (src A = B4-B7, etc.). */
+  function fieldRange(b){return b<4?[b,b]:b<8?[4,7]:b<12?[8,11]:[12,15];}
   function fieldVal(f,b){
     if(b===0)return f.op+" ("+f.hex+")";
     if(b===1)return lane(f.lane);
@@ -160,25 +163,36 @@
     else p.scrollTop=Math.max(0,top);
   }
   function render(scroll){
-    var f=frames[cur]; if(!f) return;
+    /* Hovering a row below previews that frame in the byte grid + decoder;
+       hovering a byte highlights the shown frame's assembly/tracer lines
+       and emphasizes the whole field the byte belongs to. Leaving restores
+       the committed selection. Hover never scrolls anything. */
+    var shown=previewFrame>=0?previewFrame:cur;
+    var f=frames[shown]; if(!f) return;
+    var activeByte=previewByte>=0?previewByte:curByte;
+    var range=activeByte>=0?fieldRange(activeByte):null;
     rows.forEach(function(r){
-      var on=+r.getAttribute("data-line")===cur;
+      var line=+r.getAttribute("data-line");
+      var on=line===cur;
       r.classList.toggle("sel",on);
-      if(on)r.classList.remove("preview");
+      r.classList.toggle("preview",line===previewFrame&&previewFrame!==cur);
+      r.classList.toggle("field-link",line===shown&&activeByte>=0);
       r.setAttribute("aria-pressed",on?"true":"false");
       if(on&&scroll)centerInPanel(r);
     });
+    if(byteGrid)byteGrid.classList.toggle("frame-preview",previewFrame>=0&&previewFrame!==cur);
     byteBoxes.forEach(function(box,b){
       var val=box.querySelector("[data-byte]");
       if(val)val.textContent=f.bytes[b].toString(16).padStart(2,"0");
       box.classList.toggle("sel",b===curByte);
       box.classList.toggle("preview",b===previewByte&&b!==curByte);
+      box.classList.toggle("field-preview",!!range&&b>=range[0]&&b<=range[1]&&b!==activeByte);
       box.setAttribute("aria-pressed",b===curByte?"true":"false");
     });
-    if(name) name.textContent="#"+cur+" "+f.op;
+    if(name) name.textContent="#"+shown+" "+f.op;
     if(hex) hex.textContent=f.hex;
     if(detail){
-      var t="#"+cur+" "+f.op+" ("+f.hex+") · lane "+lane(f.lane)+" · flags "+f.flags+"\n"+
+      var t="#"+shown+" "+f.op+" ("+f.hex+") · lane "+lane(f.lane)+" · flags "+f.flags+"\n"+
         "src A = "+f.a+" · src B = "+f.b+" · immediate = "+f.imm+"\n"+
         f.asm+"\n"+f.trace;
       var showByte=previewByte>=0?previewByte:curByte;
@@ -187,16 +201,15 @@
       detail.textContent=t;
     }
   }
-  function select(i,scroll){ if(frames[i]){cur=i;render(scroll);} }
+  function select(i,scroll){ if(frames[i]){cur=i;previewFrame=-1;render(scroll);} }
   /* Focus without letting the browser scroll the page to the element. */
   function focusNoScroll(el){ if(!el||!el.focus)return;
     try{el.focus({preventScroll:true});}catch(e){el.focus();} }
-  /* Hover/focus on any panel previews the same frame in every panel. */
+  /* Hover/focus on a frame/assembly/tracer row previews that frame in
+     every panel: its bytes in the grid, its decode, its synced lines. */
   function preview(i,on){
-    rows.forEach(function(r){
-      if(+r.getAttribute("data-line")===i&&i!==cur)r.classList.toggle("preview",on);
-    });
-    if(previewByte<0)byteBoxes.forEach(function(box){box.classList.toggle("preview",on&&i!==cur);});
+    previewFrame=on?i:-1;
+    render(false);
   }
   rows.forEach(function(r){
     if(!r.hasAttribute("tabindex"))r.setAttribute("tabindex","0");
