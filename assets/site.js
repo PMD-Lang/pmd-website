@@ -124,3 +124,29 @@
 
 /* Duo panels: sync selected line between assembly and tracer */
 (function(){var rows=document.querySelectorAll(".duo-row");rows.forEach(function(r){r.addEventListener("click",function(){var n=r.getAttribute("data-line");rows.forEach(function(x){x.classList.toggle("sel",x.getAttribute("data-line")===n);});});});})();
+
+/* Interactive frame workbench: hero rows + byte decoder + assembly/tracer sync */
+(function(){
+  var el=document.getElementById("wb-frames"); if(!el) return;
+  var frames; try{frames=JSON.parse(el.textContent);}catch(e){return;}
+  var detail=document.getElementById("wb-detail"), name=document.getElementById("wb-sel-name"), hex=document.getElementById("wb-sel-hex");
+  function lane(n){return ["void","i64","f64","bool","str","bytes","array","json"][n]||("lane "+n);}
+  function select(i){
+    var f=frames[i]; if(!f) return;
+    document.querySelectorAll(".frame-row,.duo-row").forEach(function(r){
+      r.classList.toggle("sel", +r.getAttribute("data-line")===i);});
+    document.querySelectorAll("[data-byte]").forEach(function(c){
+      c.textContent=f.bytes[+c.getAttribute("data-byte")].toString(16).padStart(2,"0");});
+    if(name) name.textContent="#"+i+" "+f.op;
+    if(hex) hex.textContent=f.hex;
+    if(detail) detail.textContent=
+      "#"+i+" "+f.op+" ("+f.hex+") · lane "+lane(f.lane)+" · flags "+f.flags+"\n"+
+      "src A = "+f.a+" · src B = "+f.b+" · immediate = "+f.imm+"\n"+
+      f.asm+"\n"+f.trace;
+  }
+  document.querySelectorAll(".frame-row,.duo-row").forEach(function(r){
+    r.addEventListener("click",function(){select(+r.getAttribute("data-line"));});
+    r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();select(+r.getAttribute("data-line"));}});
+  });
+  select(8);
+})();

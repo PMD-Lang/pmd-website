@@ -15,6 +15,8 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ### Changed
 
+- **Hero + interactive workbench**: magic/release pills, two-color headline, live .pd binary panel with 15 real factorial frames (368 B, fact(10)=3628800); selecting a frame syncs the byte decoder (B0-B15 values), assembly and execution tracer, in 12 languages, light/dark and mobile stacked. Prepared (not switched) Pmd Web serving config in `deploy/` after verifying `pmd serve` on the real site tree.
+
 - **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.7 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
 - **Layout standardization**: fixed 73 pages whose appended section sat outside the content container (full-bleed width); one consistent 1140px container for nav, content and footer, docs-style font/card polish, byte-box frame diagram and synced assembly/tracer panels on the homepage in 12 languages.
 

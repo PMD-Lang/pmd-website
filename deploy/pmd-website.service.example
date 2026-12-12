@@ -1,0 +1,18 @@
+[Unit]
+Description=Pmd Language website served by Pmd Web (behind LiteSpeed/Cloudflare reverse proxy)
+After=network.target
+
+[Service]
+Type=simple
+User=pmdla3003
+WorkingDirectory=/home/pmdlang.com/public_html
+ExecStart=/home/pmdlang.com/pmd serve /home/pmdlang.com/public_html --host 127.0.0.1 --port 18080
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadOnlyPaths=/home/pmdlang.com/public_html
+
+[Install]
+WantedBy=multi-user.target
