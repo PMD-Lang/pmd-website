@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語",
   "d": "AIエージェントが固定16バイトのSSAバイナリ命令を発行します。型付きレーン、宣言されたcapability、有界な再帰。実行前に静的検証され、インタプリタで実行されるか独立したLinux実行ファイルにコンパイルされます。",
   "u": "/ja/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions"
  },
  {
   "t": "Pmdバイナリ仕様 — バイナリ形式バージョン 1.2",

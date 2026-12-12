@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Ngôn ngữ lập trình nhị phân 128-bit cho AI Agent",
   "d": "AI agent phát ra lệnh nhị phân cố định 16 byte dạng SSA — lane có kiểu, capability khai báo, đệ quy có giới hạn — được xác minh tĩnh trước khi chạy, rồi chạy bằng interpreter hoặc biên dịch thành executable Linux độc lập.",
   "u": "/vi/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions"
  },
  {
   "t": "Đặc tả nhị phân Pmd — định dạng nhị phân phiên bản 1.2",

@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Een binaire programmeertaal van 128 bit voor AI-agents",
   "d": "AI-agents sturen vaste binaire instructies van 16 bytes in SSA-vorm uit — getypeerde lanes, gedeclareerde capabilities, begrensde recursie — statisch geverifieerd vóór uitvoering, daarna gedraaid in een interpreter of gecompileerd tot zelfstandige Linux-executables.",
   "u": "/nl/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions"
  },
  {
   "t": "Binaire Pmd-specificatie — binair formaat versie 1.2",

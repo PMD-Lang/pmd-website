@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — 面向 AI 智能体的 128 位二进制编程语言",
   "d": "AI 智能体发出固定 16 字节的 SSA 二进制指令——类型通道、声明的能力、有界递归——执行前静态验证，然后在解释器中运行或编译为独立的 Linux 可执行文件。",
   "u": "/zh/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions"
  },
  {
   "t": "Pmd 二进制规范 — 二进制格式版本 1.2",

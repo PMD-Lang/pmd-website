@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Eine 128-Bit-Binärprogrammiersprache für KI-Agenten",
   "d": "KI-Agenten geben feste 16-Byte-Binärinstruktionen in SSA-Form aus — typisierte Lanes, deklarierte Capabilities, begrenzte Rekursion — vor der Ausführung statisch verifiziert, dann im Interpreter ausgeführt oder zu eigenständigen Linux-Executables kompiliert.",
   "u": "/de/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions"
  },
  {
   "t": "Pmd-Binärspezifikation — Binärformat Version 1.2",

@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어",
   "d": "AI 에이전트가 고정 16바이트 SSA 바이너리 명령을 발행합니다. 타입 레인, 선언된 capability, 제한된 재귀. 실행 전에 정적으로 검증된 뒤 인터프리터에서 실행되거나 독립 Linux 실행 파일로 컴파일됩니다.",
   "u": "/ko/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions"
  },
  {
   "t": "Pmd 바이너리 사양 — 바이너리 포맷 버전 1.2",

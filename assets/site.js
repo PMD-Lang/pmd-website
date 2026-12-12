@@ -156,3 +156,32 @@
 b.addEventListener("click",function(e){e.stopPropagation();var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});
 document.addEventListener("click",function(e){if(!m.contains(e.target)){m.classList.remove("open");b.setAttribute("aria-expanded","false");}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){m.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();
+
+/* FAQ accordion: smooth height animation, native details fallback without JS */
+(function(){
+  var items=document.querySelectorAll(".faq-item");
+  if(!items.length) return;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  items.forEach(function(d){
+    var s=d.querySelector("summary"), a=d.querySelector(".faq-a");
+    if(!s||!a) return;
+    s.setAttribute("aria-expanded", d.open?"true":"false");
+    s.addEventListener("click", function(e){
+      if(reduce||!a.animate){ requestAnimationFrame(function(){s.setAttribute("aria-expanded",d.open?"true":"false");}); return; }
+      e.preventDefault();
+      if(d.dataset.animating) return;
+      d.dataset.animating="1";
+      var opening=!d.open;
+      if(opening){ d.open=true; }
+      var h=a.offsetHeight;
+      var anim=a.animate(
+        [{height:(opening?0:h)+"px",opacity:opening?0:1},{height:(opening?h:0)+"px",opacity:opening?1:0}],
+        {duration:280,easing:"ease-in-out"});
+      anim.onfinish=function(){
+        if(!opening){ d.open=false; }
+        s.setAttribute("aria-expanded",d.open?"true":"false");
+        delete d.dataset.animating;
+      };
+    });
+  });
+})();

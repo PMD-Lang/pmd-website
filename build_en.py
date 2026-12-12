@@ -5,7 +5,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://pmdlang.com"
-VER = "1.0.7"
+VER = "1.0.8"
 
 LOCALES = [
     ("en", "English", ""), ("vi", "Tiếng Việt", "vi"), ("zh", "中文", "zh"),
@@ -53,6 +53,32 @@ def hreflang_links(slug):
 
 FOOTER = '<footer class="site"><div class="wrap">\n<div class="foot-grid">\n<div class="foot-brand">\n<a class="brand" href="/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span></a><a class="ver-pill" href="https://github.com/PMD-Lang/pmd/releases/tag/v1.0.8"><span class="ver-dot" aria-hidden="true"></span>v1.0.8</a>\n<p>A 128-bit binary programming language for AI agents.</p>\n<p class="foot-magic"><code>magic = b"PMDC"</code> · binary format 1.2 · 128-bit frames</p>\n<p><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>\n</div>\n<div><h4>Specification &amp; Docs</h4><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/install/">Install</a></li></ul></div>\n<div><h4>AI Agent &amp; LLM Discovery</h4><div class="foot-pills"><a class="foot-pill" href="/llms.txt">/llms.txt</a><a class="foot-pill" href="/llms-full.txt">/llms-full.txt</a><a class="foot-pill" href="/.well-known/mcp.json">/.well-known/mcp.json</a><a class="foot-pill" href="/sitemap.xml">/sitemap.xml</a><a class="foot-pill" href="/robots.txt">/robots.txt</a></div>\n<ul><li><a href="/web/">Web</a></li><li><a href="/cloud/">Cloud</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/about/">About Pmd</a></li></ul></div>\n<div><h4>GitHub</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="https://github.com/PMD-Lang/pmd-website">github.com/PMD-Lang/pmd-website</a></li></ul></div>\n</div>\n<hr><p class="foot-note">Pmd 1.0.8 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>\n</div></footer>'
 
+def json_ld(lang, slug, title, desc, body):
+    """Schema.org knowledge graph: Pmd as a programming language (no invented
+    Wikidata/DOI/ratings). FAQPage is emitted when the body has FAQ items."""
+    import re as _re
+    base = SITE
+    url = base + page_url(lang, slug)
+    home = base + page_url(lang, "index")
+    graph = [
+        {"@type":"Organization","@id":base+"/#organization","name":"Pmd Language","alternateName":"PMD-Lang","url":base+"/","logo":base+"/assets/logo.png","email":"thuong@pmdlang.com","sameAs":["https://github.com/PMD-Lang"]},
+        {"@type":"WebSite","@id":base+"/#website","url":base+"/","name":"Pmd Language","alternateName":"Pmd (.pd)","inLanguage":[c for c,_,_ in LOCALES],"publisher":{"@id":base+"/#organization"},"about":{"@id":base+"/#language"}},
+        {"@type":"ComputerLanguage","@id":base+"/#language","name":"Pmd","alternateName":["Pmd (.pd)",".pd","Pmd Language"],"description":desc,"url":home,"inLanguage":lang,"sameAs":["https://github.com/PMD-Lang/pmd"],"subjectOf":{"@id":base+"/#sourcecode"}},
+        {"@type":"SoftwareApplication","@id":base+"/#software","name":"Pmd toolchain","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","softwareVersion":VER,"downloadUrl":"https://github.com/PMD-Lang/pmd/releases/tag/v"+VER,"description":desc,"inLanguage":lang,"license":["https://opensource.org/license/mit","https://opensource.org/license/apache-2-0"],"author":{"@id":base+"/#organization"},"publisher":{"@id":base+"/#organization"},"programmingLanguage":{"@id":base+"/#language"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/PMD-Lang/pmd"]},
+        {"@type":"SoftwareSourceCode","@id":base+"/#sourcecode","name":"PMD-Lang/pmd","codeRepository":"https://github.com/PMD-Lang/pmd","version":VER,"programmingLanguage":[{"@id":base+"/#language"},{"@type":"ComputerLanguage","name":"Rust"}],"license":["https://opensource.org/license/mit","https://opensource.org/license/apache-2-0"],"author":{"@id":base+"/#organization"},"targetProduct":{"@id":base+"/#software"},"sameAs":["https://github.com/PMD-Lang/pmd"]},
+        {"@type":"WebPage","@id":url+"#webpage","url":url,"name":title,"description":desc,"inLanguage":lang,"isPartOf":{"@id":base+"/#website"},"about":{"@id":base+"/#language"},"breadcrumb":{"@id":url+"#breadcrumb"},"primaryImageOfPage":base+"/assets/og-image.png","publisher":{"@id":base+"/#organization"}},
+    ]
+    items=[{"@type":"ListItem","position":1,"name":"Home","item":home}]
+    if slug != "index":
+        items.append({"@type":"ListItem","position":2,"name":title,"item":url})
+    graph.append({"@type":"BreadcrumbList","@id":url+"#breadcrumb","inLanguage":lang,"itemListElement":items})
+    qa=_re.findall(r'class="faq-q">(.*?)</span>.*?<div class="faq-a-inner"><p>(.*?)</p>', body, _re.S)
+    if qa:
+        strip=lambda x: html.unescape(_re.sub(r"<[^>]+>","",x)).strip()
+        graph.append({"@type":"FAQPage","@id":url+"#faq","url":url+"#faq","inLanguage":lang,"isPartOf":{"@id":base+"/#website"},"about":{"@id":base+"/#language"},
+                      "mainEntity":[{"@type":"Question","name":strip(q),"acceptedAnswer":{"@type":"Answer","text":strip(a)}} for q,a in qa]})
+    return '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@graph":graph}, ensure_ascii=False, separators=(",",":")).replace("</","<\\/") + '</script>'
+
 def page(lang, slug, title, desc, body, search_kw=""):
     url = page_url(lang, slug)
     return f"""<!DOCTYPE html>
@@ -89,8 +115,9 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <meta property="og:url" content="{SITE}{url}">
 <meta property="og:image" content="{SITE}/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212h">
-<script src="/assets/site.js?v=20261212d" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=20261212n">
+<script src="/assets/site.js?v=20261212k" defer></script>
+{json_ld(lang, slug, title, desc, body)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

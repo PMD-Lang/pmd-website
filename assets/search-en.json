@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents",
   "d": "AI agents emit fixed 16-byte binary instructions in SSA form — typed lanes, declared capabilities, bounded recursion — verified statically before execution, then run in an interpreter or compiled to standalone Linux executables.",
   "u": "/",
-  "k": "pmd binary language ai agents opcode verifier"
+  "k": "pmd binary language ai agents opcode verifier faq questions"
  },
  {
   "t": "Pmd Binary Specification — binary format version 1.2",

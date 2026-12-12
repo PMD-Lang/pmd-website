@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Uma linguagem de programação binária de 128 bits para agentes de IA",
   "d": "Agentes de IA emitem instruções binárias fixas de 16 bytes em forma SSA — vias tipadas, capabilities declaradas, recursão limitada — verificadas estaticamente antes de executar, depois executadas num interpretador ou compiladas para executáveis Linux autônomos.",
   "u": "/pt/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions"
  },
  {
   "t": "Especificação binária do Pmd — formato binário versão 1.2",
