@@ -94,7 +94,7 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <meta property="og:url" content="{SITE}{url}">
 <meta property="og:image" content="{SITE}/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261212b">
+<link rel="stylesheet" href="/assets/style.css?v=20261212e">
 <script src="/assets/site.js?v=20261212b" defer></script>
 </head>
 <body>
