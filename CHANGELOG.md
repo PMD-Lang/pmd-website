@@ -9,6 +9,41 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-12
+
+Proof certificates and deterministic replay: `pmd certify` /
+`pmd verify-cert` and `pmd record` / `pmd replay`, as CLI subcommands
+and MCP tools (the MCP server grows from 12 to 16 tools: `certify`,
+`verify_cert`, `record`, `replay`). The `.pd` format (v1.2), the
+112-opcode instruction set, and the verifier rules are unchanged.
+
+### Added
+
+- **Proof certificate** (`pmd certify <file> [--out FILE] [--json]`,
+  MCP `certify`): issue a JSON certificate for a program that
+  verifies — canonical fingerprint, SHA-256 of the encoded `.pd`,
+  declared vs used capabilities, every effect site, declared limits,
+  verifier version, sealed with a digest (default out:
+  `<file>.cert.json`). Does not execute the program.
+- **Certificate check** (`pmd verify-cert <file> <cert.json> [--json]`,
+  MCP `verify_cert`): independently re-verify the program and
+  recompute every field; tampering, a different program, a different
+  capability set, or raised limits are invalid, exit 1. Honest limit:
+  a certificate is not a cryptographic signature — there is no key,
+  so anyone can certify a program that truly verifies, but it cannot
+  validate for a different program, capability set, or limits.
+- **Effect recording** (`pmd record <file> [--out FILE] [--json]
+  [--call FN --arg S ...]`, MCP `record`): run in the interpreter
+  recording every clock/random/file/FFI/print effect into a
+  hash-chained recording (default out: `<file>.recording.json`);
+  `--call` records one handler/function call. Recordings contain
+  effect data — treat them as sensitive.
+- **Deterministic replay** (`pmd replay <file> <recording.json>
+  [--json]`, MCP `replay`): recorded effect outputs are fed back
+  without reading the clock/RNG, touching files, or calling FFI;
+  divergence exits 1. Interpreter-only — native binaries do not
+  record/replay.
+
 ## [1.0.3] - 2026-12-12
 
 Agent analysis tools: four machine-readable answers about a program —

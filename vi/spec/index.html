@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/" class="active">Đặc tả</a>
@@ -72,7 +72,7 @@
 
 <h1>Đặc tả nhị phân Pmd v1.0 (đã đóng băng)</h1>
 <p><span class="badge green">ĐÃ ĐÓNG BĂNG</span> <span class="badge">112 opcodes · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>Đây là bản tóm tắt chuẩn của định dạng <code>.pd</code> nhị phân v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), phát hành cùng Pmd 1.0.3. Toàn văn nằm trong repository dưới dạng <code>docs/pmd_spec_v1.md</code> (và lịch sử trước khi đóng băng trong <code>docs/pmd_spec_v0.md</code>). Phương trình cốt lõi: <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
+<p>Đây là bản tóm tắt chuẩn của định dạng <code>.pd</code> nhị phân v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), phát hành cùng Pmd 1.0.4. Toàn văn nằm trong repository dưới dạng <code>docs/pmd_spec_v1.md</code> (và lịch sử trước khi đóng băng trong <code>docs/pmd_spec_v0.md</code>). Phương trình cốt lõi: <strong>artifact (.pd) = algorithm + schedule + proof</strong>; compiler = linear verifier O(N) + tiered AOT engine O(N).</p>
 <div class="toc"><strong>Trên trang này</strong><ul><li><a href="#layout">Bố cục container</a></li><li><a href="#header">PmdHeader (64 byte)</a></li><li><a href="#frame">Bố cục NodeFrame 128-bit</a></li><li><a href="#proofs">Các loại ProofEntry</a></li><li><a href="#sections">Sections 5a / 5b / 5c</a></li><li><a href="#verify">Xác minh &amp; liên kết</a></li><li><a href="#compat">Hợp đồng tương thích</a></li></ul></div>
 <h2 id="layout">Bố cục container</h2>
 <p>Một <code>.pd</code> image gồm 4 section bắt buộc và 3 trailing section tùy chọn:</p>
@@ -177,6 +177,6 @@
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

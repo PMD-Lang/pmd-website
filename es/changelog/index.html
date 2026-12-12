@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog — Pmd (.pd)</title>
-<meta name="description" content="Changelog de Pmd: 1.0.2, primera versión pública.">
+<meta name="description" content="Changelog de Pmd: 1.0.4 certificados de prueba + replay determinista (certify, verify-cert, record, replay; MCP 16 herramientas); 1.0.3 herramientas de análisis para agentes; 1.0.2 benchmarks + soporte de IA.">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Changelog — Pmd (.pd)">
-<meta property="og:description" content="Changelog de Pmd: 1.0.2, primera versión pública.">
+<meta property="og:description" content="Changelog de Pmd: 1.0.4 certificados de prueba + replay determinista (certify, verify-cert, record, replay; MCP 16 herramientas); 1.0.3 herramientas de análisis para agentes; 1.0.2 benchmarks + soporte de IA.">
 <meta property="og:url" content="https://pmdlang.com/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/es/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/es/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Menú">☰</button>
 <nav aria-label="Principal"><a href="/es/">Inicio</a>
 <a href="/es/spec/">Espec.</a>
@@ -71,6 +71,7 @@
 <main id="main"><div class="wrap">
 
 <h1>Changelog</h1>
+<section class="card"><h2>[1.0.4] — 2026-12-12 — Proof certificates + deterministic replay</h2><p><strong>Pmd 1.0.4 — certificados de prueba y replay determinista:</strong> <code>pmd certify</code> emite un certificado de prueba JSON para un programa verificado (huella canónica, SHA-256 del .pd, capabilities declaradas frente a usadas, sitios de efectos, límites, versión del verificador, sello digest); <code>pmd verify-cert</code> lo comprueba de forma independiente re-verificando el programa y recalculando cada campo, así que la falsificación, otro programa o límites elevados fallan con exit 1. No es una firma criptográfica: sin clave, cualquiera puede certificar un programa que realmente verifica, pero el certificado no puede validar otro programa, conjunto de capabilities o límites. <code>pmd record</code> registra cada efecto clock/random/file/FFI/print en una grabación encadenada por hash (incluidos handlers vía <code>--call</code>); <code>pmd replay</code> vuelve a ejecutar con las salidas grabadas, sin leer el reloj/RNG, sin tocar archivos ni llamar a FFI, y sale con exit 1 si hay divergencia. El replay es solo para el intérprete (los binarios nativos no graban ni reproducen) y las grabaciones contienen datos de efectos: trátalas como sensibles. Los cuatro son también herramientas MCP: 16 en total (nuevas: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>
 <section class="card"><h2>[1.0.3] — 2026-12-12 — Agent analysis tools</h2><p><strong>Pmd 1.0.3 — herramientas de análisis para agentes:</strong> <code>pmd repair</code> convierte un programa roto en un diagnóstico estructurado más parches legibles por máquina, aplicando correcciones seguras (capability faltante, error tipográfico inequívoco de opcode/capability) en bucle hasta que verifica; <code>pmd audit</code> informa de las capabilities declaradas frente a las realmente usadas y cada sitio de efecto, con un veredicto de política allow/deny para CI; <code>pmd diff</code> compara dos programas por huella SHA-256 canónica (comentarios y renombres SSA invisibles), con cambios de opcode/capability/firma y marcas de riesgo de comportamiento; <code>pmd budget</code> estima frames ejecutados (bucles constantes plegados), profundidad/número de llamadas y memoria de arena frente a presupuestos del llamante. Las cuatro son también herramientas MCP (12 en total), admiten <code>--json</code> y códigos de salida para CI, y nunca ejecutan el programa analizado.</p></section>
 <section class="card"><h2>[1.0.2] — 2026-12-12 — Benchmarks + AI support</h2><p><strong>Pmd 1.0.2 — benchmarks y soporte de IA:</strong> comparación medida nativo vs intérprete (mejor de 5 ejecuciones, arranque incluido; método y límites completos en <code>benchmarks/RESULTS.md</code>, reproducible con <code>python3 benchmarks/bench.py</code>): fib(27) <strong>22,4x</strong>, cadenas <strong>10,7x</strong>, JSON <strong>2,1x</strong>, vectores <strong>1,8x</strong>, y el nativo <strong>pierde</strong> en E/S de archivos (<strong>0,4x</strong>); Pmd Web sirvió <code>/api/hello</code> a <strong>2.948 req/s</strong> y el verificador comprobó un programa de 100k frames en <strong>246 ms</strong>. El servidor MCP ahora expone <strong>8 herramientas</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>) con diagnósticos estructurados (código de error estable, posición de frame/línea, consejo de corrección), además de <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> y ejemplos ejecutables en <code>examples/agent/</code> para agentes de IA.</p></section>
 
@@ -104,6 +105,6 @@
 <div><h4>Proyecto</h4><ul><li><a href="/es/roadmap/">Hoja de ruta</a></li><li><a href="/es/changelog/">Changelog</a></li><li><a href="/es/benchmark/">Benchmarks</a></li><li><a href="/es/whitepaper/">Whitepaper</a></li><li><a href="/es/about/">Licencia y atribución</a></li></ul></div>
 <div><h4>Contacto</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código fuente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. Las cifras de benchmark de este sitio son mediciones de referencia, aún no vueltas a ejecutar de forma independiente para esta versión. Contacto: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. Las cifras de benchmark de este sitio son mediciones de referencia, aún no vueltas a ejecutar de forma independiente para esta versión. Contacto: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

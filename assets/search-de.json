@@ -19,15 +19,15 @@
  },
  {
   "t": "CLI-Referenz — pmd",
-  "d": "Vollständige Referenz für die pmd-Kommandozeile: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "d": "Vollständige Referenz für die pmd-Kommandozeile: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.",
   "u": "/de/cli/",
-  "k": "cli pmd new check build run trace"
+  "k": "cli pmd new check build run trace certify verify-cert record replay"
  },
  {
   "t": "MCP-Server — pmd mcp",
-  "d": "pmd mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 11 Tools und 14 eingebetteten Ressourcen für KI-Agenten.",
+  "d": "pmd mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 16 Tools und 14 eingebetteten Ressourcen für KI-Agenten.",
   "u": "/de/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
   "t": "Standardbibliothek — 11 Module",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Pmd installieren",
-  "d": "Installieren Sie Pmd 1.0.3 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.",
+  "d": "Installieren Sie Pmd 1.0.4 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.",
   "u": "/de/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -67,7 +67,7 @@
  },
  {
   "t": "Änderungsprotokoll",
-  "d": "Pmd-Änderungsprotokoll: 1.0.3, erste öffentliche Version.",
+  "d": "Pmd-Änderungsprotokoll: 1.0.4 Proof-Zertifikate + deterministisches Replay (certify, verify-cert, record, replay; MCP 16 Tools); 1.0.3 Analyse-Tools für Agenten; 1.0.2 Benchmarks + KI-Unterstützung.",
   "u": "/de/changelog/",
   "k": "changelog release history"
  },

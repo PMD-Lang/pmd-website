@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Справочник CLI — pmd — Pmd (.pd)</title>
-<meta name="description" content="Полный справочник командной строки pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.">
+<meta name="description" content="Полный справочник командной строки pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.">
 <link rel="canonical" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cli/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Справочник CLI — pmd — Pmd (.pd)">
-<meta property="og:description" content="Полный справочник командной строки pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.">
+<meta property="og:description" content="Полный справочник командной строки pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.">
 <meta property="og:url" content="https://pmdlang.com/cli/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -69,12 +69,13 @@
 <div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">Русский <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/" class="active" aria-current="true">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div>
 </div></header>
 <main id="main"><div class="wrap">
+<section class="card"><p><strong>Pmd 1.0.4 — сертификаты доказательства и детерминированный replay:</strong> <code>pmd certify</code> выдаёт JSON-сертификат доказательства для проверенной программы (канонический отпечаток, SHA-256 файла .pd, объявленные и фактически используемые capability, места эффектов, лимиты, версия verifier, печать-дайджест); <code>pmd verify-cert</code> независимо проверяет его, повторно верифицируя программу и пересчитывая каждое поле, поэтому подделка, другая программа или повышенные лимиты обнаруживаются с exit 1. Это не криптографическая подпись — ключа нет, поэтому сертификат может выдать любой для программы, которая действительно проходит проверку, но он не будет действителен для другой программы, набора capability или лимитов. <code>pmd record</code> записывает каждый эффект clock/random/file/FFI/print в запись с хэш-цепочкой (включая обработчики через <code>--call</code>); <code>pmd replay</code> повторно выполняет программу по записанным выходам, не читая часы/RNG, не трогая файлы и не вызывая FFI, и завершается с exit 1 при расхождении. Replay работает только в интерпретаторе (нативные бинарники не поддерживают record/replay), а записи содержат данные эффектов, поэтому обращайтесь с ними как с конфиденциальными. Все четыре команды — также MCP-инструменты, всего 16 (новые: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — инструменты анализа для агентов:</strong> <code>pmd repair</code> превращает сломанную программу в структурированную диагностику и машиночитаемые патчи, применяя безопасные исправления (отсутствующая capability, однозначная опечатка в opcode/capability) в цикле до успешной верификации; <code>pmd audit</code> отчитывается о заявленных и реально используемых capability и каждой точке эффекта, с вердиктом политики allow/deny для CI; <code>pmd diff</code> сравнивает две программы по каноническому отпечатку SHA-256 (комментарии и переименования SSA невидимы), показывая изменения opcode/capability/сигнатур и флаги риска поведения; <code>pmd budget</code> оценивает выполняемые кадры (константные циклы свёрнуты), глубину/число вызовов и память arena относительно бюджетов вызывающего. Все четыре — также MCP-инструменты (всего 12), поддерживают <code>--json</code> и коды выхода для CI и никогда не выполняют анализируемую программу.</p></section>
 
 <h1>Справочник CLI — <code>pmd</code></h1>
 <p>Автономный <code>pmd</code> тулчейну не нужны Cargo или rustc после установки. Каждая команда проверяется перед выполнением; сбои сообщаются как структурированная <code>PMD-E001..PMD-E093</code> диагностика (добавьте <code>--json</code> где поддерживается).</p>
 <div class="toc"><strong>Команды</strong><ul>
-<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#version">pmd version</a></li>
+<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#certify">pmd certify</a> · <a href="#verify-cert">pmd verify-cert</a> · <a href="#record">pmd record</a> · <a href="#replay">pmd replay</a> · <a href="#version">pmd version</a></li>
 </ul></div>
 <pre><code>pmd &lt;COMMAND&gt; [ARGS]
 
@@ -146,9 +147,26 @@ $ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
 <h2 id="report">pmd report-issue</h2>
 <p>Создаёт черновик issue на GitHub с удалением секретов, дедупликацией (отпечаток <code>pmd-fp:&lt;16-hex&gt;</code>) и токен подтверждения. По умолчанию — предпросмотр, для отправки требуется <code>--submit --confirm-token &lt;tok&gt; --yes</code>. Ошибки тулчейна — в репозиторий Pmd, ошибки приложений — в текущий проект.</p>
 
+
+<h2 id="certify">pmd certify</h2>
+<pre><code>$ pmd certify &lt;file&gt; [--out FILE] [--json]</code></pre>
+<p>Выдать JSON-сертификат доказательства для проверенной программы: канонический отпечаток, SHA-256 файла .pd, объявленные/используемые capability, места эффектов, лимиты, версия verifier, печать-дайджест (по умолчанию <code>&lt;file&gt;.cert.json</code>). Это не криптографическая подпись — ключа нет, любой может выдать сертификат для программы, которая действительно проходит проверку.</p>
+
+<h2 id="verify-cert">pmd verify-cert</h2>
+<pre><code>$ pmd verify-cert &lt;file&gt; &lt;cert.json&gt; [--json]</code></pre>
+<p>Независимо проверить сертификат: повторно верифицировать программу и пересчитать каждое поле. Подделка, другая программа, другой набор capability или повышенные лимиты недействительны, exit 1.</p>
+
+<h2 id="record">pmd record</h2>
+<pre><code>$ pmd record &lt;file&gt; [--out FILE] [--json] [--call FN --arg S ...]</code></pre>
+<p>Выполнить в интерпретаторе, записывая каждый эффект clock/random/file/FFI/print в запись с хэш-цепочкой (по умолчанию <code>&lt;file&gt;.recording.json</code>); <code>--call FN --arg S ...</code> записывает один вызов обработчика/функции. Записи содержат данные эффектов — обращайтесь с ними как с конфиденциальными.</p>
+
+<h2 id="replay">pmd replay</h2>
+<pre><code>$ pmd replay &lt;file&gt; &lt;recording.json&gt; [--json]</code></pre>
+<p>Детерминированный replay по записи: записанные выходы эффектов подаются обратно без чтения часов/RNG, доступа к файлам и вызовов FFI; расхождение — exit 1. Только интерпретатор — нативные бинарники не поддерживают record/replay.</p>
+
 <h2 id="version">pmd version</h2>
 <pre><code>$ pmd --version
-pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+pmd 1.0.4 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <p>Сопутствующие бинарники: <code>pmd mcp</code> (MCP-сервер — см. <a href="/ru/mcp/">MCP</a>) и <code>pmd bench</code> (бенчмарки и фаззинг, включая <code>--fuzz</code>).</p>
 
 </div></main>
@@ -158,6 +176,6 @@ pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

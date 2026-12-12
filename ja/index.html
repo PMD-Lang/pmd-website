@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/" class="active">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -72,7 +72,7 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.3</span> <span class="badge green">初の公開リリース</span> <span class="badge">112オペコードISA · 凍結済み.pd v1.0</span></p>
+<p><span class="badge">Pmd 1.0.4</span> <span class="badge green">初の公開リリース</span> <span class="badge">112オペコードISA · 凍結済み.pd v1.0</span></p>
 <h1>Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語</h1>
 <p class="tagline">AIは数で考え、CPUはバイナリで動く——それなのにC、Go、Rustは今もAIに人間のテキストを打たせ、コンパイラが意図を推測するのを数秒待たせる。Pmdはテキストという仲介者を削除する。AIはアルゴリズム、CPUスケジュール、メモリ安全性の証明をすでに内包した固定16バイトのバイナリ命令を直接出す。</p>
 <div class="cta"><a class="btn" href="/ja/install/">Pmdをインストール</a><a class="btn ghost" href="/ja/spec/">v1.0仕様を読む</a><a class="btn ghost" href="/ja/isa/">112オペコードISA</a></div>
@@ -82,11 +82,12 @@
 <div class="stat"><b>112</b><span>凍結済みオペコード、0x01–0xd2</span></div>
 <div class="stat"><b>4</b><span>LLVM不要のネイティブターゲット：Linux x86_64 / AArch64、macOS ARM64、Windows x86_64</span></div>
 <div class="stat"><b>11</b><span>stdlibモジュール、新規オペコードなし</span></div>
-<div class="stat"><b>8</b><span>AIエージェント向けMCPツール</span></div>
+<div class="stat"><b>16</b><span>AIエージェント向けMCPツール</span></div>
 </div>
 </section>
 
 
+<section class="card"><p><strong>Pmd 1.0.4 — 証明書と決定的リプレイ:</strong> <code>pmd certify</code> は検証済みプログラムに対して JSON 証明書を発行します（正規フィンガープリント、.pd の SHA-256、宣言された capability と実際に使われた capability、エフェクト箇所、制限、verifier のバージョン、ダイジェストシール）。<code>pmd verify-cert</code> はプログラムを再検証し全フィールドを再計算して独立に確認するため、改ざん、別プログラムへの差し替え、制限の引き上げは exit 1 で検出されます。これは暗号署名ではありません——鍵がないため、本当に検証を通るプログラムには誰でも証明書を発行できますが、別のプログラム・capability 集合・制限に対しては有効になりません。<code>pmd record</code> は clock/random/file/FFI/print の全エフェクトをハッシュチェーン付き記録に残し（<code>--call</code> 経由のハンドラも含む）、<code>pmd replay</code> は記録された出力で再実行します。時計/RNG を読まず、ファイルに触れず、FFI も呼ばず、乖離があれば exit 1 です。リプレイはインタプリタ専用で（ネイティブバイナリは record/replay 不可）、記録にはエフェクトデータが含まれるため機密として扱ってください。4 つとも MCP ツールでもあり、合計 16 ツールです（新規：<code>certify</code>、<code>verify_cert</code>、<code>record</code>、<code>replay</code>）。</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — ベンチマークと AI サポート：</strong>ネイティブとインタプリタの実測比較（5 回の最良値、起動時間込み。手法と限界の詳細は <code>benchmarks/RESULTS.md</code>、再現は <code>python3 benchmarks/bench.py</code>）：fib(27) <strong>22.4x</strong>、文字列 <strong>10.7x</strong>、JSON <strong>2.1x</strong>、ベクトル <strong>1.8x</strong>、ファイル I/O ではネイティブが<strong>負け</strong>（<strong>0.4x</strong>）。Pmd Web は <code>/api/hello</code> で <strong>2,948 req/s</strong>、検証器は 100k フレームのプログラムを <strong>246 ms</strong> で検査しました。MCP サーバーは <strong>12 ツール</strong>（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>、<code>repair</code>、<code>audit</code>、<code>diff</code>、<code>budget</code>）を提供し、構造化診断（安定したエラーコード、フレーム/行位置、修正ヒント）に加え、AI エージェント向けに <code>llms.txt</code>、<code>llms-full.txt</code>、<code>AGENTS.md</code>、実行可能な <code>examples/agent/</code> を備えます。</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — エージェント向け分析ツール:</strong> <code>pmd repair</code> は壊れたプログラムを構造化診断と機械可読なパッチに変え、安全な修正（不足した capability、曖昧でない opcode/capability のタイプミス）を検証が通るまで繰り返し適用します。<code>pmd audit</code> は宣言済みと実際に使う capability と全ての副作用箇所を報告し、CI 向けに allow/deny ポリシーの判定を返します。<code>pmd diff</code> は正規化 SHA-256 フィンガープリント（コメントや SSA 名の変更は不可視）で2つのプログラムを比較し、opcode/capability/シグネチャの変更と挙動リスクを示します。<code>pmd budget</code> は実行フレーム数（定数ループを畳み込み）、呼び出し深度/回数、arena メモリを予算と比較します。4つとも MCP ツール（合計12）でもあり、<code>--json</code> と CI 向け終了コードに対応し、分析対象を実行しません。</p></section>
 <section class="workbench">
@@ -163,12 +164,12 @@ $ pmd run
 
 <section>
 <h2>内蔵MCPサーバー（<code>pmd mcp</code>)</h2>
-<p>依存関係ゼロのstdio JSON-RPC 2.0サーバーで、自律AIエージェントに11のネイティブツールを提供する——アセンブルと検証、差分テスト、自動チューニング、AOTコンパイル、トレース、モジュールリンク、修復ヒント付き診断、デコンパイル/検査、CAS組み込み関数、確認付き問題レポーター——さらに14の組み込みリソース（<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>）。参照： <a href="/ja/mcp/">MCPページ</a> と <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
+<p>依存関係ゼロのstdio JSON-RPC 2.0サーバーで、自律AIエージェントに16のネイティブツールを提供する——アセンブルと検証、差分テスト、自動チューニング、AOTコンパイル、トレース、モジュールリンク、修復ヒント付き診断、デコンパイル/検査、CAS組み込み関数、確認付き問題レポーター——さらに14の組み込みリソース（<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>）。参照： <a href="/ja/mcp/">MCPページ</a> と <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
 </section>
 
 <section>
 <h2>列指向エンジンから汎用言語へ</h2>
-<p>Pmd 1.0.3は完全な機能セットを備える。112オペコードの凍結ISA、構造化制御フローと関数、リージョン所有権、検証済みモジュールリンク、ケーパビリティで制御されるOS I/O、チャネルとワーカータスク、C-ABI FFIと共有ライブラリ、11のstdlibモジュール、LLVM不要のネイティブバックエンド4種、MCPサーバーである。Rust/Goを本気で置き換えるためにまだ足りないもの——パッケージマネージャ、WASI、より広い関数アリティ、より厚いstdlib、LSP/デバッガツール、独立に再測定されたベンチマーク——は <a href="/ja/roadmap/">ロードマップ</a>.</p>
+<p>Pmd 1.0.4は完全な機能セットを備える。112オペコードの凍結ISA、構造化制御フローと関数、リージョン所有権、検証済みモジュールリンク、ケーパビリティで制御されるOS I/O、チャネルとワーカータスク、C-ABI FFIと共有ライブラリ、11のstdlibモジュール、LLVM不要のネイティブバックエンド4種、MCPサーバーである。Rust/Goを本気で置き換えるためにまだ足りないもの——パッケージマネージャ、WASI、より広い関数アリティ、より厚いstdlib、LSP/デバッガツール、独立に再測定されたベンチマーク——は <a href="/ja/roadmap/">ロードマップ</a>.</p>
 <div class="cta"><a class="btn" href="/ja/roadmap/">ロードマップを見る</a><a class="btn ghost" href="/ja/about/">Pmdについて</a></div>
 </section>
 
@@ -178,7 +179,7 @@ $ pmd run
 <details><summary>Pmdはどのように1命令あたり約5.8 nsでRust級のメモリ安全性を検証するのか？</summary><p>各arenaはバージョンチケットを持つ。共有読み取りには <code>ReadLease</code>を使い、インプレースの変更には <code>AffineConsume</code>が必要で、バージョンが上がる。古いチケットを持つ後の命令は、1回のフォワードパスでO(1)却下される——数秒かかる借用チェッカーのソルバーは不要。（参考測定値。）</p></details>
 <details><summary>人間が.pdを手書きしないなら、チームはPmdシステムをどうデバッグするのか？</summary><p>人間は最初にルールを定める——データスキーマ（<code>ArenaDescriptor</code>）、権限スイッチ（<code>CapabilityMask</code>）、受け入れチェック（<code>AssertContract</code>）——その間、AIが検証済みバイナリを再生成する。 <code>pmd decompile</code> は任意の <code>.pd</code> ファイルを可読な <code>.pds</code> テキストに戻し、 <code>pmd trace</code> 各ステップで正確な最小値、最大値、合計、NaN件数を表示する。</p></details>
 <details><summary>Pmdがテキスト言語を置き換えるためのものなら、なぜPmdツールチェーンはRustで書かれているのか？</summary><p>新しい言語にはどれもブートストラップ用のホスト言語が必要だ——最初のCコンパイラはアセンブリで、最初のRustコンパイラはOCamlで書かれた。Pmdの検証器、エンジン、ELF64コンパイラは依存関係ゼロのRustで、 <code>#![forbid(unsafe_code)]</code>の下にある。独立した <code>pmd</code> バイナリをインストールすれば、ユーザーとエージェントは <code>.pd</code> プログラムをrustc、Cargo、LLVMなしでビルド・実行できる。</p></details>
-<details><summary>PmdはバックエンドやシステムソフトウェアでRustやGoを置き換えられるか？</summary><p>それが掲げる目標であり、1.0.3の基盤はすでに制御フロー、所有権、OS I/O、並行性、FFI、4つのネイティブバックエンドをカバーしている。正直なギャップ——パッケージ管理、WASI、アリティ &gt; 4、stdlibの幅、エディタツール、独立に再測定されたベンチマーク——は <a href="/ja/roadmap/">ロードマップ</a>に載っている。Pmd 1.0.3はまだ同等とは主張しない。</p></details>
+<details><summary>PmdはバックエンドやシステムソフトウェアでRustやGoを置き換えられるか？</summary><p>それが掲げる目標であり、1.0.4の基盤はすでに制御フロー、所有権、OS I/O、並行性、FFI、4つのネイティブバックエンドをカバーしている。正直なギャップ——パッケージ管理、WASI、アリティ &gt; 4、stdlibの幅、エディタツール、独立に再測定されたベンチマーク——は <a href="/ja/roadmap/">ロードマップ</a>に載っている。Pmd 1.0.4はまだ同等とは主張しない。</p></details>
 <details><summary>.pd形式はPmdのバージョン間で安定しているか？</summary><p>はい。v1.0形式——マジック、ヘッダ、フレームレイアウト、全112オペコード、ケーパビリティビット、トラップコード——はすべてのv1.xリリースで永久に凍結されている。マイナーリリースで追加できるのは未割り当てのオペコード、証明種別、ケーパビリティビットのみで、マイナーバージョンのバイトを上げる必要がある。互換性のない変更にはメジャーバージョン2が必要だ。</p></details>
 </section>
 
@@ -189,6 +190,6 @@ $ pmd run
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

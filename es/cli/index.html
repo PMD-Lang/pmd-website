@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Referencia CLI — pmd — Pmd (.pd)</title>
-<meta name="description" content="Referencia completa de la línea de comandos de pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.">
+<meta name="description" content="Referencia completa de la línea de comandos de pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.">
 <link rel="canonical" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cli/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="CLI Reference — pmd — Pmd (.pd)">
-<meta property="og:description" content="Referencia completa de la línea de comandos de pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.">
+<meta property="og:description" content="Referencia completa de la línea de comandos de pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.">
 <meta property="og:url" content="https://pmdlang.com/cli/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/es/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/es/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Menú">☰</button>
 <nav aria-label="Principal"><a href="/es/">Inicio</a>
 <a href="/es/spec/">Espec.</a>
@@ -69,6 +69,7 @@
 <div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma">Español <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/" class="active" aria-current="true">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div>
 </div></header>
 <main id="main"><div class="wrap">
+<section class="card"><p><strong>Pmd 1.0.4 — certificados de prueba y replay determinista:</strong> <code>pmd certify</code> emite un certificado de prueba JSON para un programa verificado (huella canónica, SHA-256 del .pd, capabilities declaradas frente a usadas, sitios de efectos, límites, versión del verificador, sello digest); <code>pmd verify-cert</code> lo comprueba de forma independiente re-verificando el programa y recalculando cada campo, así que la falsificación, otro programa o límites elevados fallan con exit 1. No es una firma criptográfica: sin clave, cualquiera puede certificar un programa que realmente verifica, pero el certificado no puede validar otro programa, conjunto de capabilities o límites. <code>pmd record</code> registra cada efecto clock/random/file/FFI/print en una grabación encadenada por hash (incluidos handlers vía <code>--call</code>); <code>pmd replay</code> vuelve a ejecutar con las salidas grabadas, sin leer el reloj/RNG, sin tocar archivos ni llamar a FFI, y sale con exit 1 si hay divergencia. El replay es solo para el intérprete (los binarios nativos no graban ni reproducen) y las grabaciones contienen datos de efectos: trátalas como sensibles. Los cuatro son también herramientas MCP: 16 en total (nuevas: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — herramientas de análisis para agentes:</strong> <code>pmd repair</code> convierte un programa roto en un diagnóstico estructurado más parches legibles por máquina, aplicando correcciones seguras (capability faltante, error tipográfico inequívoco de opcode/capability) en bucle hasta que verifica; <code>pmd audit</code> informa de las capabilities declaradas frente a las realmente usadas y cada sitio de efecto, con un veredicto de política allow/deny para CI; <code>pmd diff</code> compara dos programas por huella SHA-256 canónica (comentarios y renombres SSA invisibles), con cambios de opcode/capability/firma y marcas de riesgo de comportamiento; <code>pmd budget</code> estima frames ejecutados (bucles constantes plegados), profundidad/número de llamadas y memoria de arena frente a presupuestos del llamante. Las cuatro son también herramientas MCP (12 en total), admiten <code>--json</code> y códigos de salida para CI, y nunca ejecutan el programa analizado.</p></section>
 
 <h1>Referencia CLI — <code>pmd</code></h1>
@@ -144,18 +145,35 @@ $ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
 <h2 id="report">pmd report-issue</h2>
 <p>Redacta una issue de GitHub con redacción de secretos, deduplicación (huella <code>pmd-fp:&lt;16-hex&gt;</code>) y token de confirmación. Vista previa por defecto; el envío requiere <code>--submit --confirm-token &lt;tok&gt; --yes</code>. Los errores de la cadena de herramientas van al repositorio de Pmd; los de la aplicación, al proyecto actual.</p>
 
+
+<h2 id="certify">pmd certify</h2>
+<pre><code>$ pmd certify &lt;file&gt; [--out FILE] [--json]</code></pre>
+<p>Emitir un certificado de prueba JSON para un programa verificado: huella canónica, SHA-256 del .pd, capabilities declaradas/usadas, sitios de efectos, límites, versión del verificador, sello digest (salida por defecto <code>&lt;file&gt;.cert.json</code>). No es una firma criptográfica: sin clave, cualquiera puede certificar un programa que realmente verifica.</p>
+
+<h2 id="verify-cert">pmd verify-cert</h2>
+<pre><code>$ pmd verify-cert &lt;file&gt; &lt;cert.json&gt; [--json]</code></pre>
+<p>Comprobar un certificado de forma independiente: re-verificar el programa y recalcular cada campo. Falsificación, otro programa, otro conjunto de capabilities o límites elevados son inválidos, exit 1.</p>
+
+<h2 id="record">pmd record</h2>
+<pre><code>$ pmd record &lt;file&gt; [--out FILE] [--json] [--call FN --arg S ...]</code></pre>
+<p>Ejecutar en el intérprete grabando cada efecto clock/random/file/FFI/print en una grabación encadenada por hash (salida por defecto <code>&lt;file&gt;.recording.json</code>); <code>--call FN --arg S ...</code> graba una llamada a handler/función. Las grabaciones contienen datos de efectos: trátalas como sensibles.</p>
+
+<h2 id="replay">pmd replay</h2>
+<pre><code>$ pmd replay &lt;file&gt; &lt;recording.json&gt; [--json]</code></pre>
+<p>Replay determinista desde una grabación: las salidas de efectos grabadas se reinyectan sin leer el reloj/RNG, sin tocar archivos ni llamar a FFI; divergencia = exit 1. Solo intérprete: los binarios nativos no graban ni reproducen.</p>
+
 <h2 id="version">pmd version</h2>
 <pre><code>$ pmd --version
-pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+pmd 1.0.4 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <p>Binarios complementarios: <code>pmd mcp</code> (servidor MCP, véase <a href="/es/mcp/">MCP</a>) y <code>pmd bench</code> (benchmarks y fuzzing, incluido <code>--fuzz</code>).</p>
 
 </div></main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Pmd (.pd)</h4><p>Un lenguaje de programación binario de 128 bits para agentes de IA.</p><p><a href="/es/about/">Acerca de Pmd</a> · <a href="/es/install/">Instalar</a></p></div>
-<div><h4>Documentación</h4><ul><li><a href="/es/spec/">Especificación binaria v1.0</a></li><li><a href="/es/isa/">Tarjeta de referencia ISA</a></li><li><a href="/es/cli/">Referencia CLI</a></li><li><a href="/es/mcp/">Servidor MCP</a></li><li><a href="/es/stdlib/">Biblioteca estándar</a></li></ul></div>
+<div><h4>Documentación</h4><ul><li><a href="/es/spec/">Especificación binaria v1.0</a></li><li><a href="/es/isa/">Tarjeta de referencia ISA</a></li><li><a href="/es/cli/">Referencia CLI</a></li><li><a href="/es/mcp/">Servidor MCP</a></li><li><a href="/es/stdlib/">Biblioteca estándar</a> · <a href="#certify">pmd certify</a> · <a href="#verify-cert">pmd verify-cert</a> · <a href="#record">pmd record</a> · <a href="#replay">pmd replay</a></li></ul></div>
 <div><h4>Proyecto</h4><ul><li><a href="/es/roadmap/">Hoja de ruta</a></li><li><a href="/es/changelog/">Changelog</a></li><li><a href="/es/benchmark/">Benchmarks</a></li><li><a href="/es/whitepaper/">Whitepaper</a></li><li><a href="/es/about/">Licencia y atribución</a></li></ul></div>
 <div><h4>Contacto</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Código fuente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. Las cifras de benchmark de este sitio son mediciones de referencia, aún no vueltas a ejecutar de forma independiente para esta versión. Contacto: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. Las cifras de benchmark de este sitio son mediciones de referencia, aún no vueltas a ejecutar de forma independiente para esta versión. Contacto: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pmd Web — Créer et déployer des sites web avec Pmd (.pd)</title>
-<meta name="description" content="Pmd Web dans Pmd 1.0.3 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.">
+<meta name="description" content="Pmd Web dans Pmd 1.0.4 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — Créer et déployer des sites web avec Pmd (.pd)">
-<meta property="og:description" content="Pmd Web dans Pmd 1.0.3 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.">
+<meta property="og:description" content="Pmd Web dans Pmd 1.0.4 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.">
 <meta property="og:url" content="https://pmdlang.com/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/fr/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principal"><a href="/fr/">Accueil</a>
 <a href="/fr/spec/">Spéc.</a>
@@ -117,12 +117,12 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>Gardez-le en marche avec systemd grâce à l'unité <code>pmd-website.service</code> fournie, ou placez Nginx devant en reverse proxy vers <code>127.0.0.1:8080</code>.</li>
 <li>Vérifiez avec curl : <code>/</code>, <code>/health</code> et <code>/api/hello</code>.</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.3_amd64.deb
-pmd --version   # pmd 1.0.3
+<pre><code>sudo apt install ./pmd_1.0.4_amd64.deb
+pmd --version   # pmd 1.0.4
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>Se lier directement au port 80 exige la capability <code>CAP_NET_BIND_SERVICE</code> ; la configuration la plus simple laisse Nginx gérer les ports 80/443 (et TLS) et faire reverse proxy vers Pmd sur 8080.</p>
 <h2>6. Limites honnêtes</h2>
-<p>Pmd Web 1.0.3 est un mini-framework, pas une plateforme web complète. Connaissez ces limites avant de vous y fier :</p>
+<p>Pmd Web 1.0.4 est un mini-framework, pas une plateforme web complète. Connaissez ces limites avant de vous y fier :</p>
 <ul>
 <li>Mono-thread et bloquant : les requêtes sont traitées une par une.</li>
 <li>Pas de TLS — terminez HTTPS sur Nginx ou un autre reverse proxy.</li>
@@ -142,6 +142,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>Projet</h4><ul><li><a href="/fr/roadmap/">Feuille de route</a></li><li><a href="/fr/changelog/">Changelog</a></li><li><a href="/fr/benchmark/">Benchmarks</a></li><li><a href="/fr/whitepaper/">Livre blanc</a></li><li><a href="/fr/about/">Licence et attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. Les chiffres de benchmark de ce site sont des mesures de référence, pas encore réexécutées indépendamment pour cette version. Contact : <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

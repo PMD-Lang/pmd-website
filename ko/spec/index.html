@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/">홈</a>
 <a href="/ko/spec/" class="active">사양</a>
@@ -72,7 +72,7 @@
 
 <h1>Pmd 바이너리 사양 v1.0(동결)</h1>
 <p><span class="badge green">동결됨</span> <span class="badge">112개 옵코드 · 0x01–0xd2</span> <span class="badge">13개 ProofRuleKind(+ v1.1 FuncProofBase)</span></p>
-<p>이것은 동결된 <code>.pd</code> v1.0 바이너리 형식(<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0)이며 Pmd 1.0.3과 함께 제공됩니다. 전체 텍스트는 저장소의 <code>docs/pmd_spec_v1.md</code> (동결 전 기록은 <code>docs/pmd_spec_v0.md</code>). 핵심 공식: <strong>아티팩트(.pd) = 알고리즘 + 스케줄 + 증명</strong>; 컴파일러 = 선형 검증기 O(N) + 계층형 AOT 엔진 O(N).</p>
+<p>이것은 동결된 <code>.pd</code> v1.0 바이너리 형식(<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0)이며 Pmd 1.0.4과 함께 제공됩니다. 전체 텍스트는 저장소의 <code>docs/pmd_spec_v1.md</code> (동결 전 기록은 <code>docs/pmd_spec_v0.md</code>). 핵심 공식: <strong>아티팩트(.pd) = 알고리즘 + 스케줄 + 증명</strong>; 컴파일러 = 선형 검증기 O(N) + 계층형 AOT 엔진 O(N).</p>
 <div class="toc"><strong>이 페이지</strong><ul><li><a href="#layout">컨테이너 레이아웃</a></li><li><a href="#header">PmdHeader(64바이트)</a></li><li><a href="#frame">128비트 NodeFrame 레이아웃</a></li><li><a href="#proofs">ProofEntry 종류</a></li><li><a href="#sections">섹션 5a / 5b / 5c</a></li><li><a href="#verify">검증 및 링크</a></li><li><a href="#compat">호환성 계약</a></li></ul></div>
 <h2 id="layout">컨테이너 레이아웃</h2>
 <p>A <code>.pd</code> 이미지는 4개의 필수 섹션 뒤에 3개의 선택적 후행 섹션이 옵니다:</p>
@@ -177,6 +177,6 @@
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

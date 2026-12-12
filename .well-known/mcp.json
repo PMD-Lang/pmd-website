@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "name": "pmd mcp",
-  "version": "1.0.3",
-  "description": "Pmd (.pd) 1.0.3 MCP server — 12 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff and budget .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget analysis tools never execute the analyzed program.",
+  "version": "1.0.4",
+  "description": "Pmd (.pd) 1.0.4 MCP server — 16 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record and replay .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget analysis tools never execute the analyzed program; a proof certificate is not a cryptographic signature (no key); record/replay are interpreter-only and recordings contain sensitive effect data.",
   "transport": {
     "type": "stdio",
     "command": "pmd mcp"
@@ -59,6 +59,22 @@
     {
       "name": "budget",
       "description": "Static budget estimate: executed frames, call depth/calls, arena memory vs caller budgets."
+    },
+    {
+      "name": "certify",
+      "description": "Issue a JSON proof certificate: fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal. Not a cryptographic signature (no key)."
+    },
+    {
+      "name": "verify_cert",
+      "description": "Independently re-verify the program and recompute every certificate field; tampering, a different program, or raised limits are invalid."
+    },
+    {
+      "name": "record",
+      "description": "Hash-chained recording of every clock/random/file/FFI/print effect (including handlers via --call); recordings contain sensitive effect data."
+    },
+    {
+      "name": "replay",
+      "description": "Deterministic replay from recorded effect outputs — no clock/RNG reads, no file access, no FFI calls; divergence is an error. Interpreter-only."
     }
   ],
   "resources": [

@@ -1,6 +1,6 @@
 # Pmd
 
-> Pmd (`.pd`) 1.0.3 is a general-purpose programming language designed
+> Pmd (`.pd`) 1.0.4 is a general-purpose programming language designed
 > for software written by AI agents. Programs are fixed 16-byte
 > (128-bit) binary instruction frames in SSA form — 112 opcodes, typed
 > lanes, declared capabilities, bounded recursion — verified in a
@@ -14,7 +14,7 @@
 - Source: https://github.com/PMD-Lang/pmd
 - Contact: thuong@pmdlang.com
 - License: MIT OR Apache-2.0
-- Current release: Pmd 1.0.3
+- Current release: Pmd 1.0.4
 
 ## For AI agents
 
@@ -27,9 +27,10 @@
 - [SPEC.md](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md):
   the complete language specification (binary format v1.2, verifier
   rules, assembler syntax, AOT, HTTP, MCP, packages, LSP, Lambda).
-- MCP server: run `pmd mcp` (stdio, JSON-RPC 2.0). Tools (12):
+- MCP server: run `pmd mcp` (stdio, JSON-RPC 2.0). Tools (16):
   `check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`,
-  `explain`, `repair`, `audit`, `diff`, `budget`. The last four are
+  `explain`, `repair`, `audit`, `diff`, `budget`, `certify`,
+  `verify_cert`, `record`, `replay`. `repair`/`audit`/`diff`/`budget` are
   agent analysis tools that never execute the program: `repair`
   returns machine-readable patches for a broken program and applies
   safe fixes (missing capability, unambiguous typo) until it
@@ -38,6 +39,20 @@
   programs by canonical SHA-256 fingerprint (comments/renames
   invisible) with behavior-risk flags; `budget` estimates executed
   frames/call depth/memory against caller budgets.
+  `certify` issues a JSON proof certificate (canonical fingerprint,
+  SHA-256 of the .pd, declared vs used capabilities, effect sites,
+  limits, verifier version, digest seal); `verify_cert` independently
+  re-verifies the program and recomputes every field, so tampering, a
+  different program, or raised limits are invalid. A certificate is
+  not a cryptographic signature — there is no key, so anyone can
+  certify a program that truly verifies, but it cannot validate for a
+  different program, capability set, or limits. `record` records every
+  clock/random/file/FFI/print effect into a hash-chained recording
+  (including handlers via `--call`); `replay` re-runs from the recorded
+  outputs without reading the clock/RNG, touching files, or calling
+  FFI, and fails on divergence. Record/replay are interpreter-only
+  (native binaries do not record/replay), and recordings contain
+  effect data, so treat them as sensitive.
   Resources: `pmd://spec`, `pmd://opcodes`, `pmd://llms`,
   `pmd://llms-full`, `pmd://agents`, `pmd://examples/*`.
   Prompts: `write-program`, `review-program`, `explain-program`,
@@ -108,6 +123,10 @@ pmd repair <file> [--json] [--write]   # diagnostic + patches, safe fixes applie
 pmd audit <file> [--json] [--allow a,b] [--deny a,b]  # capability policy verdict
 pmd diff <a> <b> [--json]     # semantic diff by canonical fingerprint
 pmd budget <file> [--json] [--max-executed-frames N]  # static cost estimate
+pmd certify <file> [--out FILE] [--json]   # JSON proof certificate
+pmd verify-cert <file> <cert.json> [--json]  # re-verify + recompute (exit 1 invalid)
+pmd record <file> [--out FILE] [--json] [--call FN --arg S ...]  # hash-chained effect recording
+pmd replay <file> <recording.json> [--json]  # deterministic replay (exit 1 on divergence)
 pmd debug <file>              # interactive frame debugger
 pmd trace <file>              # run, printing every frame
 pmd mcp                       # MCP server over stdio

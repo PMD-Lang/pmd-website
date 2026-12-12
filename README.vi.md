@@ -21,11 +21,11 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 - Website: <https://pmdlang.com>
 - Mã nguồn: <https://github.com/PMD-Lang/pmd>
 - Liên hệ: <thuong@pmdlang.com>
-- Bản phát hành hiện tại: **Pmd 1.0.3**
+- Bản phát hành hiện tại: **Pmd 1.0.4**
 - Giấy phép: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.3](https://img.shields.io/badge/Version-1.0.3-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.4](https://img.shields.io/badge/Version-1.0.4-informational.svg)](./CHANGELOG.md)
 [![Spec: 112 opcodes](https://img.shields.io/badge/Spec-112%20opcodes-success.svg)](./SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -126,9 +126,10 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   `pmd.toml`, phiên bản đã xuất bản là bất biến, và lockfile checksum
   (`pmd.lock`) được kiểm tra bằng `pmd install --locked`.
 - **Công cụ cho agent và trình soạn thảo** — `pmd mcp` mở toolchain qua
-  Model Context Protocol với **12 tool** (`check`, `run`, `inspect`,
+  Model Context Protocol với **16 tool** (`check`, `run`, `inspect`,
   `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`,
-  `diff`, `budget`), resources và prompts; lời gọi thất bại trả chẩn
+  `diff`, `budget`, `certify`, `verify_cert`,
+  `record`, `replay`), resources và prompts; lời gọi thất bại trả chẩn
   đoán có cấu trúc (mã lỗi ổn định, vị trí frame/dòng, gợi ý sửa).
   `llms.txt`, `llms-full.txt`, `AGENTS.md` và `examples/agent/` giúp AI
   agent nắm nền trước khi viết mã. `pmd lsp` phục vụ trình soạn thảo với
@@ -148,12 +149,13 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   signature và cờ rủi ro hành vi; `pmd budget` ước tính frame thực thi
   (gấp vòng lặp hằng số), độ sâu/số lần gọi và bộ nhớ arena theo ngân
   sách người gọi đặt. Cả bốn hỗ trợ `--json` và exit code cho CI.
+- **Chứng chỉ bằng chứng và replay xác định (1.0.4)** — `pmd certify` cấp chứng chỉ bằng chứng dạng JSON cho chương trình đã verify (fingerprint chuẩn hoá, SHA-256 của file .pd, capability khai báo so với dùng thật, các điểm hiệu ứng, giới hạn, phiên bản verifier, niêm phong digest); `pmd verify-cert` kiểm tra độc lập bằng cách verify lại chương trình và tính lại mọi trường, nên giả mạo, chương trình khác hay nâng giới hạn đều bị phát hiện với exit 1. Đây không phải chữ ký mật mã — không có khóa, ai cũng cấp được chứng chỉ cho chương trình thật sự verify, nhưng chứng chỉ không thể hợp lệ cho chương trình, tập capability hay giới hạn khác. `pmd record` ghi mọi hiệu ứng clock/random/file/FFI/print vào bản ghi nối chuỗi hash (kể cả handler qua `--call`); `pmd replay` chạy lại bằng output đã ghi mà không đọc clock/RNG, không chạm file, không gọi FFI, và exit 1 khi lệch. Replay chỉ dành cho interpreter (binary native không record/replay), và bản ghi chứa dữ liệu hiệu ứng nên hãy coi là nhạy cảm. Cả bốn cũng là MCP tool — tổng 16 tool (mới: `certify`, `verify_cert`, `record`, `replay`).
 - **Không phụ thuộc ngoài** — toolchain chỉ cần Cargo để build; runtime
   native nhúng được biên dịch từ `runtime/pmd_rt.rs` và đi kèm trong repo.
 
 ## Cài đặt
 
-> **Trạng thái:** Pmd 1.0.3 là bản phát hành ổn định hiện tại. Pmd **chưa
+> **Trạng thái:** Pmd 1.0.4 là bản phát hành ổn định hiện tại. Pmd **chưa
 > có trong kho gói Ubuntu chính thức** — `sudo apt install pmd` hiện chưa
 > dùng được. Các đường hỗ trợ là gói `.deb`, tarball phát hành, script cài
 > đặt, hoặc build từ mã nguồn bằng Cargo. Kho APT riêng và, dài hạn, đưa
@@ -163,12 +165,12 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
 
 ### Ubuntu / Debian (gói `.deb`)
 
-Tải `pmd_1.0.3_amd64.deb` từ trang phát hành tại
+Tải `pmd_1.0.4_amd64.deb` từ trang phát hành tại
 <https://github.com/PMD-Lang/pmd/releases> (hoặc từ <https://pmdlang.com>),
 rồi cài bằng APT để phụ thuộc được xử lý tự động:
 
 ```bash
-sudo apt install ./pmd_1.0.3_amd64.deb
+sudo apt install ./pmd_1.0.4_amd64.deb
 pmd --version
 ```
 
@@ -178,14 +180,14 @@ việc hoặc VPS.
 ### Tarball Linux
 
 Tarball phát hành có cho `x86_64` và `AArch64`
-(`pmd-1.0.3-linux-x86_64.tar.gz`, `pmd-1.0.3-linux-aarch64.tar.gz`), kèm
+(`pmd-1.0.4-linux-x86_64.tar.gz`, `pmd-1.0.4-linux-aarch64.tar.gz`), kèm
 `SHA256SUMS` để kiểm tra. Archive giải nén thành thư mục con
-`pmd-1.0.3-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
+`pmd-1.0.4-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
 cài đặt:
 
 ```bash
-tar -xzf pmd-1.0.3-linux-x86_64.tar.gz
-cd pmd-1.0.3-linux-x86_64
+tar -xzf pmd-1.0.4-linux-x86_64.tar.gz
+cd pmd-1.0.4-linux-x86_64
 ./install.sh            # mặc định cài vào ~/.local
 pmd --version
 ```
@@ -197,8 +199,8 @@ hoặc tải archive phát hành phù hợp từ GitHub Releases:
 
 ```bash
 ./install.sh                          # từ thư mục này / tarball
-PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.3 từ GitHub
-PMD_VERSION=1.0.3 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.4 từ GitHub
+PMD_VERSION=1.0.4 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 Script nằm ở [`install.sh`](./install.sh) trong repo; hãy đọc trước khi
@@ -214,7 +216,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.3
+# pmd 1.0.4
 ```
 
 Build chính Pmd chỉ cần Cargo — không có crate ngoài nào. Cài binary vào
@@ -350,6 +352,10 @@ Toolchain là một binary duy nhất, `pmd`:
 | `pmd install [dir] [--locked]` | Giải quyết phụ thuộc path/registry/git, ghi `pmd.lock` |
 | `pmd publish [dir] --registry <dir>` | Xuất bản một phiên bản gói bất biến vào thư mục registry |
 | `pmd fmt [file...] [--check]` | Định dạng mã nguồn `.pds` |
+| `pmd certify <file> [--out FILE] [--json]` | Cấp chứng chỉ bằng chứng JSON cho chương trình đã verify: fingerprint chuẩn hoá, SHA-256 của .pd, capability khai báo so với dùng thật, điểm hiệu ứng, giới hạn, phiên bản verifier, niêm phong digest (mặc định ghi ra `<file>.cert.json`). Không phải chữ ký mật mã — không có khóa, ai cũng cấp được cho chương trình thật sự verify. |
+| `pmd verify-cert <file> <cert.json> [--json]` | Kiểm tra chứng chỉ một cách độc lập: verify lại chương trình và tính lại mọi trường. Giả mạo, chương trình khác, tập capability khác hay nâng giới hạn đều không hợp lệ và exit 1. |
+| `pmd record <file> [--out FILE] [--json] [--call FN --arg S ...]` | Chạy trong interpreter và ghi mọi hiệu ứng clock/random/file/FFI/print vào bản ghi nối chuỗi hash (mặc định ghi ra `<file>.recording.json`); `--call FN --arg S ...` ghi một lần gọi handler/hàm. Bản ghi chứa dữ liệu hiệu ứng — hãy coi là nhạy cảm. |
+| `pmd replay <file> <recording.json> [--json]` | Replay xác định từ bản ghi: output hiệu ứng đã ghi được đưa lại mà không đọc clock/RNG, không chạm file, không gọi FFI; lệch thì exit 1. Chỉ dành cho interpreter — binary native không record/replay. |
 | `pmd debug <file>` | Debugger tương tác theo từng frame |
 | `pmd trace <file>` | Chạy và in từng frame khi nó thực thi |
 | `pmd inspect <file>` | Tóm tắt module: header, capability, hàm, frame |
@@ -432,7 +438,7 @@ server, mẫu TLS proxy và một hàm Lambda.
 ### Máy chủ MCP (`pmd mcp`)
 
 `pmd mcp` là máy chủ Model Context Protocol JSON-RPC 2.0 qua stdio, cho AI
-agent dùng toàn bộ toolchain một cách native. Nó mở **12 tool** —
+agent dùng toàn bộ toolchain một cách native. Nó mở **16 tool** —
 `check`, `run`, `inspect`, `fmt`, `decompile`, `new` (tạo khung dự án
 hello/web/lambda), `benchmark` (đo interpreter so với native),
 `explain` (giải thích chương trình hoặc lỗi), và bốn công cụ phân tích
@@ -441,7 +447,10 @@ theo vòng lặp), `audit` (capability khai báo so với dùng thật, điểm
 hiệu ứng, verdict policy allow/deny), `diff` (so sánh ngữ nghĩa bằng
 fingerprint chuẩn hoá) và `budget` (ước tính tĩnh frame thực thi/lần
 gọi/bộ nhớ theo ngân sách người gọi) — cả bốn đều không chạy chương
-trình được phân tích; **resources** giúp agent
+trình được phân tích — cùng các tool 1.0.4 `certify` (chứng chỉ bằng
+chứng JSON), `verify_cert` (kiểm tra độc lập; giả mạo hay nâng giới
+hạn đều không hợp lệ), `record` (bản ghi hiệu ứng nối chuỗi hash) và
+`replay` (replay xác định, chỉ interpreter); **resources** giúp agent
 nắm nền trước khi viết mã (`pmd://spec`, `pmd://readme`,
 `pmd://opcodes` với cả 112 opcode và capability yêu cầu của chúng,
 `pmd://llms`, `pmd://llms-full`, `pmd://agents`, cùng các ví dụ đi kèm
@@ -506,7 +515,7 @@ Hướng dẫn cloud nằm trên website tại <https://pmdlang.com/cloud/>.
 
 ## Trạng thái dự án và lộ trình
 
-Pmd 1.0.3 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
+Pmd 1.0.4 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
 trình biên dịch native, framework web, runtime Lambda, quản lý gói, máy
 chủ MCP/LSP, trình định dạng và debugger đều hoàn chỉnh và đã kiểm tra —
 156 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build

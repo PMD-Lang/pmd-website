@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pmd Web — Pmd (.pd) でウェブサイトを構築・デプロイ</title>
-<meta name="description" content="Pmd 1.0.3 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。">
+<meta name="description" content="Pmd 1.0.4 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — Pmd (.pd) でウェブサイトを構築・デプロイ">
-<meta property="og:description" content="Pmd 1.0.3 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。">
+<meta property="og:description" content="Pmd 1.0.4 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。">
 <meta property="og:url" content="https://pmdlang.com/ja/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -117,12 +117,12 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>同梱の <code>pmd-website.service</code> ユニットで systemd 管理下に置くか、前段に Nginx を置いて <code>127.0.0.1:8080</code> へリバースプロキシします。</li>
 <li>curl で検証します：<code>/</code>、<code>/health</code>、<code>/api/hello</code>。</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.3_amd64.deb
-pmd --version   # pmd 1.0.3
+<pre><code>sudo apt install ./pmd_1.0.4_amd64.deb
+pmd --version   # pmd 1.0.4
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>ポート 80 に直接バインドするには <code>CAP_NET_BIND_SERVICE</code> ケーパビリティが必要です。より簡単な構成は、Nginx に 80/443（と TLS）を任せ、8080 の Pmd へリバースプロキシすることです。</p>
 <h2>6. 正直な制限</h2>
-<p>Pmd Web 1.0.3 はミニフレームワークであり、完全な Web プラットフォームではありません。頼る前に次の制限を把握してください：</p>
+<p>Pmd Web 1.0.4 はミニフレームワークであり、完全な Web プラットフォームではありません。頼る前に次の制限を把握してください：</p>
 <ul>
 <li>シングルスレッドでブロッキング：リクエストは1つずつ処理されます。</li>
 <li>TLS なし——HTTPS は Nginx などのリバースプロキシで終端してください。</li>
@@ -142,6 +142,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

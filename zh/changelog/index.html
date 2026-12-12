@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 — Pmd (.pd)</title>
-<meta name="description" content="Pmd 更新日志：1.0.2 首个公开版本。">
+<meta name="description" content="Pmd 更新日志：1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="更新日志 — Pmd (.pd)">
-<meta property="og:description" content="Pmd 更新日志：1.0.2 首个公开版本。">
+<meta property="og:description" content="Pmd 更新日志：1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。">
 <meta property="og:url" content="https://pmdlang.com/zh/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -71,6 +71,7 @@
 <main id="main"><div class="wrap">
 
 <h1>更新日志</h1>
+<section class="card"><h2>[1.0.4] — 2026-12-12 — Proof certificates + deterministic replay</h2><p><strong>Pmd 1.0.4 — 证明证书与确定性重放:</strong> <code>pmd certify</code> 为已验证程序签发 JSON 证明证书（规范指纹、.pd 文件的 SHA-256、声明与实际使用的能力、效应位置、限制、验证器版本、摘要封印）；<code>pmd verify-cert</code> 通过重新验证程序并重算每个字段来独立检查，因此篡改、换成其他程序或提高限制都会被发现并以 exit 1 失败。它不是密码学签名——没有密钥，任何人都能为真正通过验证的程序签发证书，但证书无法对其他程序、能力集合或限制生效。<code>pmd record</code> 将每个 clock/random/file/FFI/print 效应记录到哈希链式记录中（包括通过 <code>--call</code> 调用的处理程序）；<code>pmd replay</code> 使用已记录的输出重跑，不读取时钟/RNG、不触碰文件、不调用 FFI，出现分歧时 exit 1。重放仅支持解释器（原生二进制不支持 record/replay），且记录包含效应数据，应视为敏感信息。四者也都是 MCP 工具——共 16 个（新增 <code>certify</code>、<code>verify_cert</code>、<code>record</code>、<code>replay</code>）。</p></section>
 <section class="card"><h2>[1.0.3] — 2026-12-12 — Agent analysis tools</h2><p><strong>Pmd 1.0.3——智能体分析工具：</strong> <code>pmd repair</code> 将出错程序转化为结构化诊断和机器可读的补丁，自动应用安全修复（缺失能力声明、无歧义的操作码/能力名拼写错误）并循环至验证通过；<code>pmd audit</code> 报告声明与实际使用的能力及每个副作用点，并给出 allow/deny 策略判定供 CI 使用；<code>pmd diff</code> 用规范化 SHA-256 指纹（注释与 SSA 重命名不可见）比较两个程序，列出操作码/能力/签名变化与行为风险标记；<code>pmd budget</code> 估算执行帧数（折叠常量循环）、调用深度/次数与 arena 内存并与调用方预算比较。四者也都是 MCP 工具（共 12 个），支持 <code>--json</code> 与 CI 退出码，且从不执行被分析的程序。</p></section>
 <section class="card"><h2>[1.0.2] — 2026-12-12 — Benchmarks + AI support</h2><p><strong>Pmd 1.0.2——基准测试与 AI 支持：</strong>实测原生代码与解释器对比（5 次运行取最佳，含启动时间；完整方法与局限见 <code>benchmarks/RESULTS.md</code>，可用 <code>python3 benchmarks/bench.py</code> 复现）：fib(27) <strong>22.4x</strong>、字符串 <strong>10.7x</strong>、JSON <strong>2.1x</strong>、向量 <strong>1.8x</strong>，而原生代码在文件 I/O 上<strong>落败</strong>（<strong>0.4x</strong>）；Pmd Web 的 <code>/api/hello</code> 达到 <strong>2,948 req/s</strong>，验证器在 <strong>246 ms</strong> 内检查了 100k 帧程序。MCP 服务器现提供 <strong>8 个工具</strong>（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>），带结构化诊断（稳定的错误代码、帧/行位置、修复提示），另有 <code>llms.txt</code>、<code>llms-full.txt</code>、<code>AGENTS.md</code> 以及可运行的 <code>examples/agent/</code> 示例，供 AI 智能体使用。</p></section>
 

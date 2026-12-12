@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pmd Web — Pmd (.pd)로 웹사이트 구축 및 배포</title>
-<meta name="description" content="Pmd 1.0.3의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.">
+<meta name="description" content="Pmd 1.0.4의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.">
 <link rel="canonical" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/web/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/web/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Pmd Web — Pmd (.pd)로 웹사이트 구축 및 배포">
-<meta property="og:description" content="Pmd 1.0.3의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.">
+<meta property="og:description" content="Pmd 1.0.4의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.">
 <meta property="og:url" content="https://pmdlang.com/web/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/ko/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 로고" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="메뉴">☰</button>
 <nav aria-label="메인"><a href="/ko/">홈</a>
 <a href="/ko/spec/">사양</a>
@@ -117,12 +117,12 @@ curl -i http://127.0.0.1:8080/api/hello
 <li>포함된 <code>pmd-website.service</code> 유닛으로 systemd 아래에서 계속 실행하거나, 앞에 Nginx를 두고 <code>127.0.0.1:8080</code>으로 리버스 프록시합니다.</li>
 <li>curl로 검증합니다: <code>/</code>, <code>/health</code>, <code>/api/hello</code>.</li>
 </ol>
-<pre><code>sudo apt install ./pmd_1.0.3_amd64.deb
-pmd --version   # pmd 1.0.3
+<pre><code>sudo apt install ./pmd_1.0.4_amd64.deb
+pmd --version   # pmd 1.0.4
 curl -i http://127.0.0.1:8080/health</code></pre>
 <p>포트 80에 직접 바인딩하려면 <code>CAP_NET_BIND_SERVICE</code> 권한이 필요합니다. 더 간단한 구성은 Nginx가 80/443 포트(와 TLS)를 맡고 8080의 Pmd로 리버스 프록시하는 것입니다.</p>
 <h2>6. 솔직한 한계</h2>
-<p>Pmd Web 1.0.3은 미니 프레임워크이며 완전한 웹 플랫폼이 아닙니다. 의존하기 전에 다음 한계를 알아 두세요:</p>
+<p>Pmd Web 1.0.4은 미니 프레임워크이며 완전한 웹 플랫폼이 아닙니다. 의존하기 전에 다음 한계를 알아 두세요:</p>
 <ul>
 <li>단일 스레드이며 블로킹 방식입니다: 요청을 하나씩 처리합니다.</li>
 <li>TLS가 없습니다 — HTTPS는 Nginx나 다른 리버스 프록시에서 종료하세요.</li>
@@ -142,6 +142,6 @@ curl -i http://127.0.0.1:8080/health</code></pre>
 <div><h4>프로젝트</h4><ul><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/changelog/">변경 로그</a></li><li><a href="/ko/benchmark/">벤치마크</a></li><li><a href="/ko/whitepaper/">백서</a></li><li><a href="/ko/about/">라이선스 및 저작자 표시</a></li></ul></div>
 <div><h4>문의</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>소스</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. 이 사이트의 벤치마크 수치는 참조 측정값이며, 아직 이 릴리스를 위해 독립적으로 재실행되지 않았습니다. 문의: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

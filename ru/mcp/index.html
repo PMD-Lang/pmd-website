@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP-сервер — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 8 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
+<meta name="description" content="pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 16 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="MCP-сервер — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 8 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
+<meta property="og:description" content="pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 16 инструментами и 14 встроенными ресурсами для ИИ-агентов.">
 <meta property="og:url" content="https://pmdlang.com/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/ru/"><img src="/assets/logo.svg?v=20261212d" alt="Логотип Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Меню">☰</button>
 <nav aria-label="Основная навигация"><a href="/ru/">Главная</a>
 <a href="/ru/spec/">Спецификация</a>
@@ -71,10 +71,11 @@
 <main id="main"><div class="wrap">
 
 <h1>MCP-сервер — <code>pmd mcp</code></h1>
+<section class="card"><h2>Pmd 1.0.4 — MCP: 16 инструментов, сертификаты доказательства, детерминированный replay</h2><p>MCP-сервер теперь предоставляет <strong>16 инструментов</strong> — прежние 12 (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) плюс <code>certify</code> (выдача JSON-сертификата доказательства: отпечаток, SHA-256 файла .pd, объявленные/используемые capability, места эффектов, лимиты, версия verifier, печать-дайджест), <code>verify_cert</code> (независимая повторная верификация и пересчёт каждого поля; подделка, другая программа или повышенные лимиты недействительны), <code>record</code> (запись с хэш-цепочкой каждого эффекта clock/random/file/FFI/print, включая обработчики через <code>--call</code>) и <code>replay</code> (детерминированный повторный запуск по записанным выходам — без чтения часов/RNG, без доступа к файлам и вызовов FFI; расхождение — ошибка). Честные ограничения: сертификат — не криптографическая подпись (ключа нет — любой может выдать его для программы, которая действительно проходит проверку, но он недействителен для другой программы, набора capability или лимитов); record/replay работают только в интерпретаторе, а не в нативных бинарниках; записи содержат данные эффектов, обращайтесь с ними как с конфиденциальными.</p></section>
 <section class="card"><h2>Pmd 1.0.3 — MCP: 12 инструментов, структурированная диагностика, llms/AGENTS</h2><p>MCP-сервер теперь предоставляет <strong>12 инструментов</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) со структурированной диагностикой (стабильный код ошибки, позиция кадра/строки, подсказка по исправлению), а также <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> и запускаемые примеры <code>examples/agent/</code> для ИИ-агентов.</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — инструменты анализа для агентов:</strong> <code>pmd repair</code> превращает сломанную программу в структурированную диагностику и машиночитаемые патчи, применяя безопасные исправления (отсутствующая capability, однозначная опечатка в opcode/capability) в цикле до успешной верификации; <code>pmd audit</code> отчитывается о заявленных и реально используемых capability и каждой точке эффекта, с вердиктом политики allow/deny для CI; <code>pmd diff</code> сравнивает две программы по каноническому отпечатку SHA-256 (комментарии и переименования SSA невидимы), показывая изменения opcode/capability/сигнатур и флаги риска поведения; <code>pmd budget</code> оценивает выполняемые кадры (константные циклы свёрнуты), глубину/число вызовов и память arena относительно бюджетов вызывающего. Все четыре — также MCP-инструменты (всего 12), поддерживают <code>--json</code> и коды выхода для CI и никогда не выполняют анализируемую программу.</p></section>
 
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">12 инструментов</span> <span class="badge">ресурсов</span></p>
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">16 инструментов</span> <span class="badge">ресурсов</span></p>
 <p><code>pmd mcp</code> — это stdio MCP-сервер без зависимостей, который подключается напрямую к клиентам ИИ-агентов (Claude Code, Cursor, MCP-совместимые среды). Агенты собирают, проверяют, тестируют, автонастраивают и компилируют <code>.pd</code> программы, не покидая разговор, — и каждая операция проходит через тот же верификатор O(N), что и CLI. Манифест сервера опубликован по адресу <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Конфигурация</h2>
 <pre><code>{
@@ -87,7 +88,7 @@
   }
 }</code></pre>
 <div class="notice"><b>Примечание:</b> <code>pmd mcp</code> не имеет <code>--help</code> флаг — это stdio-сервер, блокирующийся в ожидании stdin. Настройте его в MCP-клиенте; не запускайте его напрямую в терминале.</div>
-<h2>12 инструментов</h2>
+<h2>16 инструментов</h2>
 <table>
 <tr><th>Инструмент</th><th>Что делает</th></tr>
 <tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
@@ -102,6 +103,10 @@
 <tr><td><code>audit</code></td><td>Аудит capability: заявленные и используемые, точки эффекта, вердикт политики allow/deny.</td></tr>
 <tr><td><code>diff</code></td><td>Семантический diff по каноническому отпечатку SHA-256, с флагами риска поведения.</td></tr>
 <tr><td><code>budget</code></td><td>Статическая оценка бюджета: выполняемые кадры, глубина/число вызовов, память arena и бюджеты.</td></tr>
+<tr><td><code>certify</code></td><td>Выдать JSON-сертификат доказательства для проверенной программы: канонический отпечаток, SHA-256 файла .pd, объявленные/используемые capability, места эффектов, лимиты, версия verifier, печать-дайджест (по умолчанию <code>&lt;file&gt;.cert.json</code>). Это не криптографическая подпись — ключа нет, любой может выдать сертификат для программы, которая действительно проходит проверку.</td></tr>
+<tr><td><code>verify_cert</code></td><td>Независимо проверить сертификат: повторно верифицировать программу и пересчитать каждое поле. Подделка, другая программа, другой набор capability или повышенные лимиты недействительны, exit 1.</td></tr>
+<tr><td><code>record</code></td><td>Выполнить в интерпретаторе, записывая каждый эффект clock/random/file/FFI/print в запись с хэш-цепочкой (по умолчанию <code>&lt;file&gt;.recording.json</code>); <code>--call FN --arg S ...</code> записывает один вызов обработчика/функции. Записи содержат данные эффектов — обращайтесь с ними как с конфиденциальными.</td></tr>
+<tr><td><code>replay</code></td><td>Детерминированный replay по записи: записанные выходы эффектов подаются обратно без чтения часов/RNG, доступа к файлам и вызовов FFI; расхождение — exit 1. Только интерпретатор — нативные бинарники не поддерживают record/replay.</td></tr>
 </table>
 <h2>Встроенные ресурсы </h2>
 <ul>
@@ -128,6 +133,6 @@
 <div><h4>Проект</h4><ul><li><a href="/ru/roadmap/">Дорожная карта</a></li><li><a href="/ru/changelog/">Журнал изменений</a></li><li><a href="/ru/benchmark/">Бенчмарки</a></li><li><a href="/ru/whitepaper/">Белая книга</a></li><li><a href="/ru/about/">Лицензия и указание авторства</a></li></ul></div>
 <div><h4>Контакты</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Исходный код</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. Цифры бенчмарков на этом сайте — эталонные измерения, ещё не повторенные независимо для этого релиза. Контакты: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

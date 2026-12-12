@@ -19,15 +19,15 @@
  },
  {
   "t": "Tham chiếu CLI — pmd",
-  "d": "Tham chiếu đầy đủ cho dòng lệnh pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "d": "Tham chiếu đầy đủ cho dòng lệnh pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.",
   "u": "/vi/cli/",
-  "k": "cli pmd new check build run trace"
+  "k": "cli pmd new check build run trace certify verify-cert record replay"
  },
  {
   "t": "Máy chủ MCP — pmd mcp",
-  "d": "pmd mcp: máy chủ MCP stdio JSON-RPC 2.0 với 11 công cụ và 14 tài nguyên nhúng cho AI agent.",
+  "d": "pmd mcp: máy chủ MCP stdio JSON-RPC 2.0 với 16 công cụ và 14 tài nguyên nhúng cho AI agent.",
   "u": "/vi/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
   "t": "Thư viện chuẩn — 11 module",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Cài đặt Pmd",
-  "d": "Cài Pmd 1.0.3 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.",
+  "d": "Cài Pmd 1.0.4 trên Ubuntu/Debian bằng gói .deb, tarball Linux, install.sh hoặc cargo — kèm ví dụ web server và lộ trình kho apt.",
   "u": "/vi/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -67,7 +67,7 @@
  },
  {
   "t": "Thay đổi",
-  "d": "Nhật ký thay đổi Pmd: 1.0.3 là bản phát hành công khai đầu tiên.",
+  "d": "Nhật ký thay đổi Pmd: 1.0.4 chứng chỉ bằng chứng + replay xác định (certify, verify-cert, record, replay; MCP 16 tool); 1.0.3 công cụ phân tích cho agent; 1.0.2 benchmark + hỗ trợ AI.",
   "u": "/vi/changelog/",
   "k": "changelog release history"
  },

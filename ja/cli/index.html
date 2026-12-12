@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLIリファレンス — pmd — Pmd (.pd)</title>
-<meta name="description" content="pmd コマンドラインの完全なリファレンス：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。">
+<meta name="description" content="pmd コマンドラインの完全なリファレンス：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。, certify, verify-cert, record, replay.">
 <link rel="canonical" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cli/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="CLIリファレンス — pmd — Pmd (.pd)">
-<meta property="og:description" content="pmd コマンドラインの完全なリファレンス：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。">
+<meta property="og:description" content="pmd コマンドラインの完全なリファレンス：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。, certify, verify-cert, record, replay.">
 <meta property="og:url" content="https://pmdlang.com/ja/cli/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -69,12 +69,13 @@
 <div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="言語">日本語 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/" class="active" aria-current="true">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div>
 </div></header>
 <main id="main"><div class="wrap">
+<section class="card"><p><strong>Pmd 1.0.4 — 証明書と決定的リプレイ:</strong> <code>pmd certify</code> は検証済みプログラムに対して JSON 証明書を発行します（正規フィンガープリント、.pd の SHA-256、宣言された capability と実際に使われた capability、エフェクト箇所、制限、verifier のバージョン、ダイジェストシール）。<code>pmd verify-cert</code> はプログラムを再検証し全フィールドを再計算して独立に確認するため、改ざん、別プログラムへの差し替え、制限の引き上げは exit 1 で検出されます。これは暗号署名ではありません——鍵がないため、本当に検証を通るプログラムには誰でも証明書を発行できますが、別のプログラム・capability 集合・制限に対しては有効になりません。<code>pmd record</code> は clock/random/file/FFI/print の全エフェクトをハッシュチェーン付き記録に残し（<code>--call</code> 経由のハンドラも含む）、<code>pmd replay</code> は記録された出力で再実行します。時計/RNG を読まず、ファイルに触れず、FFI も呼ばず、乖離があれば exit 1 です。リプレイはインタプリタ専用で（ネイティブバイナリは record/replay 不可）、記録にはエフェクトデータが含まれるため機密として扱ってください。4 つとも MCP ツールでもあり、合計 16 ツールです（新規：<code>certify</code>、<code>verify_cert</code>、<code>record</code>、<code>replay</code>）。</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — エージェント向け分析ツール:</strong> <code>pmd repair</code> は壊れたプログラムを構造化診断と機械可読なパッチに変え、安全な修正（不足した capability、曖昧でない opcode/capability のタイプミス）を検証が通るまで繰り返し適用します。<code>pmd audit</code> は宣言済みと実際に使う capability と全ての副作用箇所を報告し、CI 向けに allow/deny ポリシーの判定を返します。<code>pmd diff</code> は正規化 SHA-256 フィンガープリント（コメントや SSA 名の変更は不可視）で2つのプログラムを比較し、opcode/capability/シグネチャの変更と挙動リスクを示します。<code>pmd budget</code> は実行フレーム数（定数ループを畳み込み）、呼び出し深度/回数、arena メモリを予算と比較します。4つとも MCP ツール（合計12）でもあり、<code>--json</code> と CI 向け終了コードに対応し、分析対象を実行しません。</p></section>
 
 <h1>CLIリファレンス — <code>pmd</code></h1>
 <p>独立した <code>pmd</code> ツールチェーンはインストール後に Cargo や rustc を必要としない。すべてのコマンドは実行前に検証され、失敗は構造化された <code>PMD-E001..PMD-E093</code> 診断として報告される（ <code>--json</code> が使える場所では追加すること）。</p>
 <div class="toc"><strong>コマンド</strong><ul>
-<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#version">pmd version</a></li>
+<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#certify">pmd certify</a> · <a href="#verify-cert">pmd verify-cert</a> · <a href="#record">pmd record</a> · <a href="#replay">pmd replay</a> · <a href="#version">pmd version</a></li>
 </ul></div>
 <pre><code>pmd &lt;COMMAND&gt; [ARGS]
 
@@ -146,9 +147,26 @@ $ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
 <h2 id="report">pmd report-issue</h2>
 <p>シークレットの墨消し、重複排除（フィンガープリント <code>pmd-fp:&lt;16-hex&gt;</code>）、確認トークンを備えた GitHub issue の下書きを作成する。デフォルトはプレビューのみで、送信には <code>--submit --confirm-token &lt;tok&gt; --yes</code>が必要である。ツールチェーンのバグは Pmd リポジトリへ、アプリケーションのバグは現在のプロジェクトへ送られる。</p>
 
+
+<h2 id="certify">pmd certify</h2>
+<pre><code>$ pmd certify &lt;file&gt; [--out FILE] [--json]</code></pre>
+<p>検証済みプログラムに JSON 証明書を発行：正規フィンガープリント、.pd の SHA-256、宣言/使用 capability、エフェクト箇所、制限、verifier バージョン、ダイジェストシール（既定の出力は <code>&lt;file&gt;.cert.json</code>）。暗号署名ではありません——鍵がないため、本当に検証を通るプログラムには誰でも発行できます。</p>
+
+<h2 id="verify-cert">pmd verify-cert</h2>
+<pre><code>$ pmd verify-cert &lt;file&gt; &lt;cert.json&gt; [--json]</code></pre>
+<p>証明書を独立に確認：プログラムを再検証し全フィールドを再計算します。改ざん、別プログラム、別の capability 集合、制限の引き上げは無効で exit 1 です。</p>
+
+<h2 id="record">pmd record</h2>
+<pre><code>$ pmd record &lt;file&gt; [--out FILE] [--json] [--call FN --arg S ...]</code></pre>
+<p>インタプリタで実行し、clock/random/file/FFI/print の全エフェクトをハッシュチェーン付き記録に残します（既定の出力は <code>&lt;file&gt;.recording.json</code>）。<code>--call FN --arg S ...</code> はハンドラ/関数呼び出しを 1 回記録します。記録にはエフェクトデータが含まれるため機密として扱ってください。</p>
+
+<h2 id="replay">pmd replay</h2>
+<pre><code>$ pmd replay &lt;file&gt; &lt;recording.json&gt; [--json]</code></pre>
+<p>記録からの決定的リプレイ：記録されたエフェクト出力を戻し、時計/RNG を読まず、ファイルに触れず、FFI を呼びません。乖離があれば exit 1。インタプリタ専用——ネイティブバイナリは record/replay 不可です。</p>
+
 <h2 id="version">pmd version</h2>
 <pre><code>$ pmd --version
-pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+pmd 1.0.4 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <p>コンパニオンバイナリ： <code>pmd mcp</code> （MCP サーバー—— <a href="/ja/mcp/">MCP</a>）と <code>pmd bench</code> （ベンチマークとファジング、 <code>--fuzz</code>).</p>
 
 </div></main>
@@ -158,6 +176,6 @@ pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

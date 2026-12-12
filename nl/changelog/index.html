@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog — Pmd (.pd)</title>
-<meta name="description" content="Pmd-changelog: 1.0.2 eerste openbare release.">
+<meta name="description" content="Pmd-changelog: 1.0.4 proof-certificaten + deterministische replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 analysetools voor agents; 1.0.2 benchmarks + AI-ondersteuning.">
 <link rel="canonical" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/changelog/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/changelog/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Changelog — Pmd (.pd)">
-<meta property="og:description" content="Pmd-changelog: 1.0.2 eerste openbare release.">
+<meta property="og:description" content="Pmd-changelog: 1.0.4 proof-certificaten + deterministische replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 analysetools voor agents; 1.0.2 benchmarks + AI-ondersteuning.">
 <meta property="og:url" content="https://pmdlang.com/changelog/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/nl/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd-logo" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Hoofd"><a href="/nl/">Home</a>
 <a href="/nl/spec/">Spec</a>
@@ -71,6 +71,7 @@
 <main id="main"><div class="wrap">
 
 <h1>Changelog</h1>
+<section class="card"><h2>[1.0.4] — 2026-12-12 — Proof certificates + deterministic replay</h2><p><strong>Pmd 1.0.4 — proof-certificaten en deterministische replay:</strong> <code>pmd certify</code> geeft een JSON-proof-certificaat uit voor een geverifieerd programma (canonieke fingerprint, SHA-256 van de .pd, gedeclareerde vs. gebruikte capabilities, effectlocaties, limieten, verifier-versie, digest-zegel); <code>pmd verify-cert</code> controleert het onafhankelijk door het programma opnieuw te verifiëren en elk veld opnieuw te berekenen — vervalsing, een ander programma of verhoogde limieten falen met exit 1. Het is geen cryptografische handtekening: zonder sleutel kan iedereen een certificaat uitgeven voor een programma dat echt verifieert, maar het certificaat geldt niet voor een ander programma, capability-set of andere limieten. <code>pmd record</code> legt elk clock/random/file/FFI/print-effect vast in een hash-geketende opname (inclusief handlers via <code>--call</code>); <code>pmd replay</code> draait opnieuw met de opgenomen outputs, zonder klok/RNG te lezen, bestanden aan te raken of FFI aan te roepen, en eindigt met exit 1 bij divergentie. Replay is alleen voor de interpreter (native binaries kunnen niet opnemen/afspelen) en opnames bevatten effectdata — behandel ze als gevoelig. Alle vier zijn ook MCP-tools, 16 in totaal (nieuw: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>
 <section class="card"><h2>[1.0.3] — 2026-12-12 — Agent analysis tools</h2><p><strong>Pmd 1.0.3 — analysetools voor agents:</strong> <code>pmd repair</code> verandert een kapot programma in een gestructureerde diagnose plus machineleesbare patches en past veilige correcties (ontbrekende capability, ondubbelzinnige opcode-/capability-typo) in een lus toe tot verificatie slaagt; <code>pmd audit</code> rapporteert gedeclareerde versus werkelijk gebruikte capabilities en elke effectplek, met een allow/deny-policyoordeel voor CI; <code>pmd diff</code> vergelijkt twee programma's via een canonieke SHA-256-vingerafdruk (commentaar en SSA-hernoemingen zijn onzichtbaar), met opcode-/capability-/signatuurwijzigingen en gedragsrisicovlaggen; <code>pmd budget</code> schat uitgevoerde frames (constante lussen gevouwen), aanroepdiepte/-aantal en arena-geheugen tegen caller-budgetten. Alle vier zijn ook MCP-tools (12 in totaal), ondersteunen <code>--json</code> en CI-exitcodes, en voeren het geanalyseerde programma nooit uit.</p></section>
 <section class="card"><h2>[1.0.2] — 2026-12-12 — Benchmarks + AI support</h2><p><strong>Pmd 1.0.2 — benchmarks en AI-ondersteuning:</strong> gemeten vergelijking native vs interpreter (beste van 5 runs, inclusief opstarttijd; volledige methode en beperkingen in <code>benchmarks/RESULTS.md</code>, reproduceerbaar met <code>python3 benchmarks/bench.py</code>): fib(27) <strong>22,4x</strong>, strings <strong>10,7x</strong>, JSON <strong>2,1x</strong>, vectoren <strong>1,8x</strong>, en native <strong>verliest</strong> bij bestands-I/O (<strong>0,4x</strong>); Pmd Web serveerde <code>/api/hello</code> met <strong>2.948 req/s</strong> en de verifier controleerde een programma van 100k frames in <strong>246 ms</strong>. De MCP-server biedt nu <strong>8 tools</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>) met gestructureerde diagnostiek (stabiele foutcode, frame-/regelpositie, hersteltip), plus <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> en uitvoerbare <code>examples/agent/</code>-programma's voor AI-agents.</p></section>
 
@@ -104,6 +105,6 @@
 <div><h4>Project</h4><ul><li><a href="/nl/roadmap/">Roadmap</a></li><li><a href="/nl/changelog/">Changelog</a></li><li><a href="/nl/benchmark/">Benchmarks</a></li><li><a href="/nl/whitepaper/">Whitepaper</a></li><li><a href="/nl/about/">Licentie en naamsvermelding</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Bron</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. Benchmarkcijfers op deze site zijn referentiemetingen, nog niet onafhankelijk opnieuw uitgevoerd voor deze release. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCPサーバー — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp：AI エージェント向けに 8 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
+<meta name="description" content="pmd mcp：AI エージェント向けに 16 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="MCPサーバー — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp：AI エージェント向けに 8 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
+<meta property="og:description" content="pmd mcp：AI エージェント向けに 16 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。">
 <meta property="og:url" content="https://pmdlang.com/ja/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/ja/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd ロゴ" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="メニュー">☰</button>
 <nav aria-label="メイン"><a href="/ja/">ホーム</a>
 <a href="/ja/spec/">仕様</a>
@@ -71,10 +71,11 @@
 <main id="main"><div class="wrap">
 
 <h1>MCPサーバー — <code>pmd mcp</code></h1>
+<section class="card"><h2>Pmd 1.0.4 — MCP：16 ツール、証明書、決定的リプレイ</h2><p>MCP サーバーは <strong>16 ツール</strong>を提供します——従来の 12 ツール（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>、<code>repair</code>、<code>audit</code>、<code>diff</code>、<code>budget</code>）に、<code>certify</code>（JSON 証明書の発行：フィンガープリント、.pd の SHA-256、宣言/使用 capability、エフェクト箇所、制限、verifier バージョン、ダイジェストシール）、<code>verify_cert</code>（独立に再検証し全フィールドを再計算。改ざん・別プログラム・制限引き上げは無効）、<code>record</code>（clock/random/file/FFI/print の全エフェクトのハッシュチェーン付き記録、<code>--call</code> ハンドラ含む）、<code>replay</code>（記録された出力による決定的再実行——時計/RNG を読まず、ファイルに触れず、FFI を呼ばない。乖離はエラー）が加わりました。正直な制限：証明書は暗号署名ではありません（鍵がないため、本当に検証を通るプログラムには誰でも発行できますが、別のプログラム・capability 集合・制限には有効になりません）。record/replay はインタプリタ専用でネイティブバイナリでは使えず、記録にはエフェクトデータが含まれるため機密として扱ってください。</p></section>
 <section class="card"><h2>Pmd 1.0.3 — MCP：12 ツール、構造化診断、llms/AGENTS</h2><p>MCP サーバーは <strong>12 ツール</strong>（<code>check</code>、<code>run</code>、<code>inspect</code>、<code>fmt</code>、<code>decompile</code>、<code>new</code>、<code>benchmark</code>、<code>explain</code>、<code>repair</code>、<code>audit</code>、<code>diff</code>、<code>budget</code>）を提供し、構造化診断（安定したエラーコード、フレーム/行位置、修正ヒント）に加え、AI エージェント向けに <code>llms.txt</code>、<code>llms-full.txt</code>、<code>AGENTS.md</code>、実行可能な <code>examples/agent/</code> を備えます。</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — エージェント向け分析ツール:</strong> <code>pmd repair</code> は壊れたプログラムを構造化診断と機械可読なパッチに変え、安全な修正（不足した capability、曖昧でない opcode/capability のタイプミス）を検証が通るまで繰り返し適用します。<code>pmd audit</code> は宣言済みと実際に使う capability と全ての副作用箇所を報告し、CI 向けに allow/deny ポリシーの判定を返します。<code>pmd diff</code> は正規化 SHA-256 フィンガープリント（コメントや SSA 名の変更は不可視）で2つのプログラムを比較し、opcode/capability/シグネチャの変更と挙動リスクを示します。<code>pmd budget</code> は実行フレーム数（定数ループを畳み込み）、呼び出し深度/回数、arena メモリを予算と比較します。4つとも MCP ツール（合計12）でもあり、<code>--json</code> と CI 向け終了コードに対応し、分析対象を実行しません。</p></section>
 
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">8ツール</span> <span class="badge">14リソース</span></p>
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">16ツール</span> <span class="badge">14リソース</span></p>
 <p><code>pmd mcp</code> は依存関係ゼロの stdio MCP サーバーで、AI エージェントクライアント（Claude Code、Cursor、MCP 対応ハーネス）に直接接続する。エージェントは会話を離れることなく <code>.pd</code> プログラムをアセンブル、検証、テスト、自動チューニング、コンパイルできる——すべての操作は CLI と同じ O(N) 検証器を通る。サーバーマニフェストは <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>設定</h2>
 <pre><code>{
@@ -87,7 +88,7 @@
   }
 }</code></pre>
 <div class="notice"><b>注：</b> <code>pmd mcp</code> には <code>--help</code> フラグはない——stdio サーバーであり、stdin を待ってブロックする。MCP クライアントで設定すること。ターミナルで直接実行しないこと。</div>
-<h2>8ツール</h2>
+<h2>16ツール</h2>
 <table>
 <tr><th>ツール</th><th>機能</th></tr>
 <tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
@@ -102,6 +103,10 @@
 <tr><td><code>audit</code></td><td>capability 監査：宣言済みと実使用、副作用箇所、allow/deny ポリシー判定。</td></tr>
 <tr><td><code>diff</code></td><td>正規化 SHA-256 フィンガープリントによる意味的 diff、挙動リスク付き。</td></tr>
 <tr><td><code>budget</code></td><td>静的予算見積もり：実行フレーム数、呼び出し深度/回数、arena メモリと予算の比較。</td></tr>
+<tr><td><code>certify</code></td><td>検証済みプログラムに JSON 証明書を発行：正規フィンガープリント、.pd の SHA-256、宣言/使用 capability、エフェクト箇所、制限、verifier バージョン、ダイジェストシール（既定の出力は <code>&lt;file&gt;.cert.json</code>）。暗号署名ではありません——鍵がないため、本当に検証を通るプログラムには誰でも発行できます。</td></tr>
+<tr><td><code>verify_cert</code></td><td>証明書を独立に確認：プログラムを再検証し全フィールドを再計算します。改ざん、別プログラム、別の capability 集合、制限の引き上げは無効で exit 1 です。</td></tr>
+<tr><td><code>record</code></td><td>インタプリタで実行し、clock/random/file/FFI/print の全エフェクトをハッシュチェーン付き記録に残します（既定の出力は <code>&lt;file&gt;.recording.json</code>）。<code>--call FN --arg S ...</code> はハンドラ/関数呼び出しを 1 回記録します。記録にはエフェクトデータが含まれるため機密として扱ってください。</td></tr>
+<tr><td><code>replay</code></td><td>記録からの決定的リプレイ：記録されたエフェクト出力を戻し、時計/RNG を読まず、ファイルに触れず、FFI を呼びません。乖離があれば exit 1。インタプリタ専用——ネイティブバイナリは record/replay 不可です。</td></tr>
 </table>
 <h2>組み込みリソース（14）</h2>
 <ul>
@@ -128,6 +133,6 @@
 <div><h4>プロジェクト</h4><ul><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/changelog/">変更履歴</a></li><li><a href="/ja/benchmark/">ベンチマーク</a></li><li><a href="/ja/whitepaper/">ホワイトペーパー</a></li><li><a href="/ja/about/">ライセンス &amp; 帰属表示</a></li></ul></div>
 <div><h4>連絡先</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>ソース</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language。本サイトのベンチマーク数値は参考測定値であり、このリリースではまだ独立に再測定されていない。連絡先： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -13,7 +13,7 @@
 **Pmd is een binaire programmeertaal die AI-agenten schrijven, verifiëren en uitvoeren.** Programma's zijn grafen van vaste instructieframes van 16 bytes. Een statische verificator controleert vóór uitvoering de structuur, grenzen, typen, aanroeplimieten en capaciteitsrechten, en de symbolische assemblervorm (`.pds`) houdt programma's leesbaar voor mensen en agenten.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.3](https://img.shields.io/badge/Version-1.0.3-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.4](https://img.shields.io/badge/Version-1.0.4-informational.svg)](./CHANGELOG.md)
 [![Spec: 112 opcodes](https://img.shields.io/badge/Spec-112%20opcodes-success.svg)](./SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -30,9 +30,11 @@
 
 **Pmd 1.0.3 — analysetools voor agents:** `pmd repair` verandert een kapot programma in een gestructureerde diagnose plus machineleesbare patches en past veilige correcties (ontbrekende capability, ondubbelzinnige opcode-/capability-typo) in een lus toe tot verificatie slaagt; `pmd audit` rapporteert gedeclareerde versus werkelijk gebruikte capabilities en elke effectplek, met een allow/deny-policyoordeel voor CI; `pmd diff` vergelijkt twee programma's via een canonieke SHA-256-vingerafdruk (commentaar en SSA-hernoemingen zijn onzichtbaar), met opcode-/capability-/signatuurwijzigingen en gedragsrisicovlaggen; `pmd budget` schat uitgevoerde frames (constante lussen gevouwen), aanroepdiepte/-aantal en arena-geheugen tegen caller-budgetten. Alle vier zijn ook MCP-tools (12 in totaal), ondersteunen `--json` en CI-exitcodes, en voeren het geanalyseerde programma nooit uit.
 
+**Pmd 1.0.4 — proof-certificaten en deterministische replay:** `pmd certify` geeft een JSON-proof-certificaat uit voor een geverifieerd programma (canonieke fingerprint, SHA-256 van de .pd, gedeclareerde vs. gebruikte capabilities, effectlocaties, limieten, verifier-versie, digest-zegel); `pmd verify-cert` controleert het onafhankelijk door het programma opnieuw te verifiëren en elk veld opnieuw te berekenen — vervalsing, een ander programma of verhoogde limieten falen met exit 1. Het is geen cryptografische handtekening: zonder sleutel kan iedereen een certificaat uitgeven voor een programma dat echt verifieert, maar het certificaat geldt niet voor een ander programma, capability-set of andere limieten. `pmd record` legt elk clock/random/file/FFI/print-effect vast in een hash-geketende opname (inclusief handlers via `--call`); `pmd replay` draait opnieuw met de opgenomen outputs, zonder klok/RNG te lezen, bestanden aan te raken of FFI aan te roepen, en eindigt met exit 1 bij divergentie. Replay is alleen voor de interpreter (native binaries kunnen niet opnemen/afspelen) en opnames bevatten effectdata — behandel ze als gevoelig. Alle vier zijn ook MCP-tools, 16 in totaal (nieuw: `certify`, `verify_cert`, `record`, `replay`).
+
 ## Installatie
 
-Download Pmd 1.0.3 van [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): tarballs voor Linux x86_64 en AArch64 of het Debian-pakket, te verifiëren met `SHA256SUMS`.
+Download Pmd 1.0.4 van [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): tarballs voor Linux x86_64 en AArch64 of het Debian-pakket, te verifiëren met `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -42,6 +44,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-De huidige stabiele versie is 1.0.3. De volledige specificatie staat in [SPEC.md](SPEC.md) (Engels); deze pagina is een samenvatting.
+De huidige stabiele versie is 1.0.4. De volledige specificatie staat in [SPEC.md](SPEC.md) (Engels); deze pagina is een samenvatting.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

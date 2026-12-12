@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tham chiếu CLI — pmd — Pmd (.pd)</title>
-<meta name="description" content="Tham chiếu đầy đủ cho dòng lệnh pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.">
+<meta name="description" content="Tham chiếu đầy đủ cho dòng lệnh pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.">
 <link rel="canonical" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cli/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Tham chiếu CLI — pmd — Pmd (.pd)">
-<meta property="og:description" content="Tham chiếu đầy đủ cho dòng lệnh pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.">
+<meta property="og:description" content="Tham chiếu đầy đủ cho dòng lệnh pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.">
 <meta property="og:url" content="https://pmdlang.com/vi/cli/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -69,12 +69,13 @@
 <div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">Tiếng Việt <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/" class="active" aria-current="true">Tiếng Việt</a><a href="/zh/cli/">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div>
 </div></header>
 <main id="main"><div class="wrap">
+<section class="card"><p><strong>Pmd 1.0.4 — chứng chỉ bằng chứng và replay xác định:</strong> <code>pmd certify</code> cấp chứng chỉ bằng chứng dạng JSON cho chương trình đã verify (fingerprint chuẩn hoá, SHA-256 của file .pd, capability khai báo so với dùng thật, các điểm hiệu ứng, giới hạn, phiên bản verifier, niêm phong digest); <code>pmd verify-cert</code> kiểm tra độc lập bằng cách verify lại chương trình và tính lại mọi trường, nên giả mạo, chương trình khác hay nâng giới hạn đều bị phát hiện với exit 1. Đây không phải chữ ký mật mã — không có khóa, ai cũng cấp được chứng chỉ cho chương trình thật sự verify, nhưng chứng chỉ không thể hợp lệ cho chương trình, tập capability hay giới hạn khác. <code>pmd record</code> ghi mọi hiệu ứng clock/random/file/FFI/print vào bản ghi nối chuỗi hash (kể cả handler qua <code>--call</code>); <code>pmd replay</code> chạy lại bằng output đã ghi mà không đọc clock/RNG, không chạm file, không gọi FFI, và exit 1 khi lệch. Replay chỉ dành cho interpreter (binary native không record/replay), và bản ghi chứa dữ liệu hiệu ứng nên hãy coi là nhạy cảm. Cả bốn cũng là MCP tool — tổng 16 tool (mới: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — công cụ phân tích cho agent:</strong> <code>pmd repair</code> biến chương trình lỗi thành chẩn đoán có cấu trúc kèm patch máy đọc được, tự áp dụng sửa an toàn (thiếu capability, typo opcode/capability không mơ hồ) lặp tới khi verify pass; <code>pmd audit</code> báo cáo capability khai báo so với dùng thật và mọi điểm hiệu ứng, kèm verdict policy allow/deny cho CI; <code>pmd diff</code> so sánh hai chương trình bằng fingerprint SHA-256 chuẩn hoá (comment và đổi tên SSA không ảnh hưởng), kèm thay đổi opcode/capability/signature và cờ rủi ro hành vi; <code>pmd budget</code> ước tính frame thực thi (gấp vòng lặp hằng số), độ sâu/số lần gọi và bộ nhớ arena theo ngân sách người gọi đặt. Cả bốn đều là MCP tool (tổng 12), hỗ trợ <code>--json</code>, exit code cho CI, và không bao giờ chạy chương trình được phân tích.</p></section>
 
 <h1>Tham chiếu CLI — <code>pmd</code></h1>
 <p>Toolchain <code>pmd</code> độc lập không cần Cargo hay rustc sau khi cài đặt. Mọi lệnh đều xác minh trước khi thực thi; lỗi được báo cáo dưới dạng chẩn đoán có cấu trúc <code>PMD-E001..PMD-E093</code>  (thêm <code>--json</code> ở những nơi hỗ trợ).</p>
 <div class="toc"><strong>Các lệnh</strong><ul>
-<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#version">pmd version</a></li>
+<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#certify">pmd certify</a> · <a href="#verify-cert">pmd verify-cert</a> · <a href="#record">pmd record</a> · <a href="#replay">pmd replay</a> · <a href="#version">pmd version</a></li>
 </ul></div>
 <pre><code>pmd &lt;COMMAND&gt; [ARGS]
 
@@ -146,9 +147,26 @@ $ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
 <h2 id="report">pmd report-issue</h2>
 <p>Soạn thảo một GitHub issue với redaction secret, khử trùng lặp (fingerprint <code>pmd-fp:&lt;16-hex&gt;</code>) và một confirmation token. Mặc định chỉ xem trước; muốn gửi cần <code>--submit --confirm-token &lt;tok&gt; --yes</code>. Lỗi toolchain gửi về repository Pmd; lỗi ứng dụng gửi về project hiện tại.</p>
 
+
+<h2 id="certify">pmd certify</h2>
+<pre><code>$ pmd certify &lt;file&gt; [--out FILE] [--json]</code></pre>
+<p>Cấp chứng chỉ bằng chứng JSON cho chương trình đã verify: fingerprint chuẩn hoá, SHA-256 của .pd, capability khai báo so với dùng thật, điểm hiệu ứng, giới hạn, phiên bản verifier, niêm phong digest (mặc định ghi ra <code>&lt;file&gt;.cert.json</code>). Không phải chữ ký mật mã — không có khóa, ai cũng cấp được cho chương trình thật sự verify.</p>
+
+<h2 id="verify-cert">pmd verify-cert</h2>
+<pre><code>$ pmd verify-cert &lt;file&gt; &lt;cert.json&gt; [--json]</code></pre>
+<p>Kiểm tra chứng chỉ một cách độc lập: verify lại chương trình và tính lại mọi trường. Giả mạo, chương trình khác, tập capability khác hay nâng giới hạn đều không hợp lệ và exit 1.</p>
+
+<h2 id="record">pmd record</h2>
+<pre><code>$ pmd record &lt;file&gt; [--out FILE] [--json] [--call FN --arg S ...]</code></pre>
+<p>Chạy trong interpreter và ghi mọi hiệu ứng clock/random/file/FFI/print vào bản ghi nối chuỗi hash (mặc định ghi ra <code>&lt;file&gt;.recording.json</code>); <code>--call FN --arg S ...</code> ghi một lần gọi handler/hàm. Bản ghi chứa dữ liệu hiệu ứng — hãy coi là nhạy cảm.</p>
+
+<h2 id="replay">pmd replay</h2>
+<pre><code>$ pmd replay &lt;file&gt; &lt;recording.json&gt; [--json]</code></pre>
+<p>Replay xác định từ bản ghi: output hiệu ứng đã ghi được đưa lại mà không đọc clock/RNG, không chạm file, không gọi FFI; lệch thì exit 1. Chỉ dành cho interpreter — binary native không record/replay.</p>
+
 <h2 id="version">pmd version</h2>
 <pre><code>$ pmd --version
-pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+pmd 1.0.4 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <p>Binary đi kèm: <code>pmd mcp</code> (máy chủ MCP — xem <a href="/vi/mcp/">MCP</a>) và <code>pmd bench</code> (benchmark và fuzzing, bao gồm <code>--fuzz</code>).</p>
 
 </div></main>
@@ -158,6 +176,6 @@ pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

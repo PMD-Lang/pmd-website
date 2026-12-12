@@ -19,15 +19,15 @@
  },
  {
   "t": "Справочник CLI — pmd",
-  "d": "Полный справочник командной строки pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "d": "Полный справочник командной строки pmd: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.",
   "u": "/ru/cli/",
-  "k": "cli pmd new check build run trace"
+  "k": "cli pmd new check build run trace certify verify-cert record replay"
  },
  {
   "t": "MCP-сервер — pmd mcp",
-  "d": "pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 11 инструментами и 14 встроенными ресурсами для ИИ-агентов.",
+  "d": "pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 16 инструментами и 14 встроенными ресурсами для ИИ-агентов.",
   "u": "/ru/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
   "t": "Стандартная библиотека — 11 модулей",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Установить Pmd",
-  "d": "Установите Pmd 1.0.3 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.",
+  "d": "Установите Pmd 1.0.4 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.",
   "u": "/ru/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -67,7 +67,7 @@
  },
  {
   "t": "Журнал изменений",
-  "d": "Журнал изменений Pmd: 1.0.3, первый публичный релиз.",
+  "d": "Журнал изменений Pmd: 1.0.4 сертификаты доказательства + детерминированный replay (certify, verify-cert, record, replay; MCP — 16 инструментов); 1.0.3 инструменты анализа для агентов; 1.0.2 бенчмарки + поддержка ИИ.",
   "u": "/ru/changelog/",
   "k": "changelog release history"
  },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Server MCP — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp: un server MCP stdio JSON-RPC 2.0 con 12 strumenti e 14 risorse incorporate per agenti AI.">
+<meta name="description" content="pmd mcp: un server MCP stdio JSON-RPC 2.0 con 16 strumenti e 14 risorse incorporate per agenti AI.">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="Server MCP — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp: un server MCP stdio JSON-RPC 2.0 con 12 strumenti e 14 risorse incorporate per agenti AI.">
+<meta property="og:description" content="pmd mcp: un server MCP stdio JSON-RPC 2.0 con 16 strumenti e 14 risorse incorporate per agenti AI.">
 <meta property="og:url" content="https://pmdlang.com/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principale"><a href="/it/">Home</a>
 <a href="/it/spec/">Spec</a>
@@ -71,10 +71,11 @@
 <main id="main"><div class="wrap">
 
 <h1>Server MCP — <code>pmd mcp</code></h1>
+<section class="card"><h2>Pmd 1.0.4 — MCP: 16 strumenti, certificati di prova, replay deterministico</h2><p>Il server MCP espone ora <strong>16 strumenti</strong> — i 12 precedenti (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) più <code>certify</code> (emettere un certificato di prova JSON: fingerprint, SHA-256 del .pd, capability dichiarate/usate, siti degli effetti, limiti, versione del verifier, sigillo digest), <code>verify_cert</code> (ri-verificare indipendentemente e ricalcolare ogni campo; manomissione, altro programma o limiti alzati sono invalidi), <code>record</code> (registrazione concatenata con hash di ogni effetto clock/random/file/FFI/print, inclusi gli handler via <code>--call</code>) e <code>replay</code> (riesecuzione deterministica dagli output registrati — senza leggere clock/RNG, senza accesso ai file, senza chiamate FFI; la divergenza è un errore). Limiti onesti: un certificato non è una firma crittografica (senza chiave — chiunque può certificare un programma che verifica davvero, ma non vale per un altro programma, insieme di capability o limiti); record/replay funzionano solo nell'interprete, non nei binari nativi; le registrazioni contengono dati degli effetti, trattale come sensibili.</p></section>
 <section class="card"><h2>Pmd 1.0.3 — MCP: 12 strumenti, diagnostica strutturata, llms/AGENTS</h2><p>Il server MCP espone ora <strong>12 strumenti</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) con diagnostica strutturata (codice di errore stabile, posizione frame/riga, suggerimento di correzione), più <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> ed esempi eseguibili in <code>examples/agent/</code> per gli agenti IA.</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — strumenti di analisi per agenti:</strong> <code>pmd repair</code> trasforma un programma rotto in una diagnostica strutturata più patch leggibili da macchina, applicando correzioni sicure (capability mancante, refuso opcode/capability non ambiguo) in un ciclo finché la verifica passa; <code>pmd audit</code> riporta le capability dichiarate rispetto a quelle realmente usate e ogni sito di effetto, con un verdetto di policy allow/deny per CI; <code>pmd diff</code> confronta due programmi tramite impronta SHA-256 canonica (commenti e rinominazioni SSA invisibili), con modifiche di opcode/capability/firma e flag di rischio comportamentale; <code>pmd budget</code> stima i frame eseguiti (cicli costanti ripiegati), profondità/numero di chiamate e memoria arena rispetto ai budget del chiamante. Tutti e quattro sono anche strumenti MCP (12 in totale), supportano <code>--json</code> e codici di uscita CI, e non eseguono mai il programma analizzato.</p></section>
 
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">12 strumenti</span> <span class="badge">risorse</span></p>
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">16 strumenti</span> <span class="badge">risorse</span></p>
 <p><code>pmd mcp</code> è un server MCP stdio senza dipendenze che si collega direttamente ai client per agenti AI (Claude Code, Cursor, harness compatibili MCP). Gli agenti assemblano, verificano, testano, fanno autotuning e compilano <code>.pd</code> programmi senza lasciare la conversazione — e ogni operazione passa dallo stesso verificatore O(N) della CLI. Il manifest del server è pubblicato su <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Configurazione</h2>
 <pre><code>{
@@ -87,7 +88,7 @@
   }
 }</code></pre>
 <div class="notice"><b>Nota:</b> <code>pmd mcp</code> non ha alcun <code>--help</code> flag — è un server stdio e resta in attesa su stdin. Configuralo in un client MCP; non eseguirlo direttamente in un terminale.</div>
-<h2>Gli 12 strumenti</h2>
+<h2>Gli 16 strumenti</h2>
 <table>
 <tr><th>Strumento</th><th>Cosa fa</th></tr>
 <tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
@@ -102,6 +103,10 @@
 <tr><td><code>audit</code></td><td>Audit delle capability: dichiarate vs usate, siti di effetto, verdetto allow/deny.</td></tr>
 <tr><td><code>diff</code></td><td>Diff semantico tramite impronta SHA-256 canonica, con flag di rischio comportamentale.</td></tr>
 <tr><td><code>budget</code></td><td>Stima statica: frame eseguiti, profondità/numero di chiamate, memoria arena vs budget.</td></tr>
+<tr><td><code>certify</code></td><td>Emettere un certificato di prova JSON per un programma verificato: fingerprint canonico, SHA-256 del .pd, capability dichiarate/usate, siti degli effetti, limiti, versione del verifier, sigillo digest (output predefinito <code>&lt;file&gt;.cert.json</code>). Non è una firma crittografica — senza chiave, chiunque può certificare un programma che verifica davvero.</td></tr>
+<tr><td><code>verify_cert</code></td><td>Controllare un certificato in modo indipendente: ri-verificare il programma e ricalcolare ogni campo. Manomissione, altro programma, altro insieme di capability o limiti alzati sono invalidi, exit 1.</td></tr>
+<tr><td><code>record</code></td><td>Eseguire nell'interprete registrando ogni effetto clock/random/file/FFI/print in una registrazione concatenata con hash (output predefinito <code>&lt;file&gt;.recording.json</code>); <code>--call FN --arg S ...</code> registra una chiamata handler/funzione. Le registrazioni contengono dati degli effetti — trattale come sensibili.</td></tr>
+<tr><td><code>replay</code></td><td>Replay deterministico da una registrazione: gli output degli effetti registrati vengono reiniettati senza leggere clock/RNG, senza toccare file né chiamare FFI; divergenza = exit 1. Solo interprete — i binari nativi non registrano né riproducono.</td></tr>
 </table>
 <h2>Risorse incorporate </h2>
 <ul>
@@ -128,6 +133,6 @@
 <div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -44,10 +44,10 @@ def main():
           "Complete 112-opcode v1.2 ISA reference card for Pmd (.pd): data, arithmetic, control flow, regions, syscalls, sockets, channels, FFI.",
           isa, "isa opcode reference card 112")
     B.add("en", "cli", "CLI Reference — pmd",
-          "Complete reference for the pmd command line: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+          "Complete reference for the pmd command line: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, certify, verify-cert, record, replay, version.",
           CLI, "cli pmd new check build run trace")
     B.add("en", "mcp", "MCP Server — pmd mcp",
-          "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 11 tools and 14 embedded resources for AI agents.",
+          "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 16 tools and 14 embedded resources for AI agents.",
           MCP, "mcp server pmd mcp tools json-rpc")
     B.add("en", "stdlib", "Standard Library — 11 Modules",
           "The Pmd standard library: 11 zero-new-opcode modules (vec, string, hashmap, io, http, sqlite, slab, json_tape, http_client, ws_frame, tls).",
@@ -62,7 +62,7 @@ def main():
           "Pmd roadmap: features shipped in 1.0.3, and Pmd phases 1–5 (publish, packaging, stdlib, tooling, proof).",
           ROADMAP, "roadmap milestones phases")
     B.add("en", "changelog", "Changelog",
-          "Pmd changelog: 1.0.3 first public release.",
+          "Pmd changelog: 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
           CHANGELOG, "changelog release history")
     B.add("en", "whitepaper", "Whitepaper — First Principles of a Binary Language for AI Agents",
           "Summary of the Pmd whitepaper v0.1: first principles, results and citation. The original Zenodo DOI belongs to the original publication.",
@@ -221,8 +221,8 @@ Contact: thuong@pmdlang.com — Repository: https://github.com/PMD-Lang/pmd
     mcp = {
         "schemaVersion": "1.0",
         "name": "pmd mcp",
-        "version": "1.0.3",
-        "description": "Pmd (.pd) MCP server — 11 tools for AI agents to assemble, verify, test, autotune and compile .pd programs. Pmd MCP server.",
+        "version": "1.0.4",
+        "description": "Pmd (.pd) MCP server — 16 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record and replay .pd/.pds programs. Pmd MCP server.",
         "transport": {"type": "stdio", "command": "pmd mcp"},
         "installCommand": "cargo install --git https://github.com/PMD-Lang/pmd.git pmd mcp",
         "homepage": "https://pmdlang.com/mcp/",

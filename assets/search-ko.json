@@ -19,15 +19,15 @@
  },
  {
   "t": "CLI 레퍼런스 — pmd",
-  "d": "pmd 명령줄 완전 레퍼런스: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "d": "pmd 명령줄 완전 레퍼런스: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.",
   "u": "/ko/cli/",
-  "k": "cli pmd new check build run trace"
+  "k": "cli pmd new check build run trace certify verify-cert record replay"
  },
  {
   "t": "MCP 서버 — pmd mcp",
-  "d": "pmd mcp: 11개 도구와 14개 내장 리소스를 갖춘 stdio JSON-RPC 2.0 MCP 서버(AI 에이전트용).",
+  "d": "pmd mcp: 16개 도구와 14개 내장 리소스를 갖춘 stdio JSON-RPC 2.0 MCP 서버(AI 에이전트용).",
   "u": "/ko/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
   "t": "표준 라이브러리 — 11개 모듈",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Pmd 설치",
-  "d": "Ubuntu/Debian에 .deb 패키지, Linux tarball, install.sh 또는 cargo로 Pmd 1.0.3을 설치하세요. 웹 서버 예제와 apt 저장소 로드맵 포함.",
+  "d": "Ubuntu/Debian에 .deb 패키지, Linux tarball, install.sh 또는 cargo로 Pmd 1.0.4을 설치하세요. 웹 서버 예제와 apt 저장소 로드맵 포함.",
   "u": "/ko/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -67,7 +67,7 @@
  },
  {
   "t": "변경 로그",
-  "d": "Pmd 변경 로그: 1.0.3 첫 공개 릴리스.",
+  "d": "Pmd 변경 로그: 1.0.4 증명 인증서 + 결정적 리플레이(certify, verify-cert, record, replay; MCP 16개 도구); 1.0.3 에이전트 분석 도구; 1.0.2 벤치마크 + AI 지원.",
   "u": "/ko/changelog/",
   "k": "changelog release history"
  },

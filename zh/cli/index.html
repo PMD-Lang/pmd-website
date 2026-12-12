@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLI 参考 — pmd — Pmd (.pd)</title>
-<meta name="description" content="pmd 命令行的完整参考：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。">
+<meta name="description" content="pmd 命令行的完整参考：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。, certify, verify-cert, record, replay.">
 <link rel="canonical" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/cli/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/cli/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="CLI 参考 — pmd — Pmd (.pd)">
-<meta property="og:description" content="pmd 命令行的完整参考：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。">
+<meta property="og:description" content="pmd 命令行的完整参考：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。, certify, verify-cert, record, replay.">
 <meta property="og:url" content="https://pmdlang.com/zh/cli/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/zh/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd 标志" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="菜单">☰</button>
 <nav aria-label="主内容"><a href="/zh/">首页</a>
 <a href="/zh/spec/">规范</a>
@@ -69,12 +69,13 @@
 <div class="langdrop"><button class="langdrop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言">中文 <span class="chev" aria-hidden="true">▾</span></button><div class="langdrop-menu" role="menu"><a href="/cli/">English</a><a href="/vi/cli/">Tiếng Việt</a><a href="/zh/cli/" class="active" aria-current="true">中文</a><a href="/ja/cli/">日本語</a><a href="/ko/cli/">한국어</a><a href="/ru/cli/">Русский</a><a href="/de/cli/">Deutsch</a><a href="/fr/cli/">Français</a><a href="/es/cli/">Español</a><a href="/pt/cli/">Português</a><a href="/it/cli/">Italiano</a><a href="/nl/cli/">Nederlands</a></div></div>
 </div></header>
 <main id="main"><div class="wrap">
+<section class="card"><p><strong>Pmd 1.0.4 — 证明证书与确定性重放:</strong> <code>pmd certify</code> 为已验证程序签发 JSON 证明证书（规范指纹、.pd 文件的 SHA-256、声明与实际使用的能力、效应位置、限制、验证器版本、摘要封印）；<code>pmd verify-cert</code> 通过重新验证程序并重算每个字段来独立检查，因此篡改、换成其他程序或提高限制都会被发现并以 exit 1 失败。它不是密码学签名——没有密钥，任何人都能为真正通过验证的程序签发证书，但证书无法对其他程序、能力集合或限制生效。<code>pmd record</code> 将每个 clock/random/file/FFI/print 效应记录到哈希链式记录中（包括通过 <code>--call</code> 调用的处理程序）；<code>pmd replay</code> 使用已记录的输出重跑，不读取时钟/RNG、不触碰文件、不调用 FFI，出现分歧时 exit 1。重放仅支持解释器（原生二进制不支持 record/replay），且记录包含效应数据，应视为敏感信息。四者也都是 MCP 工具——共 16 个（新增 <code>certify</code>、<code>verify_cert</code>、<code>record</code>、<code>replay</code>）。</p></section>
 <section class="card"><p><strong>Pmd 1.0.3——智能体分析工具：</strong> <code>pmd repair</code> 将出错程序转化为结构化诊断和机器可读的补丁，自动应用安全修复（缺失能力声明、无歧义的操作码/能力名拼写错误）并循环至验证通过；<code>pmd audit</code> 报告声明与实际使用的能力及每个副作用点，并给出 allow/deny 策略判定供 CI 使用；<code>pmd diff</code> 用规范化 SHA-256 指纹（注释与 SSA 重命名不可见）比较两个程序，列出操作码/能力/签名变化与行为风险标记；<code>pmd budget</code> 估算执行帧数（折叠常量循环）、调用深度/次数与 arena 内存并与调用方预算比较。四者也都是 MCP 工具（共 12 个），支持 <code>--json</code> 与 CI 退出码，且从不执行被分析的程序。</p></section>
 
 <h1>CLI 参考 — <code>pmd</code></h1>
 <p>独立的 <code>pmd</code> 工具链安装后无需 Cargo 或 rustc。每条命令执行前都会先验证；失败会以结构化 <code>PMD-E001..PMD-E093</code> 诊断报告（添加 <code>--json</code> ，在支持的地方）。</p>
 <div class="toc"><strong>命令</strong><ul>
-<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#version">pmd version</a></li>
+<li><a href="#new">pmd new</a> · <a href="#check">pmd check</a> · <a href="#link">pmd link</a> · <a href="#build">pmd build</a> · <a href="#run">pmd run</a> · <a href="#autotune">pmd autotune</a> · <a href="#trace">pmd trace</a> · <a href="#inspect">pmd inspect</a> · <a href="#decompile">pmd decompile</a> · <a href="#report">pmd report-issue</a> · <a href="#certify">pmd certify</a> · <a href="#verify-cert">pmd verify-cert</a> · <a href="#record">pmd record</a> · <a href="#replay">pmd replay</a> · <a href="#version">pmd version</a></li>
 </ul></div>
 <pre><code>pmd &lt;COMMAND&gt; [ARGS]
 
@@ -146,9 +147,26 @@ $ pmd decompile build/main.pd   # lossless .pds symbolic text</code></pre>
 <h2 id="report">pmd report-issue</h2>
 <p>起草 GitHub issue，包含机密脱敏、去重（指纹 <code>pmd-fp:&lt;16-hex&gt;</code>）与确认令牌。默认仅预览；提交需要 <code>--submit --confirm-token &lt;tok&gt; --yes</code>。工具链缺陷报往 Pmd 仓库；应用缺陷报往当前项目。</p>
 
+
+<h2 id="certify">pmd certify</h2>
+<pre><code>$ pmd certify &lt;file&gt; [--out FILE] [--json]</code></pre>
+<p>为已验证程序签发 JSON 证明证书：规范指纹、.pd 的 SHA-256、声明与实际使用的能力、效应位置、限制、验证器版本、摘要封印（默认输出 <code>&lt;file&gt;.cert.json</code>）。不是密码学签名——没有密钥，任何人都能为真正通过验证的程序签发。</p>
+
+<h2 id="verify-cert">pmd verify-cert</h2>
+<pre><code>$ pmd verify-cert &lt;file&gt; &lt;cert.json&gt; [--json]</code></pre>
+<p>独立检查证书：重新验证程序并重算每个字段。篡改、其他程序、其他能力集合或提高限制均无效，exit 1。</p>
+
+<h2 id="record">pmd record</h2>
+<pre><code>$ pmd record &lt;file&gt; [--out FILE] [--json] [--call FN --arg S ...]</code></pre>
+<p>在解释器中运行并将每个 clock/random/file/FFI/print 效应记录到哈希链式记录中（默认输出 <code>&lt;file&gt;.recording.json</code>）；<code>--call FN --arg S ...</code> 记录一次处理程序/函数调用。记录包含效应数据——应视为敏感信息。</p>
+
+<h2 id="replay">pmd replay</h2>
+<pre><code>$ pmd replay &lt;file&gt; &lt;recording.json&gt; [--json]</code></pre>
+<p>根据记录确定性重放：将已记录的效应输出喂回，不读取时钟/RNG、不触碰文件、不调用 FFI；分歧时 exit 1。仅支持解释器——原生二进制不支持 record/replay。</p>
+
 <h2 id="version">pmd version</h2>
 <pre><code>$ pmd --version
-pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
+pmd 1.0.4 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <p>配套二进制文件： <code>pmd mcp</code> （MCP 服务器——见 <a href="/zh/mcp/">MCP</a>）与 <code>pmd bench</code> （基准测试与模糊测试，包括 <code>--fuzz</code>).</p>
 
 </div></main>
@@ -158,6 +176,6 @@ pmd 1.0.3 (128-bit schedule- and proof-carrying binary toolchain)</code></pre>
 <div><h4>项目</h4><ul><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/changelog/">更新日志</a></li><li><a href="/zh/benchmark/">基准测试</a></li><li><a href="/zh/whitepaper/">白皮书</a></li><li><a href="/zh/about/">许可证 &amp; 署名</a></li></ul></div>
 <div><h4>联系方式</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>源代码</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language。本站的基准数字均为参考测量值，尚未针对本版本独立复测。联系方式： <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/it/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Principale"><a href="/it/">Home</a>
 <a href="/it/spec/" class="active">Spec</a>
@@ -72,7 +72,7 @@
 
 <h1>Specifica binaria Pmd v1.0 (congelata)</h1>
 <p><span class="badge green">CONGELATO</span> <span class="badge">112 opcode · 0x01–0xd2</span> <span class="badge">13 ProofRuleKinds (+ v1.1 FuncProofBase)</span></p>
-<p>Questo è il riassunto normativo del formato binario congelato <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), distribuito con Pmd 1.0.3. Il testo completo si trova nel repository come <code>docs/pmd_spec_v1.md</code> (e la storia pre-congelamento in <code>docs/pmd_spec_v0.md</code>). Equazione centrale: <strong>artefatto (.pd) = algoritmo + schedulazione + prova</strong>; compilatore = verificatore lineare O(N) + motore AOT a tier O(N).</p>
+<p>Questo è il riassunto normativo del formato binario congelato <code>.pd</code> v1.0 (<code>PD_MAGIC = b"PMD\x00\x01\x00\x00\x00"</code>, major 1, minor 0), distribuito con Pmd 1.0.4. Il testo completo si trova nel repository come <code>docs/pmd_spec_v1.md</code> (e la storia pre-congelamento in <code>docs/pmd_spec_v0.md</code>). Equazione centrale: <strong>artefatto (.pd) = algoritmo + schedulazione + prova</strong>; compilatore = verificatore lineare O(N) + motore AOT a tier O(N).</p>
 <div class="toc"><strong>In questa pagina</strong><ul><li><a href="#layout">Layout del contenitore</a></li><li><a href="#header">PmdHeader (64 byte)</a></li><li><a href="#frame">Layout NodeFrame a 128 bit</a></li><li><a href="#proofs">Tipi di ProofEntry</a></li><li><a href="#sections">Sezioni 5a / 5b / 5c</a></li><li><a href="#verify">Verifica e linking</a></li><li><a href="#compat">Contratto di compatibilità</a></li></ul></div>
 <h2 id="layout">Layout del contenitore</h2>
 <p>Un'immagine <code>.pd</code> è composta da 4 sezioni obbligatorie seguite da 3 sezioni finali opzionali:</p>
@@ -177,6 +177,6 @@
 <div><h4>Progetto</h4><ul><li><a href="/it/roadmap/">Roadmap</a></li><li><a href="/it/changelog/">Changelog</a></li><li><a href="/it/benchmark/">Benchmark</a></li><li><a href="/it/whitepaper/">Whitepaper</a></li><li><a href="/it/about/">Licenza e attribuzione</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Sorgente</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. I dati di benchmark su questo sito sono misurazioni di riferimento, non ancora rieseguite in modo indipendente per questa release. Contatti: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

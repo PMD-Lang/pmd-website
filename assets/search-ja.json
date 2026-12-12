@@ -19,15 +19,15 @@
  },
  {
   "t": "CLIリファレンス — pmd",
-  "d": "pmd コマンドラインの完全なリファレンス：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。",
+  "d": "pmd コマンドラインの完全なリファレンス：new、check、link、build、run、autotune、trace、inspect、decompile、report-issue、version。, certify, verify-cert, record, replay.",
   "u": "/ja/cli/",
-  "k": "cli pmd new check build run trace"
+  "k": "cli pmd new check build run trace certify verify-cert record replay"
  },
  {
   "t": "MCPサーバー — pmd mcp",
-  "d": "pmd mcp：AI エージェント向けに 11 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。",
+  "d": "pmd mcp：AI エージェント向けに 16 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。",
   "u": "/ja/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
   "t": "標準ライブラリ — 11モジュール",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Pmdをインストール",
-  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.3 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
+  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.4 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
   "u": "/ja/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -67,7 +67,7 @@
  },
  {
   "t": "変更履歴",
-  "d": "Pmd 変更履歴：1.0.3 初の公開リリース。",
+  "d": "Pmd 変更履歴：1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
   "u": "/ja/changelog/",
   "k": "changelog release history"
  },

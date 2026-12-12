@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/vi/"><img src="/assets/logo.svg?v=20261212d" alt="Logo Pmd" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Chính"><a href="/vi/" class="active">Trang chủ</a>
 <a href="/vi/spec/">Đặc tả</a>
@@ -72,7 +72,7 @@
 <main id="main"><div class="wrap">
 
 <section class="hero">
-<p><span class="badge">Pmd 1.0.3</span> <span class="badge green">Bản phát hành công khai đầu tiên</span> <span class="badge">ISA 112 opcode · .pd v1.0 đã đóng băng</span></p>
+<p><span class="badge">Pmd 1.0.4</span> <span class="badge green">Bản phát hành công khai đầu tiên</span> <span class="badge">ISA 112 opcode · .pd v1.0 đã đóng băng</span></p>
 <h1>Pmd (.pd) — ngôn ngữ lập trình nhị phân 128-bit cho AI agent</h1>
 <p class="tagline">AI tư duy bằng số và CPU chạy mã nhị phân — vậy mà C, Go và Rust vẫn bắt AI gõ văn bản của con người rồi chờ hàng giây để trình biên dịch đoán ý nó. Pmd bỏ qua khâu trung gian văn bản: AI phát ra trực tiếp các lệnh nhị phân 16 byte, vốn đã mang sẵn thuật toán, lịch trình CPU và chứng minh an toàn bộ nhớ.</p>
 <div class="cta"><a class="btn" href="/vi/install/">Cài đặt Pmd</a><a class="btn ghost" href="/vi/spec/">Đọc đặc tả v1.0</a><a class="btn ghost" href="/vi/isa/">ISA 112 opcode</a></div>
@@ -82,11 +82,12 @@
 <div class="stat"><b>112</b><span>opcode đã đóng băng, 0x01–0xd2</span></div>
 <div class="stat"><b>4</b><span>target native không cần LLVM: Linux x86_64 / AArch64, macOS ARM64, Windows x86_64</span></div>
 <div class="stat"><b>11</b><span>module stdlib, không thêm opcode mới</span></div>
-<div class="stat"><b>8</b><span>công cụ MCP cho AI agent</span></div>
+<div class="stat"><b>16</b><span>công cụ MCP cho AI agent</span></div>
 </div>
 </section>
 
 
+<section class="card"><p><strong>Pmd 1.0.4 — chứng chỉ bằng chứng và replay xác định:</strong> <code>pmd certify</code> cấp chứng chỉ bằng chứng dạng JSON cho chương trình đã verify (fingerprint chuẩn hoá, SHA-256 của file .pd, capability khai báo so với dùng thật, các điểm hiệu ứng, giới hạn, phiên bản verifier, niêm phong digest); <code>pmd verify-cert</code> kiểm tra độc lập bằng cách verify lại chương trình và tính lại mọi trường, nên giả mạo, chương trình khác hay nâng giới hạn đều bị phát hiện với exit 1. Đây không phải chữ ký mật mã — không có khóa, ai cũng cấp được chứng chỉ cho chương trình thật sự verify, nhưng chứng chỉ không thể hợp lệ cho chương trình, tập capability hay giới hạn khác. <code>pmd record</code> ghi mọi hiệu ứng clock/random/file/FFI/print vào bản ghi nối chuỗi hash (kể cả handler qua <code>--call</code>); <code>pmd replay</code> chạy lại bằng output đã ghi mà không đọc clock/RNG, không chạm file, không gọi FFI, và exit 1 khi lệch. Replay chỉ dành cho interpreter (binary native không record/replay), và bản ghi chứa dữ liệu hiệu ứng nên hãy coi là nhạy cảm. Cả bốn cũng là MCP tool — tổng 16 tool (mới: <code>certify</code>, <code>verify_cert</code>, <code>record</code>, <code>replay</code>).</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — benchmark và hỗ trợ AI:</strong> đo thật native so với interpreter (tốt nhất trong 5 lần chạy, tính cả khởi động; phương pháp và giới hạn đầy đủ ở <code>benchmarks/RESULTS.md</code>, chạy lại bằng <code>python3 benchmarks/bench.py</code>): fib(27) <strong>22,4x</strong>, chuỗi <strong>10,7x</strong>, JSON <strong>2,1x</strong>, vector <strong>1,8x</strong>, và native <strong>thua</strong> I/O file (<strong>0,4x</strong>); Pmd Web phục vụ <code>/api/hello</code> ở <strong>2.948 req/s</strong> và bộ kiểm chứng kiểm tra chương trình 100k frame trong <strong>246 ms</strong>. Máy chủ MCP nay có <strong>12 tool</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) với chẩn đoán có cấu trúc (mã lỗi ổn định, vị trí frame/dòng, gợi ý sửa), kèm <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code> và các chương trình chạy được trong <code>examples/agent/</code> cho AI agent.</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — công cụ phân tích cho agent:</strong> <code>pmd repair</code> biến chương trình lỗi thành chẩn đoán có cấu trúc kèm patch máy đọc được, tự áp dụng sửa an toàn (thiếu capability, typo opcode/capability không mơ hồ) lặp tới khi verify pass; <code>pmd audit</code> báo cáo capability khai báo so với dùng thật và mọi điểm hiệu ứng, kèm verdict policy allow/deny cho CI; <code>pmd diff</code> so sánh hai chương trình bằng fingerprint SHA-256 chuẩn hoá (comment và đổi tên SSA không ảnh hưởng), kèm thay đổi opcode/capability/signature và cờ rủi ro hành vi; <code>pmd budget</code> ước tính frame thực thi (gấp vòng lặp hằng số), độ sâu/số lần gọi và bộ nhớ arena theo ngân sách người gọi đặt. Cả bốn đều là MCP tool (tổng 12), hỗ trợ <code>--json</code>, exit code cho CI, và không bao giờ chạy chương trình được phân tích.</p></section>
 <section class="workbench">
@@ -163,12 +164,12 @@ $ pmd run
 
 <section>
 <h2>Máy chủ MCP tích hợp (<code>pmd mcp</code>)</h2>
-<p>Máy chủ stdio JSON-RPC 2.0 không phụ thuộc, cung cấp cho AI agent tự chủ 11 công cụ native — lắp ráp và xác minh, kiểm thử vi phân, autotuning, biên dịch AOT, tracing, liên kết module, chẩn đoán kèm gợi ý sửa lỗi, decompile/inspect, intrinsic CAS và báo cáo lỗi có xác nhận — cùng 14 tài nguyên nhúng (<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>) Xem <a href="/vi/mcp/">trang MCP</a> và <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
+<p>Máy chủ stdio JSON-RPC 2.0 không phụ thuộc, cung cấp cho AI agent tự chủ 16 công cụ native — lắp ráp và xác minh, kiểm thử vi phân, autotuning, biên dịch AOT, tracing, liên kết module, chẩn đoán kèm gợi ý sửa lỗi, decompile/inspect, intrinsic CAS và báo cáo lỗi có xác nhận — cùng 14 tài nguyên nhúng (<code>pmd://spec/*</code>, <code>pmd://stdlib/*</code>) Xem <a href="/vi/mcp/">trang MCP</a> và <a href="/.well-known/mcp.json">.well-known/mcp.json</a>.</p>
 </section>
 
 <section>
 <h2>Từ engine dạng cột tới ngôn ngữ đa dụng</h2>
-<p>Pmd 1.0.3 mang đầy đủ tính năng: ISA đóng băng 112 opcode, control flow và hàm có cấu trúc, sở hữu region, liên kết module đã xác minh, I/O hệ điều hành có giới hạn capability, channel và worker task, FFI C-ABI và shared library, 11 module stdlib, bốn backend native không LLVM và máy chủ MCP. Những gì còn thiếu để thay thế Rust/Go một cách thuyết phục — package manager, WASI, arity hàm rộng hơn, stdlib dày hơn, công cụ LSP/debugger và benchmark chạy lại độc lập — được theo dõi công khai trên <a href="/vi/roadmap/">lộ trình</a>.</p>
+<p>Pmd 1.0.4 mang đầy đủ tính năng: ISA đóng băng 112 opcode, control flow và hàm có cấu trúc, sở hữu region, liên kết module đã xác minh, I/O hệ điều hành có giới hạn capability, channel và worker task, FFI C-ABI và shared library, 11 module stdlib, bốn backend native không LLVM và máy chủ MCP. Những gì còn thiếu để thay thế Rust/Go một cách thuyết phục — package manager, WASI, arity hàm rộng hơn, stdlib dày hơn, công cụ LSP/debugger và benchmark chạy lại độc lập — được theo dõi công khai trên <a href="/vi/roadmap/">lộ trình</a>.</p>
 <div class="cta"><a class="btn" href="/vi/roadmap/">Xem lộ trình</a><a class="btn ghost" href="/vi/about/">Giới thiệu về Pmd</a></div>
 </section>
 
@@ -178,7 +179,7 @@ $ pmd run
 <details><summary>Pmd xác minh an toàn bộ nhớ ngang Rust trong ~5,8 ns mỗi lệnh bằng cách nào?</summary><p>Mỗi arena mang một vé phiên bản. Đọc chia sẻ dùng <code>ReadLease</code>; muốn sửa đổi tại chỗ cần <code>AffineConsume</code>, lệnh này nâng phiên bản lên. Một lệnh sau đó cầm vé đã cũ sẽ bị từ chối trong O(1) chỉ sau một lần duyệt xuôi — không cần bộ giải borrow-checker chạy nhiều giây. (Số liệu tham chiếu.)</p></details>
 <details><summary>Nếu con người không viết .pd bằng tay, đội ngũ debug hệ thống Pmd ra sao?</summary><p>Con người đặt luật ngay từ đầu — schema dữ liệu (<code>ArenaDescriptor</code>), công tắc quyền (<code>CapabilityMask</code>) và kiểm tra nghiệm thu (<code>AssertContract</code>) — trong khi AI tái tạo lại file nhị phân đã xác minh. <code>pmd decompile</code> biến mọi file <code>.pd</code> trở lại thành văn bản <code>.pds</code> đọc được, và <code>pmd trace</code> in chính xác min, max, tổng và số lượng NaN ở từng bước.</p></details>
 <details><summary>Vì sao toolchain Pmd viết bằng Rust nếu Pmd sinh ra để thay thế ngôn ngữ văn bản?</summary><p>Mọi ngôn ngữ mới đều cần một ngôn ngữ chủ để bootstrap — trình biên dịch C đầu tiên viết bằng assembly, trình biên dịch Rust đầu tiên viết bằng OCaml. Verifier, engine và trình biên dịch ELF64 của Pmd là Rust không phụ thuộc, đặt dưới <code>#![forbid(unsafe_code)]</code>. Một khi file <code>pmd</code> độc lập đã được cài đặt, người dùng và agent build và chạy chương trình <code>.pd</code> mà không cần rustc, Cargo hay LLVM.</p></details>
-<details><summary>Pmd có thể thay thế Rust và Go cho phần mềm backend và hệ thống không?</summary><p>Đó là mục tiêu đã tuyên bố, và nền tảng 1.0.3 đã bao phủ control flow, ownership, I/O hệ điều hành, concurrency, FFI và bốn backend native. Những khoảng trống thực sự — quản lý package, WASI, arity &gt; 4, độ rộng stdlib, công cụ editor và benchmark đo lại độc lập — được liệt kê trên <a href="/vi/roadmap/">lộ trình</a>. Pmd 1.0.3 chưa tuyên bố ngang hàng.</p></details>
+<details><summary>Pmd có thể thay thế Rust và Go cho phần mềm backend và hệ thống không?</summary><p>Đó là mục tiêu đã tuyên bố, và nền tảng 1.0.4 đã bao phủ control flow, ownership, I/O hệ điều hành, concurrency, FFI và bốn backend native. Những khoảng trống thực sự — quản lý package, WASI, arity &gt; 4, độ rộng stdlib, công cụ editor và benchmark đo lại độc lập — được liệt kê trên <a href="/vi/roadmap/">lộ trình</a>. Pmd 1.0.4 chưa tuyên bố ngang hàng.</p></details>
 <details><summary>Định dạng .pd có ổn định qua các phiên bản Pmd không?</summary><p>Có. Định dạng v1.0 — magic, header, bố cục frame, toàn bộ 112 opcode, capability bit và trap code — được đóng băng vĩnh viễn cho mọi bản v1.x. Bản minor chỉ được thêm opcode, proof kind hoặc capability bit chưa từng được gán, và phải tăng byte minor version. Mọi thay đổi không tương thích đều cần major version 2.</p></details>
 </section>
 
@@ -189,6 +190,6 @@ $ pmd run
 <div><h4>Dự án</h4><ul><li><a href="/vi/roadmap/">Lộ trình</a></li><li><a href="/vi/changelog/">Thay đổi</a></li><li><a href="/vi/benchmark/">Benchmark</a></li><li><a href="/vi/whitepaper/">Sách trắng</a></li><li><a href="/vi/about/">Giấy phép &amp; ghi công</a></li></ul></div>
 <div><h4>Liên hệ</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Mã nguồn</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. Các số liệu benchmark trên trang này là số liệu tham chiếu, chưa được chạy lại độc lập cho bản phát hành này. Liên hệ: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

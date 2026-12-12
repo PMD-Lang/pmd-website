@@ -19,15 +19,15 @@
  },
  {
   "t": "CLI Reference — pmd",
-  "d": "Complete reference for the pmd command line: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version.",
+  "d": "Complete reference for the pmd command line: new, check, link, build, run, autotune, trace, inspect, decompile, report-issue, version, certify, verify-cert, record, replay.",
   "u": "/cli/",
-  "k": "cli pmd new check build run trace"
+  "k": "cli pmd new check build run trace certify verify-cert record replay"
  },
  {
   "t": "MCP Server — pmd mcp",
-  "d": "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 11 tools and 14 embedded resources for AI agents.",
+  "d": "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 16 tools and 14 embedded resources for AI agents.",
   "u": "/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
  },
  {
   "t": "Standard Library — 11 Modules",
@@ -37,7 +37,7 @@
  },
  {
   "t": "Install Pmd",
-  "d": "Install Pmd 1.0.3 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
+  "d": "Install Pmd 1.0.4 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
   "u": "/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
@@ -67,7 +67,7 @@
  },
  {
   "t": "Changelog",
-  "d": "Pmd changelog: 1.0.3 first public release.",
+  "d": "Pmd changelog: 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
   "u": "/changelog/",
   "k": "changelog release history"
  },

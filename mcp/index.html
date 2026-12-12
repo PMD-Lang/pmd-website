@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP Server — pmd mcp — Pmd (.pd)</title>
-<meta name="description" content="pmd mcp: a stdio JSON-RPC 2.0 MCP server with 12 tools and 14 embedded resources for AI agents.">
+<meta name="description" content="pmd mcp: a stdio JSON-RPC 2.0 MCP server with 16 tools and 14 embedded resources for AI agents.">
 <link rel="canonical" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="en" href="https://pmdlang.com/mcp/">
 <link rel="alternate" hreflang="vi" href="https://pmdlang.com/vi/mcp/">
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pmd (.pd)">
 <meta property="og:title" content="MCP Server — pmd mcp — Pmd (.pd)">
-<meta property="og:description" content="pmd mcp: a stdio JSON-RPC 2.0 MCP server with 12 tools and 14 embedded resources for AI agents.">
+<meta property="og:description" content="pmd mcp: a stdio JSON-RPC 2.0 MCP server with 16 tools and 14 embedded resources for AI agents.">
 <meta property="og:url" content="https://pmdlang.com/mcp/">
 <meta property="og:image" content="https://pmdlang.com/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.3</small></a>
+<a class="brand" href="/"><img src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="32" height="32">Pmd <small>.pd · v1.0.4</small></a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main"><a href="/">Home</a>
 <a href="/spec/">Spec</a>
@@ -71,10 +71,11 @@
 <main id="main"><div class="wrap">
 
 <h1>MCP server — <code>pmd mcp</code></h1>
+<section class="card"><h2>Pmd 1.0.4 — MCP: 16 tools, proof certificates, deterministic replay</h2><p>The MCP server now exposes <strong>16 tools</strong> — the previous 12 (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) plus <code>certify</code> (issue a JSON proof certificate: fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal), <code>verify_cert</code> (independently re-verify and recompute every field; tampering, a different program, or raised limits are invalid), <code>record</code> (hash-chained recording of every clock/random/file/FFI/print effect, including handlers via <code>--call</code>) and <code>replay</code> (deterministic re-run from recorded outputs — no clock/RNG reads, no file access, no FFI calls; divergence is an error). Honest limits: a certificate is not a cryptographic signature (no key — anyone can certify a program that truly verifies, but it cannot validate for a different program, capability set, or limits); record/replay run in the interpreter only, not in native binaries; recordings contain effect data, so treat them as sensitive.</p></section>
 <section class="card"><h2>Pmd 1.0.3 — MCP: 12 tools, structured diagnostics, llms/AGENTS</h2><p>The MCP server now exposes <strong>12 tools</strong> (<code>check</code>, <code>run</code>, <code>inspect</code>, <code>fmt</code>, <code>decompile</code>, <code>new</code>, <code>benchmark</code>, <code>explain</code>, <code>repair</code>, <code>audit</code>, <code>diff</code>, <code>budget</code>) with structured diagnostics (stable error code, frame/line position, fix hint), plus <code>llms.txt</code>, <code>llms-full.txt</code>, <code>AGENTS.md</code>, and runnable <code>examples/agent/</code> programs for AI agents.</p></section>
 <section class="card"><p><strong>Pmd 1.0.3 — agent analysis tools:</strong> <code>pmd repair</code> turns a broken program into a structured diagnostic plus machine-readable patches, applying safe fixes (missing capability, unambiguous opcode/capability typo) in a loop until it verifies; <code>pmd audit</code> reports declared vs used capabilities and every effect site with an allow/deny policy verdict for CI; <code>pmd diff</code> compares two programs by canonical SHA-256 fingerprint (comments and SSA renames are invisible) with opcode/capability/signature changes and behavior-risk flags; <code>pmd budget</code> estimates executed frames (constant loops folded), call depth/calls, and arena memory against caller budgets. All four are also MCP tools (12 total), support <code>--json</code>, use CI exit codes, and never execute the analyzed program.</p></section>
 
-<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">12 tools</span> <span class="badge">resources</span></p>
+<p><span class="badge">stdio JSON-RPC 2.0</span> <span class="badge">16 tools</span> <span class="badge">resources</span></p>
 <p><code>pmd mcp</code> is a zero-dependency stdio MCP server that plugs straight into AI agent clients (Claude Code, Cursor, MCP-compatible harnesses). Agents assemble, verify, test, autotune and compile <code>.pd</code> programs without leaving the conversation — and every operation goes through the same O(N) verifier as the CLI. The server manifest is published at <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
 <h2>Configuration</h2>
 <pre><code>{
@@ -87,7 +88,7 @@
   }
 }</code></pre>
 <div class="notice"><b>Note:</b> <code>pmd mcp</code> has no <code>--help</code> flag — it is a stdio server and blocks waiting on stdin. Configure it in an MCP client; do not run it bare in a terminal.</div>
-<h2>The 12 tools</h2>
+<h2>The 16 tools</h2>
 <table>
 <tr><th>Tool</th><th>What it does</th></tr>
 <tr><td><code>check</code></td><td>Assemble and verify a program; frame count, capabilities, function signatures.</td></tr>
@@ -102,6 +103,10 @@
 <tr><td><code>audit</code></td><td>Capability audit: declared vs used, effect sites, allow/deny policy verdict.</td></tr>
 <tr><td><code>diff</code></td><td>Semantic diff by canonical SHA-256 fingerprint, with behavior-risk flags.</td></tr>
 <tr><td><code>budget</code></td><td>Static budget estimate: executed frames, call depth/calls, arena memory vs caller budgets.</td></tr>
+<tr><td><code>certify</code></td><td>Issue a JSON proof certificate for a verified program: canonical fingerprint, SHA-256 of the .pd, declared vs used capabilities, effect sites, limits, verifier version, digest seal (default out: <code>&lt;file&gt;.cert.json</code>). Not a cryptographic signature — there is no key, so anyone can certify a program that truly verifies.</td></tr>
+<tr><td><code>verify_cert</code></td><td>Independently check a certificate: re-verify the program and recompute every field. Tampering, a different program, a different capability set, or raised limits are invalid and exit 1.</td></tr>
+<tr><td><code>record</code></td><td>Run in the interpreter recording every clock/random/file/FFI/print effect into a hash-chained recording (default out: <code>&lt;file&gt;.recording.json</code>); <code>--call FN --arg S ...</code> records one handler/function call. Recordings contain effect data — treat them as sensitive.</td></tr>
+<tr><td><code>replay</code></td><td>Deterministic replay from a recording: recorded effect outputs are fed back without reading the clock/RNG, touching files, or calling FFI; divergence exits 1. Interpreter-only — native binaries do not record/replay.</td></tr>
 </table>
 <h2>Embedded resources </h2>
 <ul>
@@ -128,6 +133,6 @@
 <div><h4>Project</h4><ul><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/about/">License &amp; attribution</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></li></ul></div>
 <div><h4>Source</h4><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/.well-known/mcp.json">.well-known/mcp.json</a></li></ul></div>
-</div><hr><p>Pmd 1.0.3 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
+</div><hr><p>Pmd 1.0.4 — Pmd Language. Benchmark figures were measured on 2026-12-12; see the Benchmarks page. Contact: <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a>.</p></div></footer>
 </body>
 </html>

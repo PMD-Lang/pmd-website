@@ -13,7 +13,7 @@
 **Pmd é uma linguagem de programação binária projetada para agentes de IA escreverem, verificarem e executarem.** Os programas são grafos de quadros de instruções fixos de 16 bytes. Um verificador estático confere estrutura, limites, tipos, limites de chamadas e permissões de capacidade antes da execução, e a forma de montagem simbólica (`.pds`) mantém os programas legíveis para humanos e agentes.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.3](https://img.shields.io/badge/Version-1.0.3-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.4](https://img.shields.io/badge/Version-1.0.4-informational.svg)](./CHANGELOG.md)
 [![Spec: 112 opcodes](https://img.shields.io/badge/Spec-112%20opcodes-success.svg)](./SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -30,9 +30,11 @@
 
 **Pmd 1.0.3 — ferramentas de análise para agentes:** `pmd repair` transforma um programa quebrado em diagnóstico estruturado mais patches legíveis por máquina, aplicando correções seguras (capability ausente, erro de digitação inequívoco de opcode/capability) em loop até verificar; `pmd audit` relata capabilities declaradas versus realmente usadas e cada local de efeito, com veredito de política allow/deny para CI; `pmd diff` compara dois programas por impressão digital SHA-256 canónica (comentários e renomeações SSA invisíveis), com mudanças de opcode/capability/assinatura e sinalizadores de risco de comportamento; `pmd budget` estima frames executados (loops constantes dobrados), profundidade/número de chamadas e memória de arena em relação aos orçamentos do chamador. As quatro também são ferramentas MCP (12 no total), suportam `--json` e códigos de saída para CI, e nunca executam o programa analisado.
 
+**Pmd 1.0.4 — certificados de prova e replay determinístico:** `pmd certify` emite um certificado de prova JSON para um programa verificado (fingerprint canónico, SHA-256 do .pd, capabilities declaradas vs. usadas, locais de efeitos, limites, versão do verificador, selo digest); `pmd verify-cert` verifica-o de forma independente, re-verificando o programa e recalculando cada campo — adulteração, outro programa ou limites elevados falham com exit 1. Não é uma assinatura criptográfica: sem chave, qualquer pessoa pode certificar um programa que realmente verifica, mas o certificado não valida outro programa, conjunto de capabilities ou limites. `pmd record` grava cada efeito clock/random/file/FFI/print numa gravação encadeada por hash (incluindo handlers via `--call`); `pmd replay` volta a executar com as saídas gravadas, sem ler o relógio/RNG, sem tocar em ficheiros nem chamar FFI, e sai com exit 1 em caso de divergência. O replay é só para o interpretador (binários nativos não gravam nem reproduzem) e as gravações contêm dados de efeitos: trate-as como sensíveis. Os quatro são também ferramentas MCP — 16 no total (novas: `certify`, `verify_cert`, `record`, `replay`).
+
 ## Instalação
 
-Baixe o Pmd 1.0.3 em [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): pacotes tar para Linux x86_64 e AArch64 ou o pacote Debian, verificáveis com `SHA256SUMS`.
+Baixe o Pmd 1.0.4 em [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): pacotes tar para Linux x86_64 e AArch64 ou o pacote Debian, verificáveis com `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -42,6 +44,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-A versão estável atual é 1.0.3. A especificação completa está em [SPEC.md](SPEC.md) (em inglês); esta página é um resumo.
+A versão estável atual é 1.0.4. A especificação completa está em [SPEC.md](SPEC.md) (em inglês); esta página é um resumo.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com
