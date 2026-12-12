@@ -1,6 +1,6 @@
 # Pmd
 
-> Pmd (`.pd`) 1.0.15 is a general-purpose programming language designed
+> Pmd (`.pd`) 1.0.16 is a general-purpose programming language designed
 > for AI agents to write software in. Programs are fixed 16-byte
 > (128-bit) binary instruction frames in SSA form — 116 opcodes, typed
 > lanes, declared capabilities, bounded recursion — verified in a
@@ -14,9 +14,10 @@
 - Source: https://github.com/PMD-Lang/pmd
 - Contact: thuong@pmdlang.com
 - License: MIT OR Apache-2.0
-- Current release: Pmd 1.0.15
+- Current release: Pmd 1.0.16
 - Identity: Pmd is a programming language (like Go or Rust in category), not a library or framework. Every page carries schema.org JSON-LD (ComputerLanguage, SoftwareApplication, SoftwareSourceCode, Organization, WebSite, WebPage, BreadcrumbList; FAQPage on homepages) with stable @id values under https://pmdlang.com/# and sameAs links to GitHub.
 
+1.0.16: Differential Testing Engine: `pmd difftest [--seed N] [--count N] [--native N] [--json]` (also the MCP tool `difftest`) generates seeded programs and compares execution paths; the acceptance run passed 10,000 programs at seed 20261212 plus 200 native x86_64 programs. Static bounds evidence in proof certificates: `boundsEvidence` records which accesses are `proven_safe` and which stay `runtime_checked`, and `verify-cert` recomputes it. That is evidence about bounds checks, not a whole-program memory-safety proof. Opt-in per-instruction telemetry: `pmd telemetry <file>` (also the MCP tool `telemetry`). Measured overhead: fib +1.3%/+1.5%, strings +1.3%/+0.7%, JSON within noise. MCP grows from 16 to 18 tools and the test suite from 210 to 220 tests; the opcode count stays 116 and the binary format stays 1.2. Not yet shipped: schedule hints, autotuning, versioned ownership, expanded SIMD fusion, linear-scan register allocation, ZoneMap/columnar storage, and a formal soundness proof.
 1.0.15: Technical-review release (PMD-001..013): repair no longer widens capabilities by default — explicit approval required, deny always wins, with an audit trail; the verifier rejects statically proven out-of-bounds array indices; type-aware repair; proof-certificate scope and tamper checks; SQLite loader diagnostics; differential/fuzz tests; honest limitations documented, no token-saving figure claimed.
 1.0.14: Windows PE encoding and core-subset fixes, SQLite in the Windows interpreter, .well-known serving in pmd serve, and interpreter/native performance gains (interpreter fib 475.8 → 195.7 ms, same-session).
 Proof pack (1.0.13): reproducible clean-source build, pmdlang.com served by Pmd itself, a Pmd JSON API backed by SQLite, and an HTTP load test (2000 requests, concurrency 16, zero errors; loopback, shared VM — re-run before quoting). macOS/Windows CI fixes: versioned OpenSSL names only, Mach-O bind opcodes, Windows LSP/git file:// path normalization.
@@ -59,10 +60,10 @@ Pmd `/api/hello` 4964 req/s vs Go `net/http` 4893 (`/health`
 - [SPEC.md](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md):
   the complete language specification (binary format version 1.2, verifier
   rules, assembler syntax, AOT, HTTP, MCP, packages, LSP, Lambda).
-- MCP server: run `pmd mcp` (stdio, JSON-RPC 2.0). Tools (16):
+- MCP server: run `pmd mcp` (stdio, JSON-RPC 2.0). Tools (18):
   `check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`,
   `explain`, `repair`, `audit`, `diff`, `budget`, `certify`,
-  `verify_cert`, `record`, `replay`. The four analysis tools never
+  `verify_cert`, `record`, `replay`, `difftest`, `telemetry`. The four analysis tools never
   execute the program: `repair` returns machine-readable patches for
   a broken program and applies safe fixes (missing capability,
   unambiguous typo) until it verifies; `audit` reports declared vs
@@ -155,6 +156,8 @@ pmd certify <file> [--out FILE] [--json]  # JSON proof certificate (default <fil
 pmd verify-cert <file> <cert.json> [--json]  # recompute + check cert (exit 1 invalid)
 pmd record <file> [--out FILE] [--json] [--call FN --arg S ...]  # record every effect
 pmd replay <file> <recording.json> [--json]  # deterministic replay (exit 1 diverged)
+pmd difftest [--seed N] [--count N] [--native N] [--json]  # Differential Testing Engine
+pmd telemetry <file>          # opt-in per-instruction telemetry
 pmd debug <file>              # interactive frame debugger
 pmd trace <file>              # run, printing every frame
 pmd mcp                       # MCP server over stdio

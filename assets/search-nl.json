@@ -3,11 +3,11 @@
   "t": "Pmd (.pd) — Een binaire programmeertaal van 128 bit voor AI-agents",
   "d": "AI-agents sturen vaste binaire instructies van 16 bytes in SSA-vorm uit — getypeerde lanes, gedeclareerde capabilities, begrensde recursie — statisch geverifieerd vóór uitvoering, daarna gedraaid in een interpreter of gecompileerd tot zelfstandige Linux-executables.",
   "u": "/nl/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.15 whats new agent harness"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.16 whats new agent harness difftest telemetry 220 tests"
  },
  {
   "t": "Binaire Pmd-specificatie — binair formaat versie 1.2",
-  "d": "Samenvatting van de huidige Pmd-specificatie: PMDC-magic, header van 64 bytes, SSA-frames van 16 bytes, getypeerde lanes, capabilities, verifier, limieten, MCP met 16 tools, bewijscertificaten en deterministische replay.",
+  "d": "Samenvatting van de huidige Pmd-specificatie: PMDC-magic, header van 64 bytes, SSA-frames van 16 bytes, getypeerde lanes, capabilities, verifier, limieten, MCP met 18 tools, bewijscertificaten en deterministische replay.",
   "u": "/nl/spec/",
   "k": "spec binary format PMDC frame verifier capabilities"
  },
@@ -21,13 +21,13 @@
   "t": "CLI-referentie — pmd",
   "d": "De zelfstandige pmd-toolchain heeft na installatie geen Cargo of rustc nodig. Commando's die een programma uitvoeren verifiëren het eerst; fouten dragen een stabiele diagnostische code, frame-/regelpositie en een reparatiehint, met --json waar ondersteund.",
   "u": "/nl/cli/",
-  "k": "cli pmd new check run build serve mcp lsp certify replay"
+  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry"
  },
  {
   "t": "MCP-server — pmd mcp",
-  "d": "pmd mcp: een stdio JSON-RPC 2.0 MCP-server met 16 tools en 14 ingebedde resources voor AI-agents.",
+  "d": "pmd mcp: een stdio JSON-RPC 2.0 MCP-server met 18 tools en 14 ingebedde resources voor AI-agents.",
   "u": "/nl/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry boundsEvidence"
  },
  {
   "t": "Standaardbibliotheek — ingebouwde opcodes",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Installeer Pmd",
-  "d": "Installeer Pmd 1.0.15 op Ubuntu/Debian met het .deb-pakket, de Linux-tarball, install.sh of cargo — plus een webservervoorbeeld en de roadmap voor de apt-repository.",
+  "d": "Installeer Pmd 1.0.16 op Ubuntu/Debian met het .deb-pakket, de Linux-tarball, install.sh of cargo — plus een webservervoorbeeld en de roadmap voor de apt-repository.",
   "u": "/nl/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Websites bouwen en deployen met Pmd",
-  "d": "Pmd Web in Pmd 1.0.15: pmd new --web genereert een websiteproject, pmd serve/dev draait een mini-framework in .pds met statische bestanden, /health en een JSON-API — plus VPS-deployment en eerlijke grenzen.",
+  "d": "Pmd Web in Pmd 1.0.16: pmd new --web genereert een websiteproject, pmd serve/dev draait een mini-framework in .pds met statische bestanden, /health en een JSON-API — plus VPS-deployment en eerlijke grenzen.",
   "u": "/nl/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "Benchmarks",
-  "d": "Pmd 1.0.15 benchmarks: tabel tussen talen tegen Rust, Go, C, C++, Java, Zig, Node, Deno, Bun en Python, HTTP Pmd tegen Go, methode en kanttekeningen.",
+  "d": "Pmd 1.0.16 benchmarks: tabel tussen talen tegen Rust, Go, C, C++, Java, Zig, Node, Deno, Bun en Python, HTTP Pmd tegen Go, methode en kanttekeningen.",
   "u": "/nl/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.15 1.0.11 agent harness fair vector fib strings json small arrays"
+  "k": "benchmark performance cross-language http 1.0.16 1.0.11 agent harness fair vector fib strings json small arrays"
  },
  {
   "t": "Roadmap",
-  "d": "Pmd 1.0.15 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.",
+  "d": "Pmd 1.0.16 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.",
   "u": "/nl/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Pmd-changelog: 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks in 11 talen + optimalisaties; 1.0.4 proof-certificaten + deterministische replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 analysetools voor agents; 1.0.2 benchmarks + AI-ondersteuning.",
+  "d": "Pmd-changelog: 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks in 11 talen + optimalisaties; 1.0.4 proof-certificaten + deterministische replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 analysetools voor agents; 1.0.2 benchmarks + AI-ondersteuning.",
   "u": "/nl/changelog/",
-  "k": "changelog release history 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11"
+  "k": "changelog release history 1.0.16 1.0.16 1.0.14 1.0.13 1.0.12 1.0.11"
  },
  {
   "t": "Whitepaper — eerste principes van een binaire taal voor AI-agents",

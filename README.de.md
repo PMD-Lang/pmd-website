@@ -13,7 +13,9 @@
 **Pmd ist eine binäre Programmiersprache, die dafür entworfen wurde, dass KI-Agenten in ihr Software schreiben, verifizieren und ausführen.** Programme sind Graphen aus festen 16-Byte-Befehlsrahmen. Ein statischer Verifizierer prüft vor jeder Ausführung Struktur, Grenzen, Typen, Aufruflimits und Fähigkeitsrechte, und die symbolische Assemblerform (`.pds`) hält Programme für Menschen und Agenten gleichermaßen lesbar.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.15](https://img.shields.io/badge/Version-1.0.15-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.16](https://img.shields.io/badge/Version-1.0.16-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.16:** Differential Testing Engine: `pmd difftest [--seed N] [--count N] [--native N] [--json]` (auch das MCP-Tool `difftest`) erzeugt Programme per Seed und vergleicht Ausführungspfade; der Abnahmelauf bestand 10,000 Programme mit Seed 20261212 plus 200 native x86_64-Programme. Statische Bounds-Evidenz in Proof-Zertifikaten: `boundsEvidence` hält fest, welche Zugriffe `proven_safe` sind und welche `runtime_checked` bleiben, und `verify-cert` rechnet es nach. Das ist Evidenz über Bounds-Prüfungen, kein Beweis der Speichersicherheit des ganzen Programms. Opt-in-Telemetry pro Instruktion: `pmd telemetry <file>` (auch das MCP-Tool `telemetry`). Gemessener Overhead: fib +1.3%/+1.5%, strings +1.3%/+0.7%, JSON innerhalb des Rauschens. MCP wächst von 16 auf 18 Tools, die Testsuite von 210 auf 220 Tests; die Opcode-Zahl bleibt 116 und das Binärformat bleibt 1.2.
 
 **Pmd 1.0.15:** Technical-Review-Release (PMD-001..013): repair erweitert Capabilities nicht mehr standardmäßig — ausdrückliche Freigabe nötig, deny gewinnt immer, mit Audit-Trail; der Verifier lehnt statisch beweisbar außerhalb liegende Array-Indizes ab; typbewusste repair; Scope und Manipulationsprüfung der Proof Certificates; SQLite-Loader-Diagnostik; Differential-/Fuzz-Tests; Grenzen ehrlich dokumentiert, keine Token-Ersparnis behauptet.
 
@@ -30,7 +32,7 @@
 - AWS-Lambda-Custom-Runtime, Paketmanager, MCP- und LSP-Server, Formatierer und Rahmen-Debugger
 - Keine externen Crates; zum Bauen genügt Cargo
 
-**Benchmarks und KI-Unterstützung (1.0.6):** dieselben Workloads in 11 Sprachen gemessen (Pmd Interpreter/nativ, Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python; best of 5 inklusive Startzeit, Startzeile best of 20, Ausgaben auf Gleichheit geprüft; Methode, Tabellen und Grenzen vollständig in `benchmarks/RESULTS.md`, reproduzierbar mit `python3 benchmarks/bench.py`). Diese Messung lief auf einem anderen, stärker ausgelasteten geteilten Host (AMD EPYC 9D64) als die 1.0.6-Aufzeichnung, daher sind absolute Zahlen zwischen Releases nicht direkt vergleichbar; `benchmarks/RESULTS.md` enthält auch Vorher/Nachher-Messungen derselben Sitzung. Unterschiede unter ~20% sind Gleichstand. Pmd nativ ist am schnellsten bei Vektor (7.5 ms), Start (0.6 ms) und Array-Scan (1.3 ms) und gleichauf mit Zig bei Datei schreiben+lesen (93.6 gegenüber 94.0 ms); fib (8.0 ms) verliert gegen C/C++/Zig/Rust/Go und schlägt Bun/Java/Node/Deno/Python; Strings (18.8 ms) verlieren gegen Go/C/Zig/Bun und schlagen Rust/C++/Java/Node/Deno/Python; JSON (201.5 ms) schlägt Go/Zig/Java/Node/Deno/Python und verliert gegen Bun sowie die handgeschriebenen Rust-/C-/C++-Parser (nicht gleichwertig — siehe RESULTS.md); Arrays (7.1 ms) verlieren gegen Rust/Go/C/Zig. HTTP über eine keep-alive-Verbindung: Pmd `/api/hello` 4964 req/s gegenüber Go `net/http` 4893 (`/health` 5790 gegenüber 4996, `/` 3713 gegenüber 4649). Der Verifier prüfte ein Programm mit 100k Frames in 171.4 ms. Der MCP-Server bietet **16 Tools** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`) mit strukturierter Diagnose (stabiler Fehlercode, Frame-/Zeilenposition, Korrekturhinweis) plus `llms.txt`, `llms-full.txt`, `AGENTS.md` und lauffähige `examples/agent/`-Programme für KI-Agenten.
+**Benchmarks und KI-Unterstützung (1.0.6):** dieselben Workloads in 11 Sprachen gemessen (Pmd Interpreter/nativ, Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python; best of 5 inklusive Startzeit, Startzeile best of 20, Ausgaben auf Gleichheit geprüft; Methode, Tabellen und Grenzen vollständig in `benchmarks/RESULTS.md`, reproduzierbar mit `python3 benchmarks/bench.py`). Diese Messung lief auf einem anderen, stärker ausgelasteten geteilten Host (AMD EPYC 9D64) als die 1.0.6-Aufzeichnung, daher sind absolute Zahlen zwischen Releases nicht direkt vergleichbar; `benchmarks/RESULTS.md` enthält auch Vorher/Nachher-Messungen derselben Sitzung. Unterschiede unter ~20% sind Gleichstand. Pmd nativ ist am schnellsten bei Vektor (7.5 ms), Start (0.6 ms) und Array-Scan (1.3 ms) und gleichauf mit Zig bei Datei schreiben+lesen (93.6 gegenüber 94.0 ms); fib (8.0 ms) verliert gegen C/C++/Zig/Rust/Go und schlägt Bun/Java/Node/Deno/Python; Strings (18.8 ms) verlieren gegen Go/C/Zig/Bun und schlagen Rust/C++/Java/Node/Deno/Python; JSON (201.5 ms) schlägt Go/Zig/Java/Node/Deno/Python und verliert gegen Bun sowie die handgeschriebenen Rust-/C-/C++-Parser (nicht gleichwertig — siehe RESULTS.md); Arrays (7.1 ms) verlieren gegen Rust/Go/C/Zig. HTTP über eine keep-alive-Verbindung: Pmd `/api/hello` 4964 req/s gegenüber Go `net/http` 4893 (`/health` 5790 gegenüber 4996, `/` 3713 gegenüber 4649). Der Verifier prüfte ein Programm mit 100k Frames in 171.4 ms. Der MCP-Server bietet **18 Tools** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`) mit strukturierter Diagnose (stabiler Fehlercode, Frame-/Zeilenposition, Korrekturhinweis) plus `llms.txt`, `llms-full.txt`, `AGENTS.md` und lauffähige `examples/agent/`-Programme für KI-Agenten.
 
 | Workload | Pmd interp | Pmd native | Rust -O | Go | C -O2 | C++ -O2 | Java | Zig | Node | Deno | Bun | Python |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -55,7 +57,7 @@
 
 ## Installation
 
-Laden Sie Pmd 1.0.15 von den [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) herunter: Tarballs für Linux x86_64 und AArch64 oder das Debian-Paket, prüfbar über `SHA256SUMS`.
+Laden Sie Pmd 1.0.16 von den [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) herunter: Tarballs für Linux x86_64 und AArch64 oder das Debian-Paket, prüfbar über `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -65,6 +67,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-Die aktuelle stabile Version ist 1.0.15. Die vollständige Spezifikation steht in [SPEC.md](SPEC.md) (Englisch); diese Seite ist eine Zusammenfassung.
+Die aktuelle stabile Version ist 1.0.16. Die vollständige Spezifikation steht in [SPEC.md](SPEC.md) (Englisch); diese Seite ist eine Zusammenfassung.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

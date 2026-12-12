@@ -40,19 +40,19 @@ def opcode_table():
 def main():
     isa = ISA.replace("<!--OPCODES-->", opcode_table())
     B.add("en", "index", "Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents",
-          "Pmd (.pd) 1.0.15: fixed 16-byte SSA binary instructions, typed lanes, declared capabilities, static verification, interpreter and native Linux AOT, MCP server with 16 tools.",
+          "Pmd (.pd) 1.0.16: fixed 16-byte SSA binary instructions, typed lanes, declared capabilities, static verification, interpreter and native Linux AOT, MCP server with 18 tools.",
           HOME, "pmd binary language ai agents 128-bit opcode verifier")
     B.add("en", "spec", 'Pmd Binary Specification — .pd Format v1.2',
-          'Summary of the current Pmd specification: PMDC magic, 64-byte header, 16-byte SSA frames, typed lanes, capabilities, verifier, limits, MCP 16 tools, proof certificates and deterministic replay.',
+          'Summary of the current Pmd specification: PMDC magic, 64-byte header, 16-byte SSA frames, typed lanes, capabilities, verifier, limits, MCP 18 tools, proof certificates and deterministic replay.',
           SPEC, 'spec binary format PMDC frame verifier capabilities')
     B.add("en", "isa", 'ISA Reference Card — 116 Opcodes',
           'Complete 116-opcode reference for Pmd (.pd) format v1.2: constants and functions, arithmetic, strings, arrays, JSON, stdlib effects, closures, globals, result and FFI, with required capabilities.',
           isa, "isa opcode reference card 116")
     B.add("en", "cli", "CLI Reference — pmd",
-          "Complete reference for the pmd command line: new, check, run, build, serve, inspect, decompile, fmt, install, repair, audit, diff, budget, certify, verify-cert, record, replay, debug, trace, mcp, lsp.",
+          "Complete reference for the pmd command line: new, check, run, build, serve, inspect, decompile, fmt, install, repair, audit, diff, budget, certify, verify-cert, record, replay, difftest, telemetry, debug, trace, mcp, lsp.",
           CLI, "cli pmd new check build run trace")
     B.add("en", "mcp", "MCP Server — pmd mcp",
-          "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 16 tools and 14 embedded resources for AI agents.",
+          "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 18 tools and 14 embedded resources for AI agents.",
           MCP, "mcp server pmd mcp tools json-rpc")
     B.add("en", "stdlib", 'Standard Library — Built-in Opcodes',
           'The Pmd standard library as built into the 116-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.',
@@ -61,14 +61,14 @@ def main():
           "Install the Pmd (.pd) toolchain: build from source today, or the one-line installer after the first release.",
           INSTALL, "install download pmd install.sh")
     B.add("en", "benchmark", "Benchmarks",
-          "Pmd 1.0.15 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
-          BENCHMARK, "benchmark performance cross-language http 1.0.15 1.0.11 agent harness fair vector")
+          "Pmd 1.0.16 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
+          BENCHMARK, "benchmark performance cross-language http 1.0.16 1.0.11 agent harness fair vector")
     B.add("en", "roadmap", "Roadmap",
-          'Pmd 1.0.15 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.',
+          'Pmd 1.0.16 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.',
           ROADMAP, "roadmap milestones phases")
     B.add("en", "changelog", "Changelog",
-          "Pmd changelog: 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
-          CHANGELOG, "changelog release history 1.0.15 1.0.11")
+          "Pmd changelog: 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
+          CHANGELOG, "changelog release history 1.0.16 1.0.16 1.0.11")
     B.add("en", "whitepaper", "Whitepaper — First Principles of a Binary Language for AI Agents",
           'First principles of Pmd (.pd): fixed 16-byte SSA frames, static verification, declared capabilities, bounded deterministic execution, proof certificates and replay, with measured 1.0.6 results and honest limits.',
           WHITEPAPER, "whitepaper first principles citation")
@@ -78,7 +78,7 @@ def main():
 
     # NOTE: assets/search-*.json, llms.txt, llms-full.txt and
     # .well-known/mcp.json are curated/synchronized separately (16 MCP
-    # tools, 1.0.15) and are intentionally NOT overwritten here, so a
+    # tools, 1.0.16) and are intentionally NOT overwritten here, so a
     # rebuild cannot regress them. Web/Cloud pages are likewise kept.
 
     print(f"Built {len(B.PAGES)} English pages + robots.txt + 404.html (curated llms/mcp.json/search preserved)")
