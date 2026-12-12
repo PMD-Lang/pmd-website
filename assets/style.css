@@ -274,7 +274,9 @@ footer.site{background:linear-gradient(180deg,transparent,var(--bg2));padding:44
 .foot-brand .brand{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:700}
 .foot-brand .brand:hover{text-decoration:none}
 .foot-brand p{color:var(--muted);font-size:14.5px;max-width:340px}
-.foot-magic{font-family:var(--mono);font-size:12.5px}
+.foot-magic{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;font-family:var(--mono);font-size:12.5px;max-width:none}
+.foot-magic code{white-space:nowrap;overflow-wrap:normal}
+.foot-magic-meta{white-space:nowrap;color:var(--muted)}
 .foot-pills{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
 .foot-pill{font-family:var(--mono);font-size:12px;color:var(--accent2);background:var(--accent-soft);border:1px solid var(--accent-ring);border-radius:999px;padding:5px 11px;white-space:nowrap}
 .foot-pill:hover{text-decoration:none;border-color:var(--accent)}
