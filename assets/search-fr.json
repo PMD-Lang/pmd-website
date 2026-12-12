@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Un langage de programmation binaire 128 bits pour agents IA",
   "d": "Les agents IA émettent des instructions binaires fixes de 16 octets en forme SSA — voies typées, capabilities déclarées, récursion bornée — vérifiées statiquement avant exécution, puis exécutées dans un interpréteur ou compilées en exécutables Linux autonomes.",
   "u": "/fr/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.12 whats new agent harness"
  },
  {
   "t": "Spécification binaire Pmd — format binaire version 1.2",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Installer Pmd",
-  "d": "Installez Pmd 1.0.10 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.",
+  "d": "Installez Pmd 1.0.12 sur Ubuntu/Debian avec le paquet .deb, le tarball Linux, install.sh ou cargo — plus un exemple de serveur web et la feuille de route du dépôt apt.",
   "u": "/fr/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Créer et déployer des sites web avec Pmd",
-  "d": "Pmd Web dans Pmd 1.0.10 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.",
+  "d": "Pmd Web dans Pmd 1.0.12 : pmd new --web génère un projet de site, pmd serve/dev lance un mini-framework .pds avec fichiers statiques, /health et API JSON — plus le déploiement VPS et les limites honnêtes.",
   "u": "/fr/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "Benchmarks",
-  "d": "Benchmarks Pmd 1.0.6 : tableau inter-langages contre Rust, Go, C, C++, Java, Zig, Node, Deno, Bun et Python, HTTP Pmd contre Go, méthode et réserves.",
+  "d": "Benchmarks Pmd 1.0.12 : tableau inter-langages contre Rust, Go, C, C++, Java, Zig, Node, Deno, Bun et Python, HTTP Pmd contre Go, méthode et réserves.",
   "u": "/fr/benchmark/",
-  "k": "benchmark performance cross-language http"
+  "k": "benchmark performance cross-language http 1.0.12 1.0.11 agent harness fair vector fib strings json small arrays"
  },
  {
   "t": "Feuille de route",
-  "d": "Pmd 1.0.10 livre l'ensemble de fonctions ci-dessous. Le travail à venir est profondeur et portée, dans cet ordre — rien n'est prétendu avant d'être mesuré.",
+  "d": "Pmd 1.0.12 livre l'ensemble de fonctions ci-dessous. Le travail à venir est profondeur et portée, dans cet ordre — rien n'est prétendu avant d'être mesuré.",
   "u": "/fr/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Journal des modifications Pmd : 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks 11 langages + optimisations; 1.0.4 certificats de preuve + replay déterministe (certify, verify-cert, record, replay ; MCP 16 outils) ; 1.0.3 outils d'analyse pour agents ; 1.0.2 benchmarks + support IA.",
+  "d": "Journal des modifications Pmd : 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks 11 langages + optimisations; 1.0.4 certificats de preuve + replay déterministe (certify, verify-cert, record, replay ; MCP 16 outils) ; 1.0.3 outils d'analyse pour agents ; 1.0.2 benchmarks + support IA.",
   "u": "/fr/changelog/",
-  "k": "changelog release history"
+  "k": "changelog release history 1.0.12 1.0.11"
  },
  {
   "t": "Livre blanc — principes premiers d'un langage binaire pour agents IA",

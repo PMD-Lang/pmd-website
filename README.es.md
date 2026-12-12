@@ -13,7 +13,9 @@
 **Pmd es un lenguaje de programación binario diseñado para que los agentes de IA lo escriban, lo verifiquen y lo ejecuten.** Los programas son grafos de marcos de instrucciones fijos de 16 bytes. Un verificador estático comprueba la estructura, los límites, los tipos, los límites de llamadas y los permisos de capacidad antes de ejecutar, y la forma de ensamblador simbólico (`.pds`) mantiene los programas legibles para humanos y agentes.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.10](https://img.shields.io/badge/Version-1.0.10-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.12](https://img.shields.io/badge/Version-1.0.12-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.12 / 1.0.11:** Optimizaciones de rendimiento en 1.0.12, antes/después en la misma sesión: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 añadió un agent harness; en evaluación simulada completó 50/50 tareas (simulación, no una garantía en el mundo real). Comparación vector justa de 1.0.11: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. Advertencia: best-of-9 en la misma sesión en una VM compartida ruidosa — trate las diferencias pequeñas como empates y vuelva a ejecutar en su hardware.
 [![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -51,7 +53,7 @@
 
 ## Instalación
 
-Descarga Pmd 1.0.10 desde [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): paquetes tar para Linux x86_64 y AArch64 o el paquete Debian, verificables con `SHA256SUMS`.
+Descarga Pmd 1.0.12 desde [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): paquetes tar para Linux x86_64 y AArch64 o el paquete Debian, verificables con `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -61,6 +63,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-La versión estable actual es 1.0.10. La especificación completa está en [SPEC.md](SPEC.md) (en inglés); esta página es un resumen.
+La versión estable actual es 1.0.12. La especificación completa está en [SPEC.md](SPEC.md) (en inglés); esta página es un resumen.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

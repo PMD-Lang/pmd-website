@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Un linguaggio di programmazione binario a 128 bit per agenti AI",
   "d": "Gli agenti AI emettono istruzioni binarie fisse di 16 byte in forma SSA — corsie tipizzate, capability dichiarate, ricorsione limitata — verificate staticamente prima dell'esecuzione, poi eseguite in un interprete o compilate in eseguibili Linux autonomi.",
   "u": "/it/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.12 whats new agent harness"
  },
  {
   "t": "Specifica binaria Pmd — formato binario versione 1.2",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Installa Pmd",
-  "d": "Installa Pmd 1.0.10 su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.",
+  "d": "Installa Pmd 1.0.12 su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.",
   "u": "/it/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Creare e distribuire siti web con Pmd",
-  "d": "Pmd Web in Pmd 1.0.10: pmd new --web genera un progetto web, pmd serve/dev esegue un mini framework .pds con file statici, /health e API JSON — più distribuzione su VPS e limiti onesti.",
+  "d": "Pmd Web in Pmd 1.0.12: pmd new --web genera un progetto web, pmd serve/dev esegue un mini framework .pds con file statici, /health e API JSON — più distribuzione su VPS e limiti onesti.",
   "u": "/it/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "Benchmark",
-  "d": "Benchmark Pmd 1.0.6: tabella tra linguaggi contro Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contro Go, metodo e avvertenze.",
+  "d": "Benchmark Pmd 1.0.12: tabella tra linguaggi contro Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contro Go, metodo e avvertenze.",
   "u": "/it/benchmark/",
-  "k": "benchmark performance cross-language http"
+  "k": "benchmark performance cross-language http 1.0.12 1.0.11 agent harness fair vector fib strings json small arrays"
  },
  {
   "t": "Roadmap",
-  "d": "Pmd 1.0.10 consegna l'insieme di funzioni seguente. Il lavoro avanti è profondità e portata, in quest'ordine — nulla è preteso prima di essere misurato.",
+  "d": "Pmd 1.0.12 consegna l'insieme di funzioni seguente. Il lavoro avanti è profondità e portata, in quest'ordine — nulla è preteso prima di essere misurato.",
   "u": "/it/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Changelog Pmd: 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmark in 11 linguaggi + ottimizzazioni; 1.0.4 certificati di prova + replay deterministico (certify, verify-cert, record, replay; MCP 16 strumenti); 1.0.3 strumenti di analisi per agenti; 1.0.2 benchmark + supporto IA.",
+  "d": "Changelog Pmd: 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmark in 11 linguaggi + ottimizzazioni; 1.0.4 certificati di prova + replay deterministico (certify, verify-cert, record, replay; MCP 16 strumenti); 1.0.3 strumenti di analisi per agenti; 1.0.2 benchmark + supporto IA.",
   "u": "/it/changelog/",
-  "k": "changelog release history"
+  "k": "changelog release history 1.0.12 1.0.11"
  },
  {
   "t": "Whitepaper — primi principi di un linguaggio binario per agenti AI",

@@ -1,6 +1,6 @@
 # Pmd
 
-> Pmd (`.pd`) 1.0.10 is a general-purpose programming language designed
+> Pmd (`.pd`) 1.0.12 is a general-purpose programming language designed
 > for AI agents to write software in. Programs are fixed 16-byte
 > (128-bit) binary instruction frames in SSA form — 116 opcodes, typed
 > lanes, declared capabilities, bounded recursion — verified in a
@@ -14,8 +14,12 @@
 - Source: https://github.com/PMD-Lang/pmd
 - Contact: thuong@pmdlang.com
 - License: MIT OR Apache-2.0
-- Current release: Pmd 1.0.10
+- Current release: Pmd 1.0.12
 - Identity: Pmd is a programming language (like Go or Rust in category), not a library or framework. Every page carries schema.org JSON-LD (ComputerLanguage, SoftwareApplication, SoftwareSourceCode, Organization, WebSite, WebPage, BreadcrumbList; FAQPage on homepages) with stable @id values under https://pmdlang.com/# and sameAs links to GitHub.
+
+## Performance update (1.0.12, with 1.0.11)
+
+Performance optimizations in 1.0.12, same-session before/after: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 added an agent harness; in simulated evaluation it completed 50/50 tasks (simulated, not a real-world guarantee). 1.0.11 fair vector comparison: Pmd 7.7 ms vs Rust 9.2 ms vs C 17.5 ms. Caveat: best-of-9 in the same session on a noisy shared VM — treat small differences as ties and re-run on your own hardware. The 1.0.6 cross-language table below remains the historical record and is not directly comparable.
 
 ## Performance (1.0.6 benchmarks)
 

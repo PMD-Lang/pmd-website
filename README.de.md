@@ -13,7 +13,9 @@
 **Pmd ist eine binäre Programmiersprache, die dafür entworfen wurde, dass KI-Agenten in ihr Software schreiben, verifizieren und ausführen.** Programme sind Graphen aus festen 16-Byte-Befehlsrahmen. Ein statischer Verifizierer prüft vor jeder Ausführung Struktur, Grenzen, Typen, Aufruflimits und Fähigkeitsrechte, und die symbolische Assemblerform (`.pds`) hält Programme für Menschen und Agenten gleichermaßen lesbar.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.10](https://img.shields.io/badge/Version-1.0.10-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.12](https://img.shields.io/badge/Version-1.0.12-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.12 / 1.0.11:** Performance-Optimierungen in 1.0.12, Vorher/Nachher in derselben Sitzung: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 brachte eine Agent-Harness; in simulierter Auswertung 50/50 Aufgaben abgeschlossen (Simulation, keine Garantie für die reale Welt). Fairer Vector-Vergleich in 1.0.11: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. Hinweis: Best-of-9 in derselben Sitzung auf einer lauten, geteilten VM — kleine Unterschiede als Gleichstand werten und auf eigener Hardware erneut messen.
 [![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -51,7 +53,7 @@
 
 ## Installation
 
-Laden Sie Pmd 1.0.10 von den [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) herunter: Tarballs für Linux x86_64 und AArch64 oder das Debian-Paket, prüfbar über `SHA256SUMS`.
+Laden Sie Pmd 1.0.12 von den [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) herunter: Tarballs für Linux x86_64 und AArch64 oder das Debian-Paket, prüfbar über `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -61,6 +63,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-Die aktuelle stabile Version ist 1.0.10. Die vollständige Spezifikation steht in [SPEC.md](SPEC.md) (Englisch); diese Seite ist eine Zusammenfassung.
+Die aktuelle stabile Version ist 1.0.12. Die vollständige Spezifikation steht in [SPEC.md](SPEC.md) (Englisch); diese Seite ist eine Zusammenfassung.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

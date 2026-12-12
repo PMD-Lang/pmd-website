@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "name": "pmd mcp",
-  "version": "1.0.10",
-  "description": "Pmd (.pd) 1.0.10 MCP server — 16 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record and replay .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget analysis tools never execute the analyzed program; a proof certificate is not a cryptographic signature (no key); record/replay are interpreter-only and recordings contain sensitive effect data.",
+  "version": "1.0.12",
+  "description": "Pmd (.pd) 1.0.12 MCP server — 16 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record and replay .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget analysis tools never execute the analyzed program; a proof certificate is not a cryptographic signature (no key); record/replay are interpreter-only and recordings contain sensitive effect data.",
   "transport": {
     "type": "stdio",
     "command": "pmd mcp"

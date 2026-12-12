@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Een binaire programmeertaal van 128 bit voor AI-agents",
   "d": "AI-agents sturen vaste binaire instructies van 16 bytes in SSA-vorm uit — getypeerde lanes, gedeclareerde capabilities, begrensde recursie — statisch geverifieerd vóór uitvoering, daarna gedraaid in een interpreter of gecompileerd tot zelfstandige Linux-executables.",
   "u": "/nl/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.12 whats new agent harness"
  },
  {
   "t": "Binaire Pmd-specificatie — binair formaat versie 1.2",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Installeer Pmd",
-  "d": "Installeer Pmd 1.0.10 op Ubuntu/Debian met het .deb-pakket, de Linux-tarball, install.sh of cargo — plus een webservervoorbeeld en de roadmap voor de apt-repository.",
+  "d": "Installeer Pmd 1.0.12 op Ubuntu/Debian met het .deb-pakket, de Linux-tarball, install.sh of cargo — plus een webservervoorbeeld en de roadmap voor de apt-repository.",
   "u": "/nl/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Websites bouwen en deployen met Pmd",
-  "d": "Pmd Web in Pmd 1.0.10: pmd new --web genereert een websiteproject, pmd serve/dev draait een mini-framework in .pds met statische bestanden, /health en een JSON-API — plus VPS-deployment en eerlijke grenzen.",
+  "d": "Pmd Web in Pmd 1.0.12: pmd new --web genereert een websiteproject, pmd serve/dev draait een mini-framework in .pds met statische bestanden, /health en een JSON-API — plus VPS-deployment en eerlijke grenzen.",
   "u": "/nl/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "Benchmarks",
-  "d": "Pmd 1.0.6 benchmarks: tabel tussen talen tegen Rust, Go, C, C++, Java, Zig, Node, Deno, Bun en Python, HTTP Pmd tegen Go, methode en kanttekeningen.",
+  "d": "Pmd 1.0.12 benchmarks: tabel tussen talen tegen Rust, Go, C, C++, Java, Zig, Node, Deno, Bun en Python, HTTP Pmd tegen Go, methode en kanttekeningen.",
   "u": "/nl/benchmark/",
-  "k": "benchmark performance cross-language http"
+  "k": "benchmark performance cross-language http 1.0.12 1.0.11 agent harness fair vector fib strings json small arrays"
  },
  {
   "t": "Roadmap",
-  "d": "Pmd 1.0.10 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.",
+  "d": "Pmd 1.0.12 levert de functieset hieronder. Het werk vooruit is diepte en bereik, in die volgorde — niets wordt beweerd vóór meting.",
   "u": "/nl/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Pmd-changelog: 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks in 11 talen + optimalisaties; 1.0.4 proof-certificaten + deterministische replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 analysetools voor agents; 1.0.2 benchmarks + AI-ondersteuning.",
+  "d": "Pmd-changelog: 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks in 11 talen + optimalisaties; 1.0.4 proof-certificaten + deterministische replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 analysetools voor agents; 1.0.2 benchmarks + AI-ondersteuning.",
   "u": "/nl/changelog/",
-  "k": "changelog release history"
+  "k": "changelog release history 1.0.12 1.0.11"
  },
  {
   "t": "Whitepaper — eerste principes van een binaire taal voor AI-agents",
