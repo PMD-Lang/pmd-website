@@ -3,13 +3,13 @@
   "t": "Pmd (.pd) — AI 에이전트를 위한 128비트 바이너리 프로그래밍 언어",
   "d": "AI 에이전트가 고정 16바이트 SSA 바이너리 명령을 발행합니다. 타입 레인, 선언된 capability, 제한된 재귀. 실행 전에 정적으로 검증된 뒤 인터프리터에서 실행되거나 독립 Linux 실행 파일로 컴파일됩니다.",
   "u": "/ko/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11 1.0.23 formal soundness proof checker core-soundness formalEvidence columnar zonemap 273 tests 22 tools"
  },
  {
   "t": "Pmd 바이너리 사양 — 바이너리 포맷 버전 1.2",
   "d": "현재 Pmd 사양 요약: PMDC 매직, 64바이트 헤더, 16바이트 SSA 프레임, 타입 레인, capability, 검증기, 제한, MCP 도구 20개, 증명 인증서와 결정적 리플레이.",
   "u": "/ko/spec/",
-  "k": "spec binary format PMDC frame verifier capabilities"
+  "k": "spec binary format PMDC frame verifier capabilities formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
  },
  {
   "t": "ISA 레퍼런스 카드 — 116개 옵코드",
@@ -21,13 +21,13 @@
   "t": "CLI 레퍼런스 — pmd",
   "d": "독립 pmd 툴체인은 설치 후 Cargo나 rustc가 필요 없습니다. 프로그램을 실행하는 명령은 먼저 검증하고, 실패에는 안정된 진단 코드, 프레임/줄 위치, 수정 힌트가 붙으며 지원되는 곳에서는 --json을 쓸 수 있습니다.",
   "u": "/ko/cli/",
-  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC"
+  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
  },
  {
   "t": "MCP 서버 — pmd mcp",
   "d": "pmd mcp: 20개 도구와 14개 내장 리소스를 갖춘 stdio JSON-RPC 2.0 MCP 서버(AI 에이전트용).",
   "u": "/ko/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
  },
  {
   "t": "표준 라이브러리 — 내장 옵코드",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Pmd 설치",
-  "d": "Ubuntu/Debian에 .deb 패키지, Linux tarball, install.sh 또는 cargo로 Pmd 1.0.21을 설치하세요. 웹 서버 예제와 apt 저장소 로드맵 포함.",
+  "d": "Ubuntu/Debian에 .deb 패키지, Linux tarball, install.sh 또는 cargo로 Pmd 1.0.23을 설치하세요. 웹 서버 예제와 apt 저장소 로드맵 포함.",
   "u": "/ko/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Pmd로 웹사이트 구축 및 배포",
-  "d": "Pmd 1.0.21의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.",
+  "d": "Pmd 1.0.23의 Pmd Web: pmd new --web로 사이트를 생성하고 pmd serve/dev로 .pds 미니 프레임워크(정적 파일, /health, JSON API)를 실행합니다. VPS 배포와 솔직한 한계도 안내합니다.",
   "u": "/ko/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "벤치마크",
-  "d": "Pmd 1.0.21 벤치마크: Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python과의 언어 간 표, HTTP Pmd 대 Go, 방법과 주의 사항.",
+  "d": "Pmd 1.0.23 벤치마크: Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python과의 언어 간 표, HTTP Pmd 대 Go, 방법과 주의 사항.",
   "u": "/ko/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
+  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc 1.0.23 formal soundness 92.7ms columnar"
  },
  {
   "t": "로드맵",
-  "d": "Pmd 1.0.21는 아래 기능 집합을 갖췄습니다. 앞으로의 일은 깊이와 넓이 순서입니다. 측정 전에 주장하지 않습니다.",
+  "d": "Pmd 1.0.23는 아래 기능 집합을 갖췄습니다. 앞으로의 일은 깊이와 넓이 순서입니다. 측정 전에 주장하지 않습니다.",
   "u": "/ko/roadmap/",
-  "k": "roadmap milestones"
+  "k": "roadmap milestones 1.0.23 formal soundness 92.7ms columnar"
  },
  {
   "t": "변경 로그",
-  "d": "Pmd 변경 로그: 1.0.21; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11개 언어 벤치마크와 최적화; 1.0.4 증명 인증서 + 결정적 리플레이(certify, verify-cert, record, replay; MCP 16개 도구); 1.0.3 에이전트 분석 도구; 1.0.2 벤치마크 + AI 지원.",
+  "d": "Pmd 변경 로그: 1.0.23; 1.0.22; 1.0.21; 1.0.20; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11개 언어 벤치마크와 최적화; 1.0.4 증명 인증서 + 결정적 리플레이(certify, verify-cert, record, replay; MCP 16개 도구); 1.0.3 에이전트 분석 도구; 1.0.2 벤치마크 + AI 지원.",
   "u": "/ko/changelog/",
-  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
+  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2 1.0.23 formal soundness 92.7ms columnar"
  },
  {
   "t": "백서 — AI 에이전트를 위한 바이너리 언어의 제1원칙",

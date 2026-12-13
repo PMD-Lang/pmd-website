@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "name": "pmd mcp",
-  "version": "1.0.22",
-  "description": "Pmd (.pd) 1.0.22 MCP server — 21 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record, replay, differential-test, collect per-instruction telemetry, autotune hardware schedules, report versioned memory ownership and run columnar filter+aggregate queries over JSON/SQLite rows or arena buffers for .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget/ownership analysis tools never execute the analyzed program; ownership covers main-code vec<f64> buffers only, not the whole heap; a proof certificate is not a cryptographic signature (no key) and its boundsEvidence (proven_safe vs runtime_checked) is not a whole-program memory-safety proof; record/replay are interpreter-only and recordings contain sensitive effect data; telemetry is opt-in; 1.0.20 added linear-scan register allocation on native x86_64; 1.0.21 added ZoneMap block skipping in the interpreter (bit-identical, PMD_ZONEMAP=off) with no new MCP tool (20 tools, 258 tests); 1.0.22 adds columnar execution (typed columns, validity bitmaps, zone-map block skipping, batched filter+aggregate, bit-identical sums, PMD_COLUMNAR=off row fallback; conversion cost measured, break-even ~5 queries at 1M rows) and the columnar tool (21 tools, 265 tests).",
+  "version": "1.0.23",
+  "description": "Pmd (.pd) 1.0.23 MCP server — 22 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record, replay, differential-test, collect per-instruction telemetry, autotune hardware schedules, report versioned memory ownership, run columnar filter+aggregate queries over JSON/SQLite rows or arena buffers, and prove/check formal soundness for a 21-opcode i64/bool core fragment, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget/ownership/formal analysis tools never execute the analyzed program; ownership covers main-code vec<f64> buffers only, not the whole heap; a proof certificate is not a cryptographic signature (no key), its boundsEvidence (proven_safe vs runtime_checked) is not a whole-program memory-safety proof, and its formalEvidence covers only the 21-opcode core fragment — not the other 95 opcodes, native AOT code generation, or host memory safety; the formal induction argument is a documented proof sketch, not a proof-assistant development; record/replay are interpreter-only and recordings contain sensitive effect data; telemetry is opt-in; 1.0.20 added linear-scan register allocation on native x86_64; 1.0.21 added ZoneMap block skipping in the interpreter (bit-identical, PMD_ZONEMAP=off) with no new MCP tool (20 tools, 258 tests); 1.0.22 added columnar execution and the columnar tool (21 tools, 265 tests); 1.0.23 adds formal soundness verification (independent proof checker, forged/resealed proofs rejected, full assessment of 100,000 frames about 92.7 ms, no run-time cost) and the formal tool (22 tools, 273 tests).",
   "transport": {
     "type": "stdio",
     "command": "pmd mcp"
@@ -95,6 +95,10 @@
     {
       "name": "columnar",
       "description": "Columnar filter+aggregate over JSON/SQLite rows or arena buffers: typed columns, validity bitmaps, zone-map block skipping, batched execution; executes the query, never the program. Conversion cost applies — reuse the table for repeated queries."
+    },
+    {
+      "name": "formal",
+      "description": "Formal soundness report for the 21-opcode i64/bool core fragment: prove + independently check a typing-derivation proof (pmd-formal-proof/1), or check a supplied proof; outside the fragment is a structured eligible: false result with the precise reason. Never executes the program. Does not cover the other 95 opcodes, native AOT, or host memory safety."
     }
   ],
   "resources": [

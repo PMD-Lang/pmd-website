@@ -22,18 +22,19 @@ linker.
 - Website: <https://pmdlang.com>
 - Source repository: <https://github.com/PMD-Lang/pmd>
 - Contact: <thuong@pmdlang.com>
-- Current release: **Pmd 1.0.22**
+- Current release: **Pmd 1.0.23**
 - License: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.22](https://img.shields.io/badge/Version-1.0.22-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.23](https://img.shields.io/badge/Version-1.0.23-informational.svg)](./CHANGELOG.md)
 
 ## Version history
 
-Current release: **Pmd 1.0.22**. Full details in [CHANGELOG.md](./CHANGELOG.md).
+Current release: **Pmd 1.0.23**. Full details in [CHANGELOG.md](./CHANGELOG.md).
 
 | Version | Summary |
 |---|---|
+| 1.0.23 | Formal soundness verification: 21-opcode i64/bool core fragment with a typing-derivation proof object (`pmd-formal-proof/1`) re-derived by an independent checker (forged/resealed proofs rejected); theorem `core-soundness/1` — never stuck, completes or defined error within `(call_budget + 1) * frames` steps; `pmd formal`, MCP `formal`, certificate `formalEvidence`. Other 95 opcodes, native AOT, and host memory safety explicitly not covered; proof sketch, not a proof-assistant development. Full assessment of 100,000 frames about 92.7 ms, no run-time cost; MCP 22 tools, 273 tests, 116 opcodes, format 1.2. |
 | 1.0.22 | Columnar execution: host typed-column engine over JSON/SQLite rows and arena buffers (f64/i64/bool/dictionary strings, validity bitmaps, zone-map block skipping, batched filter+aggregate, bit-identical sums, PMD_COLUMNAR=off row fallback; conversion cost and ~5-query break-even at 1M rows measured); MCP 21 tools, 265 tests, 116 opcodes, format 1.2. |
 | 1.0.21 | ZoneMap block skipping (interpreter min/max metadata, generation-keyed, bit-identical, PMD_ZONEMAP=off); glibc dynamic Linux build + .deb Depends (musl dlopen limitation documented); empty-main AOT panic fix; MCP 20 tools, 258 tests, 116 opcodes, format 1.2. |
 | 1.0.20 | Linear-scan register allocation (native x86_64): scalar values in r8–r11, frame-slot spill, slot-store elision, `PMD_REGALLOC=off` fallback; AArch64 unchanged. Scalar kernel median 11.19 → 10.25 ms (~8%), code size −2.3% (2,000 frames), compile +0.8 ms; difftest 10,000 + 400 native. MCP 20 tools, 251 tests, 116 opcodes, format 1.2. |
@@ -164,9 +165,9 @@ Pmd removes that text layer from the machine-facing side of programming:
   `pmd.toml`, immutable published versions, and a checksum lockfile
   (`pmd.lock`) verified with `pmd install --locked`.
 - **Agent and editor tooling** — `pmd mcp` exposes the toolchain over the
-  Model Context Protocol with **21 tools** (`check`, `run`, `inspect`,
+  Model Context Protocol with **22 tools** (`check`, `run`, `inspect`,
   `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`,
-  `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`),
+  `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`),
   resources, and prompts; failed calls return
   structured diagnostics (stable error code, frame/line position, fix
   hint). `llms.txt`, `llms-full.txt`, `AGENTS.md`, and `examples/agent/`
@@ -221,7 +222,7 @@ Pmd removes that text layer from the machine-facing side of programming:
   AOT binaries do not record or replay), and a recording contains the
   data effects returned (file contents, FFI results), so treat it as
   sensitively as the data the program touched. All four are also MCP
-  tools (`certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`).
+  tools (`certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`).
 - **No external dependencies** — the toolchain builds with Cargo alone; the
   embedded native runtime is compiled from `runtime/pmd_rt.rs` and shipped
   in-tree.
@@ -308,7 +309,7 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ## Installation
 
-> **Status:** Pmd 1.0.22 is the current stable release. Pmd is **not yet in
+> **Status:** Pmd 1.0.23 is the current stable release. Pmd is **not yet in
 > the official Ubuntu package archive** — `sudo apt install pmd` does not
 > work today. The supported routes are the `.deb` package, the release
 > tarball, the install script, or building from source with Cargo. A
@@ -319,12 +320,12 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ### Ubuntu / Debian (`.deb` package)
 
-Download `pmd_1.0.22_amd64.deb` from the release page at
+Download `pmd_1.0.23_amd64.deb` from the release page at
 <https://github.com/PMD-Lang/pmd/releases> (or from <https://pmdlang.com>),
 then install it with APT so dependencies are resolved automatically:
 
 ```bash
-sudo apt install ./pmd_1.0.22_amd64.deb
+sudo apt install ./pmd_1.0.23_amd64.deb
 pmd --version
 ```
 
@@ -334,14 +335,14 @@ or a VPS.
 ### Linux tarball
 
 Release tarballs are published for `x86_64` and `AArch64`
-(`pmd-1.0.22-linux-x86_64.tar.gz`, `pmd-1.0.22-linux-aarch64.tar.gz`),
+(`pmd-1.0.23-linux-x86_64.tar.gz`, `pmd-1.0.23-linux-aarch64.tar.gz`),
 together with `SHA256SUMS` for verification. The archive extracts into a
-`pmd-1.0.22-linux-x86_64/` subdirectory containing the `pmd` binary, the
+`pmd-1.0.23-linux-x86_64/` subdirectory containing the `pmd` binary, the
 license files, and an install script:
 
 ```bash
-tar -xzf pmd-1.0.22-linux-x86_64.tar.gz
-cd pmd-1.0.22-linux-x86_64
+tar -xzf pmd-1.0.23-linux-x86_64.tar.gz
+cd pmd-1.0.23-linux-x86_64
 ./install.sh            # installs to ~/.local by default
 pmd --version
 ```
@@ -354,8 +355,8 @@ Releases:
 
 ```bash
 ./install.sh                          # from this directory / tarball
-PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.22 from GitHub
-PMD_VERSION=1.0.22 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.23 from GitHub
+PMD_VERSION=1.0.23 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 The script is [`install.sh`](https://github.com/PMD-Lang/pmd/blob/main/install.sh) in this repository; read it
@@ -371,7 +372,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.22
+# pmd 1.0.23
 ```
 
 Building Pmd itself needs only Cargo — there are no external crates.
@@ -601,7 +602,7 @@ registry, a web server, TLS proxy samples, and a Lambda function.
 ### MCP server (`pmd mcp`)
 
 `pmd mcp` is a stdio JSON-RPC 2.0 Model Context Protocol server that lets
-an AI agent use the whole toolchain natively. It exposes **21 tools** —
+an AI agent use the whole toolchain natively. It exposes **22 tools** —
 `check`, `run`, `inspect`, `fmt`, `decompile`, `new` (scaffold a
 hello/web/lambda project), `benchmark` (time interpreter vs native),
 `explain` (explain a program or an error), and the 1.0.3 agent analysis
@@ -681,9 +682,9 @@ The cloud guide is on the website at <https://pmdlang.com/cloud/>.
 
 ## Project Status and Roadmap
 
-Pmd 1.0.22 is the current stable release: the language, verifier, native
+Pmd 1.0.23 is the current stable release: the language, verifier, native
 compiler, web framework, Lambda runtime, package manager, MCP/LSP servers,
-formatter, and debugger are complete and tested — 265 tests, with CI
+formatter, and debugger are complete and tested — 273 tests, with CI
 running format, clippy, the full test suite, and an AArch64 build check on
 every push. Release packages (`.deb`, `x86_64` and `AArch64` tarballs,
 `SHA256SUMS`) are published on GitHub Releases, and the official website,
@@ -698,8 +699,7 @@ Planned next steps, in broad order:
 2. **Language completion** — generic closure and result signatures, wider
    FFI types.
 3. **Performance** — linear-scan register allocation and expanded
-   SIMD fusion shipped; ZoneMap shipped in 1.0.21; columnar execution shipped in 1.0.22; next formal
-   soundness verification; a freeing AOT allocator.
+   SIMD fusion shipped; ZoneMap shipped in 1.0.21; columnar execution shipped in 1.0.22; formal soundness verification shipped in 1.0.23; next widening the formal core fragment beyond 21 opcodes; a freeing AOT allocator.
 4. **Ecosystem** — package version ranges, a hosted registry, MCP HTTP
    transport, LSP rename/references/incremental sync.
 5. **Cloud depth** — Lambda streaming/binary payloads verified on real

@@ -3,13 +3,13 @@
   "t": "Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов",
   "d": "ИИ-агенты выдают фиксированные бинарные инструкции SSA 16 байт — типизированные полосы, объявленные capability, ограниченная рекурсия — статически верифицируемые перед выполнением, затем исполняемые в интерпретаторе или компилируемые в автономные файлы Linux.",
   "u": "/ru/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11 1.0.23 formal soundness proof checker core-soundness formalEvidence columnar zonemap 273 tests 22 tools"
  },
  {
   "t": "Бинарная спецификация Pmd — бинарный формат версии 1.2",
   "d": "Сводка текущей спецификации Pmd: магия PMDC, заголовок 64 байта, кадры SSA 16 байт, типизированные полосы, capability, верификатор, лимиты, MCP 20 инструментов, сертификаты доказательства и детерминированный повтор.",
   "u": "/ru/spec/",
-  "k": "spec binary format PMDC frame verifier capabilities"
+  "k": "spec binary format PMDC frame verifier capabilities formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
  },
  {
   "t": "Справочная карта ISA — 112 опкодов",
@@ -21,13 +21,13 @@
   "t": "Справочник CLI — pmd",
   "d": "Автономному тулчейну pmd после установки не нужны Cargo или rustc. Команды, выполняющие программу, сначала верифицируют её; сбои несут стабильный код диагностики, позицию кадра/строки и подсказку исправления, с --json где поддерживается.",
   "u": "/ru/cli/",
-  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC"
+  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
  },
  {
   "t": "MCP-сервер — pmd mcp",
   "d": "pmd mcp: stdio JSON-RPC 2.0 MCP-сервер с 20 инструментами и 14 встроенными ресурсами для ИИ-агентов.",
   "u": "/ru/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
  },
  {
   "t": "Стандартная библиотека — встроенные опкоды",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Установка Pmd",
-  "d": "Установите Pmd 1.0.21 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.",
+  "d": "Установите Pmd 1.0.23 на Ubuntu/Debian через пакет .deb, tarball для Linux, install.sh или cargo — плюс пример веб-сервера и дорожная карта apt-репозитория.",
   "u": "/ru/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — создание и развёртывание сайтов на Pmd",
-  "d": "Pmd Web в Pmd 1.0.21: pmd new --web создаёт проект сайта, pmd serve/dev запускает мини-фреймворк на .pds со статикой, /health и JSON API — плюс развёртывание на VPS и честные ограничения.",
+  "d": "Pmd Web в Pmd 1.0.23: pmd new --web создаёт проект сайта, pmd serve/dev запускает мини-фреймворк на .pds со статикой, /health и JSON API — плюс развёртывание на VPS и честные ограничения.",
   "u": "/ru/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "Бенчмарки",
-  "d": "Бенчмарки Pmd 1.0.21: межъязыковая таблица против Rust, Go, C, C++, Java, Zig, Node, Deno, Bun и Python, HTTP Pmd против Go, метод и оговорки.",
+  "d": "Бенчмарки Pmd 1.0.23: межъязыковая таблица против Rust, Go, C, C++, Java, Zig, Node, Deno, Bun и Python, HTTP Pmd против Go, метод и оговорки.",
   "u": "/ru/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
+  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc 1.0.23 formal soundness 92.7ms columnar"
  },
  {
   "t": "Дорожная карта",
-  "d": "Pmd 1.0.21 поставляется с набором функций ниже. Работа впереди — глубина и охват, в этом порядке; ничего не утверждается до измерения.",
+  "d": "Pmd 1.0.23 поставляется с набором функций ниже. Работа впереди — глубина и охват, в этом порядке; ничего не утверждается до измерения.",
   "u": "/ru/roadmap/",
-  "k": "roadmap milestones"
+  "k": "roadmap milestones 1.0.23 formal soundness 92.7ms columnar"
  },
  {
   "t": "Журнал изменений",
-  "d": "Журнал изменений Pmd: 1.0.21; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 бенчмарки 11 языков + оптимизации; 1.0.4 сертификаты доказательства + детерминированный replay (certify, verify-cert, record, replay; MCP — 16 инструментов); 1.0.3 инструменты анализа для агентов; 1.0.2 бенчмарки + поддержка ИИ.",
+  "d": "Журнал изменений Pmd: 1.0.23; 1.0.22; 1.0.21; 1.0.20; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 бенчмарки 11 языков + оптимизации; 1.0.4 сертификаты доказательства + детерминированный replay (certify, verify-cert, record, replay; MCP — 16 инструментов); 1.0.3 инструменты анализа для агентов; 1.0.2 бенчмарки + поддержка ИИ.",
   "u": "/ru/changelog/",
-  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
+  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2 1.0.23 formal soundness 92.7ms columnar"
  },
  {
   "t": "Белая книга — первые принципы бинарного языка для ИИ-агентов",

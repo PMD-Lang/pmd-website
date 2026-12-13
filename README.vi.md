@@ -21,21 +21,22 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 - Website: <https://pmdlang.com>
 - Mã nguồn: <https://github.com/PMD-Lang/pmd>
 - Liên hệ: <thuong@pmdlang.com>
-- Bản phát hành hiện tại: **Pmd 1.0.22**
+- Bản phát hành hiện tại: **Pmd 1.0.23**
 - Giấy phép: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.22](https://img.shields.io/badge/Version-1.0.22-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.23](https://img.shields.io/badge/Version-1.0.23-informational.svg)](./CHANGELOG.md)
 
 ## Lịch sử phiên bản
 
-Bản phát hành hiện tại: **Pmd 1.0.22**. Chi tiết đầy đủ trong [CHANGELOG.md](./CHANGELOG.md).
+Bản phát hành hiện tại: **Pmd 1.0.23**. Chi tiết đầy đủ trong [CHANGELOG.md](./CHANGELOG.md).
 
 | Phiên bản | Tóm tắt |
 |---|---|
+| 1.0.23 | Formal soundness verification: 21-opcode i64/bool core fragment with a typing-derivation proof object (`pmd-formal-proof/1`) re-derived by an independent checker (forged/resealed proofs rejected); theorem `core-soundness/1` — never stuck, completes or defined error within `(call_budget + 1) * frames` steps; `pmd formal`, MCP `formal`, certificate `formalEvidence`. Other 95 opcodes, native AOT, and host memory safety explicitly not covered; proof sketch, not a proof-assistant development. Full assessment of 100,000 frames about 92.7 ms, no run-time cost; MCP 22 tools, 273 tests, 116 opcodes, format 1.2. |
 | 1.0.22 | Columnar execution: host typed-column engine over JSON/SQLite rows and arena buffers (f64/i64/bool/dictionary strings, validity bitmaps, zone-map block skipping, batched filter+aggregate, bit-identical sums, PMD_COLUMNAR=off row fallback; conversion cost and ~5-query break-even at 1M rows measured); MCP 21 tools, 265 tests, 116 opcodes, format 1.2. |
 | 1.0.21 | ZoneMap block skipping (interpreter min/max metadata, generation-keyed, bit-identical, PMD_ZONEMAP=off); glibc dynamic Linux build + .deb Depends (musl dlopen limitation documented); empty-main AOT panic fix; MCP 20 tools, 258 tests, 116 opcodes, format 1.2. |
-| 1.0.20 | Cấp phát thanh ghi linear-scan (native x86_64): giá trị scalar trong r8–r11, tràn xuống frame slot, loại bỏ lệnh lưu slot thừa, fallback `PMD_REGALLOC=off`; AArch64 không đổi. Median kernel scalar 11.19 → 10.25 ms (~8%), kích thước code −2.3% (2.000 frame), biên dịch +0.8 ms; difftest 10.000 + 400 native. MCP 20 tool, 258 test, 116 opcode, format 1.2. |
+| 1.0.20 | Cấp phát thanh ghi linear-scan (native x86_64): giá trị scalar trong r8–r11, tràn xuống frame slot, loại bỏ lệnh lưu slot thừa, fallback `PMD_REGALLOC=off`; AArch64 không đổi. Median kernel scalar 11.19 → 10.25 ms (~8%), kích thước code −2.3% (2.000 frame), biên dịch +0.8 ms; difftest 10.000 + 400 native. MCP 20 tool, 251 test, 116 opcode, format 1.2. |
 | 1.0.19 | Mở rộng hợp nhất toán tử SIMD (native x86_64): chuỗi hợp nhất tối đa ba binop f64, filter-reduce và map-reduce, AVX2 độc lập cho cmp/select; sửa lỗi tổng toàn lane bị lọc ra -0. MCP 20 tool, 246 test. |
 | 1.0.18 | Quyền sở hữu bộ nhớ theo phiên bản cho buffer `vec<f64>` trong main code (`own`/`own_snapshot`/`own_mutate`, generation token); CLI `pmd ownership` + MCP `ownership`. MCP 20 tool, 241 test. |
 | 1.0.17 | Gợi ý lịch phần cứng + tự động tinh chỉnh phần cứng (`pmd autotune`, ứng viên kiểm chứng bằng oracle, cache theo CPU). MCP 19 tool, 229 test. |
@@ -162,9 +163,9 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   `pmd.toml`, phiên bản đã xuất bản là bất biến, và lockfile checksum
   (`pmd.lock`) được kiểm tra bằng `pmd install --locked`.
 - **Công cụ cho agent và trình soạn thảo** — `pmd mcp` mở toolchain qua
-  Model Context Protocol với **21 tool** (`check`, `run`, `inspect`,
+  Model Context Protocol với **22 tool** (`check`, `run`, `inspect`,
   `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`,
-  `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`),
+  `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`),
   resources và prompts; lời gọi thất bại trả chẩn
   đoán có cấu trúc (mã lỗi ổn định, vị trí frame/dòng, gợi ý sửa).
   `llms.txt`, `llms-full.txt`, `AGENTS.md` và `examples/agent/` giúp AI
@@ -218,7 +219,7 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   Phát lại chỉ có ở interpreter (binary native AOT không ghi/phát lại),
   và bản ghi chứa dữ liệu hiệu ứng trả về (nội dung file, kết quả FFI)
   nên phải coi nhạy cảm như dữ liệu chương trình đã chạm. Cả bốn cũng
-  là MCP tool (`certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`).
+  là MCP tool (`certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`).
 - **Không phụ thuộc ngoài** — toolchain chỉ cần Cargo để build; runtime
   native nhúng được biên dịch từ `runtime/pmd_rt.rs` và đi kèm trong repo.
 
@@ -267,7 +268,7 @@ Python/Pmd dùng JSON thật. Mảng (7.1 ms) thua Rust (2.5), Go
 (5.8), C (5.3) và Zig (3.7). Java tính cả khởi động JVM và JIT
 warmup. Vì sao fib/chuỗi/JSON/mảng còn thua một phần nhóm native:
 fib là chuỗi gọi theo frame dispatch (số đo 1.0.6 đó trước cấp phát
-thanh ghi linear-scan 1.0.22); chuỗi native đi qua mô hình cấp phát theo thao tác
+thanh ghi linear-scan 1.0.20); chuỗi native đi qua mô hình cấp phát theo thao tác
 của runtime nhúng; JSON vẫn cấp phát một node cho mỗi giá trị
 (1.0.6 bỏ copy chuỗi và duyệt độ sâu, chưa bỏ node); mảng vẫn
 cấp phát heap khi quá 16 phần tử và copy khi nguồn còn sống.
@@ -302,7 +303,7 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ## Cài đặt
 
-> **Trạng thái:** Pmd 1.0.22 là bản phát hành ổn định hiện tại. Pmd **chưa
+> **Trạng thái:** Pmd 1.0.23 là bản phát hành ổn định hiện tại. Pmd **chưa
 > có trong kho gói Ubuntu chính thức** — `sudo apt install pmd` hiện chưa
 > dùng được. Các đường hỗ trợ là gói `.deb`, tarball phát hành, script cài
 > đặt, hoặc build từ mã nguồn bằng Cargo. Kho APT riêng và, dài hạn, đưa
@@ -312,12 +313,12 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ### Ubuntu / Debian (gói `.deb`)
 
-Tải `pmd_1.0.22_amd64.deb` từ trang phát hành tại
+Tải `pmd_1.0.23_amd64.deb` từ trang phát hành tại
 <https://github.com/PMD-Lang/pmd/releases> (hoặc từ <https://pmdlang.com>),
 rồi cài bằng APT để phụ thuộc được xử lý tự động:
 
 ```bash
-sudo apt install ./pmd_1.0.22_amd64.deb
+sudo apt install ./pmd_1.0.23_amd64.deb
 pmd --version
 ```
 
@@ -327,14 +328,14 @@ việc hoặc VPS.
 ### Tarball Linux
 
 Tarball phát hành có cho `x86_64` và `AArch64`
-(`pmd-1.0.22-linux-x86_64.tar.gz`, `pmd-1.0.22-linux-aarch64.tar.gz`), kèm
+(`pmd-1.0.23-linux-x86_64.tar.gz`, `pmd-1.0.23-linux-aarch64.tar.gz`), kèm
 `SHA256SUMS` để kiểm tra. Archive giải nén thành thư mục con
-`pmd-1.0.22-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
+`pmd-1.0.23-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
 cài đặt:
 
 ```bash
-tar -xzf pmd-1.0.22-linux-x86_64.tar.gz
-cd pmd-1.0.22-linux-x86_64
+tar -xzf pmd-1.0.23-linux-x86_64.tar.gz
+cd pmd-1.0.23-linux-x86_64
 ./install.sh            # mặc định cài vào ~/.local
 pmd --version
 ```
@@ -346,8 +347,8 @@ hoặc tải archive phát hành phù hợp từ GitHub Releases:
 
 ```bash
 ./install.sh                          # từ thư mục này / tarball
-PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.22 từ GitHub
-PMD_VERSION=1.0.22 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.23 từ GitHub
+PMD_VERSION=1.0.23 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 Script nằm ở [`install.sh`](https://github.com/PMD-Lang/pmd/blob/main/install.sh) trong repo; hãy đọc trước khi
@@ -363,7 +364,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.22
+# pmd 1.0.23
 ```
 
 Build chính Pmd chỉ cần Cargo — không có crate ngoài nào. Cài binary vào
@@ -667,7 +668,7 @@ Hướng dẫn cloud nằm trên website tại <https://pmdlang.com/cloud/>.
 
 ## Trạng thái dự án và lộ trình
 
-Pmd 1.0.22 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
+Pmd 1.0.23 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
 trình biên dịch native, framework web, runtime Lambda, quản lý gói, máy
 chủ MCP/LSP, trình định dạng và debugger đều hoàn chỉnh và đã kiểm tra —
 258 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build

@@ -9,6 +9,30 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
+## [1.0.23] - 2026-12-13
+
+- **Formal soundness verification**: a 21-opcode `i64`/`bool` core
+  fragment carries a typing-derivation proof object
+  (`pmd-formal-proof/1`) that an independent checker re-derives from
+  the program without calling the prover or the general verifier;
+  forged, edited, or resealed proofs are rejected. Theorem
+  `core-soundness/1`: with an accepted proof, reference-semantics
+  evaluation is never stuck — it completes or ends in a defined
+  error (integer overflow, division by zero, call depth, call
+  budget) within `(call_budget + 1) * frames` steps. Surfaces:
+  `pmd formal <file> [--json] [--proof-out FILE]
+  [--check-proof FILE] [--eval]`, the MCP `formal` tool (22 tools),
+  and certificate `formalEvidence` beside `boundsEvidence`,
+  recomputed by `verify-cert`. The other 95 opcodes, native AOT
+  code generation, and host memory safety are explicitly not
+  covered; the induction argument is a documented proof sketch,
+  not a proof-assistant development. Measured: full assessment
+  (prove + check) of 100,000 frames about 92.7 ms (prove about
+  52.5 ms, check about 41.3 ms; jump-heavy shape about 120.3 ms),
+  no run-time cost. Difftest 10,000/10,000 + 200 native. No new
+  opcode (116), binary format stays 1.2, MCP grows to 22 tools,
+  tests 265 → 273.
+
 ## [1.0.22] - 2026-12-13
 
 - **Columnar execution**: a host-side typed-column engine converts

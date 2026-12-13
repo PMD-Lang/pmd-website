@@ -13,16 +13,18 @@
 **Pmd — бинарный язык программирования, созданный для того, чтобы ИИ-агенты писали, проверяли и запускали код.** Программы представляют собой графы фиксированных 16-байтных кадров инструкций. Статический верификатор до запуска проверяет структуру, границы, типы, ограничения вызовов и выданные возможности, а символьная форма ассемблера (`.pds`) делает программы читаемыми и для людей, и для агентов.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.22](https://img.shields.io/badge/Version-1.0.22-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.23](https://img.shields.io/badge/Version-1.0.23-informational.svg)](./CHANGELOG.md)
 
 ## История версий
 
-Текущий релиз: **Pmd 1.0.22**. Подробности — в [CHANGELOG.md](./CHANGELOG.md).
+Текущий релиз: **Pmd 1.0.23**. Подробности — в [CHANGELOG.md](./CHANGELOG.md).
 
 | Версия | Кратко |
 |---|---|
+| 1.0.23 | Formal soundness verification: 21-opcode i64/bool core fragment with a typing-derivation proof object (`pmd-formal-proof/1`) re-derived by an independent checker (forged/resealed proofs rejected); theorem `core-soundness/1` — never stuck, completes or defined error within `(call_budget + 1) * frames` steps; `pmd formal`, MCP `formal`, certificate `formalEvidence`. Other 95 opcodes, native AOT, and host memory safety explicitly not covered; proof sketch, not a proof-assistant development. Full assessment of 100,000 frames about 92.7 ms, no run-time cost; MCP 22 tools, 273 tests, 116 opcodes, format 1.2. |
 | 1.0.22 | Columnar execution: host typed-column engine over JSON/SQLite rows and arena buffers (f64/i64/bool/dictionary strings, validity bitmaps, zone-map block skipping, batched filter+aggregate, bit-identical sums, PMD_COLUMNAR=off row fallback; conversion cost and ~5-query break-even at 1M rows measured); MCP 21 tools, 265 tests, 116 opcodes, format 1.2. |
-| 1.0.21 | Линейно-сканирующее распределение регистров (нативный x86_64): скалярные значения в r8–r11, вытеснение в frame slot, устранение записей в slot, откат `PMD_REGALLOC=off`; AArch64 без изменений. Медиана скалярного ядра 11.19 → 10.25 мс (~8%), размер кода −2.3% (2 000 кадров), компиляция +0.8 мс; difftest 10 000 + 400 нативных. MCP — 20 инструментов, 258 тест, 116 опкодов, формат 1.2. |
+| 1.0.21 | ZoneMap block skipping (interpreter min/max metadata, generation-keyed, bit-identical, PMD_ZONEMAP=off); glibc dynamic Linux build + .deb Depends (musl dlopen limitation documented); empty-main AOT panic fix; MCP 20 tools, 258 tests, 116 opcodes, format 1.2. |
+| 1.0.20 | Линейно-сканирующее распределение регистров (нативный x86_64): скалярные значения в r8–r11, вытеснение в frame slot, устранение записей в slot, откат `PMD_REGALLOC=off`; AArch64 без изменений. Медиана скалярного ядра 11.19 → 10.25 мс (~8%), размер кода −2.3% (2 000 кадров), компиляция +0.8 мс; difftest 10 000 + 400 нативных. MCP — 20 инструментов, 251 тест, 116 опкодов, формат 1.2. |
 | 1.0.19 | Расширенное слияние SIMD-операторов (нативный x86_64): слитые цепочки до трёх f64 binop, filter-reduce и map-reduce, отдельный AVX2 cmp/select; исправление суммы -0 при всех отфильтрованных полосах. MCP — 20 инструментов, 246 тестов. |
 | 1.0.18 | Версионированное владение памятью для буферов `vec<f64>` в основном коде (`own`/`own_snapshot`/`own_mutate`, generation token); CLI `pmd ownership` + MCP `ownership`. MCP — 20 инструментов, 241 тест. |
 | 1.0.17 | Подсказки аппаратного расписания + автоматическая настройка под оборудование (`pmd autotune`, кандидаты с проверкой по оракулу, кэш по CPU). MCP — 19 инструментов, 229 тестов. |
@@ -47,7 +49,7 @@
 - Пользовательская среда выполнения AWS Lambda, менеджер пакетов, серверы MCP и LSP, форматтер и покадровый отладчик
 - Без внешних крейтов; для сборки нужен только Cargo
 
-**Бенчмарки и поддержка ИИ (1.0.6):** одни и те же нагрузки измерены в 11 языках (Pmd интерпретатор/нативный, Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python; лучшая из 5 попыток включая запуск, строка запуска — лучшая из 20, выходные данные сверены; полный метод, таблицы и ограничения в `benchmarks/RESULTS.md`, воспроизводится командой `python3 benchmarks/bench.py`). Этот замер выполнен на другом, более загруженном общем хосте (AMD EPYC 9D64), чем запись 1.0.6, поэтому абсолютные числа нельзя напрямую сравнивать между релизами; в `benchmarks/RESULTS.md` также записаны измерения до/после в одной сессии. Различия менее ~20% — ничья. Нативный Pmd быстрее всех на vector (7.5 ms), запуске (0.6 ms) и сканировании массива (1.3 ms), а запись+чтение файла — ничья с Zig (93.6 против 94.0 ms); fib (8.0 ms) проигрывает C/C++/Zig/Rust/Go и выигрывает у Bun/Java/Node/Deno/Python; строки (18.8 ms) проигрывают Go/C/Zig/Bun и выигрывают у Rust/C++/Java/Node/Deno/Python; JSON (201.5 ms) выигрывает у Go/Zig/Java/Node/Deno/Python и проигрывает Bun и рукописным парсерам Rust/C/C++ (несравнимо — см. RESULTS.md); arrays (7.1 ms) проигрывают Rust/Go/C/Zig. HTTP по одному keep-alive-соединению: Pmd `/api/hello` 4964 req/s против Go `net/http` 4893 (`/health` 5790 против 4996, `/` 3713 против 4649). Верификатор проверил программу из 100k кадров за 171.4 ms. MCP-сервер предоставляет **21 инструментов** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`) со структурированной диагностикой (стабильный код ошибки, позиция кадра/строки, подсказка исправления), а также `llms.txt`, `llms-full.txt`, `AGENTS.md` и исполняемые программы `examples/agent/` для ИИ-агентов.
+**Бенчмарки и поддержка ИИ (1.0.6):** одни и те же нагрузки измерены в 11 языках (Pmd интерпретатор/нативный, Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python; лучшая из 5 попыток включая запуск, строка запуска — лучшая из 20, выходные данные сверены; полный метод, таблицы и ограничения в `benchmarks/RESULTS.md`, воспроизводится командой `python3 benchmarks/bench.py`). Этот замер выполнен на другом, более загруженном общем хосте (AMD EPYC 9D64), чем запись 1.0.6, поэтому абсолютные числа нельзя напрямую сравнивать между релизами; в `benchmarks/RESULTS.md` также записаны измерения до/после в одной сессии. Различия менее ~20% — ничья. Нативный Pmd быстрее всех на vector (7.5 ms), запуске (0.6 ms) и сканировании массива (1.3 ms), а запись+чтение файла — ничья с Zig (93.6 против 94.0 ms); fib (8.0 ms) проигрывает C/C++/Zig/Rust/Go и выигрывает у Bun/Java/Node/Deno/Python; строки (18.8 ms) проигрывают Go/C/Zig/Bun и выигрывают у Rust/C++/Java/Node/Deno/Python; JSON (201.5 ms) выигрывает у Go/Zig/Java/Node/Deno/Python и проигрывает Bun и рукописным парсерам Rust/C/C++ (несравнимо — см. RESULTS.md); arrays (7.1 ms) проигрывают Rust/Go/C/Zig. HTTP по одному keep-alive-соединению: Pmd `/api/hello` 4964 req/s против Go `net/http` 4893 (`/health` 5790 против 4996, `/` 3713 против 4649). Верификатор проверил программу из 100k кадров за 171.4 ms. MCP-сервер предоставляет **21 инструментов** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`) со структурированной диагностикой (стабильный код ошибки, позиция кадра/строки, подсказка исправления), а также `llms.txt`, `llms-full.txt`, `AGENTS.md` и исполняемые программы `examples/agent/` для ИИ-агентов.
 
 | Workload | Pmd interp | Pmd native | Rust -O | Go | C -O2 | C++ -O2 | Java | Zig | Node | Deno | Bun | Python |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -63,7 +65,7 @@
 
 ## Установка
 
-Скачайте Pmd 1.0.22 из [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): архивы для Linux x86_64 и AArch64 или пакет Debian, с проверкой по `SHA256SUMS`.
+Скачайте Pmd 1.0.23 из [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): архивы для Linux x86_64 и AArch64 или пакет Debian, с проверкой по `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -73,6 +75,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-Текущая стабильная версия — 1.0.22. Полная спецификация — [SPEC.md](SPEC.md) (на английском); эта страница является кратким изложением.
+Текущая стабильная версия — 1.0.23. Полная спецификация — [SPEC.md](SPEC.md) (на английском); эта страница является кратким изложением.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

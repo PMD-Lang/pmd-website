@@ -1,6 +1,6 @@
 # Pmd
 
-> Pmd (`.pd`) 1.0.22 is a general-purpose programming language designed
+> Pmd (`.pd`) 1.0.23 is a general-purpose programming language designed
 > for AI agents to write software in. Programs are fixed 16-byte
 > (128-bit) binary instruction frames in SSA form — 116 opcodes, typed
 > lanes, declared capabilities, bounded recursion — verified in a
@@ -14,11 +14,12 @@
 - Source: https://github.com/PMD-Lang/pmd
 - Contact: thuong@pmdlang.com
 - License: MIT OR Apache-2.0
-- Current release: Pmd 1.0.22
+- Current release: Pmd 1.0.23
 - Identity: Pmd is a programming language (like Go or Rust in category), not a library or framework. Every page carries schema.org JSON-LD (ComputerLanguage, SoftwareApplication, SoftwareSourceCode, Organization, WebSite, WebPage, BreadcrumbList; FAQPage on homepages) with stable @id values under https://pmdlang.com/# and sameAs links to GitHub.
 
 ## Version history
 
+- 1.0.23: Formal soundness verification: a 21-opcode i64/bool core fragment carries a typing-derivation proof object (`pmd-formal-proof/1`) that an independent checker re-derives from the program without calling the prover or the general verifier; forged, edited, or resealed proofs are rejected. Theorem `core-soundness/1`: with an accepted proof, reference-semantics evaluation is never stuck — it completes or ends in a defined error (integer overflow, division by zero, call depth, call budget) within `(call_budget + 1) * frames` steps. Surfaces: `pmd formal`, the MCP `formal` tool, and certificate `formalEvidence` beside `boundsEvidence`. The other 95 opcodes, native AOT code generation, and host memory safety are explicitly not covered; the induction argument is a documented proof sketch, not a proof-assistant development. Measured: full assessment (prove + check) of 100,000 frames about 92.7 ms, no run-time cost. MCP 22 tools, 273 tests, 116 opcodes, format 1.2.
 - 1.0.22: Columnar execution: host typed-column engine over JSON/SQLite rows and arena buffers (f64/i64/bool/dictionary strings, validity bitmaps, zone-map block skipping, batched filter+aggregate, bit-identical sums, PMD_COLUMNAR=off row fallback; conversion ~156-162 ms at 1M rows, one query on fresh data loses to the row scan at ~0.19x first-query ratio, break-even ~5 repeated queries). MCP 21 tools, 265 tests, 116 opcodes, format 1.2.
 - 1.0.21: ZoneMap block skipping (interpreter min/max metadata, generation-keyed, bit-identical, PMD_ZONEMAP=off); glibc dynamic Linux build + .deb Depends; empty-main AOT panic fix. MCP 20 tools, 258 tests, 116 opcodes, format 1.2.
 - 1.0.20: Linear-scan register allocation (native x86_64): scalar values in r8–r11, frame-slot spill, slot-store elision, `PMD_REGALLOC=off` fallback; AArch64 unchanged. Scalar kernel median 11.19 → 10.25 ms (~8%), code size −2.3% (2,000 frames), compile +0.8 ms; difftest 10,000 + 400 native. MCP 20 tools, 251 tests, 116 opcodes, format 1.2.
@@ -33,7 +34,7 @@
 - 1.0.5: 11-language benchmarks with HTTP comparison vs Go `net/http`, measured performance fixes.
 - 1.0.4: Proof certificates (`pmd certify`/`verify-cert`, not a cryptographic signature) and deterministic record/replay.
 - 1.0.3: Agent analysis tools (`repair`/`audit`/`diff`/`budget`, never execute the analyzed program); MCP 12 tools, structured diagnostics, llms/AGENTS.
-- ZoneMap block skipping shipped in 1.0.21 (interpreter min/max metadata, bit-identical, PMD_ZONEMAP=off). Columnar execution shipped in 1.0.22. Next: formal soundness verification.
+- ZoneMap block skipping shipped in 1.0.21 (interpreter min/max metadata, bit-identical, PMD_ZONEMAP=off). Columnar execution shipped in 1.0.22. Formal soundness verification shipped in 1.0.23. Next: widening the formal core fragment beyond 21 opcodes.
 
 ## Performance update (1.0.13, with 1.0.11)
 
@@ -73,10 +74,10 @@ Pmd `/api/hello` 4964 req/s vs Go `net/http` 4893 (`/health`
 - [SPEC.md](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md):
   the complete language specification (binary format version 1.2, verifier
   rules, assembler syntax, AOT, HTTP, MCP, packages, LSP, Lambda).
-- MCP server: run `pmd mcp` (stdio, JSON-RPC 2.0). Tools (20):
+- MCP server: run `pmd mcp` (stdio, JSON-RPC 2.0). Tools (22):
   `check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`,
   `explain`, `repair`, `audit`, `diff`, `budget`, `certify`,
-  `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`. The four analysis tools never
+  `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`. The four analysis tools never
   execute the program: `repair` returns machine-readable patches for
   a broken program and applies safe fixes (missing capability,
   unambiguous typo) until it verifies; `audit` reports declared vs
@@ -173,11 +174,14 @@ pmd difftest [--seed N] [--count N] [--native N] [--json]  # Differential Testin
 pmd telemetry <file>          # opt-in per-instruction telemetry
 pmd autotune [--budget-ms N] [--json]  # automatic hardware tuning
 pmd ownership <file> [--json]  # versioned-ownership report (no execution)
+pmd zonemap <file> [--json]    # ZoneMap block metadata report (no execution)
+pmd columnar <file.json|file.pds> [--where col>value] [--agg sum:col] [--json]  # columnar filter+aggregate
+pmd formal <file> [--json] [--proof-out FILE] [--check-proof FILE] [--eval]  # formal soundness prove+check (no execution)
 pmd debug <file>              # interactive frame debugger
 pmd trace <file>              # run, printing every frame
 pmd mcp                       # MCP server over stdio
 pmd lsp                       # LSP server over stdio
-pmd --version                 # pmd 1.0.22
+pmd --version                 # pmd 1.0.23
 ```
 
 Native x86_64 builds use linear-scan register allocation (scalar

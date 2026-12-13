@@ -3,13 +3,13 @@
   "t": "Pmd (.pd) — Eine 128-Bit-Binärprogrammiersprache für KI-Agenten",
   "d": "KI-Agenten geben feste 16-Byte-Binärinstruktionen in SSA-Form aus — typisierte Lanes, deklarierte Capabilities, begrenzte Rekursion — vor der Ausführung statisch verifiziert, dann im Interpreter ausgeführt oder zu eigenständigen Linux-Executables kompiliert.",
   "u": "/de/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11 1.0.23 formal soundness proof checker core-soundness formalEvidence columnar zonemap 273 tests 22 tools"
  },
  {
   "t": "Pmd-Binärspezifikation — Binärformat Version 1.2",
   "d": "Zusammenfassung der aktuellen Pmd-Spezifikation: PMDC-Magic, 64-Byte-Header, 16-Byte-SSA-Frames, typisierte Lanes, Capabilities, Verifier, Limits, MCP mit 20 Tools, Beweiszertifikate und deterministisches Replay.",
   "u": "/de/spec/",
-  "k": "spec binary format PMDC frame verifier capabilities"
+  "k": "spec binary format PMDC frame verifier capabilities formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
  },
  {
   "t": "ISA-Referenzkarte — 116 Opcodes",
@@ -21,13 +21,13 @@
   "t": "CLI-Referenz — pmd",
   "d": "Die eigenständige pmd-Toolchain braucht nach der Installation weder Cargo noch rustc. Befehle, die ein Programm ausführen, verifizieren es zuerst; Fehler tragen einen stabilen Diagnose-Code, Frame-/Zeilenposition und einen Reparaturhinweis, mit --json wo unterstützt.",
   "u": "/de/cli/",
-  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC"
+  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
  },
  {
   "t": "MCP-Server — pmd mcp",
   "d": "pmd mcp: ein stdio-JSON-RPC-2.0-MCP-Server mit 20 Tools und 14 eingebetteten Ressourcen für KI-Agenten.",
   "u": "/de/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
  },
  {
   "t": "Standardbibliothek — eingebaute Opcodes",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Pmd installieren",
-  "d": "Installieren Sie Pmd 1.0.21 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.",
+  "d": "Installieren Sie Pmd 1.0.23 auf Ubuntu/Debian per .deb-Paket, Linux-Tarball, install.sh oder cargo — plus Webserver-Beispiel und apt-Repository-Roadmap.",
   "u": "/de/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Websites mit Pmd bauen und deployen",
-  "d": "Pmd Web in Pmd 1.0.21: pmd new --web erzeugt ein Website-Projekt, pmd serve/dev startet ein Mini-Framework in .pds mit statischen Dateien, /health und JSON-API — plus VPS-Deployment und ehrlichen Grenzen.",
+  "d": "Pmd Web in Pmd 1.0.23: pmd new --web erzeugt ein Website-Projekt, pmd serve/dev startet ein Mini-Framework in .pds mit statischen Dateien, /health und JSON-API — plus VPS-Deployment und ehrlichen Grenzen.",
   "u": "/de/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "Benchmarks",
-  "d": "Pmd 1.0.21 Benchmarks: sprachübergreifende Tabelle gegen Rust, Go, C, C++, Java, Zig, Node, Deno, Bun und Python, HTTP Pmd gegen Go, Methode und Einschränkungen.",
+  "d": "Pmd 1.0.23 Benchmarks: sprachübergreifende Tabelle gegen Rust, Go, C, C++, Java, Zig, Node, Deno, Bun und Python, HTTP Pmd gegen Go, Methode und Einschränkungen.",
   "u": "/de/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
+  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc 1.0.23 formal soundness 92.7ms columnar"
  },
  {
   "t": "Roadmap",
-  "d": "Pmd 1.0.21 liefert den Funktionsumfang unten. Die Arbeit voraus ist Tiefe und Reichweite, in dieser Reihenfolge — nichts wird vor der Messung behauptet.",
+  "d": "Pmd 1.0.23 liefert den Funktionsumfang unten. Die Arbeit voraus ist Tiefe und Reichweite, in dieser Reihenfolge — nichts wird vor der Messung behauptet.",
   "u": "/de/roadmap/",
-  "k": "roadmap milestones"
+  "k": "roadmap milestones 1.0.23 formal soundness 92.7ms columnar"
  },
  {
   "t": "Änderungsprotokoll",
-  "d": "Pmd-Änderungsprotokoll: 1.0.21; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 Benchmarks in 11 Sprachen + Optimierungen; 1.0.4 Proof-Zertifikate + deterministisches Replay (certify, verify-cert, record, replay; MCP 16 Tools); 1.0.3 Analyse-Tools für Agenten; 1.0.2 Benchmarks + KI-Unterstützung.",
+  "d": "Pmd-Änderungsprotokoll: 1.0.23; 1.0.22; 1.0.21; 1.0.20; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 Benchmarks in 11 Sprachen + Optimierungen; 1.0.4 Proof-Zertifikate + deterministisches Replay (certify, verify-cert, record, replay; MCP 16 Tools); 1.0.3 Analyse-Tools für Agenten; 1.0.2 Benchmarks + KI-Unterstützung.",
   "u": "/de/changelog/",
-  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
+  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2 1.0.23 formal soundness 92.7ms columnar"
  },
  {
   "t": "Whitepaper — erste Prinzipien einer Binärsprache für KI-Agenten",

@@ -47,7 +47,7 @@ T = {
 "en": dict(
  title="Pmd Cloud — Deploy Pmd on AWS",
  desc="Deploy Pmd on AWS: Lambda custom runtime (pmd new --lambda), Docker on ECS Fargate or App Runner, EC2 Graviton with Nginx, Terraform templates, /health and /metrics.",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="A Pmd program is a standalone native binary with no external runtime, so it fits AWS naturally: the same binary runs as a Lambda custom runtime, in a container on ECS Fargate or App Runner, or directly on an EC2 instance — including Graviton (ARM64).",
  notice="<b>Status:</b> the Lambda scaffold, container setup and <code>deploy/aws/</code> templates are new in this release line and have not yet been run end-to-end against a live AWS account by the project. Test them in a sandbox account first, and review IAM roles and security groups before real traffic.",
  s=[("1. Lambda custom runtime",
@@ -68,7 +68,7 @@ T = {
 "vi": dict(
  title="Pmd Cloud — Triển khai Pmd trên AWS",
  desc="Triển khai Pmd trên AWS: Lambda custom runtime (pmd new --lambda), Docker trên ECS Fargate hoặc App Runner, EC2 Graviton với Nginx, template Terraform, /health và /metrics.",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Chương trình Pmd là binary native độc lập, không cần runtime ngoài, nên rất hợp với AWS: cùng một binary chạy dạng Lambda custom runtime, trong container trên ECS Fargate hoặc App Runner, hoặc trực tiếp trên EC2 — kể cả Graviton (ARM64).",
  notice="<b>Trạng thái:</b> scaffold Lambda, cấu hình container và template <code>deploy/aws/</code> là tính năng mới trong dòng phát hành này và dự án chưa chạy kiểm chứng đầu-cuối trên tài khoản AWS thật. Hãy test trong tài khoản sandbox trước, và rà soát IAM role cùng security group trước khi đón lưu lượng thật.",
  s=[("1. Lambda custom runtime",
@@ -89,7 +89,7 @@ T = {
 "zh": dict(
  title="Pmd Cloud — 在 AWS 上部署 Pmd",
  desc="在 AWS 上部署 Pmd：Lambda 自定义运行时（pmd new --lambda）、ECS Fargate 或 App Runner 上的 Docker、带 Nginx 的 EC2 Graviton、Terraform 模板、/health 与 /metrics。",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Pmd 程序是无需外部运行时的独立原生二进制文件，因此很适合 AWS：同一个二进制文件可作为 Lambda 自定义运行时、在 ECS Fargate 或 App Runner 的容器中，或直接在 EC2 实例上运行——包括 Graviton (ARM64)。",
  notice="<b>状态：</b>Lambda 脚手架、容器配置和 <code>deploy/aws/</code> 模板是本发布线的新功能，项目尚未在真实 AWS 账户上端到端运行验证。请先在沙盒账户中测试，并在真实流量前检查 IAM 角色和安全组。",
  s=[("1. Lambda 自定义运行时",
@@ -110,7 +110,7 @@ T = {
 "ja": dict(
  title="Pmd Cloud — AWS に Pmd をデプロイ",
  desc="Pmd を AWS にデプロイ：Lambda カスタムランタイム（pmd new --lambda）、ECS Fargate / App Runner 上の Docker、Nginx 付き EC2 Graviton、Terraform テンプレート、/health と /metrics。",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Pmd プログラムは外部ランタイム不要の単体ネイティブバイナリなので、AWS に自然に適合します。同じバイナリが Lambda カスタムランタイム、ECS Fargate や App Runner のコンテナ、あるいは EC2 インスタンス（Graviton (ARM64) を含む）で直接動きます。",
  notice="<b>状態：</b>Lambda 生成物、コンテナ構成、<code>deploy/aws/</code> テンプレートはこのリリースラインの新機能で、プロジェクトはまだ実際の AWS アカウントでエンドツーエンド実行していません。まずサンドボックスアカウントでテストし、実トラフィックの前に IAM ロールとセキュリティグループを確認してください。",
  s=[("1. Lambda カスタムランタイム",
@@ -131,7 +131,7 @@ T = {
 "ko": dict(
  title="Pmd Cloud — AWS에 Pmd 배포",
  desc="AWS에 Pmd 배포: Lambda 커스텀 런타임(pmd new --lambda), ECS Fargate 또는 App Runner의 Docker, Nginx와 EC2 Graviton, Terraform 템플릿, /health와 /metrics.",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Pmd 프로그램은 외부 런타임이 필요 없는 독립 네이티브 바이너리이므로 AWS에 자연스럽게 맞습니다. 같은 바이너리가 Lambda 커스텀 런타임, ECS Fargate나 App Runner의 컨테이너, 또는 EC2 인스턴스(Graviton (ARM64) 포함)에서 직접 실행됩니다.",
  notice="<b>상태:</b> Lambda 스캐폴드, 컨테이너 구성, <code>deploy/aws/</code> 템플릿은 이 릴리스 라인의 새 기능이며, 프로젝트가 아직 실제 AWS 계정에서 엔드투엔드로 실행해 보지 않았습니다. 먼저 샌드박스 계정에서 테스트하고, 실제 트래픽 전에 IAM 역할과 보안 그룹을 검토하세요.",
  s=[("1. Lambda 커스텀 런타임",
@@ -152,7 +152,7 @@ T = {
 "ru": dict(
  title="Pmd Cloud — развёртывание Pmd на AWS",
  desc="Развёртывание Pmd на AWS: Lambda custom runtime (pmd new --lambda), Docker на ECS Fargate или App Runner, EC2 Graviton с Nginx, шаблоны Terraform, /health и /metrics.",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Программа Pmd — автономный нативный бинарник без внешнего рантайма, поэтому она естественно подходит для AWS: один и тот же бинарник работает как Lambda custom runtime, в контейнере на ECS Fargate или App Runner, либо напрямую на EC2 — включая Graviton (ARM64).",
  notice="<b>Статус:</b> скаффолд Lambda, контейнерная конфигурация и шаблоны <code>deploy/aws/</code> — новые в этой линейке релизов, и проект ещё не запускал их сквозным образом на живом аккаунте AWS. Сначала протестируйте в песочнице и проверьте IAM-роли и группы безопасности перед реальным трафиком.",
  s=[("1. Lambda custom runtime",
@@ -173,7 +173,7 @@ T = {
 "de": dict(
  title="Pmd Cloud — Pmd auf AWS deployen",
  desc="Pmd auf AWS deployen: Lambda Custom Runtime (pmd new --lambda), Docker auf ECS Fargate oder App Runner, EC2 Graviton mit Nginx, Terraform-Templates, /health und /metrics.",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Ein Pmd-Programm ist eine eigenständige native Binärdatei ohne externe Runtime und passt daher natürlich zu AWS: Dieselbe Binärdatei läuft als Lambda Custom Runtime, in einem Container auf ECS Fargate oder App Runner oder direkt auf einer EC2-Instanz — einschließlich Graviton (ARM64).",
  notice="<b>Status:</b> Das Lambda-Scaffold, die Container-Konfiguration und die <code>deploy/aws/</code>-Templates sind neu in dieser Release-Linie und wurden vom Projekt noch nicht Ende-zu-Ende gegen ein echtes AWS-Konto ausgeführt. Testen Sie sie zuerst in einem Sandbox-Konto und prüfen Sie IAM-Rollen und Security Groups vor echtem Traffic.",
  s=[("1. Lambda Custom Runtime",
@@ -194,7 +194,7 @@ T = {
 "fr": dict(
  title="Pmd Cloud — Déployer Pmd sur AWS",
  desc="Déployer Pmd sur AWS : runtime personnalisé Lambda (pmd new --lambda), Docker sur ECS Fargate ou App Runner, EC2 Graviton avec Nginx, modèles Terraform, /health et /metrics.",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Un programme Pmd est un binaire natif autonome sans runtime externe, donc adapté naturellement à AWS : le même binaire tourne comme runtime personnalisé Lambda, dans un conteneur sur ECS Fargate ou App Runner, ou directement sur une instance EC2 — y compris Graviton (ARM64).",
  notice="<b>Statut :</b> le squelette Lambda, la configuration conteneur et les modèles <code>deploy/aws/</code> sont nouveaux dans cette lignée de versions et n'ont pas encore été exécutés de bout en bout sur un compte AWS réel par le projet. Testez-les d'abord dans un compte sandbox et vérifiez les rôles IAM et groupes de sécurité avant le trafic réel.",
  s=[("1. Runtime personnalisé Lambda",
@@ -215,7 +215,7 @@ T = {
 "es": dict(
  title="Pmd Cloud — Desplegar Pmd en AWS",
  desc="Desplegar Pmd en AWS: runtime personalizado de Lambda (pmd new --lambda), Docker en ECS Fargate o App Runner, EC2 Graviton con Nginx, plantillas Terraform, /health y /metrics.",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Un programa Pmd es un binario nativo independiente sin runtime externo, así que encaja naturalmente en AWS: el mismo binario se ejecuta como runtime personalizado de Lambda, en un contenedor en ECS Fargate o App Runner, o directamente en una instancia EC2, incluido Graviton (ARM64).",
  notice="<b>Estado:</b> el esqueleto Lambda, la configuración de contenedor y las plantillas <code>deploy/aws/</code> son nuevos en esta línea de versiones y el proyecto aún no los ha ejecutado de extremo a extremo en una cuenta AWS real. Pruébalos primero en una cuenta sandbox y revisa roles IAM y grupos de seguridad antes del tráfico real.",
  s=[("1. Runtime personalizado de Lambda",
@@ -236,7 +236,7 @@ T = {
 "pt": dict(
  title="Pmd Cloud — Implantar o Pmd na AWS",
  desc="Implantar o Pmd na AWS: runtime personalizado do Lambda (pmd new --lambda), Docker no ECS Fargate ou App Runner, EC2 Graviton com Nginx, modelos Terraform, /health e /metrics.",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Um programa Pmd é um binário nativo independente, sem runtime externo, por isso encaixa naturalmente na AWS: o mesmo binário corre como runtime personalizado do Lambda, num contentor no ECS Fargate ou App Runner, ou diretamente numa instância EC2 — incluindo Graviton (ARM64).",
  notice="<b>Estado:</b> o esqueleto Lambda, a configuração de contentor e os modelos <code>deploy/aws/</code> são novos nesta linha de versões e o projeto ainda não os executou de ponta a ponta numa conta AWS real. Teste-os primeiro numa conta sandbox e reveja funções IAM e grupos de segurança antes de tráfego real.",
  s=[("1. Runtime personalizado do Lambda",
@@ -257,7 +257,7 @@ T = {
 "it": dict(
  title="Pmd Cloud — Distribuire Pmd su AWS",
  desc="Distribuire Pmd su AWS: runtime personalizzato Lambda (pmd new --lambda), Docker su ECS Fargate o App Runner, EC2 Graviton con Nginx, modelli Terraform, /health e /metrics.",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Un programma Pmd è un binario nativo autonomo senza runtime esterno, quindi si adatta naturalmente ad AWS: lo stesso binario gira come runtime personalizzato Lambda, in un container su ECS Fargate o App Runner, o direttamente su un'istanza EC2 — incluso Graviton (ARM64).",
  notice="<b>Stato:</b> lo scheletro Lambda, la configurazione container e i modelli <code>deploy/aws/</code> sono nuovi in questa linea di release e il progetto non li ha ancora eseguiti end-to-end su un account AWS reale. Provali prima in un account sandbox e controlla ruoli IAM e gruppi di sicurezza prima del traffico reale.",
  s=[("1. Runtime personalizzato Lambda",
@@ -278,7 +278,7 @@ T = {
 "nl": dict(
  title="Pmd Cloud — Pmd deployen op AWS",
  desc="Pmd deployen op AWS: Lambda custom runtime (pmd new --lambda), Docker op ECS Fargate of App Runner, EC2 Graviton met Nginx, Terraform-templates, /health en /metrics.",
- badge="Pmd 1.0.22",
+ badge="Pmd 1.0.23",
  intro="Een Pmd-programma is een zelfstandige native binary zonder externe runtime en past daardoor natuurlijk bij AWS: dezelfde binary draait als Lambda custom runtime, in een container op ECS Fargate of App Runner, of direct op een EC2-instantie — inclusief Graviton (ARM64).",
  notice="<b>Status:</b> het Lambda-skelet, de containerconfiguratie en de <code>deploy/aws/</code>-templates zijn nieuw in deze releaselijn en zijn door het project nog niet end-to-end tegen een echt AWS-account gedraaid. Test ze eerst in een sandboxaccount en controleer IAM-rollen en security groups vóór echt verkeer.",
  s=[("1. Lambda custom runtime",
