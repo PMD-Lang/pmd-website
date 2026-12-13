@@ -491,3 +491,11 @@ main ul,main ol{max-width:76ch;padding-left:1.35em}
    (main ul max-width:76ch) left a blank column on the right. */
 main ul.whats-new{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:640px){main ul.whats-new{grid-template-columns:1fr}}
+
+/* Prose spans the full container width (1.0.17): the 76ch measure
+   left a blank right column on desktop pages inside the 1140px
+   wrap. Line-height stays airy; hero taglines, footer brand and
+   the centered home CTA keep their designed measures. */
+main p,main ul,main ol{max-width:none}
+.sec-lead{max-width:none}
+.faq-a-inner p{max-width:none}

@@ -3,11 +3,11 @@
   "t": "Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents",
   "d": "AI agents emit fixed 16-byte binary instructions in SSA form — typed lanes, declared capabilities, bounded recursion — verified statically before execution, then run in an interpreter or compiled to standalone Linux executables.",
   "u": "/",
-  "k": "pmd binary language ai agents opcode verifier faq questions 1.0.16 whats new agent harness difftest telemetry 220 tests"
+  "k": "pmd binary language ai agents opcode verifier faq questions 1.0.17 whats new agent harness difftest telemetry autotune schedule 229 tests"
  },
  {
   "t": "Pmd Binary Specification — binary format version 1.2",
-  "d": "Summary of the current Pmd specification: PMDC magic, 64-byte header, 16-byte SSA frames, typed lanes, capabilities, verifier, limits, MCP 18 tools, proof certificates and deterministic replay.",
+  "d": "Summary of the current Pmd specification: PMDC magic, 64-byte header, 16-byte SSA frames, typed lanes, capabilities, verifier, limits, MCP 19 tools, proof certificates and deterministic replay.",
   "u": "/spec/",
   "k": "spec binary format PMDC frame verifier capabilities"
  },
@@ -21,13 +21,13 @@
   "t": "CLI Reference — pmd",
   "d": "The standalone pmd toolchain needs no Cargo or rustc once installed. Commands that execute a program verify it first; failures carry a stable diagnostic code, frame/line position and a fix hint, with --json where supported.",
   "u": "/cli/",
-  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry"
+  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule"
  },
  {
   "t": "MCP Server — pmd mcp",
-  "d": "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 18 tools and 14 embedded resources for AI agents.",
+  "d": "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 19 tools and 14 embedded resources for AI agents.",
   "u": "/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry boundsEvidence"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence"
  },
  {
   "t": "Standard Library — Built-in Opcodes",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Install Pmd",
-  "d": "Install Pmd 1.0.16 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
+  "d": "Install Pmd 1.0.17 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
   "u": "/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Build and deploy websites with Pmd",
-  "d": "Pmd Web in Pmd 1.0.16: pmd new --web scaffolds a site, pmd serve/dev runs a mini .pds framework with static files, /health and a JSON API — plus VPS deployment and honest limits.",
+  "d": "Pmd Web in Pmd 1.0.17: pmd new --web scaffolds a site, pmd serve/dev runs a mini .pds framework with static files, /health and a JSON API — plus VPS deployment and honest limits.",
   "u": "/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "Benchmarks",
-  "d": "Pmd 1.0.16 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
+  "d": "Pmd 1.0.17 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
   "u": "/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.16 1.0.11 agent harness fair vector fib strings json small arrays"
+  "k": "benchmark performance cross-language http 1.0.17 1.0.11 agent harness fair vector fib strings json small arrays"
  },
  {
   "t": "Roadmap",
-  "d": "Pmd 1.0.16 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.",
+  "d": "Pmd 1.0.17 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.",
   "u": "/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Pmd changelog: 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
+  "d": "Pmd changelog: 1.0.17; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
   "u": "/changelog/",
-  "k": "changelog release history 1.0.16 1.0.16 1.0.14 1.0.13 1.0.12 1.0.11"
+  "k": "changelog release history 1.0.17 1.0.17 1.0.14 1.0.13 1.0.12 1.0.11"
  },
  {
   "t": "Whitepaper — First Principles of a Binary Language for AI Agents",

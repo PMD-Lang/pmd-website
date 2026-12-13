@@ -34,6 +34,20 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 - **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.12 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
 - **Layout standardization**: fixed 73 pages whose appended section sat outside the content container (full-bleed width); one consistent 1140px container for nav, content and footer, docs-style font/card polish, byte-box frame diagram and synced assembly/tracer panels on the homepage in 12 languages.
 
+## [1.0.17] - 2026-12-13
+
+- **Hardware schedule hints + automatic hardware tuning** (toolchain
+  1.0.17): optional `schedule` directive / `--schedule` /
+  `PMD_SCHEDULE` advice-only hints (bit-identical results, binary
+  format 1.2 unchanged) and `pmd autotune` + MCP `autotune` with
+  oracle-verified candidates and a per-CPU cache. MCP 19 tools,
+  229 tests. Website: all 169 pages synced to 1.0.17 in 12
+  languages; prose now spans the full container width (the 76ch
+  measure left a blank right column on desktop), keeping the
+  What's-new grid fix; CSS cache-bust `style.css?v=20261213b`.
+  The site continues to be served by the Pmd binary itself
+  (`pmd serve`, 1.0.17).
+
 ## [1.0.16] - 2026-12-12
 
 - Differential Testing Engine: `pmd difftest [--seed N] [--count N] [--native N] [--json]` (also the MCP tool `difftest`) generates seeded programs and compares execution paths; the acceptance run passed 10,000 programs at seed 20261212 plus 200 native x86_64 programs.
