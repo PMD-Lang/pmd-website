@@ -1,6 +1,6 @@
 # Pmd
 
-> Pmd (`.pd`) 1.0.26 is a general-purpose programming language designed
+> Pmd (`.pd`) 1.0.27 is a general-purpose programming language designed
 > for AI agents to write software in. Programs are fixed 16-byte
 > (128-bit) binary instruction frames in SSA form — 116 opcodes, typed
 > lanes, declared capabilities, bounded recursion — verified in a
@@ -14,36 +14,7 @@
 - Source: https://github.com/PMD-Lang/pmd
 - Contact: thuong@pmdlang.com
 - License: MIT OR Apache-2.0
-- Current release: Pmd 1.0.26
-
-Pmd 1.0.26 addition: correctness fixes — repair capability policy reads declared caps from the assembled program (cap whitespace variants cannot bypass --deny), native frame stack sized from declared call depth (deep recursion with many locals no longer segfaults), MCP run keeps partial stdout on runtime errors, JSON -0 keeps its sign (json_from_i64 exact only to 2^53), arena seq_mod must be positive, number-to-path/SQL conversions are suggest-only, typo repair targets opcode/operand not the LHS, packaged-asset audit with LICENSE-APACHE and 644/755 permissions; 293 tests, MCP 22 tools, 116 opcodes.
-- Identity: Pmd is a programming language (like Go or Rust in category), not a library or framework. Every page carries schema.org JSON-LD (ComputerLanguage, SoftwareApplication, SoftwareSourceCode, Organization, WebSite, WebPage, BreadcrumbList; FAQPage on homepages) with stable @id values under https://pmdlang.com/# and sameAs links to GitHub.
-
-## Version history
-
-- 1.0.26: correctness fixes — repair capability policy reads declared caps from the assembled program (cap whitespace variants cannot bypass --deny), native frame stack sized from declared call depth (deep recursion with many locals no longer segfaults), MCP run keeps partial stdout on runtime errors, JSON -0 keeps its sign (json_from_i64 exact only to 2^53), arena seq_mod must be positive, number-to-path/SQL conversions are suggest-only, typo repair targets opcode/operand not the LHS, packaged-asset audit with LICENSE-APACHE and 644/755 permissions; 293 tests, MCP 22 tools, 116 opcodes.
-- 1.0.25: Repair-loop hardening measured on an oracle-judged 48-program broken-code corpus (54/54 with MCP parity), statically linked SQLite (vendored public-domain amalgamation 3.55.0) so cap db works in musl builds, AArch64 glibc asset, kv_store/repair_lab example apps, version-consistency audit gate; FFI/TLS still need dlopen (glibc build). 285 tests, MCP 22 tools, 116 opcodes.
-- 1.0.24: Application-hardening fixes and example applications: native x86_64 host-effect opcodes inside functions no longer segfault (segment stack alignment), interpreter stdout streams as lines print (survives runtime errors and FFI exit, ordered against FFI write), ZoneMap site detection no longer drops prunable sites after derived-vector filter-reduce, and examples/apps adds a REST+SQLite web app, CLI/JSON/FFI tools, and a data pipeline with independent acceptance suites; no new opcodes (116), binary format 1.2 unchanged, MCP still 22 tools, 279 tests.
-- 1.0.23: Formal soundness verification: a 21-opcode i64/bool core fragment carries a typing-derivation proof object (`pmd-formal-proof/1`) that an independent checker re-derives from the program without calling the prover or the general verifier; forged, edited, or resealed proofs are rejected. Theorem `core-soundness/1`: with an accepted proof, reference-semantics evaluation is never stuck — it completes or ends in a defined error (integer overflow, division by zero, call depth, call budget) within `(call_budget + 1) * frames` steps. Surfaces: `pmd formal`, the MCP `formal` tool, and certificate `formalEvidence` beside `boundsEvidence`. The other 95 opcodes, native AOT code generation, and host memory safety are explicitly not covered; the induction argument is a documented proof sketch, not a proof-assistant development. Measured: full assessment (prove + check) of 100,000 frames about 92.7 ms, no run-time cost. MCP 22 tools, 273 tests, 116 opcodes, format 1.2.
-- 1.0.22: Columnar execution: host typed-column engine over JSON/SQLite rows and arena buffers (f64/i64/bool/dictionary strings, validity bitmaps, zone-map block skipping, batched filter+aggregate, bit-identical sums, PMD_COLUMNAR=off row fallback; conversion ~156-162 ms at 1M rows, one query on fresh data loses to the row scan at ~0.19x first-query ratio, break-even ~5 repeated queries). MCP 21 tools, 265 tests, 116 opcodes, format 1.2.
-- 1.0.21: ZoneMap block skipping (interpreter min/max metadata, generation-keyed, bit-identical, PMD_ZONEMAP=off); glibc dynamic Linux build + .deb Depends; empty-main AOT panic fix. MCP 20 tools, 258 tests, 116 opcodes, format 1.2.
-- 1.0.20: Linear-scan register allocation (native x86_64): scalar values in r8–r11, frame-slot spill, slot-store elision, `PMD_REGALLOC=off` fallback; AArch64 unchanged. Scalar kernel median 11.19 → 10.25 ms (~8%), code size −2.3% (2,000 frames), compile +0.8 ms; difftest 10,000 + 400 native. MCP 20 tools, 251 tests, 116 opcodes, format 1.2.
-- 1.0.19: Expanded SIMD operator fusion (native x86_64): fused chains of up to three f64 binops, filter-reduce and map-reduce, standalone AVX2 cmp/select; all-filtered sum -0 fix. MCP 20 tools, 246 tests.
-- 1.0.18: Versioned memory ownership for `vec<f64>` buffers in main code (`own`/`own_snapshot`/`own_mutate`, generation tokens); `pmd ownership` CLI + MCP `ownership`. MCP 20 tools, 241 tests.
-- 1.0.17: Hardware schedule hints + automatic hardware tuning (`pmd autotune`, oracle-verified candidates, per-CPU cache). MCP 19 tools, 229 tests.
-- 1.0.16: Differential Testing Engine (`pmd difftest`), bounds evidence in proof certificates, opt-in per-instruction telemetry. MCP 16 → 18 tools, tests 210 → 220.
-- 1.0.15: Technical-review release (PMD-001..013): repair capability approval, verifier bounds rejection, type-aware repair, certificate scope/tamper checks.
-- 1.0.12 / 1.0.11: Performance optimizations (same-session: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms); agent harness (simulated 50/50) and fair vector comparison.
-- 1.0.7: Windows PE / macOS Mach-O core-subset backends (59 opcodes), SQLite opcodes, WebSocket echo `/ws`, TLS termination in `pmd serve`; ISA 116 opcodes, MCP 16 tools.
-- 1.0.6: Vector/JSON/small-array performance: AVX2 dispatch with SSE2 fallback, fused reduce chain; 11-language benchmark record.
-- 1.0.5: 11-language benchmarks with HTTP comparison vs Go `net/http`, measured performance fixes.
-- 1.0.4: Proof certificates (`pmd certify`/`verify-cert`, not a cryptographic signature) and deterministic record/replay.
-- 1.0.3: Agent analysis tools (`repair`/`audit`/`diff`/`budget`, never execute the analyzed program); MCP 12 tools, structured diagnostics, llms/AGENTS.
-- ZoneMap block skipping shipped (interpreter min/max metadata, bit-identical, PMD_ZONEMAP=off). Columnar execution shipped. Formal soundness verification shipped. Next: widening the formal core fragment beyond 21 opcodes.
-
-## Performance update (1.0.13, with 1.0.11)
-
-Performance optimizations in 1.0.12, same-session before/after: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 added an agent harness; in simulated evaluation it completed 50/50 tasks (simulated, not a real-world guarantee). 1.0.11 fair vector comparison: Pmd 7.7 ms vs Rust 9.2 ms vs C 17.5 ms. Caveat: best-of-9 in the same session on a noisy shared VM — treat small differences as ties and re-run on your own hardware. The 1.0.6 cross-language table below remains the historical record and is not directly comparable.
+- Current release: Pmd 1.0.27
 
 ## Performance (1.0.6 benchmarks)
 
@@ -82,12 +53,14 @@ Pmd `/api/hello` 4964 req/s vs Go `net/http` 4893 (`/health`
 - MCP server: run `pmd mcp` (stdio, JSON-RPC 2.0). Tools (22):
   `check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`,
   `explain`, `repair`, `audit`, `diff`, `budget`, `certify`,
-  `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`. The four analysis tools never
+  `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`,
+  `ownership`, `columnar`, `formal`. The four analysis tools never
   execute the program: `repair` returns machine-readable patches for
-  a broken program and applies safe fixes (unambiguous typo) until it verifies;
-  adding a capability is never automatic — it needs explicit
-  approval (--allow-capability-escalation or --allow; --deny
-  always wins, including cap declarations with tabs/no commas); `audit` reports declared vs
+  a broken program and applies safe fixes (unambiguous verified
+  typo) until it verifies; repair never adds a capability by
+  default (approve with --allow-capability-escalation/--allow,
+  --deny always wins, audit trail included) and patches are
+  type-aware and verified before being returned; `audit` reports declared vs
   used capabilities and effect sites with an allow/deny policy
   verdict; `diff` compares two programs by canonical SHA-256
   fingerprint (comments/renames invisible) with behavior-risk flags;
@@ -100,12 +73,115 @@ Pmd `/api/hello` 4964 req/s vs Go `net/http` 4893 (`/health`
   wider capabilities, or higher limits); `record` executes like
   `run`, recording every capability effect in order, and `replay`
   re-runs from the recording without clock/RNG/files/FFI, failing on
-  any divergence.
+  any divergence. The tools: `difftest` runs seeded
+  generated programs against an independent oracle (native subset
+  included), certificates carry `boundsEvidence` (proven-safe vs
+  runtime-checked access sites), and `telemetry` counts exact
+  per-opcode/per-frame executions (opt-in, counts only). The additions: hardware schedule hints (`schedule width 4 chunk 8192
+  workers 2 align 32 locality stream fusion on` directive,
+  `pmd run/build --schedule SPEC`, `PMD_SCHEDULE` override; advice
+  only, bit-identical results, binary format 1.2 unchanged) and
+  `autotune` (automatic hardware tuning within a time budget; every
+  candidate verified against a scalar oracle before it can win,
+  winner cached per CPU + compiler version + workload size). Versioned memory ownership for owned `vec<f64>`
+  buffers in main code — `own NAME vec_f64 COUNT gen KIND [PARAM]`
+  declares a buffer, `%s = own_snapshot NAME` takes an immutable
+  snapshot plus generation token, `%n = own_mutate %token %vec`
+  consumes the live token, installs the new vector, and returns
+  the next generation. The verifier tracks the live token per
+  buffer and rejects stale tokens, alias conflicts, double
+  mutation, snapshots after mutation, mutation in counted loops,
+  conditional mutation followed by further mutation, and ownership
+  inside functions; older snapshots stay readable as ordinary
+  vectors and the runtime generation check is never disabled. No
+  new opcodes (still 116), binary format 1.2 unchanged (owned
+  buffers use arena descriptor kind=1, rejected fail-closed by
+  older verifiers, plus a flags byte on `load_arena`).
+  `pmd ownership <file> [--json]` (MCP `ownership`) reports the
+  static evidence without executing the program; see
+  `examples/ownership.pds`. The addition: expanded SIMD
+  operator fusion — native x86_64 fused vector chains up to
+  three chained f64 binops with an optional cmp/select_zero
+  filter ending in reduce_sum or a stored vector, bare
+  filter-reduce, one-binop map-reduce, and standalone AVX2
+  vec cmp/select/select_zero (SSE2/scalar fallback unchanged,
+  width cap still forces SSE2, fusion=off disables chain fusion
+  with identical results). No new opcodes (116), binary format
+  1.2 unchanged, MCP still 20 tools, 246 tests. AArch64 NEON
+  emission and the interpreter are unchanged; packed reduce_sum
+  still reassociates like before. The addition:
+  linear-scan register allocation in native x86_64 AOT (scalar
+  values in r8..r11, frame slot as spill home, PMD_REGALLOC=off
+  fallback; AArch64 frame-slot unchanged). MCP still 20 tools,
+  251 tests. The addition: ZoneMap block skipping in the
+  interpreter (per-block min/max metadata over arena/owned
+  buffers, generation-keyed cache, cmp+select_zero+reduce_sum and
+  cmp+reduce_count patterns, bit-identical results,
+  PMD_ZONEMAP=off, `pmd zonemap` evidence), a glibc dynamic Linux
+  build alongside the musl static one (musl cannot dlopen, so
+  interpreter SQLite/FFI/TLS need the glibc build or .deb), and a
+  native-compiler empty-main panic fix. MCP still 20 tools,
+  258 tests. The addition: columnar execution — a
+  host typed-column engine over JSON/SQLite rows and arena
+  buffers (f64/i64/bool/dictionary strings, validity bitmaps,
+  zone-map block skipping, batched filter+aggregate,
+  bit-identical sums, PMD_COLUMNAR=off row fallback;
+  `pmd columnar` CLI and MCP `columnar` tool). Conversion
+  costs real time: one query on fresh 1M-row data loses to
+  the row scan (first-query ratio about 0.19x), break-even
+  after roughly 5 repeated queries. MCP grows to 21 tools,
+  265 tests. The addition: formal soundness verification
+  for a 21-opcode i64/bool core fragment — a typing-derivation
+  proof object re-validated by an independent checker
+  (`pmd formal`, MCP `formal`, certificate `formalEvidence`),
+  guaranteeing reference-semantics evaluation is never stuck
+  (defined errors only: overflow, division by zero, call depth,
+  call budget) within `(call_budget + 1) * frames` steps.
+  Definedness/dominance is required; the other 95 opcodes,
+  native AOT codegen, and host memory safety are explicitly not
+  covered (docs/FORMAL.md). MCP grows to 22 tools, 273 tests.
+  The addition: application-hardening fixes and
+  example applications (examples/apps/: REST+SQLite web app,
+  CLI/JSON/FFI tools, data pipeline, each with an
+  independent acceptance suite). Native x86_64 host-effect
+  opcodes inside functions no longer segfault (segment stack
+  alignment at any call depth); `pmd run` streams printed
+  lines as they execute, so stdout survives runtime errors
+  and FFI `exit` and stays ordered against FFI `write`,
+  matching native; ZoneMap detection no longer drops a
+  prunable site when a derived-vector filter-reduce follows
+  it. No argv/env/stdin/exit-code/stderr opcode exists:
+  config-file parameters, FFI env/stderr/exit workarounds,
+  `/dev/stdin` on Linux (see docs/LIMITATIONS.md). MCP still
+  22 tools, 279 tests.
+  - 1.0.27: AI agent extensions — portable skill, Claude Code plugin + self-hosted marketplace, Codex plugin/skill, Cursor rules, VS Code extension (.vsix with LSP client + MCP provider), Gemini CLI extension, Cline rules; MCP tool annotations (read-only analysis vs destructive/open-world execution), pmd new scaffolds AGENTS.md + .mcp.json, MCP config samples fixed to command "pmd" + args ["mcp"]; 301 tests, MCP 22 tools, 116 opcodes.
+  - 1.0.26: Correctness fixes — repair capability policy reads declared caps from the assembled program (cap whitespace variants cannot bypass --deny), native frame stack sized from declared call depth, MCP run keeps partial stdout, JSON -0 keeps its sign, arena seq_mod validation, suggest-only number-to-path/SQL conversions, packaged-asset audit; 293 tests, MCP 22 tools, 116 opcodes.
+  - 1.0.25: Repair-loop hardening measured on a 48-program broken-code corpus (oracle-judged, 54/54 with MCP parity); SQLite linked statically (vendored public-domain amalgamation 3.55.0) so cap db works in musl builds; AArch64 glibc asset; kv_store and repair_lab example apps; version-consistency audit gate; 285 tests, MCP 22 tools, 116 opcodes.
   Resources: `pmd://spec`, `pmd://opcodes`, `pmd://llms`,
   `pmd://llms-full`, `pmd://agents`, `pmd://examples/*`.
   Prompts: `write-program`, `review-program`, `explain-program`,
   `fix-program`. Failed tool calls return `structuredContent` with a
   stable error `code`, `frame`/`line` position, and a fix `hint`.
+
+Agent extensions: the repository packages this workflow for the
+major AI coding agents — portable skill `skills/pmd/SKILL.md`
+(identical copies in `.claude/skills/pmd/`, `.agents/skills/pmd/`),
+Claude Code plugin + self-hosted marketplace (`.claude-plugin/`;
+`claude plugin marketplace add PMD-Lang/pmd`, then
+`claude plugin install pmd@pmd-lang`), Codex plugin
+(`.codex-plugin/`, MCP via `[mcp_servers.pmd]`), Cursor rules +
+MCP config (`.cursor/`), VS Code extension (`editors/vscode/`,
+`.vsix` per release, `pmd lsp` client + MCP provider), Gemini CLI
+extension (`gemini-extension.json` + `GEMINI.md`), Cline rules
+(`.muserules/`), per-client MCP samples (`agents/configs/`).
+MCP config is always `"command": "pmd", "args": ["mcp"]`, never
+`"command": "pmd mcp"`. `pmd new` scaffolds generate `AGENTS.md`
++ `.mcp.json`. Every MCP tool carries annotations
+(`readOnlyHint`/`destructiveHint`/`idempotentHint`/
+`openWorldHint`): analysis tools are read-only, execution tools
+(`run`/`benchmark`/`record`/`telemetry`) destructive +
+open-world, `new`/`autotune` write files/cache. Guide:
+`docs/AGENT_EXTENSIONS.md`.
 
 ## Language at a glance
 
@@ -132,7 +208,7 @@ Pmd `/api/hello` 4964 req/s vs Go `net/http` 4893 (`/health`
   arrays, JSON (parse/stringify/get/set), file I/O, time, seeded
   random, vector dataflow over arenas, capability-gated C-ABI FFI,
   and SQLite (`sqlite_open`/`sqlite_exec`/`sqlite_query`/
-  `sqlite_close`, cap `db`, system `libsqlite3` via dlopen).
+  `sqlite_close`, cap `db`, system `libsqlite3` via dlopen (Windows: winsqlite3.dll/sqlite3.dll via LoadLibraryA)).
 
 ## Example
 
@@ -152,7 +228,8 @@ fn greet(str) -> str {
 ```
 
 More runnable examples: `examples/agent/` (hello, web handler, JSON
-API, file I/O) and `examples/*.pds` in the repository.
+API, file I/O), complete applications in `examples/apps/`
+(REST+SQLite, CLI/FFI, data pipeline), and `examples/*.pds`.
 
 ## CLI
 
@@ -169,31 +246,22 @@ pmd decompile <file.pd>       # print re-assemblable .pds listing
 pmd fmt [file...] [--check]   # format .pds source
 pmd install [dir] [--locked]  # resolve dependencies, write pmd.lock
 pmd publish [dir] --registry <dir>
-pmd repair <file> [--json] [--write]   # diagnostic + patches, safe fixes applied
+pmd repair <file> [--json] [--write] [--allow-capability-escalation] [--allow a,b] [--deny a,b]  # diagnostic + verified patches; no capability added by default
 pmd audit <file> [--json] [--allow a,b] [--deny a,b]  # capability policy verdict
 pmd diff <a> <b> [--json]     # semantic diff by canonical fingerprint
 pmd budget <file> [--json] [--max-executed-frames N]  # static cost estimate
+pmd difftest [--seed N] [--count N] [--native N] [--json]  # differential testing vs oracle
+pmd telemetry <file> [--json|--text]  # opt-in per-instruction counts
 pmd certify <file> [--out FILE] [--json]  # JSON proof certificate (default <file>.cert.json)
 pmd verify-cert <file> <cert.json> [--json]  # recompute + check cert (exit 1 invalid)
 pmd record <file> [--out FILE] [--json] [--call FN --arg S ...]  # record every effect
 pmd replay <file> <recording.json> [--json]  # deterministic replay (exit 1 diverged)
-pmd difftest [--seed N] [--count N] [--native N] [--json]  # Differential Testing Engine
-pmd telemetry <file>          # opt-in per-instruction telemetry
-pmd autotune [--budget-ms N] [--json]  # automatic hardware tuning
-pmd ownership <file> [--json]  # versioned-ownership report (no execution)
-pmd zonemap <file> [--json]    # ZoneMap block metadata report (no execution)
-pmd columnar <file.json|file.pds> [--where col>value] [--agg sum:col] [--json]  # columnar filter+aggregate
-pmd formal <file> [--json] [--proof-out FILE] [--check-proof FILE] [--eval]  # formal soundness prove+check (no execution)
 pmd debug <file>              # interactive frame debugger
 pmd trace <file>              # run, printing every frame
 pmd mcp                       # MCP server over stdio
 pmd lsp                       # LSP server over stdio
-pmd --version                 # pmd 1.0.26
+pmd --version
 ```
-
-Native x86_64 builds use linear-scan register allocation (scalar
-values in r8-r11, frame-slot spill); `PMD_REGALLOC=off` restores
-frame-slot emission. AArch64 emission is unchanged.
 
 ## Web and Lambda
 

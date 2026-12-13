@@ -9,6 +9,14 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
+## [1.0.27] - 2026-12-14
+
+AI agent extensions: portable skill, Claude Code plugin + self-hosted marketplace, Codex plugin/skill, Cursor rules, VS Code extension (.vsix with LSP client + MCP provider), Gemini CLI extension, Cline rules; MCP tool annotations (read-only analysis vs destructive/open-world execution), pmd new scaffolds AGENTS.md + .mcp.json, MCP config samples fixed to command "pmd" + args ["mcp"]; 301 tests, MCP 22 tools, 116 opcodes, binary format 1.2.
+
+## [1.0.26] - 2026-12-13
+
+Correctness fixes: repair capability policy reads declared caps from the assembled program (cap whitespace variants cannot bypass --deny), native frame stack sized from declared call depth (deep recursion with many locals no longer segfaults), MCP run keeps partial stdout, JSON -0 keeps its sign, arena seq_mod validation, suggest-only number-to-path/SQL conversions, packaged-asset audit with LICENSE-APACHE and 644/755 permissions; 293 tests, MCP 22 tools, 116 opcodes, binary format 1.2.
+
 ## [1.0.25] — 2026-12-13
 
 - Repair-loop hardening measured on a 48-program broken-code corpus (oracle-judged, 54/54 with MCP parity): lane fixes apply when downstream lanes disambiguate, opcode typos apply with a clear edit-distance margin, function/label/global/arena name typos repair like value typos, and bounds diagnostics classify as <code>PMD_BOUNDS</code>. SQLite is linked statically (vendored public-domain amalgamation 3.55.0), so <code>cap db</code> works in musl builds; an AArch64 glibc asset is added. New example apps <code>kv_store</code> and <code>repair_lab</code>; version-consistency audit gate. FFI/TLS still need dlopen (glibc build). MCP 22 tools, 285 tests, 116 opcodes, binary format 1.2.
