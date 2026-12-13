@@ -486,3 +486,8 @@ main ul,main ol{max-width:76ch;padding-left:1.35em}
 .duo-row,.frame-row{transition:background .07s ease,color .07s ease,border-color .07s ease,box-shadow .07s ease}
 .duo-row.sel,.frame-row.sel{font-weight:inherit}
 @media(prefers-reduced-motion:reduce){.byte,.duo-row,.frame-row{transition:none}}
+
+/* What's new grid must span the full card width: the prose measure
+   (main ul max-width:76ch) left a blank column on the right. */
+main ul.whats-new{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){main ul.whats-new{grid-template-columns:1fr}}
