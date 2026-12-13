@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — 128-битный бинарный язык программирования для ИИ-агентов",
   "d": "ИИ-агенты выдают фиксированные бинарные инструкции SSA 16 байт — типизированные полосы, объявленные capability, ограниченная рекурсия — статически верифицируемые перед выполнением, затем исполняемые в интерпретаторе или компилируемые в автономные файлы Linux.",
   "u": "/ru/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
  },
  {
   "t": "Бинарная спецификация Pmd — бинарный формат версии 1.2",
@@ -57,7 +57,7 @@
   "t": "Бенчмарки",
   "d": "Бенчмарки Pmd 1.0.21: межъязыковая таблица против Rust, Go, C, C++, Java, Zig, Node, Deno, Bun и Python, HTTP Pmd против Go, метод и оговорки.",
   "u": "/ru/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
+  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
  },
  {
   "t": "Дорожная карта",
@@ -69,7 +69,7 @@
   "t": "Журнал изменений",
   "d": "Журнал изменений Pmd: 1.0.21; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 бенчмарки 11 языков + оптимизации; 1.0.4 сертификаты доказательства + детерминированный replay (certify, verify-cert, record, replay; MCP — 16 инструментов); 1.0.3 инструменты анализа для агентов; 1.0.2 бенчмарки + поддержка ИИ.",
   "u": "/ru/changelog/",
-  "k": "changelog release history 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
+  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
  },
  {
   "t": "Белая книга — первые принципы бинарного языка для ИИ-агентов",

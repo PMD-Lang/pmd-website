@@ -9,6 +9,24 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
+## [1.0.22] - 2026-12-13
+
+- **Columnar execution**: a host-side typed-column engine converts
+  row-shaped data (a JSON array of objects, the `sqlite_query`
+  shape, or a program's arena/owned buffers) into
+  f64/i64/bool/dictionary-encoded string columns with validity
+  bitmaps and per-block zone-map metadata; one comparison filter
+  plus one `count`/`sum`/`min`/`max`/`avg` aggregate runs in
+  1024-row batches with block skipping, via `pmd columnar` and
+  the MCP `columnar` tool. Nulls never match a filter and are
+  skipped by aggregates; sums are bit-identical to a row scan;
+  `PMD_COLUMNAR=off` is that row fallback. Measured: converting
+  1M JSON rows costs about 156-162 ms, so a single query on
+  fresh data loses to the row scan (first-query ratio about
+  0.19x) and the table breaks even after roughly 5 repeated
+  queries. No new opcode (116), binary format stays 1.2, MCP
+  grows to 21 tools, tests 258 → 265.
+
 ## [1.0.21] - 2026-12-13
 
 - **ZoneMap block skipping** (interpreter): per-block min/max

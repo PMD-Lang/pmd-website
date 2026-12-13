@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "name": "pmd mcp",
-  "version": "1.0.21",
-  "description": "Pmd (.pd) 1.0.21 MCP server — 20 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record, replay, differential-test, collect per-instruction telemetry, autotune hardware schedules and report versioned memory ownership for .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget/ownership analysis tools never execute the analyzed program; ownership covers main-code vec<f64> buffers only, not the whole heap; a proof certificate is not a cryptographic signature (no key) and its boundsEvidence (proven_safe vs runtime_checked) is not a whole-program memory-safety proof; record/replay are interpreter-only and recordings contain sensitive effect data; telemetry is opt-in; 1.0.20 added linear-scan register allocation on native x86_64; 1.0.21 adds ZoneMap block skipping in the interpreter (bit-identical, PMD_ZONEMAP=off) with no new MCP tool (still 20 tools, 258 tests).",
+  "version": "1.0.22",
+  "description": "Pmd (.pd) 1.0.22 MCP server — 21 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record, replay, differential-test, collect per-instruction telemetry, autotune hardware schedules, report versioned memory ownership and run columnar filter+aggregate queries over JSON/SQLite rows or arena buffers for .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget/ownership analysis tools never execute the analyzed program; ownership covers main-code vec<f64> buffers only, not the whole heap; a proof certificate is not a cryptographic signature (no key) and its boundsEvidence (proven_safe vs runtime_checked) is not a whole-program memory-safety proof; record/replay are interpreter-only and recordings contain sensitive effect data; telemetry is opt-in; 1.0.20 added linear-scan register allocation on native x86_64; 1.0.21 added ZoneMap block skipping in the interpreter (bit-identical, PMD_ZONEMAP=off) with no new MCP tool (20 tools, 258 tests); 1.0.22 adds columnar execution (typed columns, validity bitmaps, zone-map block skipping, batched filter+aggregate, bit-identical sums, PMD_COLUMNAR=off row fallback; conversion cost measured, break-even ~5 queries at 1M rows) and the columnar tool (21 tools, 265 tests).",
   "transport": {
     "type": "stdio",
     "command": "pmd mcp"
@@ -91,6 +91,10 @@
     {
       "name": "ownership",
       "description": "Versioned-ownership report: owned vec<f64> buffers in main code (own/own_snapshot/own_mutate), snapshots, generation tokens and mutations, without executing the program. Scope is vec<f64> buffers only, not the whole heap."
+    },
+    {
+      "name": "columnar",
+      "description": "Columnar filter+aggregate over JSON/SQLite rows or arena buffers: typed columns, validity bitmaps, zone-map block skipping, batched execution; executes the query, never the program. Conversion cost applies — reuse the table for repeated queries."
     }
   ],
   "resources": [

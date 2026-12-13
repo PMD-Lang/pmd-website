@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents",
   "d": "AI agents emit fixed 16-byte binary instructions in SSA form — typed lanes, declared capabilities, bounded recursion — verified statically before execution, then run in an interpreter or compiled to standalone Linux executables.",
   "u": "/",
-  "k": "pmd binary language ai agents opcode verifier faq questions 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
+  "k": "pmd binary language ai agents opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
  },
  {
   "t": "Pmd Binary Specification — binary format version 1.2",
@@ -57,7 +57,7 @@
   "t": "Benchmarks",
   "d": "Pmd 1.0.21 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
   "u": "/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
+  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
  },
  {
   "t": "Roadmap",
@@ -67,9 +67,9 @@
  },
  {
   "t": "Changelog",
-  "d": "Pmd changelog: 1.0.21; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
+  "d": "Pmd changelog: 1.0.22; 1.0.21; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
   "u": "/changelog/",
-  "k": "changelog release history 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
+  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
  },
  {
   "t": "Whitepaper — First Principles of a Binary Language for AI Agents",

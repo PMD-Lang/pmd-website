@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Ngôn ngữ lập trình nhị phân 128-bit cho AI Agent",
   "d": "AI agent phát ra lệnh nhị phân cố định 16 byte dạng SSA — lane có kiểu, capability khai báo, đệ quy có giới hạn — được xác minh tĩnh trước khi chạy, rồi chạy bằng interpreter hoặc biên dịch thành executable Linux độc lập.",
   "u": "/vi/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
  },
  {
   "t": "Đặc tả nhị phân Pmd — định dạng nhị phân phiên bản 1.2",
@@ -57,7 +57,7 @@
   "t": "Benchmark",
   "d": "Benchmark Pmd 1.0.21: bảng liên ngôn ngữ so với Rust, Go, C, C++, Java, Zig, Node, Deno, Bun và Python, HTTP Pmd so với Go, phương pháp và lưu ý.",
   "u": "/vi/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
+  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
  },
  {
   "t": "Lộ trình",
@@ -69,7 +69,7 @@
   "t": "Thay đổi",
   "d": "Nhật ký thay đổi Pmd: 1.0.21; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmark 11 ngôn ngữ + tối ưu; 1.0.4 chứng chỉ bằng chứng + replay xác định (certify, verify-cert, record, replay; MCP 16 tool); 1.0.3 công cụ phân tích cho agent; 1.0.2 benchmark + hỗ trợ AI.",
   "u": "/vi/changelog/",
-  "k": "changelog release history 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
+  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
  },
  {
   "t": "Sách trắng — nguyên lý đầu tiên của ngôn ngữ nhị phân cho AI agent",

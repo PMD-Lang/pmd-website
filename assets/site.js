@@ -319,3 +319,18 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){m.classList
     });
   });
 })();
+
+/* Tables: wrap each content table in its own horizontal scroll box so a
+   table whose minimum content width exceeds the container (e.g. the
+   11-column benchmark table at intermediate widths) scrolls inside the
+   container instead of escaping/clipping at the viewport edge. Tables
+   already inside a scroll wrapper (.bench-wrap) are left alone. */
+(function(){
+  document.querySelectorAll("main table").forEach(function(t){
+    if(t.closest(".bench-wrap,.table-scroll")) return;
+    var w=document.createElement("div");
+    w.className="table-scroll";
+    t.parentNode.insertBefore(w,t);
+    w.appendChild(t);
+  });
+})();

@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Un langage de programmation binaire 128 bits pour agents IA",
   "d": "Les agents IA émettent des instructions binaires fixes de 16 octets en forme SSA — voies typées, capabilities déclarées, récursion bornée — vérifiées statiquement avant exécution, puis exécutées dans un interpréteur ou compilées en exécutables Linux autonomes.",
   "u": "/fr/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
  },
  {
   "t": "Spécification binaire Pmd — format binaire version 1.2",
@@ -57,7 +57,7 @@
   "t": "Benchmarks",
   "d": "Benchmarks Pmd 1.0.21 : tableau inter-langages contre Rust, Go, C, C++, Java, Zig, Node, Deno, Bun et Python, HTTP Pmd contre Go, méthode et réserves.",
   "u": "/fr/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
+  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
  },
  {
   "t": "Feuille de route",
@@ -69,7 +69,7 @@
   "t": "Changelog",
   "d": "Journal des modifications Pmd : 1.0.21; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks 11 langages + optimisations; 1.0.4 certificats de preuve + replay déterministe (certify, verify-cert, record, replay ; MCP 16 outils) ; 1.0.3 outils d'analyse pour agents ; 1.0.2 benchmarks + support IA.",
   "u": "/fr/changelog/",
-  "k": "changelog release history 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
+  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
  },
  {
   "t": "Livre blanc — principes premiers d'un langage binaire pour agents IA",
