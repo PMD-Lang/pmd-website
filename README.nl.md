@@ -17,7 +17,7 @@
 
 ## Versiegeschiedenis
 
-Huidige release: **Pmd 1.0.24**. Alle details in [CHANGELOG.md](./CHANGELOG.md).
+Huidige release: **Pmd 1.0.25**. Alle details in [CHANGELOG.md](./CHANGELOG.md).
 
 | Versie | Samenvatting |
 |---|---|
@@ -33,7 +33,7 @@ Huidige release: **Pmd 1.0.24**. Alle details in [CHANGELOG.md](./CHANGELOG.md).
 | 1.0.15 | Technical-review-release (PMD-001..013): capability-goedkeuring in repair, verifier-afwijzing buiten grenzen, typebewuste repair, certificaat-scope/manipulatiecontroles. |
 | 1.0.12 / 1.0.11 | Prestatie-optimalisaties (dezelfde sessie: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, kleine arrays 7.34 → 1.75 ms); agent harness (gesimuleerd 50/50) en eerlijke vectorvergelijking. |
 | 1.0.7 | Windows PE-/macOS Mach-O-backends voor de kernsubset (59 opcodes), SQLite-opcodes, WebSocket-echo `/ws`, TLS-terminatie in `pmd serve`; ISA 116 opcodes, MCP 16 tools. |
-| 1.0.6 | Vector-/JSON-/kleine-array-prestaties: AVX2-dispatch met SSE2-fallback, gefuseerde reduce-keten; 11-talen benchmarkrecord. |
+| | Vector-/JSON-/kleine-array-prestaties: AVX2-dispatch met SSE2-fallback, gefuseerde reduce-keten; 11-talen benchmarkrecord. |
 | 1.0.5 | 11-talen benchmarks met HTTP-vergelijking tegen Go `net/http`, gemeten prestatiecorrecties. |
 | 1.0.4 | Bewijscertificaten (`pmd certify`/`verify-cert`, geen cryptografische handtekening) en deterministische record/replay. |
 | 1.0.3 | Analysetools voor agents (`repair`/`audit`/`diff`/`budget`, voeren het geanalyseerde programma nooit uit); MCP 12 tools, gestructureerde diagnostiek, llms/AGENTS. |
@@ -50,7 +50,7 @@ Huidige release: **Pmd 1.0.24**. Alle details in [CHANGELOG.md](./CHANGELOG.md).
 - AWS Lambda custom runtime, pakketbeheerder, MCP- en LSP-servers, formatter en frame-debugger
 - Geen externe crates; bouwen kan met alleen Cargo
 
-**Benchmarks en AI-ondersteuning (1.0.6):** dezelfde workloads gemeten in 11 talen (Pmd interpreter/native, Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python; best of 5 inclusief opstart, opstartrij best of 20, outputs op gelijkheid gecontroleerd; methode, tabellen en grenzen volledig in `benchmarks/RESULTS.md`, reproduceerbaar met `python3 benchmarks/bench.py`). Deze meting draaide op een andere, drukkere gedeelde host (AMD EPYC 9D64) dan de 1.0.6-registratie, dus absolute cijfers zijn niet direct vergelijkbaar tussen releases; `benchmarks/RESULTS.md` bevat ook voor/na-metingen uit dezelfde sessie. Verschillen onder ~20% zijn gelijkstand. Pmd native is het snelst bij vector (7.5 ms), opstart (0.6 ms) en array-scan (1.3 ms), en gelijk met Zig bij bestand schrijven+lezen (93.6 tegenover 94.0 ms); fib (8.0 ms) verliest van C/C++/Zig/Rust/Go en wint van Bun/Java/Node/Deno/Python; strings (18.8 ms) verliezen van Go/C/Zig/Bun en winnen van Rust/C++/Java/Node/Deno/Python; JSON (201.5 ms) wint van Go/Zig/Java/Node/Deno/Python en verliest van Bun en de handgeschreven Rust-/C-/C++-parsers (niet vergelijkbaar — zie RESULTS.md); arrays (7.1 ms) verliezen van Rust/Go/C/Zig. HTTP over één keep-alive-verbinding: Pmd `/api/hello` 4964 req/s tegenover Go `net/http` 4893 (`/health` 5790 tegenover 4996, `/` 3713 tegenover 4649). De verifier controleerde een programma van 100k frames in 171.4 ms. De MCP-server biedt **22 tools** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`) met gestructureerde diagnostiek (stabiele foutcode, frame-/regelpositie, correctiehint), plus `llms.txt`, `llms-full.txt`, `AGENTS.md` en uitvoerbare `examples/agent/`-programma's voor AI-agenten.
+**Benchmarks en AI-ondersteuning:** dezelfde workloads gemeten in 11 talen (Pmd interpreter/native, Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python; best of 5 inclusief opstart, opstartrij best of 20, outputs op gelijkheid gecontroleerd; methode, tabellen en grenzen volledig in `benchmarks/RESULTS.md`, reproduceerbaar met `python3 benchmarks/bench.py`). Deze meting draaide op een andere, drukkere gedeelde host (AMD EPYC 9D64) dan de registratie, dus absolute cijfers zijn niet direct vergelijkbaar tussen releases; `benchmarks/RESULTS.md` bevat ook voor/na-metingen uit dezelfde sessie. Verschillen onder ~20% zijn gelijkstand. Pmd native is het snelst bij vector (7.5 ms), opstart (0.6 ms) en array-scan (1.3 ms), en gelijk met Zig bij bestand schrijven+lezen (93.6 tegenover 94.0 ms); fib (8.0 ms) verliest van C/C++/Zig/Rust/Go en wint van Bun/Java/Node/Deno/Python; strings (18.8 ms) verliezen van Go/C/Zig/Bun en winnen van Rust/C++/Java/Node/Deno/Python; JSON (201.5 ms) wint van Go/Zig/Java/Node/Deno/Python en verliest van Bun en de handgeschreven Rust-/C-/C++-parsers (niet vergelijkbaar — zie RESULTS.md); arrays (7.1 ms) verliezen van Rust/Go/C/Zig. HTTP over één keep-alive-verbinding: Pmd `/api/hello` 4964 req/s tegenover Go `net/http` 4893 (`/health` 5790 tegenover 4996, `/` 3713 tegenover 4649). De verifier controleerde een programma van 100k frames in 171.4 ms. De MCP-server biedt **22 tools** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`) met gestructureerde diagnostiek (stabiele foutcode, frame-/regelpositie, correctiehint), plus `llms.txt`, `llms-full.txt`, `AGENTS.md` en uitvoerbare `examples/agent/`-programma's voor AI-agenten.
 
 | Workload | Pmd interp | Pmd native | Rust -O | Go | C -O2 | C++ -O2 | Java | Zig | Node | Deno | Bun | Python |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -76,6 +76,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-De huidige stabiele versie is 1.0.24. De volledige specificatie staat in [SPEC.md](SPEC.md) (Engels); deze pagina is een samenvatting.
+De huidige stabiele versie is 1.0.25. De volledige specificatie staat in [SPEC.md](SPEC.md) (Engels); deze pagina is een samenvatting.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

@@ -21,7 +21,7 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 - Website: <https://pmdlang.com>
 - Mã nguồn: <https://github.com/PMD-Lang/pmd>
 - Liên hệ: <thuong@pmdlang.com>
-- Bản phát hành hiện tại: **Pmd 1.0.24**
+- Bản phát hành hiện tại: **Pmd 1.0.25**
 - Giấy phép: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
@@ -29,7 +29,7 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 
 ## Lịch sử phiên bản
 
-Bản phát hành hiện tại: **Pmd 1.0.24**. Chi tiết đầy đủ trong [CHANGELOG.md](./CHANGELOG.md).
+Bản phát hành hiện tại: **Pmd 1.0.25**. Chi tiết đầy đủ trong [CHANGELOG.md](./CHANGELOG.md).
 
 | Phiên bản | Tóm tắt |
 |---|---|
@@ -45,7 +45,7 @@ Bản phát hành hiện tại: **Pmd 1.0.24**. Chi tiết đầy đủ trong [C
 | 1.0.15 | Bản sửa theo đánh giá kỹ thuật (PMD-001..013): phê duyệt capability khi repair, verifier từ chối truy cập ngoài bounds, repair theo kiểu, kiểm tra phạm vi/chống sửa chứng chỉ. |
 | 1.0.12 / 1.0.11 | Tối ưu hiệu năng (cùng phiên: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms); agent harness (mô phỏng 50/50) và so sánh vector công bằng. |
 | 1.0.7 | Backend Windows PE / macOS Mach-O tập con lõi (59 opcode), opcode SQLite, WebSocket echo `/ws`, TLS termination trong `pmd serve`; ISA 116 opcode, MCP 16 tool. |
-| 1.0.6 | Hiệu năng vector/JSON/mảng nhỏ: AVX2 dispatch với fallback SSE2, chuỗi reduce hợp nhất; kỷ lục benchmark 11 ngôn ngữ. |
+| | Hiệu năng vector/JSON/mảng nhỏ: AVX2 dispatch với fallback SSE2, chuỗi reduce hợp nhất; kỷ lục benchmark 11 ngôn ngữ. |
 | 1.0.5 | Benchmark 11 ngôn ngữ với so sánh HTTP so với Go `net/http`, sửa hiệu năng theo đo thật. |
 | 1.0.4 | Chứng chỉ chứng minh (`pmd certify`/`verify-cert`, không phải chữ ký mật mã) và record/replay xác định. |
 | 1.0.3 | Công cụ phân tích cho agent (`repair`/`audit`/`diff`/`budget`, không thực thi chương trình được phân tích); MCP 12 tool, chẩn đoán có cấu trúc, llms/AGENTS. |
@@ -128,15 +128,15 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   (AArch64) với phần đuôi vô hướng; chuỗi phổ biến
   binop/binop/cmp/select_zero/reduce_sum được fusion thành một vòng lặp
   không vector trung gian.
-- **Hiệu năng đo thật (1.0.6)** — cùng workload trên 11 ngôn ngữ
+- **Hiệu năng đo thật** — cùng workload trên 11 ngôn ngữ
   (Pmd interpreter/native, Rust, Go, C, C++, Java, Zig, Node, Deno,
   Bun, Python; tốt nhất trong năm lần chạy, tính cả khởi động tiến
   trình; bảng đầy đủ, phương pháp và giới hạn ở
   [`benchmarks/RESULTS.md`](https://github.com/PMD-Lang/pmd/blob/main/benchmarks/RESULTS.md), tóm tắt ở mục
   [Benchmark](#benchmark) bên dưới). Đợt đo này chạy trên host dùng
-  chung khác và bận hơn (AMD EPYC 9D64) so với bản ghi 1.0.6, nên
+  chung khác và bận hơn (AMD EPYC 9D64) so với bản ghi, nên
   số tuyệt đối không so trực tiếp giữa hai bản; RESULTS.md có thêm
-  số đo trước/sau trong cùng một phiên cho các tối ưu 1.0.6.
+  số đo trước/sau trong cùng một phiên cho các tối ưu.
   Chênh lệch dưới ~20% coi như hòa. Pmd native nhanh nhất ở vector
   (7.5 ms), khởi động (0.6 ms) và quét mảng (1.3 ms), hòa Zig ở
   ghi+đọc file (93.6 so với 94.0 ms); fib (8.0 ms) thua
@@ -174,7 +174,7 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   chẩn đoán, định dạng, hoàn thành, hover và nhảy tới định nghĩa,
   `pmd fmt` định dạng mã `.pds`, và `pmd debug` là trình gỡ lỗi theo
   frame.
-- **Công cụ phân tích cho agent (1.0.3)** — bốn câu trả lời máy đọc được
+- **Công cụ phân tích cho agent** — bốn câu trả lời máy đọc được
   về một chương trình, dạng lệnh CLI và MCP tool, không cái nào chạy
   chương trình: `pmd repair` trả chẩn đoán có cấu trúc kèm patch cụ thể
   cho chương trình lỗi và tự áp dụng sửa an toàn (thiếu capability,
@@ -187,7 +187,7 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   signature và cờ rủi ro hành vi; `pmd budget` ước tính frame thực thi
   (gấp vòng lặp hằng số), độ sâu/số lần gọi và bộ nhớ arena theo ngân
   sách người gọi đặt. Cả bốn hỗ trợ `--json` và exit code cho CI.
-- **Chứng chỉ chứng minh và phát lại xác định (1.0.4)** — hai cách trao
+- **Chứng chỉ chứng minh và phát lại xác định** — hai cách trao
   bằng chứng về một chương trình thay vì bắt người khác tin lời bạn.
   `pmd certify <file> [--out FILE] [--json]` cấp chứng chỉ chứng minh
   dạng JSON (`pmd-proof-certificate/1`, mặc định `<file>.cert.json`) cho
@@ -304,7 +304,7 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ## Cài đặt
 
-> **Trạng thái:** Pmd 1.0.23 là bản phát hành ổn định hiện tại. Pmd **chưa
+> **Trạng thái:** Pmd 1.0.25 là bản phát hành ổn định hiện tại. Pmd **chưa
 > có trong kho gói Ubuntu chính thức** — `sudo apt install pmd` hiện chưa
 > dùng được. Các đường hỗ trợ là gói `.deb`, tarball phát hành, script cài
 > đặt, hoặc build từ mã nguồn bằng Cargo. Kho APT riêng và, dài hạn, đưa
@@ -348,7 +348,7 @@ hoặc tải archive phát hành phù hợp từ GitHub Releases:
 
 ```bash
 ./install.sh                          # từ thư mục này / tarball
-PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.23 từ GitHub
+PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.25 từ GitHub
 PMD_VERSION=1.0.25 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
@@ -596,12 +596,12 @@ agent dùng toàn bộ toolchain một cách native. Nó mở **20 tool** —
 `check`, `run`, `inspect`, `fmt`, `decompile`, `new` (tạo khung dự án
 hello/web/lambda), `benchmark` (đo interpreter so với native),
 `explain` (giải thích chương trình hoặc lỗi), và bốn công cụ phân tích
-1.0.3 `repair` (chẩn đoán + patch máy đọc được, tự áp dụng sửa an toàn
+`repair` (chẩn đoán + patch máy đọc được, tự áp dụng sửa an toàn
 theo vòng lặp), `audit` (capability khai báo so với dùng thật, điểm
 hiệu ứng, verdict policy allow/deny), `diff` (so sánh ngữ nghĩa bằng
 fingerprint chuẩn hoá) và `budget` (ước tính tĩnh frame thực thi/lần
 gọi/bộ nhớ theo ngân sách người gọi) — cả bốn đều không chạy chương
-trình được phân tích — và bốn công cụ chứng minh/phát lại 1.0.4
+trình được phân tích — và bốn công cụ chứng minh/phát lại
 `certify` (cấp chứng chỉ chứng minh JSON), `verify_cert` (tính lại và
 kiểm tra độc lập), `record` (chạy và ghi mọi hiệu ứng capability) và
 `replay` (chạy lại xác định từ bản ghi, không chạm gì bên ngoài), cộng `difftest`, `telemetry`, `autotune` và `ownership`; **resources** giúp agent
@@ -669,7 +669,7 @@ Hướng dẫn cloud nằm trên website tại <https://pmdlang.com/cloud/>.
 
 ## Trạng thái dự án và lộ trình
 
-Pmd 1.0.23 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
+Pmd 1.0.25 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
 trình biên dịch native, framework web, runtime Lambda, quản lý gói, máy
 chủ MCP/LSP, trình định dạng và debugger đều hoàn chỉnh và đã kiểm tra —
 258 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build

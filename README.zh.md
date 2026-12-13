@@ -17,7 +17,7 @@
 
 ## 版本历史
 
-当前版本：**Pmd 1.0.24**。完整详情见 [CHANGELOG.md](./CHANGELOG.md)。
+当前版本：**Pmd 1.0.25**。完整详情见 [CHANGELOG.md](./CHANGELOG.md)。
 
 | 版本 | 摘要 |
 |---|---|
@@ -33,7 +33,7 @@
 | 1.0.15 | 技术审查版（PMD-001..013）：repair 能力批准、verifier 拒绝越界、类型感知 repair、证书范围/篡改检查。 |
 | 1.0.12 / 1.0.11 | 性能优化（同一会话：fib 5.14 → 3.57 ms、strings 10.41 → 6.32 ms、JSON 130.03 → 74.24 ms、小数组 7.34 → 1.75 ms）；agent harness（模拟 50/50）与公平向量比较。 |
 | 1.0.7 | Windows PE / macOS Mach-O 核心子集后端（59 个 opcode）、SQLite opcode、WebSocket echo `/ws`、`pmd serve` TLS 终止；ISA 116 个 opcode，MCP 16 个工具。 |
-| 1.0.6 | vector/JSON/小数组性能：AVX2 分发带 SSE2 回退、融合 reduce 链；11 语言基准记录。 |
+| | vector/JSON/小数组性能：AVX2 分发带 SSE2 回退、融合 reduce 链；11 语言基准记录。 |
 | 1.0.5 | 11 语言基准与 Go `net/http` HTTP 比较、实测性能修复。 |
 | 1.0.4 | 证明证书（`pmd certify`/`verify-cert`，非密码学签名）与确定性 record/replay。 |
 | 1.0.3 | 智能体分析工具（`repair`/`audit`/`diff`/`budget`，从不执行被分析程序）；MCP 12 个工具、结构化诊断、llms/AGENTS。 |
@@ -50,7 +50,7 @@
 - AWS Lambda 自定义运行时、包管理器、MCP 与 LSP 服务器、格式化工具和帧级调试器
 - 无外部 crate，仅需 Cargo 即可构建
 
-**基准测试与 AI 支持（1.0.6）：**相同工作负载在 11 种语言中测量（Pmd 解释器/原生、Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python；5 次取最佳含启动，启动行 20 次取最佳，输出已交叉核对一致；完整方法、表格与限制见 `benchmarks/RESULTS.md`，可用 `python3 benchmarks/bench.py` 复现）。本次运行在另一台更繁忙的共享主机（AMD EPYC 9D64）上，绝对数字不能与 1.0.6 记录直接比较；`benchmarks/RESULTS.md` 还记录了同一会话内的优化前后测量。小于 ~20% 的差异视为平局。Pmd 原生在 vector（7.5 ms）、启动（0.6 ms）和数组扫描（1.3 ms）最快，文件写入+读取与 Zig 平局（93.6 对 94.0 ms）；fib（8.0 ms）输给 C/C++/Zig/Rust/Go，胜 Bun/Java/Node/Deno/Python；字符串（18.8 ms）输给 Go/C/Zig/Bun，胜 Rust/C++/Java/Node/Deno/Python；JSON（201.5 ms）胜 Go/Zig/Java/Node/Deno/Python，输给 Bun 和手写的 Rust/C/C++ 解析器（不可比——见 RESULTS.md）；arrays（7.1 ms）输给 Rust/Go/C/Zig。单条 keep-alive 连接 HTTP：Pmd `/api/hello` 4964 req/s 对 Go `net/http` 4893（`/health` 5790 对 4996，`/` 3713 对 4649）。验证器在 171.4 ms 内检查了 100k 帧程序。MCP 服务器提供 **22 个工具** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`)，带结构化诊断（稳定错误码、帧/行位置、修复提示），以及 `llms.txt`、`llms-full.txt`、`AGENTS.md` 和可运行的 `examples/agent/` 程序，供 AI 代理使用。
+**基准测试与 AI 支持：**相同工作负载在 11 种语言中测量（Pmd 解释器/原生、Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python；5 次取最佳含启动，启动行 20 次取最佳，输出已交叉核对一致；完整方法、表格与限制见 `benchmarks/RESULTS.md`，可用 `python3 benchmarks/bench.py` 复现）。本次运行在另一台更繁忙的共享主机（AMD EPYC 9D64）上，绝对数字不能与 记录直接比较；`benchmarks/RESULTS.md` 还记录了同一会话内的优化前后测量。小于 ~20% 的差异视为平局。Pmd 原生在 vector（7.5 ms）、启动（0.6 ms）和数组扫描（1.3 ms）最快，文件写入+读取与 Zig 平局（93.6 对 94.0 ms）；fib（8.0 ms）输给 C/C++/Zig/Rust/Go，胜 Bun/Java/Node/Deno/Python；字符串（18.8 ms）输给 Go/C/Zig/Bun，胜 Rust/C++/Java/Node/Deno/Python；JSON（201.5 ms）胜 Go/Zig/Java/Node/Deno/Python，输给 Bun 和手写的 Rust/C/C++ 解析器（不可比——见 RESULTS.md）；arrays（7.1 ms）输给 Rust/Go/C/Zig。单条 keep-alive 连接 HTTP：Pmd `/api/hello` 4964 req/s 对 Go `net/http` 4893（`/health` 5790 对 4996，`/` 3713 对 4649）。验证器在 171.4 ms 内检查了 100k 帧程序。MCP 服务器提供 **22 个工具** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`)，带结构化诊断（稳定错误码、帧/行位置、修复提示），以及 `llms.txt`、`llms-full.txt`、`AGENTS.md` 和可运行的 `examples/agent/` 程序，供 AI 代理使用。
 
 | Workload | Pmd interp | Pmd native | Rust -O | Go | C -O2 | C++ -O2 | Java | Zig | Node | Deno | Bun | Python |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -66,7 +66,7 @@
 
 ## 安装
 
-从 [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) 下载 Pmd 1.0.24：Linux x86_64 与 AArch64 的 tar 包，或 Debian 软件包，并用 `SHA256SUMS` 校验。
+从 [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) 下载 Pmd 1.0.25：Linux x86_64 与 AArch64 的 tar 包，或 Debian 软件包，并用 `SHA256SUMS` 校验。
 
 ```sh
 ./install.sh
@@ -76,6 +76,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-当前稳定版本为 1.0.24。完整规范见 [SPEC.md](SPEC.md)（英文）；本页为摘要。
+当前稳定版本为 1.0.25。完整规范见 [SPEC.md](SPEC.md)（英文）；本页为摘要。
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

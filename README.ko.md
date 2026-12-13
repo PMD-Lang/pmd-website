@@ -17,7 +17,7 @@
 
 ## 버전 기록
 
-현재 릴리스: **Pmd 1.0.24**. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+현재 릴리스: **Pmd 1.0.25**. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
 
 | 버전 | 요약 |
 |---|---|
@@ -33,7 +33,7 @@
 | 1.0.15 | 기술 리뷰 릴리스(PMD-001..013): repair capability 승인, verifier 범위 밖 거부, 타입 인식 repair, 인증서 범위/변조 검사. |
 | 1.0.12 / 1.0.11 | 성능 최적화(같은 세션: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, 작은 배열 7.34 → 1.75 ms); agent harness(시뮬레이션 50/50)와 공정한 vector 비교. |
 | 1.0.7 | Windows PE / macOS Mach-O 코어 부분집합 백엔드(59개 opcode), SQLite opcode, WebSocket echo `/ws`, `pmd serve` TLS 종료; ISA 116개 opcode, MCP 16개 도구. |
-| 1.0.6 | vector/JSON/작은 배열 성능: SSE2 폴백이 있는 AVX2 디스패치, 융합 reduce 체인; 11개 언어 벤치마크 기록. |
+| | vector/JSON/작은 배열 성능: SSE2 폴백이 있는 AVX2 디스패치, 융합 reduce 체인; 11개 언어 벤치마크 기록. |
 | 1.0.5 | Go `net/http`와의 HTTP 비교를 포함한 11개 언어 벤치마크, 실측 성능 수정. |
 | 1.0.4 | 증명 인증서(`pmd certify`/`verify-cert`, 암호 서명 아님)와 결정적 record/replay. |
 | 1.0.3 | 에이전트 분석 도구(`repair`/`audit`/`diff`/`budget`, 분석 대상을 실행하지 않음); MCP 12개 도구, 구조화된 진단, llms/AGENTS. |
@@ -50,7 +50,7 @@
 - AWS Lambda 커스텀 런타임, 패키지 매니저, MCP·LSP 서버, 포매터, 프레임 단위 디버거
 - 외부 크레이트 없음. 빌드에는 Cargo만 필요
 
-**벤치마크와 AI 지원(1.0.6):** 같은 워크로드를 11개 언어로 측정(Pmd 인터프리터/네이티브, Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python; 시작 포함 best of 5, 시작 행은 best of 20, 출력 일치 교차 확인; 전체 방법·표·한계는 `benchmarks/RESULTS.md`, `python3 benchmarks/bench.py`로 재현). 이번 측정은 1.0.6 기록과 다른, 더 바쁜 공유 호스트(AMD EPYC 9D64)에서 수행되어 절대 수치를 릴리스 간 직접 비교할 수 없다; `benchmarks/RESULTS.md`에는 같은 세션의 최적화 전후 측정도 기록되어 있다. ~20% 미만 차이는 동률로 본다. Pmd 네이티브는 vector(7.5 ms), 시작(0.6 ms), 배열 스캔(1.3 ms)에서 가장 빠르고 파일 쓰기+읽기는 Zig와 동률(93.6 대 94.0 ms)이다; fib(8.0 ms)는 C/C++/Zig/Rust/Go에 지고 Bun/Java/Node/Deno/Python을 이긴다; 문자열(18.8 ms)은 Go/C/Zig/Bun에 지고 Rust/C++/Java/Node/Deno/Python을 이긴다; JSON(201.5 ms)은 Go/Zig/Java/Node/Deno/Python을 이기고 Bun과 수작업 Rust/C/C++ 파서에 진다(동일 조건 아님 — RESULTS.md 참조); arrays(7.1 ms)는 Rust/Go/C/Zig에 진다. 단일 keep-alive 연결 HTTP: Pmd `/api/hello` 4964 req/s 대 Go `net/http` 4893(`/health` 5790 대 4996, `/` 3713 대 4649). 검증기는 100k 프레임 프로그램을 171.4 ms에 검사했다. MCP 서버는 구조화 진단(안정적인 오류 코드, 프레임/줄 위치, 수정 힌트)과 함께 **20개 도구** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`)를 제공하고, AI 에이전트용 `llms.txt`, `llms-full.txt`, `AGENTS.md`, 실행 가능한 `examples/agent/` 프로그램도 갖춘다.
+**벤치마크와 AI 지원:** 같은 워크로드를 11개 언어로 측정(Pmd 인터프리터/네이티브, Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python; 시작 포함 best of 5, 시작 행은 best of 20, 출력 일치 교차 확인; 전체 방법·표·한계는 `benchmarks/RESULTS.md`, `python3 benchmarks/bench.py`로 재현). 이번 측정은 기록과 다른, 더 바쁜 공유 호스트(AMD EPYC 9D64)에서 수행되어 절대 수치를 릴리스 간 직접 비교할 수 없다; `benchmarks/RESULTS.md`에는 같은 세션의 최적화 전후 측정도 기록되어 있다. ~20% 미만 차이는 동률로 본다. Pmd 네이티브는 vector(7.5 ms), 시작(0.6 ms), 배열 스캔(1.3 ms)에서 가장 빠르고 파일 쓰기+읽기는 Zig와 동률(93.6 대 94.0 ms)이다; fib(8.0 ms)는 C/C++/Zig/Rust/Go에 지고 Bun/Java/Node/Deno/Python을 이긴다; 문자열(18.8 ms)은 Go/C/Zig/Bun에 지고 Rust/C++/Java/Node/Deno/Python을 이긴다; JSON(201.5 ms)은 Go/Zig/Java/Node/Deno/Python을 이기고 Bun과 수작업 Rust/C/C++ 파서에 진다(동일 조건 아님 — RESULTS.md 참조); arrays(7.1 ms)는 Rust/Go/C/Zig에 진다. 단일 keep-alive 연결 HTTP: Pmd `/api/hello` 4964 req/s 대 Go `net/http` 4893(`/health` 5790 대 4996, `/` 3713 대 4649). 검증기는 100k 프레임 프로그램을 171.4 ms에 검사했다. MCP 서버는 구조화 진단(안정적인 오류 코드, 프레임/줄 위치, 수정 힌트)과 함께 **20개 도구** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`)를 제공하고, AI 에이전트용 `llms.txt`, `llms-full.txt`, `AGENTS.md`, 실행 가능한 `examples/agent/` 프로그램도 갖춘다.
 
 | Workload | Pmd interp | Pmd native | Rust -O | Go | C -O2 | C++ -O2 | Java | Zig | Node | Deno | Bun | Python |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -66,7 +66,7 @@
 
 ## 설치
 
-[GitHub Releases](https://github.com/PMD-Lang/pmd/releases)에서 Pmd 1.0.24을 내려받으세요. Linux x86_64·AArch64 tarball과 Debian 패키지가 있으며 `SHA256SUMS`로 검증할 수 있습니다.
+[GitHub Releases](https://github.com/PMD-Lang/pmd/releases)에서 Pmd 1.0.25을 내려받으세요. Linux x86_64·AArch64 tarball과 Debian 패키지가 있으며 `SHA256SUMS`로 검증할 수 있습니다.
 
 ```sh
 ./install.sh
@@ -76,6 +76,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-현재 안정 버전은 1.0.24입니다. 전체 사양은 [SPEC.md](SPEC.md)(영어)를 참고하세요. 이 페이지는 요약입니다.
+현재 안정 버전은 1.0.25입니다. 전체 사양은 [SPEC.md](SPEC.md)(영어)를 참고하세요. 이 페이지는 요약입니다.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

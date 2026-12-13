@@ -17,7 +17,7 @@
 
 ## Historique des versions
 
-Version actuelle : **Pmd 1.0.24**. Détails complets dans [CHANGELOG.md](./CHANGELOG.md).
+Version actuelle : **Pmd 1.0.25**. Détails complets dans [CHANGELOG.md](./CHANGELOG.md).
 
 | Version | Résumé |
 |---|---|
@@ -33,7 +33,7 @@ Version actuelle : **Pmd 1.0.24**. Détails complets dans [CHANGELOG.md](./CHANG
 | 1.0.15 | Version issue de la revue technique (PMD-001..013) : approbation des capabilities dans repair, rejet verifier hors limites, repair typé, contrôles de portée/falsification des certificats. |
 | 1.0.12 / 1.0.11 | Optimisations de performance (même session : fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, petits tableaux 7.34 → 1.75 ms) ; agent harness (simulé 50/50) et comparaison vector équitable. |
 | 1.0.7 | Backends Windows PE / macOS Mach-O pour le sous-ensemble cœur (59 opcodes), opcodes SQLite, écho WebSocket `/ws`, terminaison TLS dans `pmd serve` ; ISA 116 opcodes, MCP 16 outils. |
-| 1.0.6 | Performance vector/JSON/petits tableaux : dispatch AVX2 avec repli SSE2, chaîne reduce fusionnée ; record de benchmarks 11 langages. |
+| | Performance vector/JSON/petits tableaux : dispatch AVX2 avec repli SSE2, chaîne reduce fusionnée ; record de benchmarks 11 langages. |
 | 1.0.5 | Benchmarks 11 langages avec comparaison HTTP contre Go `net/http`, correctifs de performance mesurés. |
 | 1.0.4 | Certificats de preuve (`pmd certify`/`verify-cert`, pas une signature cryptographique) et record/replay déterministe. |
 | 1.0.3 | Outils d'analyse pour agents (`repair`/`audit`/`diff`/`budget`, n'exécutent jamais le programme analysé) ; MCP 12 outils, diagnostics structurés, llms/AGENTS. |
@@ -50,7 +50,7 @@ Version actuelle : **Pmd 1.0.24**. Détails complets dans [CHANGELOG.md](./CHANG
 - Runtime personnalisé AWS Lambda, gestionnaire de paquets, serveurs MCP et LSP, formateur et débogueur par trame
 - Aucune crate externe ; Cargo suffit pour compiler
 
-**Benchmarks et support IA (1.0.6) :** les mêmes charges mesurées dans 11 langages (Pmd interpréteur/natif, Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python ; meilleur de 5 démarrage inclus, ligne de démarrage meilleur de 20, sorties vérifiées égales ; méthode, tableaux et limites complets dans `benchmarks/RESULTS.md`, reproductible avec `python3 benchmarks/bench.py`). Cette mesure a tourné sur un hôte partagé différent et plus chargé (AMD EPYC 9D64) que l'enregistrement 1.0.6, donc les chiffres absolus ne sont pas directement comparables entre versions ; `benchmarks/RESULTS.md` contient aussi des mesures avant/après de la même session. Les écarts sous ~20 % sont des égalités. Pmd natif est le plus rapide en vector (7.5 ms), au démarrage (0.6 ms) et au balayage de tableau (1.3 ms), et à égalité avec Zig en écriture+lecture de fichier (93.6 contre 94.0 ms) ; fib (8.0 ms) perd contre C/C++/Zig/Rust/Go et bat Bun/Java/Node/Deno/Python ; les chaînes (18.8 ms) perdent contre Go/C/Zig/Bun et battent Rust/C++/Java/Node/Deno/Python ; JSON (201.5 ms) bat Go/Zig/Java/Node/Deno/Python et perd contre Bun et les parseurs Rust/C/C++ écrits à la main (non comparable — voir RESULTS.md) ; arrays (7.1 ms) perdent contre Rust/Go/C/Zig. HTTP sur une seule connexion keep-alive : Pmd `/api/hello` 4964 req/s contre Go `net/http` 4893 (`/health` 5790 contre 4996, `/` 3713 contre 4649). Le vérifieur a contrôlé un programme de 100k frames en 171.4 ms. Le serveur MCP expose **21 outils** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`) avec diagnostics structurés (code d'erreur stable, position frame/ligne, conseil de correction), plus `llms.txt`, `llms-full.txt`, `AGENTS.md` et des programmes `examples/agent/` exécutables pour les agents IA.
+**Benchmarks et support IA :** les mêmes charges mesurées dans 11 langages (Pmd interpréteur/natif, Rust, Go, C, C++, Java, Zig, Node, Deno, Bun, Python ; meilleur de 5 démarrage inclus, ligne de démarrage meilleur de 20, sorties vérifiées égales ; méthode, tableaux et limites complets dans `benchmarks/RESULTS.md`, reproductible avec `python3 benchmarks/bench.py`). Cette mesure a tourné sur un hôte partagé différent et plus chargé (AMD EPYC 9D64) que l'enregistrement, donc les chiffres absolus ne sont pas directement comparables entre versions ; `benchmarks/RESULTS.md` contient aussi des mesures avant/après de la même session. Les écarts sous ~20 % sont des égalités. Pmd natif est le plus rapide en vector (7.5 ms), au démarrage (0.6 ms) et au balayage de tableau (1.3 ms), et à égalité avec Zig en écriture+lecture de fichier (93.6 contre 94.0 ms) ; fib (8.0 ms) perd contre C/C++/Zig/Rust/Go et bat Bun/Java/Node/Deno/Python ; les chaînes (18.8 ms) perdent contre Go/C/Zig/Bun et battent Rust/C++/Java/Node/Deno/Python ; JSON (201.5 ms) bat Go/Zig/Java/Node/Deno/Python et perd contre Bun et les parseurs Rust/C/C++ écrits à la main (non comparable — voir RESULTS.md) ; arrays (7.1 ms) perdent contre Rust/Go/C/Zig. HTTP sur une seule connexion keep-alive : Pmd `/api/hello` 4964 req/s contre Go `net/http` 4893 (`/health` 5790 contre 4996, `/` 3713 contre 4649). Le vérifieur a contrôlé un programme de 100k frames en 171.4 ms. Le serveur MCP expose **21 outils** (`check`, `run`, `inspect`, `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`, `columnar`, `formal`) avec diagnostics structurés (code d'erreur stable, position frame/ligne, conseil de correction), plus `llms.txt`, `llms-full.txt`, `AGENTS.md` et des programmes `examples/agent/` exécutables pour les agents IA.
 
 | Workload | Pmd interp | Pmd native | Rust -O | Go | C -O2 | C++ -O2 | Java | Zig | Node | Deno | Bun | Python |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -66,7 +66,7 @@ Version actuelle : **Pmd 1.0.24**. Détails complets dans [CHANGELOG.md](./CHANG
 
 ## Installation
 
-Téléchargez Pmd 1.0.24 depuis les [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) : archives pour Linux x86_64 et AArch64 ou paquet Debian, vérifiables avec `SHA256SUMS`.
+Téléchargez Pmd 1.0.25 depuis les [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) : archives pour Linux x86_64 et AArch64 ou paquet Debian, vérifiables avec `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -76,6 +76,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-La version stable actuelle est 1.0.24. La spécification complète se trouve dans [SPEC.md](SPEC.md) (en anglais) ; cette page est un résumé.
+La version stable actuelle est 1.0.25. La spécification complète se trouve dans [SPEC.md](SPEC.md) (en anglais) ; cette page est un résumé.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

@@ -141,7 +141,7 @@ footer.site li{margin:.35em 0}
 }
 @media print{header.site,footer.site,.searchbox,.nav-toggle,.theme-toggle{display:none}body{background:#fff;color:#000}}
 
-/* Tables span the full container width on desktop (1.0.21 layout
+/* Tables span the full container width on desktop (layout
    fix: a global display:block made narrow tables shrink to their
    content and left a blank column on the right). On mobile they
    scroll inside their own box, never break page width. */
@@ -495,7 +495,7 @@ main ul,main ol{max-width:76ch;padding-left:1.35em}
 main ul.whats-new{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:640px){main ul.whats-new{grid-template-columns:1fr}}
 
-/* Prose spans the full container width (1.0.17): the 76ch measure
+/* Prose spans the full container width: the 76ch measure
    left a blank right column on desktop pages inside the 1140px
    wrap. Line-height stays airy; hero taglines, footer brand and
    the centered home CTA keep their designed measures. */
@@ -503,7 +503,7 @@ main p,main ul,main ol{max-width:none}
 .sec-lead{max-width:none}
 .faq-a-inner p{max-width:none}
 
-/* Opcode tables (1.0.21 layout): fixed column proportions inside
+/* Opcode tables: fixed column proportions inside
    the shared content container — Code narrow, Opcode medium,
    Group/Capability balanced; never shrink to content or stretch
    columns arbitrarily. */

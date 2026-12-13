@@ -1,6 +1,6 @@
 # Pmd
 
-> Pmd (`.pd`) 1.0.24 is a general-purpose programming language designed
+> Pmd (`.pd`) 1.0.25 is a general-purpose programming language designed
 > for AI agents to write software in. Programs are fixed 16-byte
 > (128-bit) binary instruction frames in SSA form — 116 opcodes, typed
 > lanes, declared capabilities, bounded recursion — verified in a
@@ -37,7 +37,7 @@ Pmd 1.0.25 addition: repair-loop hardening measured on an oracle-judged 48-progr
 - 1.0.5: 11-language benchmarks with HTTP comparison vs Go `net/http`, measured performance fixes.
 - 1.0.4: Proof certificates (`pmd certify`/`verify-cert`, not a cryptographic signature) and deterministic record/replay.
 - 1.0.3: Agent analysis tools (`repair`/`audit`/`diff`/`budget`, never execute the analyzed program); MCP 12 tools, structured diagnostics, llms/AGENTS.
-- ZoneMap block skipping shipped in 1.0.21 (interpreter min/max metadata, bit-identical, PMD_ZONEMAP=off). Columnar execution shipped in 1.0.22. Formal soundness verification shipped in 1.0.23. Next: widening the formal core fragment beyond 21 opcodes.
+- ZoneMap block skipping shipped (interpreter min/max metadata, bit-identical, PMD_ZONEMAP=off). Columnar execution shipped. Formal soundness verification shipped. Next: widening the formal core fragment beyond 21 opcodes.
 
 ## Performance update (1.0.13, with 1.0.11)
 
@@ -88,7 +88,7 @@ Pmd `/api/hello` 4964 req/s vs Go `net/http` 4893 (`/health`
   verdict; `diff` compares two programs by canonical SHA-256
   fingerprint (comments/renames invisible) with behavior-risk flags;
   `budget` estimates executed frames/call depth/memory against
-  caller budgets. The 1.0.4 proof/replay tools: `certify` issues a
+  caller budgets. The proof/replay tools: `certify` issues a
   JSON proof certificate for a verifying program and `verify_cert`
   re-verifies + recomputes every field independently (not a
   cryptographic signature — anyone can certify a program that truly

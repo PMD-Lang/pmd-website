@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Build the English (root) Pmd website. Output: static HTML under ~/workspace/pmd-website/.
 Run: python3 build_en.py. Pure generator; the site itself has no build step.
-DEPRECATED (2026-12-13, Pmd 1.0.24): the page bodies in the
+DEPRECATED (2026-12-13): the page bodies in the
 build_en* templates predate the current live design/content.
 Do not run them to regenerate the live site without first
 re-syncing the bodies from the live HTML; layout/content would
-regress. Version/current strings below are kept at 1.0.24 /
+regress. Version/current strings below are kept at 1.0.25 /
 22 MCP tools / 285 tests so an accidental run does not
 reintroduce old version numbers.
 """
@@ -13,7 +13,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://pmdlang.com"
-VER = "1.0.24"
+VER = "1.0.25"
 
 LOCALES = [
     ("en", "English", ""), ("vi", "Tiếng Việt", "vi"), ("zh", "中文", "zh"),

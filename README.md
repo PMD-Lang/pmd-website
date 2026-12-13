@@ -130,16 +130,16 @@ Pmd removes that text layer from the machine-facing side of programming:
   instructions with scalar tails; the common
   binop/binop/cmp/select_zero/reduce_sum chain fuses into one loop with
   no intermediate vectors.
-- **Measured performance (1.0.6)** — the same workloads across
+- **Measured performance** — the same workloads across
   11 languages (Pmd interpreter/native, Rust, Go, C, C++, Java, Zig,
   Node, Deno, Bun, Python; best of five runs, process startup
   included; full tables, method, and caveats in
   [`benchmarks/RESULTS.md`](https://github.com/PMD-Lang/pmd/blob/main/benchmarks/RESULTS.md), summarized in
   [Benchmarks](#benchmarks) below). This run was on a different,
-  busier shared host (AMD EPYC 9D64) than the 1.0.5 record, so
+  busier shared host (AMD EPYC 9D64) than the record, so
   absolute numbers are not comparable across releases; RESULTS.md
   also records same-session before/after measurements for the
-  1.0.6 optimizations. Differences under ~20% are ties. Pmd native
+  optimizations. Differences under ~20% are ties. Pmd native
   is fastest at vector (7.5 ms), startup (0.6 ms) and array scan
   (1.3 ms), and ties Zig on file write+read (93.6 vs 94.0 ms);
   fib (8.0 ms) loses to C/C++/Zig/Rust/Go and beats
@@ -176,7 +176,7 @@ Pmd removes that text layer from the machine-facing side of programming:
   diagnostics, formatting, completion, hover, and go-to-definition,
   `pmd fmt` formats `.pds` source, and `pmd debug` is a frame-level
   debugger.
-- **Agent analysis tools (1.0.3)** — four machine-readable answers about
+- **Agent analysis tools** — four machine-readable answers about
   a program, as CLI subcommands and MCP tools, none of which executes
   the program: `pmd repair` returns a structured diagnostic plus
   concrete patches for a broken program and applies the safe ones
@@ -190,7 +190,7 @@ Pmd removes that text layer from the machine-facing side of programming:
   `pmd budget` estimates executed frames (constant loops folded),
   call depth/calls, and arena memory against caller-supplied budgets.
   All four support `--json` and CI exit codes.
-- **Proof certificates and deterministic replay (1.0.4)** — two ways to
+- **Proof certificates and deterministic replay** — two ways to
   hand someone evidence about a program instead of asking them to trust
   you. `pmd certify <file> [--out FILE] [--json]` issues a JSON proof
   certificate (`pmd-proof-certificate/1`, default `<file>.cert.json`) for
@@ -234,7 +234,7 @@ Recorded 2026-12-12 for Pmd 1.0.6 on a shared AMD EPYC 9D64 VM
 (4 vCPU, 7.8 GiB, Ubuntu 24.04.5): best of 5 runs including process
 startup (startup row best of 20), outputs cross-checked equal
 across implementations, differences under ~20% are ties. This host
-was different and busier than the 1.0.5 record's (EPYC 9D25), so
+was different and busier than the earlier record's (EPYC 9D25), so
 absolute numbers are not comparable across releases; the
 same-session before/after table in RESULTS.md is the 1.0.6
 optimization evidence. Versions:
@@ -273,14 +273,14 @@ Go/Zig/Node/Deno/Bun/Python/Pmd use real JSON. Arrays (7.1 ms)
 lose to Rust (2.5), Go (5.8), C (5.3) and Zig (3.7). Java includes
 JVM startup and JIT warmup. Why fib/strings/JSON/arrays still
 trail parts of the native group: fib is a frame-dispatch call
-sequence (that 1.0.6 measurement predates 1.0.20 linear-scan
+sequence (that measurement predates linear-scan
 register allocation); native strings
 go through the embedded runtime's allocation-per-operation model;
-JSON still allocates a node per value (1.0.6 removed string copies
+JSON still allocates a node per value (string copies were removed
 and depth walks, not nodes); arrays still heap-allocate past 16
 elements and copy when the source is still live.
 
-1.0.6 optimizations, measured before/after in the same session
+The optimizations, measured before/after in the same session
 (Pmd-only, best of 9, startup best of 20; full table in
 RESULTS.md): vector native 220.5 → 7.8 ms (AVX2 runtime dispatch
 with SSE2 fallback, fused binop/binop/cmp/select_zero/reduce_sum
@@ -606,13 +606,13 @@ registry, a web server, TLS proxy samples, and a Lambda function.
 an AI agent use the whole toolchain natively. It exposes **22 tools** —
 `check`, `run`, `inspect`, `fmt`, `decompile`, `new` (scaffold a
 hello/web/lambda project), `benchmark` (time interpreter vs native),
-`explain` (explain a program or an error), and the 1.0.3 agent analysis
+`explain` (explain a program or an error), and the agent analysis
 tools `repair` (diagnostic + machine-readable patches, safe fixes
 applied in a loop), `audit` (declared vs used capabilities, effect
 sites, allow/deny policy verdict), `diff` (semantic diff by canonical
 fingerprint), and `budget` (static executed-frame/call/memory estimate
 against caller budgets) — none of the four executes the analyzed
-program — and the 1.0.4 proof/replay tools `certify` (issue a JSON
+program — and the proof/replay tools `certify` (issue a JSON
 proof certificate), `verify_cert` (recompute and check one
 independently), `record` (run, recording every capability effect), and
 `replay` (deterministic re-run from a recording, touching nothing
@@ -700,7 +700,7 @@ Planned next steps, in broad order:
 2. **Language completion** — generic closure and result signatures, wider
    FFI types.
 3. **Performance** — linear-scan register allocation and expanded
-   SIMD fusion shipped; ZoneMap shipped in 1.0.21; columnar execution shipped in 1.0.22; formal soundness verification shipped in 1.0.23; next widening the formal core fragment beyond 21 opcodes; a freeing AOT allocator.
+   SIMD fusion shipped; ZoneMap shipped; columnar execution shipped; formal soundness verification shipped; next widening the formal core fragment beyond 21 opcodes; a freeing AOT allocator.
 4. **Ecosystem** — package version ranges, a hosted registry, MCP HTTP
    transport, LSP rename/references/incremental sync.
 5. **Cloud depth** — Lambda streaming/binary payloads verified on real
