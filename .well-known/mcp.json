@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
   "name": "pmd mcp",
-  "version": "1.0.25",
-  "description": "Pmd (.pd) 1.0.25 MCP server — 22 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record, replay, differential-test, collect per-instruction telemetry, autotune hardware schedules, report versioned memory ownership, run columnar filter+aggregate queries over JSON/SQLite rows or arena buffers, and prove/check formal soundness for a 21-opcode i64/bool core fragment, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget/ownership/formal analysis tools never execute the analyzed program; ownership covers main-code vec<f64> buffers only, not the whole heap; a proof certificate is not a cryptographic signature (no key), its boundsEvidence (proven_safe vs runtime_checked) is not a whole-program memory-safety proof, and its formalEvidence covers only the 21-opcode core fragment — not the other 95 opcodes, native AOT code generation, or host memory safety; the formal induction argument is a documented proof sketch, not a proof-assistant development; record/replay are interpreter-only and recordings contain sensitive effect data; telemetry is opt-in; 1.0.25 hardens the repair loop (oracle-judged broken-code corpus), links SQLite statically so cap db works in musl builds, adds an AArch64 glibc asset and kv_store/repair_lab example apps (still 22 tools, 285 tests).",
+  "version": "1.0.26",
+  "description": "Pmd (.pd) 1.0.26 MCP server — 22 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record, replay, differential-test, collect per-instruction telemetry, autotune hardware schedules, report versioned memory ownership, run columnar filter+aggregate queries over JSON/SQLite rows or arena buffers, and prove/check formal soundness for a 21-opcode i64/bool core fragment, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget/ownership/formal analysis tools never execute the analyzed program; ownership covers main-code vec<f64> buffers only, not the whole heap; a proof certificate is not a cryptographic signature (no key), its boundsEvidence (proven_safe vs runtime_checked) is not a whole-program memory-safety proof, and its formalEvidence covers only the 21-opcode core fragment — not the other 95 opcodes, native AOT code generation, or host memory safety; the formal induction argument is a documented proof sketch, not a proof-assistant development; record/replay are interpreter-only and recordings contain sensitive effect data; telemetry is opt-in; 1.0.26 fixes repair capability-policy bypass through cap whitespace variants, native deep-recursion stack overflow with many locals, MCP run partial-stdout loss, JSON -0 sign loss, and packaging permissions/licenses (still 22 tools, 293 tests).",
   "transport": {
     "type": "stdio",
     "command": "pmd mcp"
   },
-  "installCommand": "cargo install --git https://github.com/PMD-Lang/pmd.git pmd mcp",
+  "installCommand": "cargo install --git https://github.com/PMD-Lang/pmd.git pmd",
   "homepage": "https://pmdlang.com/mcp/",
   "repository": "https://github.com/PMD-Lang/pmd",
   "contact": "thuong@pmdlang.com",
@@ -18,7 +18,7 @@
     },
     {
       "name": "run",
-      "description": "Verify and execute a program in the interpreter; printed lines and duration."
+      "description": "Verify and execute a program in the interpreter; printed lines and duration. On a runtime error the lines printed before the error are kept (lines + error, isError true), matching the CLI."
     },
     {
       "name": "inspect",
@@ -46,7 +46,7 @@
     },
     {
       "name": "repair",
-      "description": "Repair loop: diagnostic + machine-readable patches; safe fixes applied until it verifies."
+      "description": "Repair loop: diagnostic + machine-readable patches; safe fixes applied until it verifies. Adding a capability needs explicit approval (allow-capability-escalation or allow list; deny always wins, including capabilities declared with tab/no-comma cap syntax)."
     },
     {
       "name": "audit",
@@ -104,13 +104,21 @@
   "resources": [
     "pmd://spec",
     "pmd://readme",
-    "pmd://opcodes",
     "pmd://llms",
     "pmd://llms-full",
     "pmd://agents",
+    "pmd://examples/hello",
+    "pmd://examples/functions",
+    "pmd://examples/closures",
+    "pmd://examples/strings",
+    "pmd://examples/arrays",
+    "pmd://examples/json",
+    "pmd://examples/stdlib",
+    "pmd://examples/loop",
     "pmd://examples/agent/hello",
     "pmd://examples/agent/web_handler",
     "pmd://examples/agent/json_api",
-    "pmd://examples/agent/file_io"
+    "pmd://examples/agent/file_io",
+    "pmd://opcodes"
   ]
 }

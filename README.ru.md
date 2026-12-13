@@ -13,7 +13,7 @@
 **Pmd — бинарный язык программирования, созданный для того, чтобы ИИ-агенты писали, проверяли и запускали код.** Программы представляют собой графы фиксированных 16-байтных кадров инструкций. Статический верификатор до запуска проверяет структуру, границы, типы, ограничения вызовов и выданные возможности, а символьная форма ассемблера (`.pds`) делает программы читаемыми и для людей, и для агентов.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.25](https://img.shields.io/badge/Version-1.0.25-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.26](https://img.shields.io/badge/Version-1.0.26-informational.svg)](./CHANGELOG.md)
 
 ## История версий
 
@@ -66,7 +66,7 @@
 
 ## Установка
 
-Скачайте Pmd 1.0.25 из [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): архивы для Linux x86_64 и AArch64 или пакет Debian, с проверкой по `SHA256SUMS`.
+Скачайте Pmd 1.0.26 из [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): архивы для Linux x86_64 и AArch64 или пакет Debian, с проверкой по `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -76,6 +76,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-Текущая стабильная версия — 1.0.25. Полная спецификация — [SPEC.md](SPEC.md) (на английском); эта страница является кратким изложением.
+Текущая стабильная версия — 1.0.26. Полная спецификация — [SPEC.md](SPEC.md) (на английском); эта страница является кратким изложением.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

@@ -4,8 +4,8 @@ DEPRECATED (2026-12-13): the page bodies in the
 build_en* templates predate the current live design/content.
 Do not run them to regenerate the live site without first
 re-syncing the bodies from the live HTML; layout/content would
-regress. Version/current strings below are kept at 1.0.25 /
-22 MCP tools / 285 tests so an accidental run does not
+regress. Version/current strings below are kept at 1.0.26 /
+22 MCP tools / 293 tests so an accidental run does not
 reintroduce old version numbers.
 """
 import json, os, sys
@@ -49,7 +49,7 @@ def opcode_table():
 def main():
     isa = ISA.replace("<!--OPCODES-->", opcode_table())
     B.add("en", "index", "Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents",
-          "Pmd (.pd) 1.0.25: fixed 16-byte SSA binary instructions, typed lanes, declared capabilities, static verification, interpreter and native Linux AOT, MCP server with 22 tools.",
+          "Pmd (.pd) 1.0.26: fixed 16-byte SSA binary instructions, typed lanes, declared capabilities, static verification, interpreter and native Linux AOT, MCP server with 22 tools.",
           HOME, "pmd binary language ai agents 128-bit opcode verifier")
     B.add("en", "spec", 'Pmd Binary Specification — .pd Format v1.2',
           'Summary of the current Pmd specification: PMDC magic, 64-byte header, 16-byte SSA frames, typed lanes, capabilities, verifier, limits, MCP 22 tools, proof certificates and deterministic replay.',
@@ -61,23 +61,23 @@ def main():
           "Complete reference for the pmd command line: new, check, run, build, serve, inspect, decompile, fmt, install, repair, audit, diff, budget, certify, verify-cert, record, replay, difftest, telemetry, debug, trace, mcp, lsp.",
           CLI, "cli pmd new check build run trace")
     B.add("en", "mcp", "MCP Server — pmd mcp",
-          "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 22 tools and 14 embedded resources for AI agents.",
+          "pmd mcp: a stdio JSON-RPC 2.0 MCP server with 22 tools and 18 embedded resources for AI agents.",
           MCP, "mcp server pmd mcp tools json-rpc")
     B.add("en", "stdlib", 'Standard Library — Built-in Opcodes',
           'The Pmd standard library as built into the 116-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.',
           STDLIB, 'stdlib json strings arrays file io')
     B.add("en", "install", "Install Pmd",
-          "Install Pmd 1.0.25 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
+          "Install Pmd 1.0.26 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
           INSTALL, "install download pmd install.sh")
     B.add("en", "benchmark", "Benchmarks",
-          "Pmd 1.0.25 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
-          BENCHMARK, "benchmark performance cross-language http 1.0.25 formal columnar agent harness fair vector")
+          "Pmd 1.0.26 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
+          BENCHMARK, "benchmark performance cross-language http 1.0.26 formal columnar agent harness fair vector")
     B.add("en", "roadmap", "Roadmap",
-          'Pmd 1.0.25 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.',
+          'Pmd 1.0.26 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.',
           ROADMAP, "roadmap milestones phases")
     B.add("en", "changelog", "Changelog",
-          "Pmd changelog: 1.0.25; 1.0.24; 1.0.22; 1.0.21; 1.0.20; 1.0.20; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
-          CHANGELOG, "changelog release history 1.0.25 formal")
+          "Pmd changelog: 1.0.26; 1.0.24; 1.0.22; 1.0.21; 1.0.20; 1.0.20; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
+          CHANGELOG, "changelog release history 1.0.26 formal")
     B.add("en", "whitepaper", "Whitepaper — First Principles of a Binary Language for AI Agents",
           'First principles of Pmd (.pd): fixed 16-byte SSA frames, static verification, declared capabilities, bounded deterministic execution, proof certificates and replay, with measured results and honest limits.',
           WHITEPAPER, "whitepaper first principles citation")

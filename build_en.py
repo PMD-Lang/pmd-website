@@ -5,15 +5,15 @@ DEPRECATED (2026-12-13): the page bodies in the
 build_en* templates predate the current live design/content.
 Do not run them to regenerate the live site without first
 re-syncing the bodies from the live HTML; layout/content would
-regress. Version/current strings below are kept at 1.0.25 /
-22 MCP tools / 285 tests so an accidental run does not
+regress. Version/current strings below are kept at 1.0.26 /
+22 MCP tools / 293 tests so an accidental run does not
 reintroduce old version numbers.
 """
 import json, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://pmdlang.com"
-VER = "1.0.25"
+VER = "1.0.26"
 
 LOCALES = [
     ("en", "English", ""), ("vi", "Tiếng Việt", "vi"), ("zh", "中文", "zh"),
@@ -59,7 +59,7 @@ def hreflang_links(slug):
     out.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{page_url("en", slug)}">')
     return "\n".join(out)
 
-FOOTER = '<footer class="site"><div class="wrap">\n<div class="foot-grid">\n<div class="foot-brand">\n<a class="brand" href="/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span></a><a class="ver-pill" href="https://github.com/PMD-Lang/pmd/releases/tag/v1.0.25"><span class="ver-dot" aria-hidden="true"></span>v1.0.25</a>\n<p>A 128-bit binary programming language for AI agents.</p>\n<p class="foot-magic"><span class="magic-pill">magic = b"PMDC" · binary format 1.2 · 128-bit frames</span></p>\n<p><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>\n</div>\n<div><h3>Specification &amp; Docs</h3><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/install/">Install</a></li></ul></div>\n<div><h3>AI Agent &amp; LLM Discovery</h3><div class="foot-pills"><a class="foot-pill" href="/llms.txt">/llms.txt</a><a class="foot-pill" href="/llms-full.txt">/llms-full.txt</a><a class="foot-pill" href="/.well-known/mcp.json">/.well-known/mcp.json</a><a class="foot-pill" href="/sitemap.xml">/sitemap.xml</a><a class="foot-pill" href="/robots.txt">/robots.txt</a></div>\n<ul><li><a href="/web/">Web</a></li><li><a href="/cloud/">Cloud</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/about/">About Pmd</a></li></ul></div>\n<div><h3>GitHub</h3><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="https://github.com/PMD-Lang/pmd-website">github.com/PMD-Lang/pmd-website</a></li></ul></div>\n</div>\n<hr><p class="foot-note">Pmd 1.0.25 — Pmd Language. Benchmark figures were measured on 2026-12-13; see the Benchmarks page. <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>\n</div></footer>'
+FOOTER = '<footer class="site"><div class="wrap">\n<div class="foot-grid">\n<div class="foot-brand">\n<a class="brand" href="/"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span></a><a class="ver-pill" href="https://github.com/PMD-Lang/pmd/releases/tag/v1.0.26"><span class="ver-dot" aria-hidden="true"></span>v1.0.26</a>\n<p>A 128-bit binary programming language for AI agents.</p>\n<p class="foot-magic"><span class="magic-pill">magic = b"PMDC" · binary format 1.2 · 128-bit frames</span></p>\n<p><a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>\n</div>\n<div><h3>Specification &amp; Docs</h3><ul><li><a href="/spec/">Binary spec v1.2</a></li><li><a href="/isa/">ISA reference card</a></li><li><a href="/cli/">CLI reference</a></li><li><a href="/mcp/">MCP server</a></li><li><a href="/stdlib/">Standard library</a></li><li><a href="/whitepaper/">Whitepaper</a></li><li><a href="/install/">Install</a></li></ul></div>\n<div><h3>AI Agent &amp; LLM Discovery</h3><div class="foot-pills"><a class="foot-pill" href="/llms.txt">/llms.txt</a><a class="foot-pill" href="/llms-full.txt">/llms-full.txt</a><a class="foot-pill" href="/.well-known/mcp.json">/.well-known/mcp.json</a><a class="foot-pill" href="/sitemap.xml">/sitemap.xml</a><a class="foot-pill" href="/robots.txt">/robots.txt</a></div>\n<ul><li><a href="/web/">Web</a></li><li><a href="/cloud/">Cloud</a></li><li><a href="/benchmark/">Benchmarks</a></li><li><a href="/roadmap/">Roadmap</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/about/">About Pmd</a></li></ul></div>\n<div><h3>GitHub</h3><ul><li><a href="https://github.com/PMD-Lang/pmd">github.com/PMD-Lang/pmd</a></li><li><a href="https://github.com/PMD-Lang/pmd">★ Star on GitHub</a></li><li><a href="https://github.com/PMD-Lang/pmd-website">github.com/PMD-Lang/pmd-website</a></li></ul></div>\n</div>\n<hr><p class="foot-note">Pmd 1.0.26 — Pmd Language. Benchmark figures were measured on 2026-12-13; see the Benchmarks page. <a href="mailto:thuong@pmdlang.com">thuong@pmdlang.com</a></p>\n</div></footer>'
 
 def json_ld(lang, slug, title, desc, body):
     """Schema.org knowledge graph: Pmd as a programming language (no invented
@@ -138,7 +138,7 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="nav">
-<a class="brand" href="{page_url(lang, 'index')}"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span></a><a class="ver-pill" href="https://github.com/PMD-Lang/pmd/releases/tag/v1.0.25"><span class="ver-dot" aria-hidden="true"></span>v1.0.25</a>
+<a class="brand" href="{page_url(lang, 'index')}"><span class="brand-tile"><img class="logo-dark" src="/assets/logo.svg?v=20261212d" alt="Pmd logo" width="30" height="30"><img class="logo-light" src="/assets/logo-light.svg?v=20261212d" alt="" aria-hidden="true" width="30" height="30"></span><span class="brand-name">Pmd</span><span class="pd-chip">.pd</span></a><a class="ver-pill" href="https://github.com/PMD-Lang/pmd/releases/tag/v1.0.26"><span class="ver-dot" aria-hidden="true"></span>v1.0.26</a>
 <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
 <nav aria-label="Main">{nav_html(lang, slug)}</nav>
 <div class="nav-actions"><div class="searchbox"><input id="site-search" data-index="/assets/search-{lang}.json" type="search" placeholder="Search…" aria-label="Search"><div class="search-results" id="search-results"></div></div>

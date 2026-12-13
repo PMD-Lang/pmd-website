@@ -3,84 +3,84 @@
   "t": "Pmd (.pd) — Un linguaggio di programmazione binario a 128 bit per agenti AI",
   "d": "Gli agenti AI emettono istruzioni binarie fisse di 16 byte in forma SSA — corsie tipizzate, capability dichiarate, ricorsione limitata — verificate staticamente prima dell'esecuzione, poi eseguite in un interprete o compilate in eseguibili Linux autonomi.",
   "u": "/it/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions columnar whats new agent harness difftest telemetry autotune schedule 285 tests ownership simd fusion avx2 register allocation regalloc r8-r11 formal soundness proof checker core-soundness formalEvidence columnar zonemap 285 tests 22 tools application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 285 tests 1.0.25"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions columnar whats new agent harness difftest telemetry autotune schedule 293 tests ownership simd fusion avx2 register allocation regalloc r8-r11 formal soundness proof checker core-soundness formalEvidence columnar zonemap 293 tests 22 tools application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 293 tests 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Specifica binaria Pmd — formato binario versione 1.2",
   "d": "Sintesi della specifica attuale di Pmd: magia PMDC, intestazione di 64 byte, frame SSA di 16 byte, corsie tipizzate, capability, verificatore, limiti, MCP con 20 strumenti, certificati di prova e replay deterministico.",
   "u": "/it/spec/",
-  "k": "spec binary format PMDC frame verifier capabilities formal soundness pmd formal proof checker formalEvidence columnar zonemap application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 285 tests 1.0.25"
+  "k": "spec binary format PMDC frame verifier capabilities formal soundness pmd formal proof checker formalEvidence columnar zonemap application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 293 tests 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Scheda di riferimento ISA — 116 opcode",
   "d": "Riferimento completo dei 116 opcode di Pmd (formato binario versione 1.2): costanti e funzioni, aritmetica, stringhe, array, JSON, effetti stdlib, chiusure, globali, result e FFI, con le capability richieste.",
   "u": "/it/isa/",
-  "k": "isa opcode reference card 116 PMDC 1.0.25"
+  "k": "isa opcode reference card 116 PMDC 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Riferimento CLI — pmd",
   "d": "La toolchain pmd autonoma non ha bisogno di Cargo né rustc una volta installata. I comandi che eseguono un programma lo verificano prima; i fallimenti portano un codice diagnostico stabile, posizione frame/riga e un suggerimento di riparazione, con --json dove supportato.",
   "u": "/it/cli/",
-  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 285 tests 1.0.25"
+  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 293 tests 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Server MCP — pmd mcp",
   "d": "pmd mcp: un server MCP stdio JSON-RPC 2.0 con 20 strumenti e 14 risorse incorporate per agenti AI.",
   "u": "/it/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 285 tests 1.0.25"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 293 tests 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Libreria standard — opcode integrati",
   "d": "La libreria standard di Pmd è integrata nell'ISA di 116 opcode: JSON, stringhe e byte, array, tempo, casuale, I/O file e aiuti di routing, controllati da capability.",
   "u": "/it/stdlib/",
-  "k": "stdlib json strings arrays file io 1.0.25"
+  "k": "stdlib json strings arrays file io 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Installa Pmd",
   "d": "Installa Pmd su Ubuntu/Debian con il pacchetto .deb, il tarball Linux, install.sh o cargo — più un esempio di server web e la roadmap del repository apt.",
   "u": "/it/install/",
-  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server 1.0.25"
+  "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Pmd Web — Creare e distribuire siti web con Pmd",
   "d": "Pmd Web in Pmd : pmd new --web genera un progetto web, pmd serve/dev esegue un mini framework .pds con file statici, /health e API JSON — più distribuzione su VPS e limiti onesti.",
   "u": "/it/web/",
-  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd 1.0.25"
+  "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Pmd Cloud — Distribuire Pmd su AWS",
   "d": "Distribuire Pmd su AWS: runtime personalizzato Lambda (pmd new --lambda), Docker su ECS Fargate o App Runner, EC2 Graviton con Nginx, modelli Terraform, /health e /metrics.",
   "u": "/it/cloud/",
-  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap 1.0.25"
+  "k": "cloud aws lambda fargate app runner ec2 graviton arm64 docker terraform deploy metrics health nvidia inception aws activate partner program gpu roadmap 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Benchmark",
   "d": "Benchmark Pmd : tabella tra linguaggi contro Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contro Go, metodo e avvertenze.",
   "u": "/it/benchmark/",
-  "k": "benchmark performance cross-language http columnar agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc formal soundness 92.7ms columnar application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 285 tests 1.0.25"
+  "k": "benchmark performance cross-language http columnar agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc formal soundness 92.7ms columnar application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 293 tests 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Roadmap",
   "d": "Pmd consegna l'insieme di funzioni seguente. Il lavoro avanti è profondità e portata, in quest'ordine — nulla è preteso prima di essere misurato.",
   "u": "/it/roadmap/",
-  "k": "roadmap milestones formal soundness 92.7ms columnar application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 285 tests 1.0.25"
+  "k": "roadmap milestones formal soundness 92.7ms columnar application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 293 tests 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Changelog",
   "d": "Changelog Pmd: ; ; ; ; ; ; ; ; ; ; ; ; ; ; ; ; ; benchmark in 11 linguaggi + ottimizzazioni; certificati di prova + replay deterministico (certify, verify-cert, record, replay; MCP 16 strumenti); strumenti di analisi per agenti; benchmark + supporto IA.",
   "u": "/it/changelog/",
-  "k": "changelog release history ownership simd fusion avx2 formal soundness 92.7ms columnar application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 285 tests 1.0.25"
+  "k": "changelog release history ownership simd fusion avx2 formal soundness 92.7ms columnar application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 293 tests 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Whitepaper — primi principi di un linguaggio binario per agenti AI",
   "d": "Primi principi di Pmd (.pd): frame SSA fissi di 16 byte, verifica statica, capability dichiarate, esecuzione limitata e deterministica, certificati di prova e replay, con misure e limiti onesti.",
   "u": "/it/whitepaper/",
-  "k": "whitepaper first principles citation 1.0.25"
+  "k": "whitepaper first principles citation 1.0.26 correctness frame stack repair policy partial stdout"
  },
  {
   "t": "Informazioni su Pmd",
   "d": "Informazioni su Pmd (.pd): Pmd Language, MIT OR Apache-2.0. Licenza e contatti: thuong@pmdlang.com.",
   "u": "/it/about/",
-  "k": "about license contact 1.0.25"
+  "k": "about license contact 1.0.26 correctness frame stack repair policy partial stdout"
  }
 ]
