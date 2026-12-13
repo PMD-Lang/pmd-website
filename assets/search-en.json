@@ -61,7 +61,7 @@
  },
  {
   "t": "Roadmap",
-  "d": "Pmd 1.0.24 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.",
+  "d": "Pmd 1.0.25 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.",
   "u": "/roadmap/",
   "k": "roadmap milestones 1.0.23 formal soundness 92.7ms columnar 1.0.24 application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 279 tests"
  },
