@@ -9,30 +9,25 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
-### Changed
+## [1.0.20] - 2026-12-13
 
-- **Workbench hover smoothness**: hovering across frame/assembly/tracer rows or byte boxes no longer flickers. Hover renders are coalesced into one paint per animation frame, so the intermediate "restored selection" state between leaving one row and entering the next is never drawn; a late mouseleave can no longer clear a newer preview; unchanged byte values, decoder text and `aria-pressed` are not rewritten. The byte-box hover lift (`translateY`) that moved the hit area under the cursor and the bold-on-select that changed row text width are removed — highlight is paint-only (background/shadow/border, 70 ms transitions, disabled under `prefers-reduced-motion`), so the three panels (byte grid, assembly, tracer) track the cursor with zero layout movement. Verified with a Node DOM-stub test sweeping hover across rows and bytes within one frame (zero intermediate paints, exactly one final paint, 3-panel sync, restore, click commit). CSS cache-bust `v=20261212r`, JS `v=20261212n` on all 169 pages; build template synced.
-
-- **Workbench two-way hover link**: hovering a byte box (B0–B15) now highlights the current frame's assembly and execution-tracer lines (amber `field-link` accent, distinct from the blue selection), emphasizes the whole field the byte belongs to (opcode/lane/flags/reserved/src A B4–B7/src B B8–B11/immediate B12–B15) and updates the byte decoder; hovering an assembly/tracer/hero line previews that frame's actual bytes in the grid plus its decode and synced lines. Leaving restores the committed selection, click/Enter still commits, and hover never scrolls the page or panels. Shared JS/CSS so all 12 homepages behave identically (15 frame rows, 30 duo rows, 16 byte boxes each); verified with a Node DOM-stub test (byte hover, row hover, combined hover, restore, click commit, zero scroll calls). CSS cache-bust `v=20261212q`, JS `v=20261212m` on all 169 pages; build template synced.
-
-- **Readability pass**: dense prose blocks across all 169 pages / 12 languages split into shorter paragraphs at sentence boundaries and semicolon enumerations converted to bullet lists (`.dense-list` cards), with no content removed (word-level check vs previous version; only list punctuation changed). Prose measure capped at 76ch with 1.75 line-height and airier list spacing on desktop and mobile. Workbench clicks no longer scroll the page: mousedown/click are `preventDefault`-ed and keyboard focus uses `focus({preventScroll:true})`, so only the panels scroll.
-
-- **Footer magic line**: `magic = b"PMDC" · binary format 1.2 · 128-bit frames` no longer wraps awkwardly mid-phrase in the footer brand column — the code pill and the `binary format 1.2 · 128-bit frames` meta are now separate flex items that sit on one line when space allows and break cleanly between pill and meta otherwise, on desktop and mobile across all 169 pages; build template synced.
-
-- **Workbench interactivity fix**: every homepage frame row, assembly line, tracer line and byte box (B0–B15) is now clickable with clear hover lift/highlight; selecting any of them syncs highlight across hero panel, byte decoder, assembly and tracer, scrolls the synced lines into view, and updates the decoder (byte selection shows the field name, hex/decimal value and decoded field value). Full keyboard support: Tab focus with visible outline, Enter/Space to select, arrow keys to move between frames/bytes; `aria-pressed`/`role=button`/`aria-label` set on byte boxes. Verified with a Node DOM-stub test clicking/arrowing through all element types; structure confirmed on all 12 homepages (15 frame rows, 30 duo rows, 16 byte boxes each). CSS cache-bust `v=20261212p`, JS `v=20261212l` on all 169 pages; build template synced.
-
-- **Accessibility + performance**: GitHub header button (`a.gh-btn`, icon-only on mobile) now has a localized `aria-label` in all 12 languages on all 169 pages; ISA filter inputs gained `label for=` association and localized `aria-label`; footer column headings changed h4→h3 so heading order no longer skips (verified: exactly one h1 per page, no heading-level skips, every icon-only link/button labelled, every input labelled, every image has alt). Performance: critical CSS (theme variables for light/dark, header/nav, hero, buttons; ~11.4 KB raw / ~3.0 KB gzip) is inlined in `<head>`, the full stylesheet loads asynchronously via `rel=preload` + onload swap with a `<noscript>` fallback (CSS cache-bust `v=20261212o`), and `site.js` stays `defer` — no render-blocking stylesheet remains in the HTML. Cloudflare Web Analytics beacon and email-decode scripts are injected by Cloudflare at the edge and are outside this repo's code; removing them requires Cloudflare dashboard settings, not a code change. Build template (`build_en.py`) synced.
-
-- **FAQ accordion + schema.org knowledge graph**: homepage FAQ rebuilt in 12 languages (mono section label, large heading, Q01–Q08 accordion with smooth open/close, diamond toggle, light/dark/mobile; 8 truthful Q&As covering binary format, verifier scope, Rust/Go position, platform targets incl. Windows/macOS core subset, MCP usage, capabilities/audit/certificates, honest 1.0.6 benchmark wins/losses, install/license). JSON-LD added to all 169 pages: Organization, WebSite, ComputerLanguage (Pmd as a programming language), SoftwareApplication (1.0.12, downloadUrl, MIT OR Apache-2.0), SoftwareSourceCode, WebPage and BreadcrumbList with consistent @id/sameAs/inLanguage, plus FAQPage matching the visible FAQ on the 12 homepages. No invented Wikidata/DOI/ratings. Also fixed canonical URLs on 154 localized pages (they previously pointed at the English URL). CSS cache-bust `v=20261212n`, JS `v=20261212k`; build template (`build_en.py`/`build_en_pages1.py`) synced.
-
-- **UI polish**: CTA button groups now use even flex gaps everywhere (homepage Install/MCP/llms.txt/llms-full.txt included, 12 languages), focus-visible outlines, overflow-wrap for long words/code, card-in-grid double margins removed, section heading rules cleaned, stats/frame rows no longer overflow on mobile, footer pill spacing and small-screen CTA stacking fixed; CSS cache-bust `v=20261212m` on all 169 pages.
-
-- **Homepage sections**: stats strip (116 opcodes, 16 MCP tools, 0.6 ms startup, 7.5 ms vector), agent-tooling cards (repair, audit, semantic diff, budget, certificate, replay), benchmark mini-table with wins and losses from the 1.0.6 record, targets, spec, roadmap and install CTA sections, in 12 languages, light/dark, responsive; removed dense 1.0.4/1.0.5 release paragraphs from the homepage.
-
-- **Hero + interactive workbench**: magic/release pills, two-color headline, live .pd binary panel with 15 real factorial frames (368 B, fact(10)=3628800); selecting a frame syncs the byte decoder (B0-B15 values), assembly and execution tracer, in 12 languages, light/dark and mobile stacked. Prepared (not switched) Pmd Web serving config in `deploy/` after verifying `pmd serve` on the real site tree.
-
-- **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.12 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
-- **Layout standardization**: fixed 73 pages whose appended section sat outside the content container (full-bleed width); one consistent 1140px container for nav, content and footer, docs-style font/card polish, byte-box frame diagram and synced assembly/tracer panels on the homepage in 12 languages.
+- **Linear-scan register allocation** (toolchain 1.0.20, native
+  x86_64): scalar values now live in registers r8-r11 instead of
+  frame slots, spilling to a frame slot when registers run out, and
+  redundant slot stores are elided. `PMD_REGALLOC=off` restores the
+  previous frame-slot emission as a fallback. Scope is x86_64 only —
+  AArch64 keeps frame-slot emission unchanged. No new opcode (116),
+  binary format stays 1.2, MCP stays 20 tools, tests 246 → 251.
+  Measured: scalar kernel median 11.19 → 10.25 ms (~8% faster),
+  code size -2.3% on a 2,000-frame program, compile time +0.8 ms.
+  Difftest: 10,000 programs plus 400 native, all passing.
+  Website: all 169 pages synced to 1.0.20 in 12 languages (What's
+  new, changelog, benchmark, roadmap, spec/MCP/CLI register-allocation
+  sections, search indexes, llms.txt/llms-full.txt,
+  .well-known/mcp.json, READMEs with a version-history table);
+  historical entries kept with their original version numbers.
+  Wall-of-text release cards on cli/isa/roadmap/spec/stdlib/web and
+  404 replaced with a short 1.0.20 card linking the changelog.
 
 ## [1.0.19] - 2026-12-13
 
@@ -474,7 +469,9 @@ Repository: <https://github.com/PMD-Lang/pmd>.
   `LICENSE-APACHE`, and `NOTICE`. The Pmd name and logo are covered by
   `TRADEMARK.md`.
 
-[Unreleased]: https://github.com/PMD-Lang/pmd/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/PMD-Lang/pmd/compare/v1.0.20...HEAD
+[1.0.20]: https://github.com/PMD-Lang/pmd/releases/tag/v1.0.20
+[1.0.19]: https://github.com/PMD-Lang/pmd/releases/tag/v1.0.19
 [1.0.3]: https://github.com/PMD-Lang/pmd/releases/tag/v1.0.3
 [1.0.2]: https://github.com/PMD-Lang/pmd/releases/tag/v1.0.2
 [1.0.1]: https://github.com/PMD-Lang/pmd/releases/tag/v1.0.1

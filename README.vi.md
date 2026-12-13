@@ -21,23 +21,31 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 - Website: <https://pmdlang.com>
 - Mã nguồn: <https://github.com/PMD-Lang/pmd>
 - Liên hệ: <thuong@pmdlang.com>
-- Bản phát hành hiện tại: **Pmd 1.0.19**
+- Bản phát hành hiện tại: **Pmd 1.0.20**
 - Giấy phép: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.20](https://img.shields.io/badge/Version-1.0.20-informational.svg)](./CHANGELOG.md)
 
-**Pmd 1.0.19:** Mở rộng hợp nhất toán tử SIMD (native x86_64): chuỗi hợp nhất tối đa ba binop f64 liên tiếp (toán hạng ngoài trái hoặc phải) kèm filter cmp+select_zero tùy chọn, kết thúc reduce_sum hoặc vector result, thêm bare filter-reduce và map-reduce một binop — trước đây chỉ binop/binop/cmp/select_zero/reduce_sum được hợp nhất. Vec cmp/select/select_zero độc lập nay phát AVX2 (trước là vòng lặp cặp SSE2); fallback SSE2/scalar giữ nguyên, width=2 vẫn ép SSE2, fusion=off cho kết quả giống hệt. Sửa lỗi: tổng hợp nhất khi mọi lane bị lọc có thể ra -0 thay vì +0. Không opcode mới (116), binary format vẫn 1.2, MCP vẫn 20 tool, test 241 → 246. Difftest seed 20261213: 10,000/10,000 chương trình cộng 200 native đều pass (756 ms). Median native cùng phiên ở kích thước 1M: chain3+filter-reduce 14.6 ms so với 35.0 ms trên 1.0.18, map-reduce 13.2 so với 31.4, filter-reduce 13.4 so với 50.0, cmp/select độc lập 72.2 so với 85.9; chuỗi cũ đã hợp nhất gần như ngang (14.3 so với 14.7) và fusion=off chậm một phần vì kết quả trung gian cấp phát mà không giải phóng. Phạm vi chỉ native x86_64; AArch64 NEON giữ mẫu cũ và interpreter không đổi.
+## Lịch sử phiên bản
 
-**Pmd 1.0.18:** Quyền sở hữu bộ nhớ theo phiên bản: buffer `vec<f64>` sở hữu trong main code (`own NAME vec_f64 COUNT gen KIND`), snapshot bất biến kèm generation token (`%s = own_snapshot NAME`) và mutation tiêu thụ token (`%n = own_mutate %token %vec`, trả token generation kế tiếp). Verifier từ chối token cũ, xung đột alias, mutate hai lần, snapshot sau mutation, mutate trong vòng lặp, và mutate có điều kiện rồi mutate tiếp; kiểm tra generation lúc runtime luôn bật và host API `OwnedVec` an toàn đa luồng (hai thread tranh một token: chỉ một thắng). Phạm vi chỉ buffer `vec<f64>`, không phải toàn bộ heap. CLI mới `pmd ownership <file> [--json]` và MCP tool `ownership`: MCP tăng từ 19 lên 20 tool, bộ test từ 229 lên 241. Không opcode mới (116), binary format vẫn 1.2 (arena kind=1 kèm flags byte; verifier cũ fail-closed). Difftest seed 20261213: 10,000/10,000 chương trình cộng 200 native đều pass; benchmark cùng phiên so với 1.0.17 không workload nào hồi quy quá nhiễu, trong khi chuỗi mutate interpreter chậm hơn chuỗi cộng thường một cách trung thực (~2,1 lần, do clone).
+Bản phát hành hiện tại: **Pmd 1.0.20**. Chi tiết đầy đủ trong [CHANGELOG.md](./CHANGELOG.md).
 
-**Pmd 1.0.17:** Gợi ý lịch phần cứng (directive tùy chọn `schedule width 4 chunk 8192 workers 2 align 32 locality stream fusion on`, `pmd run/build --schedule SPEC`, ghi đè host `PMD_SCHEDULE`; chỉ là gợi ý, kết quả giống hệt từng bit, binary format 1.2 không đổi) và tự động tinh chỉnh phần cứng (`pmd autotune`, cũng là MCP tool `autotune`; ứng viên được kiểm chứng với oracle vô hướng trước khi thắng, cấu hình thắng được cache theo CPU + phiên bản compiler + kích thước workload). MCP tăng từ 18 lên 19 tool, bộ test từ 220 lên 229.
+| Phiên bản | Tóm tắt |
+|---|---|
+| 1.0.20 | Cấp phát thanh ghi linear-scan (native x86_64): giá trị scalar trong r8–r11, tràn xuống frame slot, loại bỏ lệnh lưu slot thừa, fallback `PMD_REGALLOC=off`; AArch64 không đổi. Median kernel scalar 11.19 → 10.25 ms (~8%), kích thước code −2.3% (2.000 frame), biên dịch +0.8 ms; difftest 10.000 + 400 native. MCP 20 tool, 251 test, 116 opcode, format 1.2. |
+| 1.0.19 | Mở rộng hợp nhất toán tử SIMD (native x86_64): chuỗi hợp nhất tối đa ba binop f64, filter-reduce và map-reduce, AVX2 độc lập cho cmp/select; sửa lỗi tổng toàn lane bị lọc ra -0. MCP 20 tool, 246 test. |
+| 1.0.18 | Quyền sở hữu bộ nhớ theo phiên bản cho buffer `vec<f64>` trong main code (`own`/`own_snapshot`/`own_mutate`, generation token); CLI `pmd ownership` + MCP `ownership`. MCP 20 tool, 241 test. |
+| 1.0.17 | Gợi ý lịch phần cứng + tự động tinh chỉnh phần cứng (`pmd autotune`, ứng viên kiểm chứng bằng oracle, cache theo CPU). MCP 19 tool, 229 test. |
+| 1.0.16 | Differential Testing Engine (`pmd difftest`), bằng chứng bounds trong chứng chỉ chứng minh, telemetry từng instruction opt-in. MCP 16 → 18 tool, test 210 → 220. |
+| 1.0.15 | Bản sửa theo đánh giá kỹ thuật (PMD-001..013): phê duyệt capability khi repair, verifier từ chối truy cập ngoài bounds, repair theo kiểu, kiểm tra phạm vi/chống sửa chứng chỉ. |
+| 1.0.12 / 1.0.11 | Tối ưu hiệu năng (cùng phiên: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms); agent harness (mô phỏng 50/50) và so sánh vector công bằng. |
+| 1.0.7 | Backend Windows PE / macOS Mach-O tập con lõi (59 opcode), opcode SQLite, WebSocket echo `/ws`, TLS termination trong `pmd serve`; ISA 116 opcode, MCP 16 tool. |
+| 1.0.6 | Hiệu năng vector/JSON/mảng nhỏ: AVX2 dispatch với fallback SSE2, chuỗi reduce hợp nhất; kỷ lục benchmark 11 ngôn ngữ. |
+| 1.0.5 | Benchmark 11 ngôn ngữ với so sánh HTTP so với Go `net/http`, sửa hiệu năng theo đo thật. |
+| 1.0.4 | Chứng chỉ chứng minh (`pmd certify`/`verify-cert`, không phải chữ ký mật mã) và record/replay xác định. |
+| 1.0.3 | Công cụ phân tích cho agent (`repair`/`audit`/`diff`/`budget`, không thực thi chương trình được phân tích); MCP 12 tool, chẩn đoán có cấu trúc, llms/AGENTS. |
 
-**Pmd 1.0.16:** Differential Testing Engine: `pmd difftest [--seed N] [--count N] [--native N] [--json]` (cũng là MCP tool `difftest`) sinh chương trình theo seed và so sánh các đường thực thi; nghiệm thu thật: 10,000 chương trình với seed 20261212 cộng 200 chương trình native x86_64, tất cả đều pass. Bằng chứng bounds tĩnh trong proof certificate: `boundsEvidence` ghi rõ truy cập nào `proven_safe`, truy cập nào còn `runtime_checked`, và `verify-cert` tính lại toàn bộ. Đây là bằng chứng về kiểm tra bounds, không phải chứng minh an toàn bộ nhớ toàn chương trình. Telemetry từng instruction theo opt-in: `pmd telemetry <file>` (cũng là MCP tool `telemetry`). Overhead đo thật: fib +1.3%/+1.5%, strings +1.3%/+0.7%, JSON trong nhiễu đo. MCP tăng từ 16 lên 19 tool, bộ test từ 210 lên 229 test; opcode vẫn 116, binary format vẫn 1.2.
-
-**Pmd 1.0.15:** Bản sửa theo đánh giá kỹ thuật (PMD-001..013): repair không còn tự mở rộng capability — phải phê duyệt rõ ràng, deny luôn thắng, có audit trail; verifier từ chối index mảng chứng minh được là ngoài giới hạn; repair nhận biết kiểu; phạm vi và kiểm tra chống sửa đổi proof certificate; chẩn đoán loader SQLite; test differential/fuzz; giới hạn ghi trung thực, không tuyên bố số tiết kiệm token.
-
-**Pmd 1.0.12 / 1.0.11:** Tối ưu hiệu năng trong 1.0.12, đo trước/sau cùng phiên: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 thêm agent harness; trong đánh giá mô phỏng hoàn thành 50/50 tác vụ (mô phỏng, không phải bảo đảm ngoài thực tế). So sánh vector công bằng của 1.0.11: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. Lưu ý: best-of-9 trong cùng phiên trên VM dùng chung nhiều nhiễu — chênh lệch nhỏ coi như hòa, hãy chạy lại trên phần cứng của bạn.
 [![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -256,8 +264,8 @@ quát, nên hàng đó không cùng điều kiện; Go/Zig/Node/Deno/Bun/
 Python/Pmd dùng JSON thật. Mảng (7.1 ms) thua Rust (2.5), Go
 (5.8), C (5.3) và Zig (3.7). Java tính cả khởi động JVM và JIT
 warmup. Vì sao fib/chuỗi/JSON/mảng còn thua một phần nhóm native:
-fib là chuỗi gọi theo frame dispatch, chưa cấp phát thanh ghi qua
-các lần gọi; chuỗi native đi qua mô hình cấp phát theo thao tác
+fib là chuỗi gọi theo frame dispatch (số đo 1.0.6 đó trước cấp phát
+thanh ghi linear-scan 1.0.20); chuỗi native đi qua mô hình cấp phát theo thao tác
 của runtime nhúng; JSON vẫn cấp phát một node cho mỗi giá trị
 (1.0.6 bỏ copy chuỗi và duyệt độ sâu, chưa bỏ node); mảng vẫn
 cấp phát heap khi quá 16 phần tử và copy khi nguồn còn sống.
@@ -292,7 +300,7 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ## Cài đặt
 
-> **Trạng thái:** Pmd 1.0.19 là bản phát hành ổn định hiện tại. Pmd **chưa
+> **Trạng thái:** Pmd 1.0.20 là bản phát hành ổn định hiện tại. Pmd **chưa
 > có trong kho gói Ubuntu chính thức** — `sudo apt install pmd` hiện chưa
 > dùng được. Các đường hỗ trợ là gói `.deb`, tarball phát hành, script cài
 > đặt, hoặc build từ mã nguồn bằng Cargo. Kho APT riêng và, dài hạn, đưa
@@ -302,12 +310,12 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ### Ubuntu / Debian (gói `.deb`)
 
-Tải `pmd_1.0.19_amd64.deb` từ trang phát hành tại
+Tải `pmd_1.0.20_amd64.deb` từ trang phát hành tại
 <https://github.com/PMD-Lang/pmd/releases> (hoặc từ <https://pmdlang.com>),
 rồi cài bằng APT để phụ thuộc được xử lý tự động:
 
 ```bash
-sudo apt install ./pmd_1.0.19_amd64.deb
+sudo apt install ./pmd_1.0.20_amd64.deb
 pmd --version
 ```
 
@@ -317,14 +325,14 @@ việc hoặc VPS.
 ### Tarball Linux
 
 Tarball phát hành có cho `x86_64` và `AArch64`
-(`pmd-1.0.19-linux-x86_64.tar.gz`, `pmd-1.0.19-linux-aarch64.tar.gz`), kèm
+(`pmd-1.0.20-linux-x86_64.tar.gz`, `pmd-1.0.20-linux-aarch64.tar.gz`), kèm
 `SHA256SUMS` để kiểm tra. Archive giải nén thành thư mục con
-`pmd-1.0.19-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
+`pmd-1.0.20-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
 cài đặt:
 
 ```bash
-tar -xzf pmd-1.0.19-linux-x86_64.tar.gz
-cd pmd-1.0.19-linux-x86_64
+tar -xzf pmd-1.0.20-linux-x86_64.tar.gz
+cd pmd-1.0.20-linux-x86_64
 ./install.sh            # mặc định cài vào ~/.local
 pmd --version
 ```
@@ -336,8 +344,8 @@ hoặc tải archive phát hành phù hợp từ GitHub Releases:
 
 ```bash
 ./install.sh                          # từ thư mục này / tarball
-PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.19 từ GitHub
-PMD_VERSION=1.0.19 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.20 từ GitHub
+PMD_VERSION=1.0.20 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 Script nằm ở [`install.sh`](https://github.com/PMD-Lang/pmd/blob/main/install.sh) trong repo; hãy đọc trước khi
@@ -353,7 +361,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.19
+# pmd 1.0.20
 ```
 
 Build chính Pmd chỉ cần Cargo — không có crate ngoài nào. Cài binary vào
@@ -657,10 +665,10 @@ Hướng dẫn cloud nằm trên website tại <https://pmdlang.com/cloud/>.
 
 ## Trạng thái dự án và lộ trình
 
-Pmd 1.0.19 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
+Pmd 1.0.20 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
 trình biên dịch native, framework web, runtime Lambda, quản lý gói, máy
 chủ MCP/LSP, trình định dạng và debugger đều hoàn chỉnh và đã kiểm tra —
-246 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build
+251 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build
 AArch64 ở mỗi lần push. Gói phát hành (`.deb`, tarball `x86_64` và
 `AArch64`, `SHA256SUMS`) được xuất bản trên GitHub Releases, và website
 chính thức <https://pmdlang.com> đang hoạt động. Các giới hạn đã biết được
@@ -672,9 +680,9 @@ Các bước tiếp theo dự định, theo thứ tự rộng:
    cùng là nộp vào kho Ubuntu chính thức.
 2. **Hoàn thiện ngôn ngữ** — chữ ký closure và result tổng quát, kiểu FFI
    rộng hơn.
-3. **Hiệu năng** — expanded SIMD fusion, rồi linear-scan register
-   allocation, ZoneMap, columnar execution và formal soundness
-   verification; dispatch AVX2 và bộ cấp phát AOT có giải phóng.
+3. **Hiệu năng** — cấp phát thanh ghi linear-scan và hợp nhất SIMD
+   mở rộng đã có; tiếp theo ZoneMap, columnar execution và formal
+   soundness verification; freeing AOT allocator.
 4. **Hệ sinh thái** — khoảng phiên bản gói, registry hosted, transport MCP
    HTTP, LSP rename/references/incremental sync.
 5. **Chiều sâu cloud** — payload streaming/binary của Lambda kiểm chứng
@@ -709,4 +717,3 @@ liệu trích dẫn nằm trong [`CITATION.cff`](./CITATION.cff).
 - Mã nguồn: <https://github.com/PMD-Lang/pmd>
 - Email: <thuong@pmdlang.com>
 
-**Pmd 1.0.7 — backend Windows/macOS, SQLite, WebSocket và TLS:** `pmd build --target windows-x86_64` xuất file thực thi console PE32+ (import kernel32: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) và `--target macos-arm64` xuất file Mach-O arm64 (libSystem `_mmap`/`_write`/`_exit`, chữ ký ad-hoc). Cả hai mới phủ tập con lõi inline 59 opcode trong 1.0.7; các opcode host-operation (chuỗi, JSON, file I/O, FFI, SQLite, `print_str`/`print_f`) bị từ chối theo tên, nên đây chưa phải parity đầy đủ cho Windows/macOS — Linux x86_64/AArch64 vẫn là đích đầy đủ 116 opcode. Bốn opcode SQLite mới (`sqlite_open`/`sqlite_exec`/`sqlite_query`/`sqlite_close`, 0xd3–0xd6, capability `db`) dùng `libsqlite3` hệ thống qua dlopen trong interpreter và binary native Linux; kết quả truy vấn là mảng JSON các object (giới hạn 100.000 dòng). Pmd Web có endpoint WebSocket echo RFC 6455 tại `/ws` (echo text/binary, ping→pong, bắt tay đóng; chưa phải bus pub/sub lập trình được) và TLS tích hợp qua OpenSSL hệ thống (`pmd serve --tls-cert PEM --tls-key PEM`; thiếu libssl là lỗi khởi động, không bao giờ âm thầm quay về plaintext). GitHub Actions nay chạy matrix macOS/Windows/Ubuntu (x86_64 + ARM64) thực thi native các output PE/Mach-O/ELF. Định dạng nhị phân `.pd` phiên bản 1.2 không đổi; ISA tăng lên 116 opcode và MCP vẫn 16 tool.

@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — Uma linguagem de programação binária de 128 bits para agentes de IA",
   "d": "Agentes de IA emitem instruções binárias fixas de 16 bytes em forma SSA — vias tipadas, capabilities declaradas, recursão limitada — verificadas estaticamente antes de executar, depois executadas num interpretador ou compiladas para executáveis Linux autônomos.",
   "u": "/pt/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.19 whats new agent harness difftest telemetry autotune schedule 246 tests ownership simd fusion avx2"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.20 whats new agent harness difftest telemetry autotune schedule 251 tests ownership simd fusion avx2 register allocation regalloc r8-r11"
  },
  {
   "t": "Especificação binária do Pmd — formato binário versão 1.2",
@@ -21,13 +21,13 @@
   "t": "Referência CLI — pmd",
   "d": "A cadeia de ferramentas pmd autônoma não precisa de Cargo nem rustc depois de instalada. Comandos que executam um programa o verificam primeiro; falhas trazem código de diagnóstico estável, posição de quadro/linha e dica de reparo, com --json onde admitido.",
   "u": "/pt/cli/",
-  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2"
+  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC"
  },
  {
   "t": "Servidor MCP — pmd mcp",
   "d": "pmd mcp: um servidor MCP stdio JSON-RPC 2.0 com 20 ferramentas e 14 recursos embutidos para agentes de IA.",
   "u": "/pt/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC"
  },
  {
   "t": "Biblioteca padrão — opcodes integrados",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Instalar o Pmd",
-  "d": "Instale o Pmd 1.0.19 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.",
+  "d": "Instale o Pmd 1.0.20 no Ubuntu/Debian com o pacote .deb, o tarball Linux, install.sh ou cargo — mais um exemplo de servidor web e o roteiro do repositório apt.",
   "u": "/pt/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Criar e implantar sites com Pmd",
-  "d": "Pmd Web no Pmd 1.0.19: pmd new --web gera um projeto web, pmd serve/dev executa um mini framework .pds com arquivos estáticos, /health e API JSON — além de implantação em VPS e limites honestos.",
+  "d": "Pmd Web no Pmd 1.0.20: pmd new --web gera um projeto web, pmd serve/dev executa um mini framework .pds com arquivos estáticos, /health e API JSON — além de implantação em VPS e limites honestos.",
   "u": "/pt/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "Benchmarks",
-  "d": "Benchmarks Pmd 1.0.19: tabela entre linguagens contra Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contra Go, método e ressalvas.",
+  "d": "Benchmarks Pmd 1.0.20: tabela entre linguagens contra Rust, Go, C, C++, Java, Zig, Node, Deno, Bun e Python, HTTP Pmd contra Go, método e ressalvas.",
   "u": "/pt/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2"
+  "k": "benchmark performance cross-language http 1.0.20 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc"
  },
  {
   "t": "Roteiro",
-  "d": "O Pmd 1.0.19 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.",
+  "d": "O Pmd 1.0.20 entrega o conjunto de recursos abaixo. O trabalho à frente é profundidade e alcance, nessa ordem — nada é pretendido antes de ser medido.",
   "u": "/pt/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "Changelog",
-  "d": "Changelog do Pmd: 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks em 11 linguagens + otimizações; 1.0.4 certificados de prova + replay determinístico (certify, verify-cert, record, replay; MCP 16 ferramentas); 1.0.3 ferramentas de análise para agentes; 1.0.2 benchmarks + suporte a IA.",
+  "d": "Changelog do Pmd: 1.0.20; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 benchmarks em 11 linguagens + otimizações; 1.0.4 certificados de prova + replay determinístico (certify, verify-cert, record, replay; MCP 16 ferramentas); 1.0.3 ferramentas de análise para agentes; 1.0.2 benchmarks + suporte a IA.",
   "u": "/pt/changelog/",
-  "k": "changelog release history 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
+  "k": "changelog release history 1.0.20 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
  },
  {
   "t": "Whitepaper — princípios fundamentais de uma linguagem binária para agentes de IA",

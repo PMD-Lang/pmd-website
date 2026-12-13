@@ -1,6 +1,6 @@
 # Pmd — full reference for AI agents
 
-> Pmd (`.pd`) 1.0.19: a general-purpose programming language designed
+> Pmd (`.pd`) 1.0.20: a general-purpose programming language designed
 > for AI agents to write software in. Fixed 16-byte (128-bit) binary
 > instruction frames in SSA form, 116 opcodes, typed lanes, declared
 > capabilities, bounded recursion, single-pass static verification,
@@ -333,8 +333,12 @@ pmd debug <file>              # interactive frame debugger (stdin commands)
 pmd trace <file>              # run and print every frame as it executes
 pmd mcp                       # MCP server over stdio
 pmd lsp                       # LSP server over stdio
-pmd --version
+pmd --version                 # pmd 1.0.20
 ```
+
+Native x86_64 builds use linear-scan register allocation (scalar
+values in r8-r11, frame-slot spill); `PMD_REGALLOC=off` restores
+frame-slot emission. AArch64 emission is unchanged.
 
 Workflow: write `.pds` → `pmd check` → `pmd run` → `pmd build`
 (native when shipping). Errors name the frame and, for assembled
@@ -439,19 +443,27 @@ MCP tools. None executes the analyzed program.
   or replay. Recordings contain returned effect data (file contents,
   FFI results); treat them as sensitive.
 - `difftest` — Differential Testing Engine: seeded program generation and execution-path comparison (acceptance: 10,000 programs at seed 20261212 + 200 native x86_64, all passing).
-- `telemetry` — opt-in per-instruction telemetry (measured overhead: fib +1.3%/+1.5%, strings +1.3%/+0.7%, JSON within noise). MCP now exposes 20 tools; proof certificates carry `boundsEvidence` (`proven_safe` vs `runtime_checked`), recomputed by `verify_cert`; not a whole-program memory-safety proof.
+- `telemetry` — opt-in per-instruction telemetry (measured overhead: fib +1.3%/+1.5%, strings +1.3%/+0.7%, JSON within noise). Proof certificates carry `boundsEvidence` (`proven_safe` vs `runtime_checked`), recomputed by `verify_cert`; not a whole-program memory-safety proof.
 - `autotune` — automatic hardware tuning: schedule candidates measured within a budget, each verified against a scalar oracle before it can win; winner cached per CPU + compiler version + workload size.
 - `ownership` — versioned-ownership report for owned `vec<f64>` buffers in main code (`own NAME vec_f64 COUNT gen KIND`, `%s = own_snapshot NAME`, `%n = own_mutate %token %vec`): snapshots, generation tokens and mutations, without executing the program. Verifier rejects stale tokens, alias conflicts, double mutation, snapshots after mutation, mutation in loops, and conditional mutation followed by further mutation; runtime generation checks always on; host `OwnedVec` thread-safe. Not whole-heap ownership; no new opcode (116), binary format 1.2.
-- MCP: `certify`, `verify_cert`, `record`, `replay` (16 tools total).
+- MCP: `certify`, `verify_cert`, `record`, `replay` (16 tools total at 1.0.4; 20 tools current).
   `record` executes like `run`; `replay` touches nothing outside.
 
-1.0.19: Expanded SIMD operator fusion (native x86_64): fused chains of up to three consecutive f64 binops (external operand left or right) with an optional cmp+select_zero filter, ending in reduce_sum or a vector result, plus bare filter-reduce and one-binop map-reduce — previously only binop/binop/cmp/select_zero/reduce_sum fused. Standalone vec cmp/select/select_zero now emit AVX2 (was an SSE2 pair loop); SSE2/scalar fallbacks unchanged, width=2 still forces SSE2, fusion=off gives identical results. Fix: an all-filtered fused sum could come out as -0 instead of +0. No new opcode (116), binary format stays 1.2, MCP stays 20 tools, 246 tests. Difftest seed 20261213: 10,000/10,000 programs plus 200 native passing (756 ms). Same-session native medians at size 1M (shared VM AMD EPYC 9D25, AVX2, interleaved best/median of 15, identical output): chain3+filter-reduce 14.6 ms vs 35.0 ms on 1.0.18 and 122.3 ms with fusion=off, map-reduce 13.2 vs 31.4/31.4, filter-reduce 13.4 vs 50.0/43.7, standalone cmp/select 72.2 vs 85.9 (level with fusion=off; standalone AVX2 is not fusion), old chain2+filter 14.3 vs 14.7 (already fused); fusion=off is slower partly because intermediates allocate and are not freed. Scope is native x86_64 only — AArch64 NEON keeps the previous pattern, Windows/macOS the core subset, interpreter unchanged; packed reduce_sum still reassociates; NaN lanes are dropped by the filter as unfused. Next in order: linear-scan register allocation, ZoneMap, columnar execution, formal soundness verification.
-1.0.18: Versioned memory ownership: owned `vec<f64>` buffers in main code (`own NAME vec_f64 COUNT gen KIND`), immutable snapshots with generation tokens (`%s = own_snapshot NAME`) and token-consuming mutation (`%n = own_mutate %token %vec`, returning the next-generation token). The verifier rejects stale tokens, alias conflicts, double mutation, snapshots after mutation, mutation in loops, and conditional mutation followed by further mutation; runtime generation checks are always on and the host `OwnedVec` API is thread-safe (two threads racing on one token: only one wins). Scope is `vec<f64>` buffers only, not the whole heap. New `pmd ownership <file> [--json]` CLI and MCP `ownership` tool. MCP 20 tools, 241 tests, no new opcode (116), binary format stays 1.2 (arena kind=1 plus a flags byte; older verifiers fail closed). Difftest seed 20261213: 10,000/10,000 programs plus 200 native passing.
-1.0.17: Hardware schedule hints (optional `schedule width 4 chunk 8192 workers 2 align 32 locality stream fusion on` directive, `pmd run/build --schedule SPEC`, `PMD_SCHEDULE` host override; advice only, bit-identical results, binary format 1.2 unchanged) and automatic hardware tuning (`pmd autotune`, MCP `autotune`; candidates verified against a scalar oracle before they can win, winner cached per CPU + compiler version + workload size). MCP 19 tools, 229 tests.
-1.0.16: Differential Testing Engine: `pmd difftest [--seed N] [--count N] [--native N] [--json]` (also the MCP tool `difftest`) generates seeded programs and compares execution paths; the acceptance run passed 10,000 programs at seed 20261212 plus 200 native x86_64 programs. Static bounds evidence in proof certificates: `boundsEvidence` records which accesses are `proven_safe` and which stay `runtime_checked`, and `verify-cert` recomputes it. That is evidence about bounds checks, not a whole-program memory-safety proof. Opt-in per-instruction telemetry: `pmd telemetry <file>` (also the MCP tool `telemetry`). Measured overhead: fib +1.3%/+1.5%, strings +1.3%/+0.7%, JSON within noise. MCP grows from 16 to 18 tools and the test suite from 210 to 220 tests; the opcode count stays 116 and the binary format stays 1.2. Not yet shipped: schedule hints, autotuning, versioned ownership, expanded SIMD fusion, linear-scan register allocation, ZoneMap/columnar storage, and a formal soundness proof.
-1.0.15: Technical-review release (PMD-001..013): repair no longer widens capabilities by default — explicit approval required, deny always wins, with an audit trail; the verifier rejects statically proven out-of-bounds array indices; type-aware repair; proof-certificate scope and tamper checks; SQLite loader diagnostics; differential/fuzz tests; honest limitations documented, no token-saving figure claimed.
+## Version history
 
-Proof pack (1.0.13): reproducible clean-source build, pmdlang.com served by Pmd itself, a Pmd JSON API backed by SQLite, and an HTTP load test (2000 requests, concurrency 16, zero errors; loopback, shared VM — re-run before quoting). macOS/Windows CI fixes: versioned OpenSSL names only, Mach-O bind opcodes, Windows LSP/git file:// path normalization.
+- 1.0.20: Linear-scan register allocation (native x86_64): scalar values in r8–r11, frame-slot spill, slot-store elision, `PMD_REGALLOC=off` fallback; AArch64 unchanged. Scalar kernel median 11.19 → 10.25 ms (~8%), code size −2.3% (2,000 frames), compile +0.8 ms; difftest 10,000 + 400 native. MCP 20 tools, 251 tests, 116 opcodes, format 1.2.
+- 1.0.19: Expanded SIMD operator fusion (native x86_64): fused chains of up to three f64 binops, filter-reduce and map-reduce, standalone AVX2 cmp/select; all-filtered sum -0 fix. MCP 20 tools, 246 tests.
+- 1.0.18: Versioned memory ownership for `vec<f64>` buffers in main code (`own`/`own_snapshot`/`own_mutate`, generation tokens); `pmd ownership` CLI + MCP `ownership`. MCP 20 tools, 241 tests.
+- 1.0.17: Hardware schedule hints + automatic hardware tuning (`pmd autotune`, oracle-verified candidates, per-CPU cache). MCP 19 tools, 229 tests.
+- 1.0.16: Differential Testing Engine (`pmd difftest`), bounds evidence in proof certificates, opt-in per-instruction telemetry. MCP 16 → 18 tools, tests 210 → 220.
+- 1.0.15: Technical-review release (PMD-001..013): repair capability approval, verifier bounds rejection, type-aware repair, certificate scope/tamper checks.
+- 1.0.12 / 1.0.11: Performance optimizations (same-session: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms); agent harness (simulated 50/50) and fair vector comparison.
+- 1.0.7: Windows PE / macOS Mach-O core-subset backends (59 opcodes), SQLite opcodes, WebSocket echo `/ws`, TLS termination in `pmd serve`; ISA 116 opcodes, MCP 16 tools.
+- 1.0.6: Vector/JSON/small-array performance: AVX2 dispatch with SSE2 fallback, fused reduce chain; 11-language benchmark record.
+- 1.0.5: 11-language benchmarks with HTTP comparison vs Go `net/http`, measured performance fixes.
+- 1.0.4: Proof certificates (`pmd certify`/`verify-cert`, not a cryptographic signature) and deterministic record/replay.
+- 1.0.3: Agent analysis tools (`repair`/`audit`/`diff`/`budget`, never execute the analyzed program); MCP 12 tools, structured diagnostics, llms/AGENTS.
+- Next in order: ZoneMap, columnar execution, formal soundness verification.
 
 ## Performance update (1.0.13, with 1.0.11)
 
@@ -557,8 +569,23 @@ nearest `pmd.toml`):
 - `repair` / `audit` / `diff` / `budget` — the agent analysis tools
   above; none executes the analyzed program.
 - `certify` / `verify_cert` / `record` / `replay` — proof
-  certificates and deterministic replay above (16 tools total);
+  certificates and deterministic replay above;
   `record` executes like `run`, `replay` touches nothing outside.
+- `difftest` — Differential Testing Engine: seeded program
+  generation and execution-path comparison.
+- `telemetry` — opt-in per-instruction telemetry for a program.
+- `autotune` — automatic hardware tuning: schedule candidates
+  measured within a budget, each verified against a scalar oracle
+  before it can win; winner cached per CPU + compiler version +
+  workload size.
+- `ownership` — versioned-ownership report for owned `vec<f64>`
+  buffers in main code, without executing the program; scope is
+  `vec<f64>` buffers only, not the whole heap.
+
+Tools (20): `check`, `run`, `inspect`, `fmt`, `decompile`, `new`,
+`benchmark`, `explain`, `repair`, `audit`, `diff`, `budget`,
+`certify`, `verify_cert`, `record`, `replay`, `difftest`,
+`telemetry`, `autotune`, `ownership`.
 
 Resources (read-only, bundled): `pmd://spec`, `pmd://readme`,
 `pmd://opcodes`, `pmd://llms`, `pmd://llms-full`, `pmd://agents`,

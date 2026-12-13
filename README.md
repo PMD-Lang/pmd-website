@@ -22,23 +22,31 @@ linker.
 - Website: <https://pmdlang.com>
 - Source repository: <https://github.com/PMD-Lang/pmd>
 - Contact: <thuong@pmdlang.com>
-- Current release: **Pmd 1.0.19**
+- Current release: **Pmd 1.0.20**
 - License: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.20](https://img.shields.io/badge/Version-1.0.20-informational.svg)](./CHANGELOG.md)
 
-**Pmd 1.0.19:** Expanded SIMD operator fusion (native x86_64): fused chains of up to three consecutive f64 binops (external operand left or right) with an optional cmp+select_zero filter, ending in reduce_sum or a vector result, plus bare filter-reduce and one-binop map-reduce — previously only binop/binop/cmp/select_zero/reduce_sum fused. Standalone vec cmp/select/select_zero now emit AVX2 (was an SSE2 pair loop); SSE2/scalar fallbacks unchanged, width=2 still forces SSE2, fusion=off gives identical results. Fix: an all-filtered fused sum could come out as -0 instead of +0. No new opcode (116), binary format stays 1.2, MCP stays 20 tools, tests 241 → 246. Difftest seed 20261213: 10,000/10,000 programs plus 200 native passing (756 ms). Same-session native medians at size 1M: chain3+filter-reduce 14.6 ms vs 35.0 ms on 1.0.18, map-reduce 13.2 vs 31.4, filter-reduce 13.4 vs 50.0, standalone cmp/select 72.2 vs 85.9; the previously fused old chain is near level (14.3 vs 14.7) and fusion=off is slower partly because intermediates allocate and are not freed. Scope is native x86_64 only; AArch64 NEON keeps the previous pattern and the interpreter is unchanged.
+## Version history
 
-**Pmd 1.0.18:** Versioned memory ownership: owned `vec<f64>` buffers in main code (`own NAME vec_f64 COUNT gen KIND`), immutable snapshots with generation tokens (`%s = own_snapshot NAME`) and token-consuming mutation (`%n = own_mutate %token %vec`, returning the next-generation token). The verifier rejects stale tokens, alias conflicts, double mutation, snapshots after mutation, mutation in loops, and conditional mutation followed by further mutation; runtime generation checks are always on and the host `OwnedVec` API is thread-safe (two threads racing on one token: only one wins). Scope is `vec<f64>` buffers only, not the whole heap. New `pmd ownership <file> [--json]` CLI and MCP `ownership` tool: MCP grows from 19 to 20 tools and the test suite from 229 to 241 tests. No new opcode (116) and binary format stays 1.2 (arena kind=1 plus a flags byte; older verifiers fail closed). Difftest seed 20261213: 10,000/10,000 programs plus 200 native passing; same-session benchmarks vs 1.0.17 show no workload regressing beyond noise, while the interpreter mutate chain is honestly slower than a plain add chain (~2.1x, cloning).
+Current release: **Pmd 1.0.20**. Full details in [CHANGELOG.md](./CHANGELOG.md).
 
-**Pmd 1.0.17:** Hardware schedule hints (optional `schedule width 4 chunk 8192 workers 2 align 32 locality stream fusion on` directive, `pmd run/build --schedule SPEC`, `PMD_SCHEDULE` host override; advice only, bit-identical results, binary format 1.2 unchanged) and automatic hardware tuning (`pmd autotune`, also the MCP tool `autotune`; candidates verified against a scalar oracle before they can win, winner cached per CPU + compiler version + workload size). MCP grows from 18 to 19 tools and the test suite from 220 to 229 tests.
+| Version | Summary |
+|---|---|
+| 1.0.20 | Linear-scan register allocation (native x86_64): scalar values in r8–r11, frame-slot spill, slot-store elision, `PMD_REGALLOC=off` fallback; AArch64 unchanged. Scalar kernel median 11.19 → 10.25 ms (~8%), code size −2.3% (2,000 frames), compile +0.8 ms; difftest 10,000 + 400 native. MCP 20 tools, 251 tests, 116 opcodes, format 1.2. |
+| 1.0.19 | Expanded SIMD operator fusion (native x86_64): fused chains of up to three f64 binops, filter-reduce and map-reduce, standalone AVX2 cmp/select; all-filtered sum -0 fix. MCP 20 tools, 246 tests. |
+| 1.0.18 | Versioned memory ownership for `vec<f64>` buffers in main code (`own`/`own_snapshot`/`own_mutate`, generation tokens); `pmd ownership` CLI + MCP `ownership`. MCP 20 tools, 241 tests. |
+| 1.0.17 | Hardware schedule hints + automatic hardware tuning (`pmd autotune`, oracle-verified candidates, per-CPU cache). MCP 19 tools, 229 tests. |
+| 1.0.16 | Differential Testing Engine (`pmd difftest`), bounds evidence in proof certificates, opt-in per-instruction telemetry. MCP 16 → 18 tools, tests 210 → 220. |
+| 1.0.15 | Technical-review release (PMD-001..013): repair capability approval, verifier bounds rejection, type-aware repair, certificate scope/tamper checks. |
+| 1.0.12 / 1.0.11 | Performance optimizations (same-session: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms); agent harness (simulated 50/50) and fair vector comparison. |
+| 1.0.7 | Windows PE / macOS Mach-O core-subset backends (59 opcodes), SQLite opcodes, WebSocket echo `/ws`, TLS termination in `pmd serve`; ISA 116 opcodes, MCP 16 tools. |
+| 1.0.6 | Vector/JSON/small-array performance: AVX2 dispatch with SSE2 fallback, fused reduce chain; 11-language benchmark record. |
+| 1.0.5 | 11-language benchmarks with HTTP comparison vs Go `net/http`, measured performance fixes. |
+| 1.0.4 | Proof certificates (`pmd certify`/`verify-cert`, not a cryptographic signature) and deterministic record/replay. |
+| 1.0.3 | Agent analysis tools (`repair`/`audit`/`diff`/`budget`, never execute the analyzed program); MCP 12 tools, structured diagnostics, llms/AGENTS. |
 
-**Pmd 1.0.16:** Differential Testing Engine: `pmd difftest [--seed N] [--count N] [--native N] [--json]` (also the MCP tool `difftest`) generates seeded programs and compares execution paths; the acceptance run passed 10,000 programs at seed 20261212 plus 200 native x86_64 programs. Static bounds evidence in proof certificates: `boundsEvidence` records which accesses are `proven_safe` and which stay `runtime_checked`, and `verify-cert` recomputes it. That is evidence about bounds checks, not a whole-program memory-safety proof. Opt-in per-instruction telemetry: `pmd telemetry <file>` (also the MCP tool `telemetry`). Measured overhead: fib +1.3%/+1.5%, strings +1.3%/+0.7%, JSON within noise. MCP grows from 16 to 18 tools and the test suite from 210 to 220 tests; the opcode count stays 116 and the binary format stays 1.2.
-
-**Pmd 1.0.15:** Technical-review release (PMD-001..013): repair no longer widens capabilities by default — explicit approval required, deny always wins, with an audit trail; the verifier rejects statically proven out-of-bounds array indices; type-aware repair; proof-certificate scope and tamper checks; SQLite loader diagnostics; differential/fuzz tests; honest limitations documented, no token-saving figure claimed.
-
-**Pmd 1.0.12 / 1.0.11:** Performance optimizations in 1.0.12, same-session before/after: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 added an agent harness; in simulated evaluation it completed 50/50 tasks (simulated, not a real-world guarantee). 1.0.11 fair vector comparison: Pmd 7.7 ms vs Rust 9.2 ms vs C 17.5 ms. Caveat: best-of-9 in the same session on a noisy shared VM — treat small differences as ties and re-run on your own hardware.
 [![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
@@ -261,7 +269,8 @@ Go/Zig/Node/Deno/Bun/Python/Pmd use real JSON. Arrays (7.1 ms)
 lose to Rust (2.5), Go (5.8), C (5.3) and Zig (3.7). Java includes
 JVM startup and JIT warmup. Why fib/strings/JSON/arrays still
 trail parts of the native group: fib is a frame-dispatch call
-sequence with no register allocation across calls; native strings
+sequence (that 1.0.6 measurement predates 1.0.20 linear-scan
+register allocation); native strings
 go through the embedded runtime's allocation-per-operation model;
 JSON still allocates a node per value (1.0.6 removed string copies
 and depth walks, not nodes); arrays still heap-allocate past 16
@@ -297,7 +306,7 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ## Installation
 
-> **Status:** Pmd 1.0.19 is the current stable release. Pmd is **not yet in
+> **Status:** Pmd 1.0.20 is the current stable release. Pmd is **not yet in
 > the official Ubuntu package archive** — `sudo apt install pmd` does not
 > work today. The supported routes are the `.deb` package, the release
 > tarball, the install script, or building from source with Cargo. A
@@ -308,12 +317,12 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ### Ubuntu / Debian (`.deb` package)
 
-Download `pmd_1.0.19_amd64.deb` from the release page at
+Download `pmd_1.0.20_amd64.deb` from the release page at
 <https://github.com/PMD-Lang/pmd/releases> (or from <https://pmdlang.com>),
 then install it with APT so dependencies are resolved automatically:
 
 ```bash
-sudo apt install ./pmd_1.0.19_amd64.deb
+sudo apt install ./pmd_1.0.20_amd64.deb
 pmd --version
 ```
 
@@ -323,14 +332,14 @@ or a VPS.
 ### Linux tarball
 
 Release tarballs are published for `x86_64` and `AArch64`
-(`pmd-1.0.19-linux-x86_64.tar.gz`, `pmd-1.0.19-linux-aarch64.tar.gz`),
+(`pmd-1.0.20-linux-x86_64.tar.gz`, `pmd-1.0.20-linux-aarch64.tar.gz`),
 together with `SHA256SUMS` for verification. The archive extracts into a
-`pmd-1.0.19-linux-x86_64/` subdirectory containing the `pmd` binary, the
+`pmd-1.0.20-linux-x86_64/` subdirectory containing the `pmd` binary, the
 license files, and an install script:
 
 ```bash
-tar -xzf pmd-1.0.19-linux-x86_64.tar.gz
-cd pmd-1.0.19-linux-x86_64
+tar -xzf pmd-1.0.20-linux-x86_64.tar.gz
+cd pmd-1.0.20-linux-x86_64
 ./install.sh            # installs to ~/.local by default
 pmd --version
 ```
@@ -343,8 +352,8 @@ Releases:
 
 ```bash
 ./install.sh                          # from this directory / tarball
-PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.19 from GitHub
-PMD_VERSION=1.0.19 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.20 from GitHub
+PMD_VERSION=1.0.20 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 The script is [`install.sh`](https://github.com/PMD-Lang/pmd/blob/main/install.sh) in this repository; read it
@@ -360,7 +369,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.19
+# pmd 1.0.20
 ```
 
 Building Pmd itself needs only Cargo — there are no external crates.
@@ -670,9 +679,9 @@ The cloud guide is on the website at <https://pmdlang.com/cloud/>.
 
 ## Project Status and Roadmap
 
-Pmd 1.0.19 is the current stable release: the language, verifier, native
+Pmd 1.0.20 is the current stable release: the language, verifier, native
 compiler, web framework, Lambda runtime, package manager, MCP/LSP servers,
-formatter, and debugger are complete and tested — 246 tests, with CI
+formatter, and debugger are complete and tested — 251 tests, with CI
 running format, clippy, the full test suite, and an AArch64 build check on
 every push. Release packages (`.deb`, `x86_64` and `AArch64` tarballs,
 `SHA256SUMS`) are published on GitHub Releases, and the official website,
@@ -686,9 +695,9 @@ Planned next steps, in broad order:
    archive.
 2. **Language completion** — generic closure and result signatures, wider
    FFI types.
-3. **Performance** — expanded SIMD fusion, then linear-scan register
-   allocation, ZoneMap, columnar execution and formal soundness
-   verification; AVX2 dispatch and a freeing AOT allocator.
+3. **Performance** — linear-scan register allocation and expanded
+   SIMD fusion shipped; next ZoneMap, columnar execution and formal
+   soundness verification; a freeing AOT allocator.
 4. **Ecosystem** — package version ranges, a hosted registry, MCP HTTP
    transport, LSP rename/references/incremental sync.
 5. **Cloud depth** — Lambda streaming/binary payloads verified on real
@@ -723,4 +732,3 @@ Redistributions must preserve the attribution notice in
 - Repository: <https://github.com/PMD-Lang/pmd>
 - Email: <thuong@pmdlang.com>
 
-**Pmd 1.0.7 — Windows/macOS backends, SQLite, WebSocket and TLS:** `pmd build --target windows-x86_64` emits a PE32+ console executable (kernel32 imports: VirtualAlloc, GetStdHandle, WriteFile, ExitProcess) and `--target macos-arm64` emits a Mach-O arm64 executable (libSystem `_mmap`/`_write`/`_exit`, ad-hoc code signature). Both cover the 59-opcode inline core subset only in 1.0.7; host-operation opcodes (strings, JSON, file I/O, FFI, SQLite, `print_str`/`print_f`) are rejected by name, so this is not yet full Windows/macOS parity — Linux x86_64/AArch64 remain the full 116-opcode targets. Four new SQLite opcodes (`sqlite_open`/`sqlite_exec`/`sqlite_query`/`sqlite_close`, 0xd3–0xd6, capability `db`) use the system `libsqlite3` via dlopen in the interpreter and Linux native binaries; query results are JSON arrays of objects (100,000-row cap). Pmd Web gains an RFC 6455 WebSocket echo endpoint at `/ws` (text/binary echo, ping→pong, close handshake; not a programmable pub/sub bus) and built-in TLS termination via the system OpenSSL (`pmd serve --tls-cert PEM --tls-key PEM`; missing libssl is a startup error, never a silent plaintext fallback). GitHub Actions now runs a macOS/Windows/Ubuntu (x86_64 + ARM64) matrix that executes the PE/Mach-O/ELF outputs natively. The `.pd` binary format version 1.2 is unchanged; the ISA grows to 116 opcodes and MCP stays at 16 tools.
