@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "name": "pmd mcp",
-  "version": "1.0.17",
-  "description": "Pmd (.pd) 1.0.17 MCP server — 19 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record, replay, differential-test, collect per-instruction telemetry and autotune hardware schedules for .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget analysis tools never execute the analyzed program; a proof certificate is not a cryptographic signature (no key) and its boundsEvidence (proven_safe vs runtime_checked) is not a whole-program memory-safety proof; record/replay are interpreter-only and recordings contain sensitive effect data; telemetry is opt-in.",
+  "version": "1.0.18",
+  "description": "Pmd (.pd) 1.0.18 MCP server — 20 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record, replay, differential-test, collect per-instruction telemetry, autotune hardware schedules and report versioned memory ownership for .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget/ownership analysis tools never execute the analyzed program; ownership covers main-code vec<f64> buffers only, not the whole heap; a proof certificate is not a cryptographic signature (no key) and its boundsEvidence (proven_safe vs runtime_checked) is not a whole-program memory-safety proof; record/replay are interpreter-only and recordings contain sensitive effect data; telemetry is opt-in.",
   "transport": {
     "type": "stdio",
     "command": "pmd mcp"
@@ -87,6 +87,10 @@
     {
       "name": "autotune",
       "description": "Automatic hardware tuning: schedule candidates measured within a budget, each verified against a scalar oracle before it can win; winner cached per CPU + compiler version + workload size."
+    },
+    {
+      "name": "ownership",
+      "description": "Versioned-ownership report: owned vec<f64> buffers in main code (own/own_snapshot/own_mutate), snapshots, generation tokens and mutations, without executing the program. Scope is vec<f64> buffers only, not the whole heap."
     }
   ],
   "resources": [

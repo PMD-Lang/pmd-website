@@ -34,6 +34,32 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 - **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.12 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
 - **Layout standardization**: fixed 73 pages whose appended section sat outside the content container (full-bleed width); one consistent 1140px container for nav, content and footer, docs-style font/card polish, byte-box frame diagram and synced assembly/tracer panels on the homepage in 12 languages.
 
+## [1.0.18] - 2026-12-13
+
+- **Versioned memory ownership** (toolchain 1.0.18): owned `vec<f64>`
+  buffers in main code (`own NAME vec_f64 COUNT gen KIND`),
+  immutable snapshots with generation tokens (`own_snapshot`) and
+  token-consuming mutation (`own_mutate`); the verifier rejects
+  stale tokens, alias conflicts, double mutation, snapshots after
+  mutation, mutation in loops, and conditional mutation followed by
+  further mutation. Runtime generation checks are always on; the
+  host `OwnedVec` API is thread-safe. Scope is `vec<f64>` buffers
+  only, not the whole heap. New `pmd ownership <file> [--json]` CLI
+  and MCP `ownership` tool. MCP 20 tools, 241 tests, no new opcode
+  (116), binary format stays 1.2 (arena kind=1 plus a flags byte;
+  older verifiers fail closed). Difftest seed 20261213:
+  10,000/10,000 programs plus 200 native passing; same-session
+  benchmarks vs 1.0.17 show no workload regressing beyond noise,
+  with the interpreter mutate chain honestly slower than a plain
+  add chain (~2.1x, cloning). Website: all 169 pages synced to
+  1.0.18 in 12 languages (What's new, changelog, benchmark,
+  roadmap, MCP/CLI/spec ownership sections, search indexes,
+  llms.txt/llms-full.txt, .well-known/mcp.json, READMEs);
+  historical 1.0.17 entries kept. CSS unchanged
+  (`style.css?v=20261213b`), keeping the full-width prose fix. The
+  site continues to be served by the Pmd binary itself
+  (`pmd serve`, 1.0.18).
+
 ## [1.0.17] - 2026-12-13
 
 - **Hardware schedule hints + automatic hardware tuning** (toolchain

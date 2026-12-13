@@ -22,13 +22,17 @@ linker.
 - Website: <https://pmdlang.com>
 - Source repository: <https://github.com/PMD-Lang/pmd>
 - Contact: <thuong@pmdlang.com>
-- Current release: **Pmd 1.0.17**
+- Current release: **Pmd 1.0.18**
 - License: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.17](https://img.shields.io/badge/Version-1.0.17-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
 
-**Pmd 1.0.17:** Differential Testing Engine: `pmd difftest [--seed N] [--count N] [--native N] [--json]` (also the MCP tool `difftest`) generates seeded programs and compares execution paths; the acceptance run passed 10,000 programs at seed 20261212 plus 200 native x86_64 programs. Static bounds evidence in proof certificates: `boundsEvidence` records which accesses are `proven_safe` and which stay `runtime_checked`, and `verify-cert` recomputes it. That is evidence about bounds checks, not a whole-program memory-safety proof. Opt-in per-instruction telemetry: `pmd telemetry <file>` (also the MCP tool `telemetry`). Measured overhead: fib +1.3%/+1.5%, strings +1.3%/+0.7%, JSON within noise. MCP grows from 16 to 18 tools and the test suite from 210 to 220 tests; the opcode count stays 116 and the binary format stays 1.2.
+**Pmd 1.0.18:** Versioned memory ownership: owned `vec<f64>` buffers in main code (`own NAME vec_f64 COUNT gen KIND`), immutable snapshots with generation tokens (`%s = own_snapshot NAME`) and token-consuming mutation (`%n = own_mutate %token %vec`, returning the next-generation token). The verifier rejects stale tokens, alias conflicts, double mutation, snapshots after mutation, mutation in loops, and conditional mutation followed by further mutation; runtime generation checks are always on and the host `OwnedVec` API is thread-safe (two threads racing on one token: only one wins). Scope is `vec<f64>` buffers only, not the whole heap. New `pmd ownership <file> [--json]` CLI and MCP `ownership` tool: MCP grows from 19 to 20 tools and the test suite from 229 to 241 tests. No new opcode (116) and binary format stays 1.2 (arena kind=1 plus a flags byte; older verifiers fail closed). Difftest seed 20261213: 10,000/10,000 programs plus 200 native passing; same-session benchmarks vs 1.0.17 show no workload regressing beyond noise, while the interpreter mutate chain is honestly slower than a plain add chain (~2.1x, cloning).
+
+**Pmd 1.0.17:** Hardware schedule hints (optional `schedule width 4 chunk 8192 workers 2 align 32 locality stream fusion on` directive, `pmd run/build --schedule SPEC`, `PMD_SCHEDULE` host override; advice only, bit-identical results, binary format 1.2 unchanged) and automatic hardware tuning (`pmd autotune`, also the MCP tool `autotune`; candidates verified against a scalar oracle before they can win, winner cached per CPU + compiler version + workload size). MCP grows from 18 to 19 tools and the test suite from 220 to 229 tests.
+
+**Pmd 1.0.16:** Differential Testing Engine: `pmd difftest [--seed N] [--count N] [--native N] [--json]` (also the MCP tool `difftest`) generates seeded programs and compares execution paths; the acceptance run passed 10,000 programs at seed 20261212 plus 200 native x86_64 programs. Static bounds evidence in proof certificates: `boundsEvidence` records which accesses are `proven_safe` and which stay `runtime_checked`, and `verify-cert` recomputes it. That is evidence about bounds checks, not a whole-program memory-safety proof. Opt-in per-instruction telemetry: `pmd telemetry <file>` (also the MCP tool `telemetry`). Measured overhead: fib +1.3%/+1.5%, strings +1.3%/+0.7%, JSON within noise. MCP grows from 16 to 18 tools and the test suite from 210 to 220 tests; the opcode count stays 116 and the binary format stays 1.2.
 
 **Pmd 1.0.15:** Technical-review release (PMD-001..013): repair no longer widens capabilities by default — explicit approval required, deny always wins, with an audit trail; the verifier rejects statically proven out-of-bounds array indices; type-aware repair; proof-certificate scope and tamper checks; SQLite loader diagnostics; differential/fuzz tests; honest limitations documented, no token-saving figure claimed.
 
@@ -148,9 +152,9 @@ Pmd removes that text layer from the machine-facing side of programming:
   `pmd.toml`, immutable published versions, and a checksum lockfile
   (`pmd.lock`) verified with `pmd install --locked`.
 - **Agent and editor tooling** — `pmd mcp` exposes the toolchain over the
-  Model Context Protocol with **19 tools** (`check`, `run`, `inspect`,
+  Model Context Protocol with **20 tools** (`check`, `run`, `inspect`,
   `fmt`, `decompile`, `new`, `benchmark`, `explain`, `repair`, `audit`,
-  `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`),
+  `diff`, `budget`, `certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`),
   resources, and prompts; failed calls return
   structured diagnostics (stable error code, frame/line position, fix
   hint). `llms.txt`, `llms-full.txt`, `AGENTS.md`, and `examples/agent/`
@@ -205,7 +209,7 @@ Pmd removes that text layer from the machine-facing side of programming:
   AOT binaries do not record or replay), and a recording contains the
   data effects returned (file contents, FFI results), so treat it as
   sensitively as the data the program touched. All four are also MCP
-  tools (`certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`).
+  tools (`certify`, `verify_cert`, `record`, `replay`, `difftest`, `telemetry`, `autotune`, `ownership`).
 - **No external dependencies** — the toolchain builds with Cargo alone; the
   embedded native runtime is compiled from `runtime/pmd_rt.rs` and shipped
   in-tree.
@@ -291,7 +295,7 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ## Installation
 
-> **Status:** Pmd 1.0.17 is the current stable release. Pmd is **not yet in
+> **Status:** Pmd 1.0.18 is the current stable release. Pmd is **not yet in
 > the official Ubuntu package archive** — `sudo apt install pmd` does not
 > work today. The supported routes are the `.deb` package, the release
 > tarball, the install script, or building from source with Cargo. A
@@ -302,12 +306,12 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ### Ubuntu / Debian (`.deb` package)
 
-Download `pmd_1.0.17_amd64.deb` from the release page at
+Download `pmd_1.0.18_amd64.deb` from the release page at
 <https://github.com/PMD-Lang/pmd/releases> (or from <https://pmdlang.com>),
 then install it with APT so dependencies are resolved automatically:
 
 ```bash
-sudo apt install ./pmd_1.0.17_amd64.deb
+sudo apt install ./pmd_1.0.18_amd64.deb
 pmd --version
 ```
 
@@ -317,14 +321,14 @@ or a VPS.
 ### Linux tarball
 
 Release tarballs are published for `x86_64` and `AArch64`
-(`pmd-1.0.17-linux-x86_64.tar.gz`, `pmd-1.0.17-linux-aarch64.tar.gz`),
+(`pmd-1.0.18-linux-x86_64.tar.gz`, `pmd-1.0.18-linux-aarch64.tar.gz`),
 together with `SHA256SUMS` for verification. The archive extracts into a
-`pmd-1.0.17-linux-x86_64/` subdirectory containing the `pmd` binary, the
+`pmd-1.0.18-linux-x86_64/` subdirectory containing the `pmd` binary, the
 license files, and an install script:
 
 ```bash
-tar -xzf pmd-1.0.17-linux-x86_64.tar.gz
-cd pmd-1.0.17-linux-x86_64
+tar -xzf pmd-1.0.18-linux-x86_64.tar.gz
+cd pmd-1.0.18-linux-x86_64
 ./install.sh            # installs to ~/.local by default
 pmd --version
 ```
@@ -337,8 +341,8 @@ Releases:
 
 ```bash
 ./install.sh                          # from this directory / tarball
-PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.17 from GitHub
-PMD_VERSION=1.0.17 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.18 from GitHub
+PMD_VERSION=1.0.18 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 The script is [`install.sh`](./install.sh) in this repository; read it
@@ -354,7 +358,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.17
+# pmd 1.0.18
 ```
 
 Building Pmd itself needs only Cargo — there are no external crates.
@@ -584,7 +588,7 @@ registry, a web server, TLS proxy samples, and a Lambda function.
 ### MCP server (`pmd mcp`)
 
 `pmd mcp` is a stdio JSON-RPC 2.0 Model Context Protocol server that lets
-an AI agent use the whole toolchain natively. It exposes **19 tools** —
+an AI agent use the whole toolchain natively. It exposes **20 tools** —
 `check`, `run`, `inspect`, `fmt`, `decompile`, `new` (scaffold a
 hello/web/lambda project), `benchmark` (time interpreter vs native),
 `explain` (explain a program or an error), and the 1.0.3 agent analysis
@@ -597,7 +601,7 @@ program — and the 1.0.4 proof/replay tools `certify` (issue a JSON
 proof certificate), `verify_cert` (recompute and check one
 independently), `record` (run, recording every capability effect), and
 `replay` (deterministic re-run from a recording, touching nothing
-outside); **resources** that ground the
+outside), plus `difftest`, `telemetry`, `autotune` and `ownership`; **resources** that ground the
 agent before it writes code (`pmd://spec`, `pmd://readme`,
 `pmd://opcodes` with all 116 opcodes and their required capabilities,
 `pmd://llms`, `pmd://llms-full`, `pmd://agents`, and bundled examples
@@ -664,9 +668,9 @@ The cloud guide is on the website at <https://pmdlang.com/cloud/>.
 
 ## Project Status and Roadmap
 
-Pmd 1.0.17 is the current stable release: the language, verifier, native
+Pmd 1.0.18 is the current stable release: the language, verifier, native
 compiler, web framework, Lambda runtime, package manager, MCP/LSP servers,
-formatter, and debugger are complete and tested — 229 tests, with CI
+formatter, and debugger are complete and tested — 241 tests, with CI
 running format, clippy, the full test suite, and an AArch64 build check on
 every push. Release packages (`.deb`, `x86_64` and `AArch64` tarballs,
 `SHA256SUMS`) are published on GitHub Releases, and the official website,
@@ -680,7 +684,9 @@ Planned next steps, in broad order:
    archive.
 2. **Language completion** — generic closure and result signatures, wider
    FFI types.
-3. **Performance** — AVX2 dispatch and a freeing AOT allocator.
+3. **Performance** — expanded SIMD fusion, then linear-scan register
+   allocation, ZoneMap, columnar execution and formal soundness
+   verification; AVX2 dispatch and a freeing AOT allocator.
 4. **Ecosystem** — package version ranges, a hosted registry, MCP HTTP
    transport, LSP rename/references/incremental sync.
 5. **Cloud depth** — Lambda streaming/binary payloads verified on real
