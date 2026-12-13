@@ -13,14 +13,15 @@
 **Pmd は、AI エージェントが書き、検証し、実行するために設計されたバイナリプログラミング言語です。** プログラムは固定 16 バイトの命令フレームのグラフです。静的検証器が実行前に構造、境界、型、呼び出し制限、能力の許可を検査し、シンボリックアセンブリ形式（`.pds`）により人間にもエージェントにも読みやすくなっています。
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.23](https://img.shields.io/badge/Version-1.0.23-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.24](https://img.shields.io/badge/Version-1.0.24-informational.svg)](./CHANGELOG.md)
 
 ## バージョン履歴
 
-現行リリース：**Pmd 1.0.23**。詳細は [CHANGELOG.md](./CHANGELOG.md) を参照してください。
+現行リリース：**Pmd 1.0.24**。詳細は [CHANGELOG.md](./CHANGELOG.md) を参照してください。
 
 | バージョン | 概要 |
 |---|---|
+| 1.0.24 | Application-hardening fixes and example applications: native x86_64 host-effect opcodes inside functions no longer segfault (segment stack alignment), interpreter stdout streams as lines print (survives runtime errors and FFI exit, ordered against FFI write), ZoneMap site detection no longer drops prunable sites after derived-vector filter-reduce, and examples/apps adds a REST+SQLite web app, CLI/JSON/FFI tools, and a data pipeline with independent acceptance suites; no new opcodes (116), binary format 1.2 unchanged, MCP still 22 tools, 279 tests. |
 | 1.0.23 | Formal soundness verification: 21-opcode i64/bool core fragment with a typing-derivation proof object (`pmd-formal-proof/1`) re-derived by an independent checker (forged/resealed proofs rejected); theorem `core-soundness/1` — never stuck, completes or defined error within `(call_budget + 1) * frames` steps; `pmd formal`, MCP `formal`, certificate `formalEvidence`. Other 95 opcodes, native AOT, and host memory safety explicitly not covered; proof sketch, not a proof-assistant development. Full assessment of 100,000 frames about 92.7 ms, no run-time cost; MCP 22 tools, 273 tests, 116 opcodes, format 1.2. |
 | 1.0.22 | Columnar execution: host typed-column engine over JSON/SQLite rows and arena buffers (f64/i64/bool/dictionary strings, validity bitmaps, zone-map block skipping, batched filter+aggregate, bit-identical sums, PMD_COLUMNAR=off row fallback; conversion cost and ~5-query break-even at 1M rows measured); MCP 21 tools, 265 tests, 116 opcodes, format 1.2. |
 | 1.0.21 | ZoneMap block skipping (interpreter min/max metadata, generation-keyed, bit-identical, PMD_ZONEMAP=off); glibc dynamic Linux build + .deb Depends (musl dlopen limitation documented); empty-main AOT panic fix; MCP 20 tools, 258 tests, 116 opcodes, format 1.2. |
@@ -65,7 +66,7 @@
 
 ## インストール
 
-[GitHub Releases](https://github.com/PMD-Lang/pmd/releases) から Pmd 1.0.23 をダウンロードしてください。Linux x86_64 / AArch64 向け tarball と Debian パッケージがあり、`SHA256SUMS` で検証できます。
+[GitHub Releases](https://github.com/PMD-Lang/pmd/releases) から Pmd 1.0.24 をダウンロードしてください。Linux x86_64 / AArch64 向け tarball と Debian パッケージがあり、`SHA256SUMS` で検証できます。
 
 ```sh
 ./install.sh
@@ -75,6 +76,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-現在の安定版は 1.0.23 です。完全な仕様は [SPEC.md](SPEC.md)（英語）をご覧ください。本ページは要約です。
+現在の安定版は 1.0.24 です。完全な仕様は [SPEC.md](SPEC.md)（英語）をご覧ください。本ページは要約です。
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

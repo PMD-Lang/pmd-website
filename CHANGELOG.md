@@ -9,6 +9,16 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
+## [1.0.24] - 2026-12-13
+
+- **Application hardening and example applications**: Application-hardening fixes and example applications: native x86_64 host-effect opcodes inside functions no longer segfault (segment stack alignment), interpreter stdout streams as lines print (survives runtime errors and FFI exit, ordered against FFI write), ZoneMap site detection no longer drops prunable sites after derived-vector filter-reduce, and examples/apps adds a REST+SQLite web app, CLI/JSON/FFI tools, and a data pipeline with independent acceptance suites; no new opcodes (116), binary format 1.2 unchanged, MCP still 22 tools, 279 tests.
+  Measured: ZoneMap repro site reported, skipping 7.0 (7.7) ms vs
+  8.2 (8.5) ms with `PMD_ZONEMAP=off`; acceptance suites rest_tasks
+  62/62, cli_tools 60 cases / 417 checks, pipeline 76/76; focused
+  regression gate vs 1.0.23 with no workload regressed beyond
+  shared-host noise; difftest 10,000/10,000 + 200 native; tests
+  273 → 279.
+
 ## [1.0.23] - 2026-12-13
 
 - **Formal soundness verification**: a 21-opcode `i64`/`bool` core

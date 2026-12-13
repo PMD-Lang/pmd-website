@@ -21,18 +21,19 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 - Website: <https://pmdlang.com>
 - Mã nguồn: <https://github.com/PMD-Lang/pmd>
 - Liên hệ: <thuong@pmdlang.com>
-- Bản phát hành hiện tại: **Pmd 1.0.23**
+- Bản phát hành hiện tại: **Pmd 1.0.24**
 - Giấy phép: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.23](https://img.shields.io/badge/Version-1.0.23-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.24](https://img.shields.io/badge/Version-1.0.24-informational.svg)](./CHANGELOG.md)
 
 ## Lịch sử phiên bản
 
-Bản phát hành hiện tại: **Pmd 1.0.23**. Chi tiết đầy đủ trong [CHANGELOG.md](./CHANGELOG.md).
+Bản phát hành hiện tại: **Pmd 1.0.24**. Chi tiết đầy đủ trong [CHANGELOG.md](./CHANGELOG.md).
 
 | Phiên bản | Tóm tắt |
 |---|---|
+| 1.0.24 | Application-hardening fixes and example applications: native x86_64 host-effect opcodes inside functions no longer segfault (segment stack alignment), interpreter stdout streams as lines print (survives runtime errors and FFI exit, ordered against FFI write), ZoneMap site detection no longer drops prunable sites after derived-vector filter-reduce, and examples/apps adds a REST+SQLite web app, CLI/JSON/FFI tools, and a data pipeline with independent acceptance suites; no new opcodes (116), binary format 1.2 unchanged, MCP still 22 tools, 279 tests. |
 | 1.0.23 | Formal soundness verification: 21-opcode i64/bool core fragment with a typing-derivation proof object (`pmd-formal-proof/1`) re-derived by an independent checker (forged/resealed proofs rejected); theorem `core-soundness/1` — never stuck, completes or defined error within `(call_budget + 1) * frames` steps; `pmd formal`, MCP `formal`, certificate `formalEvidence`. Other 95 opcodes, native AOT, and host memory safety explicitly not covered; proof sketch, not a proof-assistant development. Full assessment of 100,000 frames about 92.7 ms, no run-time cost; MCP 22 tools, 273 tests, 116 opcodes, format 1.2. |
 | 1.0.22 | Columnar execution: host typed-column engine over JSON/SQLite rows and arena buffers (f64/i64/bool/dictionary strings, validity bitmaps, zone-map block skipping, batched filter+aggregate, bit-identical sums, PMD_COLUMNAR=off row fallback; conversion cost and ~5-query break-even at 1M rows measured); MCP 21 tools, 265 tests, 116 opcodes, format 1.2. |
 | 1.0.21 | ZoneMap block skipping (interpreter min/max metadata, generation-keyed, bit-identical, PMD_ZONEMAP=off); glibc dynamic Linux build + .deb Depends (musl dlopen limitation documented); empty-main AOT panic fix; MCP 20 tools, 258 tests, 116 opcodes, format 1.2. |
@@ -313,12 +314,12 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ### Ubuntu / Debian (gói `.deb`)
 
-Tải `pmd_1.0.23_amd64.deb` từ trang phát hành tại
+Tải `pmd_1.0.24_amd64.deb` từ trang phát hành tại
 <https://github.com/PMD-Lang/pmd/releases> (hoặc từ <https://pmdlang.com>),
 rồi cài bằng APT để phụ thuộc được xử lý tự động:
 
 ```bash
-sudo apt install ./pmd_1.0.23_amd64.deb
+sudo apt install ./pmd_1.0.24_amd64.deb
 pmd --version
 ```
 
@@ -328,14 +329,14 @@ việc hoặc VPS.
 ### Tarball Linux
 
 Tarball phát hành có cho `x86_64` và `AArch64`
-(`pmd-1.0.23-linux-x86_64.tar.gz`, `pmd-1.0.23-linux-aarch64.tar.gz`), kèm
+(`pmd-1.0.24-linux-x86_64.tar.gz`, `pmd-1.0.24-linux-aarch64.tar.gz`), kèm
 `SHA256SUMS` để kiểm tra. Archive giải nén thành thư mục con
-`pmd-1.0.23-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
+`pmd-1.0.24-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
 cài đặt:
 
 ```bash
-tar -xzf pmd-1.0.23-linux-x86_64.tar.gz
-cd pmd-1.0.23-linux-x86_64
+tar -xzf pmd-1.0.24-linux-x86_64.tar.gz
+cd pmd-1.0.24-linux-x86_64
 ./install.sh            # mặc định cài vào ~/.local
 pmd --version
 ```
@@ -348,7 +349,7 @@ hoặc tải archive phát hành phù hợp từ GitHub Releases:
 ```bash
 ./install.sh                          # từ thư mục này / tarball
 PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.23 từ GitHub
-PMD_VERSION=1.0.23 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_VERSION=1.0.24 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 Script nằm ở [`install.sh`](https://github.com/PMD-Lang/pmd/blob/main/install.sh) trong repo; hãy đọc trước khi
@@ -364,7 +365,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.23
+# pmd 1.0.24
 ```
 
 Build chính Pmd chỉ cần Cargo — không có crate ngoài nào. Cài binary vào

@@ -3,13 +3,13 @@
   "t": "Pmd (.pd) — AIエージェントのための128ビット・バイナリ・プログラミング言語",
   "d": "AIエージェントが固定16バイトのSSAバイナリ命令を発行します。型付きレーン、宣言されたcapability、有界な再帰。実行前に静的検証され、インタプリタで実行されるか独立したLinux実行ファイルにコンパイルされます。",
   "u": "/ja/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11 1.0.23 formal soundness proof checker core-soundness formalEvidence columnar zonemap 273 tests 22 tools"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.22 columnar 1.0.21 whats new agent harness difftest telemetry autotune schedule 258 tests ownership simd fusion avx2 register allocation regalloc r8-r11 1.0.23 formal soundness proof checker core-soundness formalEvidence columnar zonemap 273 tests 22 tools 1.0.24 application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 279 tests"
  },
  {
   "t": "Pmdバイナリ仕様 — バイナリ形式バージョン 1.2",
   "d": "現在のPmd仕様の要約：PMDCマジック、64バイトヘッダ、16バイトSSAフレーム、型付きレーン、capability、verifier、制限、MCP 20ツール、証明書と決定的リプレイ。",
   "u": "/ja/spec/",
-  "k": "spec binary format PMDC frame verifier capabilities formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
+  "k": "spec binary format PMDC frame verifier capabilities formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23 1.0.24 application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 279 tests"
  },
  {
   "t": "ISAリファレンスカード — 116オペコード",
@@ -21,13 +21,13 @@
   "t": "CLIリファレンス — pmd",
   "d": "独立したpmdツールチェーンはインストール後Cargoやrustcを必要としません。プログラムを実行するコマンドは先に検証し、失敗には安定した診断コード、フレーム/行位置、修正ヒントが付き、対応箇所では--jsonが使えます。",
   "u": "/ja/cli/",
-  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
+  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23 1.0.24 application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 279 tests"
  },
  {
   "t": "MCPサーバー — pmd mcp",
   "d": "pmd mcp：AI エージェント向けに 20 ツールと 14 の組み込みリソースを備えた stdio JSON-RPC 2.0 MCP サーバー。",
   "u": "/ja/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2 register allocation regalloc PMD_REGALLOC formal soundness pmd formal proof checker formalEvidence columnar zonemap 1.0.23 1.0.24 application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 279 tests"
  },
  {
   "t": "標準ライブラリ — 組み込みオペコード",
@@ -37,13 +37,13 @@
  },
  {
   "t": "Pmdのインストール",
-  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.23 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
+  "d": "Ubuntu/Debian に .deb パッケージ、Linux tarball、install.sh、cargo で Pmd 1.0.24 をインストール。Web サーバーの例と apt リポジトリのロードマップ付き。",
   "u": "/ja/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — Pmd でウェブサイトを構築・デプロイ",
-  "d": "Pmd 1.0.23 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。",
+  "d": "Pmd 1.0.24 の Pmd Web：pmd new --web でサイトを生成し、pmd serve/dev で .pds のミニフレームワーク（静的ファイル、/health、JSON API）を実行。VPS デプロイと正直な制限も解説。",
   "u": "/ja/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "ベンチマーク",
-  "d": "Pmd 1.0.23 ベンチマーク：Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python との言語横断表、HTTP Pmd 対 Go、方法と注意点。",
+  "d": "Pmd 1.0.24 ベンチマーク：Rust、Go、C、C++、Java、Zig、Node、Deno、Bun、Python との言語横断表、HTTP Pmd 対 Go、方法と注意点。",
   "u": "/ja/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc 1.0.23 formal soundness 92.7ms columnar"
+  "k": "benchmark performance cross-language http 1.0.22 columnar 1.0.21 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2 register allocation regalloc 1.0.23 formal soundness 92.7ms columnar 1.0.24 application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 279 tests"
  },
  {
   "t": "ロードマップ",
-  "d": "Pmd 1.0.23は以下の機能セットを備えます。今後の仕事は深さと広さの順です。測定前に主張しません。",
+  "d": "Pmd 1.0.24は以下の機能セットを備えます。今後の仕事は深さと広さの順です。測定前に主張しません。",
   "u": "/ja/roadmap/",
-  "k": "roadmap milestones 1.0.23 formal soundness 92.7ms columnar"
+  "k": "roadmap milestones 1.0.23 formal soundness 92.7ms columnar 1.0.24 application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 279 tests"
  },
  {
   "t": "変更履歴",
-  "d": "Pmd 変更履歴： 1.0.23; 1.0.22; 1.0.21; 1.0.20; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11言語ベンチマークと最適化；1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
+  "d": "Pmd 変更履歴： 1.0.24; 1.0.22; 1.0.21; 1.0.20; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11言語ベンチマークと最適化；1.0.4 証明書 + 決定的リプレイ（certify、verify-cert、record、replay；MCP 16 ツール）；1.0.3 エージェント向け分析ツール；1.0.2 ベンチマーク + AI サポート。",
   "u": "/ja/changelog/",
-  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2 1.0.23 formal soundness 92.7ms columnar"
+  "k": "changelog release history 1.0.22 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2 1.0.23 formal soundness 92.7ms columnar 1.0.24 application hardening example apps rest sqlite cli ffi pipeline host-effect stdout streaming zonemap 279 tests"
  },
  {
   "t": "ホワイトペーパー — AIエージェント向けバイナリ言語の第一原理",

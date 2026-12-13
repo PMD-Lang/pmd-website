@@ -1,6 +1,6 @@
 # Pmd
 
-> Pmd (`.pd`) 1.0.23 is a general-purpose programming language designed
+> Pmd (`.pd`) 1.0.24 is a general-purpose programming language designed
 > for AI agents to write software in. Programs are fixed 16-byte
 > (128-bit) binary instruction frames in SSA form — 116 opcodes, typed
 > lanes, declared capabilities, bounded recursion — verified in a
@@ -14,11 +14,12 @@
 - Source: https://github.com/PMD-Lang/pmd
 - Contact: thuong@pmdlang.com
 - License: MIT OR Apache-2.0
-- Current release: Pmd 1.0.23
+- Current release: Pmd 1.0.24
 - Identity: Pmd is a programming language (like Go or Rust in category), not a library or framework. Every page carries schema.org JSON-LD (ComputerLanguage, SoftwareApplication, SoftwareSourceCode, Organization, WebSite, WebPage, BreadcrumbList; FAQPage on homepages) with stable @id values under https://pmdlang.com/# and sameAs links to GitHub.
 
 ## Version history
 
+- 1.0.24: Application-hardening fixes and example applications: native x86_64 host-effect opcodes inside functions no longer segfault (segment stack alignment), interpreter stdout streams as lines print (survives runtime errors and FFI exit, ordered against FFI write), ZoneMap site detection no longer drops prunable sites after derived-vector filter-reduce, and examples/apps adds a REST+SQLite web app, CLI/JSON/FFI tools, and a data pipeline with independent acceptance suites; no new opcodes (116), binary format 1.2 unchanged, MCP still 22 tools, 279 tests.
 - 1.0.23: Formal soundness verification: a 21-opcode i64/bool core fragment carries a typing-derivation proof object (`pmd-formal-proof/1`) that an independent checker re-derives from the program without calling the prover or the general verifier; forged, edited, or resealed proofs are rejected. Theorem `core-soundness/1`: with an accepted proof, reference-semantics evaluation is never stuck — it completes or ends in a defined error (integer overflow, division by zero, call depth, call budget) within `(call_budget + 1) * frames` steps. Surfaces: `pmd formal`, the MCP `formal` tool, and certificate `formalEvidence` beside `boundsEvidence`. The other 95 opcodes, native AOT code generation, and host memory safety are explicitly not covered; the induction argument is a documented proof sketch, not a proof-assistant development. Measured: full assessment (prove + check) of 100,000 frames about 92.7 ms, no run-time cost. MCP 22 tools, 273 tests, 116 opcodes, format 1.2.
 - 1.0.22: Columnar execution: host typed-column engine over JSON/SQLite rows and arena buffers (f64/i64/bool/dictionary strings, validity bitmaps, zone-map block skipping, batched filter+aggregate, bit-identical sums, PMD_COLUMNAR=off row fallback; conversion ~156-162 ms at 1M rows, one query on fresh data loses to the row scan at ~0.19x first-query ratio, break-even ~5 repeated queries). MCP 21 tools, 265 tests, 116 opcodes, format 1.2.
 - 1.0.21: ZoneMap block skipping (interpreter min/max metadata, generation-keyed, bit-identical, PMD_ZONEMAP=off); glibc dynamic Linux build + .deb Depends; empty-main AOT panic fix. MCP 20 tools, 258 tests, 116 opcodes, format 1.2.
@@ -181,7 +182,7 @@ pmd debug <file>              # interactive frame debugger
 pmd trace <file>              # run, printing every frame
 pmd mcp                       # MCP server over stdio
 pmd lsp                       # LSP server over stdio
-pmd --version                 # pmd 1.0.23
+pmd --version                 # pmd 1.0.24
 ```
 
 Native x86_64 builds use linear-scan register allocation (scalar
