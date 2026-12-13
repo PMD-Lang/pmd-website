@@ -9,6 +9,22 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
+## [1.0.21] - 2026-12-13
+
+- **ZoneMap block skipping** (interpreter): per-block min/max
+  metadata over arena/owned `vec<f64>` buffers, cached per
+  ownership generation; cmp+select_zero+reduce_sum and
+  cmp+reduce_count skip blocks that provably cannot match.
+  Bit-identical results, `PMD_ZONEMAP=off` disables,
+  `pmd zonemap` reports metadata. No new opcode (116), binary
+  format stays 1.2, MCP stays 20 tools, tests 251 → 258.
+- **glibc dynamic Linux build** next to the musl static tarballs;
+  the `.deb` ships the glibc binary (Depends: libc6 (>= 2.34),
+  libsqlite3-0). Musl cannot dlopen, so interpreter SQLite/FFI/TLS
+  need the glibc build or the `.deb`.
+- Fixed a native-compiler panic on function-only programs with an
+  empty main segment.
+
 ## [1.0.20] - 2026-12-13
 
 - **Linear-scan register allocation** (toolchain 1.0.20, native

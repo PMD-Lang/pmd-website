@@ -13,15 +13,15 @@
 **Pmd は、AI エージェントが書き、検証し、実行するために設計されたバイナリプログラミング言語です。** プログラムは固定 16 バイトの命令フレームのグラフです。静的検証器が実行前に構造、境界、型、呼び出し制限、能力の許可を検査し、シンボリックアセンブリ形式（`.pds`）により人間にもエージェントにも読みやすくなっています。
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.20](https://img.shields.io/badge/Version-1.0.20-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.21](https://img.shields.io/badge/Version-1.0.21-informational.svg)](./CHANGELOG.md)
 
 ## バージョン履歴
 
-現行リリース：**Pmd 1.0.20**。詳細は [CHANGELOG.md](./CHANGELOG.md) を参照してください。
+現行リリース：**Pmd 1.0.21**。詳細は [CHANGELOG.md](./CHANGELOG.md) を参照してください。
 
 | バージョン | 概要 |
 |---|---|
-| 1.0.20 | 線形スキャンレジスタ割り当て（ネイティブ x86_64）：スカラー値を r8–r11 に配置、frame slot へスピル、slot ストア除去、`PMD_REGALLOC=off` で復帰；AArch64 は不変。スカラーカーネル中央値 11.19 → 10.25 ms（約 8%）、コードサイズ −2.3%（2,000 frame）、コンパイル +0.8 ms；difftest 10,000 + ネイティブ 400。MCP 20 ツール、251 テスト、116 opcode、形式 1.2。 |
+| 1.0.21 | 線形スキャンレジスタ割り当て（ネイティブ x86_64）：スカラー値を r8–r11 に配置、frame slot へスピル、slot ストア除去、`PMD_REGALLOC=off` で復帰；AArch64 は不変。スカラーカーネル中央値 11.19 → 10.25 ms（約 8%）、コードサイズ −2.3%（2,000 frame）、コンパイル +0.8 ms；difftest 10,000 + ネイティブ 400。MCP 20 ツール、258 テスト、116 opcode、形式 1.2。 |
 | 1.0.19 | 拡張 SIMD 演算子融合（ネイティブ x86_64）：最大3つの f64 binop の融合チェーン、filter-reduce と map-reduce、独立 AVX2 cmp/select；全フィルタ合計の -0 修正。MCP 20 ツール、246 テスト。 |
 | 1.0.18 | メインコードの `vec<f64>` バッファのバージョン付きメモリ所有権（`own`/`own_snapshot`/`own_mutate`、generation token）；`pmd ownership` CLI + MCP `ownership`。MCP 20 ツール、241 テスト。 |
 | 1.0.17 | ハードウェア・スケジュール・ヒント + 自動ハードウェアチューニング（`pmd autotune`、oracle 検証候補、CPU ごとキャッシュ）。MCP 19 ツール、229 テスト。 |
@@ -62,7 +62,7 @@
 
 ## インストール
 
-[GitHub Releases](https://github.com/PMD-Lang/pmd/releases) から Pmd 1.0.20 をダウンロードしてください。Linux x86_64 / AArch64 向け tarball と Debian パッケージがあり、`SHA256SUMS` で検証できます。
+[GitHub Releases](https://github.com/PMD-Lang/pmd/releases) から Pmd 1.0.21 をダウンロードしてください。Linux x86_64 / AArch64 向け tarball と Debian パッケージがあり、`SHA256SUMS` で検証できます。
 
 ```sh
 ./install.sh
@@ -72,6 +72,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-現在の安定版は 1.0.20 です。完全な仕様は [SPEC.md](SPEC.md)（英語）をご覧ください。本ページは要約です。
+現在の安定版は 1.0.21 です。完全な仕様は [SPEC.md](SPEC.md)（英語）をご覧ください。本ページは要約です。
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

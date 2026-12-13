@@ -13,15 +13,15 @@
 **Pmd ist eine binäre Programmiersprache, die dafür entworfen wurde, dass KI-Agenten in ihr Software schreiben, verifizieren und ausführen.** Programme sind Graphen aus festen 16-Byte-Befehlsrahmen. Ein statischer Verifizierer prüft vor jeder Ausführung Struktur, Grenzen, Typen, Aufruflimits und Fähigkeitsrechte, und die symbolische Assemblerform (`.pds`) hält Programme für Menschen und Agenten gleichermaßen lesbar.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.20](https://img.shields.io/badge/Version-1.0.20-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.21](https://img.shields.io/badge/Version-1.0.21-informational.svg)](./CHANGELOG.md)
 
 ## Versionsgeschichte
 
-Aktuelle Version: **Pmd 1.0.20**. Alle Details in [CHANGELOG.md](./CHANGELOG.md).
+Aktuelle Version: **Pmd 1.0.21**. Alle Details in [CHANGELOG.md](./CHANGELOG.md).
 
 | Version | Zusammenfassung |
 |---|---|
-| 1.0.20 | Linear-Scan-Registerallokation (nativ x86_64): skalare Werte in r8–r11, Frame-Slot-Spill, Slot-Store-Eliminierung, `PMD_REGALLOC=off`-Fallback; AArch64 unverändert. Median des skalaren Kernels 11.19 → 10.25 ms (~8 %), Codegröße −2.3 % (2.000 Frames), Kompilierung +0.8 ms; Difftest 10.000 + 400 native. MCP 20 Tools, 251 Tests, 116 Opcodes, Format 1.2. |
+| 1.0.21 | Linear-Scan-Registerallokation (nativ x86_64): skalare Werte in r8–r11, Frame-Slot-Spill, Slot-Store-Eliminierung, `PMD_REGALLOC=off`-Fallback; AArch64 unverändert. Median des skalaren Kernels 11.19 → 10.25 ms (~8 %), Codegröße −2.3 % (2.000 Frames), Kompilierung +0.8 ms; Difftest 10.000 + 400 native. MCP 20 Tools, 258 Tests, 116 Opcodes, Format 1.2. |
 | 1.0.19 | Erweiterte SIMD-Operator-Fusion (nativ x86_64): fusionierte Ketten bis drei f64-Binops, Filter-Reduce und Map-Reduce, eigenständiges AVX2 cmp/select; Fix der -0-Summe bei allen gefilterten Lanes. MCP 20 Tools, 246 Tests. |
 | 1.0.18 | Versioniertes Speicher-Eigentum für `vec<f64>`-Puffer im Hauptcode (`own`/`own_snapshot`/`own_mutate`, Generation-Token); `pmd ownership` CLI + MCP `ownership`. MCP 20 Tools, 241 Tests. |
 | 1.0.17 | Hardware-Schedule-Hints + automatisches Hardware-Tuning (`pmd autotune`, orakelverifizierte Kandidaten, Cache pro CPU). MCP 19 Tools, 229 Tests. |
@@ -62,7 +62,7 @@ Aktuelle Version: **Pmd 1.0.20**. Alle Details in [CHANGELOG.md](./CHANGELOG.md)
 
 ## Installation
 
-Laden Sie Pmd 1.0.20 von den [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) herunter: Tarballs für Linux x86_64 und AArch64 oder das Debian-Paket, prüfbar über `SHA256SUMS`.
+Laden Sie Pmd 1.0.21 von den [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) herunter: Tarballs für Linux x86_64 und AArch64 oder das Debian-Paket, prüfbar über `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -72,6 +72,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-Die aktuelle stabile Version ist 1.0.20. Die vollständige Spezifikation steht in [SPEC.md](SPEC.md) (Englisch); diese Seite ist eine Zusammenfassung.
+Die aktuelle stabile Version ist 1.0.21. Die vollständige Spezifikation steht in [SPEC.md](SPEC.md) (Englisch); diese Seite ist eine Zusammenfassung.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

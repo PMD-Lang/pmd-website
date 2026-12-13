@@ -141,14 +141,17 @@ footer.site li{margin:.35em 0}
 }
 @media print{header.site,footer.site,.searchbox,.nav-toggle,.theme-toggle{display:none}body{background:#fff;color:#000}}
 
-/* Mobile table fix: tables scroll inside their own box, never break page width */
+/* Tables span the full container width on desktop (1.0.21 layout
+   fix: a global display:block made narrow tables shrink to their
+   content and left a blank column on the right). On mobile they
+   scroll inside their own box, never break page width. */
 html,body{overflow-x:hidden}
-table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{display:table;width:100%;table-layout:auto}
 th,td{overflow-wrap:break-word}
 td code,th code{overflow-wrap:anywhere}
 pre{max-width:100%}
 @media (max-width:820px){
-  table{font-size:14px}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
   th,td{padding:6px 8px}
   h1{font-size:1.9rem} h2{font-size:1.4rem}
   .wrap{padding:0 14px}

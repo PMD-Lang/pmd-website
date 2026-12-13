@@ -13,15 +13,15 @@
 **Pmd es un lenguaje de programación binario diseñado para que los agentes de IA lo escriban, lo verifiquen y lo ejecuten.** Los programas son grafos de marcos de instrucciones fijos de 16 bytes. Un verificador estático comprueba la estructura, los límites, los tipos, los límites de llamadas y los permisos de capacidad antes de ejecutar, y la forma de ensamblador simbólico (`.pds`) mantiene los programas legibles para humanos y agentes.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.20](https://img.shields.io/badge/Version-1.0.20-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.21](https://img.shields.io/badge/Version-1.0.21-informational.svg)](./CHANGELOG.md)
 
 ## Historial de versiones
 
-Versión actual: **Pmd 1.0.20**. Detalles completos en [CHANGELOG.md](./CHANGELOG.md).
+Versión actual: **Pmd 1.0.21**. Detalles completos en [CHANGELOG.md](./CHANGELOG.md).
 
 | Versión | Resumen |
 |---|---|
-| 1.0.20 | Asignación de registros linear-scan (x86_64 nativo): valores escalares en r8–r11, derrame a frame slot, eliminación de almacenamientos de slot, alternativa `PMD_REGALLOC=off`; AArch64 sin cambios. Mediana del núcleo escalar 11.19 → 10.25 ms (~8 %), tamaño de código −2.3 % (2.000 frames), compilación +0.8 ms; difftest 10.000 + 400 nativos. MCP 20 herramientas, 251 pruebas, 116 opcodes, formato 1.2. |
+| 1.0.21 | Asignación de registros linear-scan (x86_64 nativo): valores escalares en r8–r11, derrame a frame slot, eliminación de almacenamientos de slot, alternativa `PMD_REGALLOC=off`; AArch64 sin cambios. Mediana del núcleo escalar 11.19 → 10.25 ms (~8 %), tamaño de código −2.3 % (2.000 frames), compilación +0.8 ms; difftest 10.000 + 400 nativos. MCP 20 herramientas, 258 pruebas, 116 opcodes, formato 1.2. |
 | 1.0.19 | Fusión de operadores SIMD ampliada (x86_64 nativo): cadenas fusionadas de hasta tres binop f64, filter-reduce y map-reduce, AVX2 independiente cmp/select; corrección de la suma -0 con todas las vías filtradas. MCP 20 herramientas, 246 pruebas. |
 | 1.0.18 | Propiedad de memoria versionada para búferes `vec<f64>` en el código principal (`own`/`own_snapshot`/`own_mutate`, tokens de generación); CLI `pmd ownership` + MCP `ownership`. MCP 20 herramientas, 241 pruebas. |
 | 1.0.17 | Sugerencias de planificación de hardware + ajuste automático de hardware (`pmd autotune`, candidatos verificados por oráculo, caché por CPU). MCP 19 herramientas, 229 pruebas. |
@@ -62,7 +62,7 @@ Versión actual: **Pmd 1.0.20**. Detalles completos en [CHANGELOG.md](./CHANGELO
 
 ## Instalación
 
-Descarga Pmd 1.0.20 desde [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): paquetes tar para Linux x86_64 y AArch64 o el paquete Debian, verificables con `SHA256SUMS`.
+Descarga Pmd 1.0.21 desde [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): paquetes tar para Linux x86_64 y AArch64 o el paquete Debian, verificables con `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -72,6 +72,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-La versión estable actual es 1.0.20. La especificación completa está en [SPEC.md](SPEC.md) (en inglés); esta página es un resumen.
+La versión estable actual es 1.0.21. La especificación completa está en [SPEC.md](SPEC.md) (en inglés); esta página es un resumen.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

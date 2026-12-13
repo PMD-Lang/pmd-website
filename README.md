@@ -22,18 +22,19 @@ linker.
 - Website: <https://pmdlang.com>
 - Source repository: <https://github.com/PMD-Lang/pmd>
 - Contact: <thuong@pmdlang.com>
-- Current release: **Pmd 1.0.20**
+- Current release: **Pmd 1.0.21**
 - License: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.20](https://img.shields.io/badge/Version-1.0.20-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.21](https://img.shields.io/badge/Version-1.0.21-informational.svg)](./CHANGELOG.md)
 
 ## Version history
 
-Current release: **Pmd 1.0.20**. Full details in [CHANGELOG.md](./CHANGELOG.md).
+Current release: **Pmd 1.0.21**. Full details in [CHANGELOG.md](./CHANGELOG.md).
 
 | Version | Summary |
 |---|---|
+| 1.0.21 | ZoneMap block skipping (interpreter min/max metadata, generation-keyed, bit-identical, PMD_ZONEMAP=off); glibc dynamic Linux build + .deb Depends (musl dlopen limitation documented); empty-main AOT panic fix; MCP 20 tools, 258 tests, 116 opcodes, format 1.2. |
 | 1.0.20 | Linear-scan register allocation (native x86_64): scalar values in r8–r11, frame-slot spill, slot-store elision, `PMD_REGALLOC=off` fallback; AArch64 unchanged. Scalar kernel median 11.19 → 10.25 ms (~8%), code size −2.3% (2,000 frames), compile +0.8 ms; difftest 10,000 + 400 native. MCP 20 tools, 251 tests, 116 opcodes, format 1.2. |
 | 1.0.19 | Expanded SIMD operator fusion (native x86_64): fused chains of up to three f64 binops, filter-reduce and map-reduce, standalone AVX2 cmp/select; all-filtered sum -0 fix. MCP 20 tools, 246 tests. |
 | 1.0.18 | Versioned memory ownership for `vec<f64>` buffers in main code (`own`/`own_snapshot`/`own_mutate`, generation tokens); `pmd ownership` CLI + MCP `ownership`. MCP 20 tools, 241 tests. |
@@ -306,7 +307,7 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ## Installation
 
-> **Status:** Pmd 1.0.20 is the current stable release. Pmd is **not yet in
+> **Status:** Pmd 1.0.21 is the current stable release. Pmd is **not yet in
 > the official Ubuntu package archive** — `sudo apt install pmd` does not
 > work today. The supported routes are the `.deb` package, the release
 > tarball, the install script, or building from source with Cargo. A
@@ -317,12 +318,12 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ### Ubuntu / Debian (`.deb` package)
 
-Download `pmd_1.0.20_amd64.deb` from the release page at
+Download `pmd_1.0.21_amd64.deb` from the release page at
 <https://github.com/PMD-Lang/pmd/releases> (or from <https://pmdlang.com>),
 then install it with APT so dependencies are resolved automatically:
 
 ```bash
-sudo apt install ./pmd_1.0.20_amd64.deb
+sudo apt install ./pmd_1.0.21_amd64.deb
 pmd --version
 ```
 
@@ -332,14 +333,14 @@ or a VPS.
 ### Linux tarball
 
 Release tarballs are published for `x86_64` and `AArch64`
-(`pmd-1.0.20-linux-x86_64.tar.gz`, `pmd-1.0.20-linux-aarch64.tar.gz`),
+(`pmd-1.0.21-linux-x86_64.tar.gz`, `pmd-1.0.21-linux-aarch64.tar.gz`),
 together with `SHA256SUMS` for verification. The archive extracts into a
-`pmd-1.0.20-linux-x86_64/` subdirectory containing the `pmd` binary, the
+`pmd-1.0.21-linux-x86_64/` subdirectory containing the `pmd` binary, the
 license files, and an install script:
 
 ```bash
-tar -xzf pmd-1.0.20-linux-x86_64.tar.gz
-cd pmd-1.0.20-linux-x86_64
+tar -xzf pmd-1.0.21-linux-x86_64.tar.gz
+cd pmd-1.0.21-linux-x86_64
 ./install.sh            # installs to ~/.local by default
 pmd --version
 ```
@@ -352,8 +353,8 @@ Releases:
 
 ```bash
 ./install.sh                          # from this directory / tarball
-PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.20 from GitHub
-PMD_VERSION=1.0.20 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.21 from GitHub
+PMD_VERSION=1.0.21 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 The script is [`install.sh`](https://github.com/PMD-Lang/pmd/blob/main/install.sh) in this repository; read it
@@ -369,7 +370,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.20
+# pmd 1.0.21
 ```
 
 Building Pmd itself needs only Cargo — there are no external crates.
@@ -679,9 +680,9 @@ The cloud guide is on the website at <https://pmdlang.com/cloud/>.
 
 ## Project Status and Roadmap
 
-Pmd 1.0.20 is the current stable release: the language, verifier, native
+Pmd 1.0.21 is the current stable release: the language, verifier, native
 compiler, web framework, Lambda runtime, package manager, MCP/LSP servers,
-formatter, and debugger are complete and tested — 251 tests, with CI
+formatter, and debugger are complete and tested — 258 tests, with CI
 running format, clippy, the full test suite, and an AArch64 build check on
 every push. Release packages (`.deb`, `x86_64` and `AArch64` tarballs,
 `SHA256SUMS`) are published on GitHub Releases, and the official website,
@@ -696,7 +697,7 @@ Planned next steps, in broad order:
 2. **Language completion** — generic closure and result signatures, wider
    FFI types.
 3. **Performance** — linear-scan register allocation and expanded
-   SIMD fusion shipped; next ZoneMap, columnar execution and formal
+   SIMD fusion shipped; ZoneMap shipped in 1.0.21; next columnar execution and formal
    soundness verification; a freeing AOT allocator.
 4. **Ecosystem** — package version ranges, a hosted registry, MCP HTTP
    transport, LSP rename/references/incremental sync.

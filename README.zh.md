@@ -13,15 +13,15 @@
 **Pmd 是为 AI 智能体编写、验证和运行而设计的二进制编程语言。** 程序是由固定 16 字节指令帧组成的图。静态验证器在运行前检查结构、边界、类型、调用限制和能力授权；符号汇编形式（`.pds`）使程序对人类和智能体都易于阅读。
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.20](https://img.shields.io/badge/Version-1.0.20-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.21](https://img.shields.io/badge/Version-1.0.21-informational.svg)](./CHANGELOG.md)
 
 ## 版本历史
 
-当前版本：**Pmd 1.0.20**。完整详情见 [CHANGELOG.md](./CHANGELOG.md)。
+当前版本：**Pmd 1.0.21**。完整详情见 [CHANGELOG.md](./CHANGELOG.md)。
 
 | 版本 | 摘要 |
 |---|---|
-| 1.0.20 | 线性扫描寄存器分配（原生 x86_64）：标量值位于 r8–r11、溢出到 frame slot、消除 slot 存储，`PMD_REGALLOC=off` 回退；AArch64 不变。标量内核中位数 11.19 → 10.25 ms（约 8%），代码大小 −2.3%（2,000 frame），编译 +0.8 ms；difftest 10,000 + 400 原生。MCP 20 个工具，251 个测试，116 个 opcode，格式 1.2。 |
+| 1.0.21 | 线性扫描寄存器分配（原生 x86_64）：标量值位于 r8–r11、溢出到 frame slot、消除 slot 存储，`PMD_REGALLOC=off` 回退；AArch64 不变。标量内核中位数 11.19 → 10.25 ms（约 8%），代码大小 −2.3%（2,000 frame），编译 +0.8 ms；difftest 10,000 + 400 原生。MCP 20 个工具，258 个测试，116 个 opcode，格式 1.2。 |
 | 1.0.19 | 扩展 SIMD 算子融合（原生 x86_64）：最多三个 f64 binop 的融合链、filter-reduce 与 map-reduce、独立 AVX2 cmp/select；修复全部被过滤和为 -0。MCP 20 个工具，246 个测试。 |
 | 1.0.18 | 主代码 `vec<f64>` 缓冲区的版本化内存所有权（`own`/`own_snapshot`/`own_mutate`、generation token）；`pmd ownership` CLI + MCP `ownership`。MCP 20 个工具，241 个测试。 |
 | 1.0.17 | 硬件调度提示 + 自动硬件调优（`pmd autotune`、oracle 验证候选、按 CPU 缓存）。MCP 19 个工具，229 个测试。 |
@@ -62,7 +62,7 @@
 
 ## 安装
 
-从 [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) 下载 Pmd 1.0.20：Linux x86_64 与 AArch64 的 tar 包，或 Debian 软件包，并用 `SHA256SUMS` 校验。
+从 [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) 下载 Pmd 1.0.21：Linux x86_64 与 AArch64 的 tar 包，或 Debian 软件包，并用 `SHA256SUMS` 校验。
 
 ```sh
 ./install.sh
@@ -72,6 +72,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-当前稳定版本为 1.0.20。完整规范见 [SPEC.md](SPEC.md)（英文）；本页为摘要。
+当前稳定版本为 1.0.21。完整规范见 [SPEC.md](SPEC.md)（英文）；本页为摘要。
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

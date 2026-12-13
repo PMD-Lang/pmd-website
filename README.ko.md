@@ -13,15 +13,15 @@
 **Pmd는 AI 에이전트가 작성하고, 검증하고, 실행하도록 설계된 바이너리 프로그래밍 언어입니다.** 프로그램은 고정 16바이트 명령 프레임의 그래프입니다. 정적 검증기가 실행 전에 구조, 경계, 타입, 호출 제한, 권한 부여를 검사하며, 기호 어셈블리 형식(`.pds`) 덕분에 사람과 에이전트 모두 읽기 쉽습니다.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.20](https://img.shields.io/badge/Version-1.0.20-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.21](https://img.shields.io/badge/Version-1.0.21-informational.svg)](./CHANGELOG.md)
 
 ## 버전 기록
 
-현재 릴리스: **Pmd 1.0.20**. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+현재 릴리스: **Pmd 1.0.21**. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
 
 | 버전 | 요약 |
 |---|---|
-| 1.0.20 | 선형 스캔 레지스터 할당(네이티브 x86_64): 스칼라 값을 r8–r11에 배치, frame slot 스필, slot 저장 제거, `PMD_REGALLOC=off` 폴백; AArch64 그대로. 스칼라 커널 중앙값 11.19 → 10.25 ms(약 8%), 코드 크기 −2.3%(2,000 frame), 컴파일 +0.8 ms; difftest 10,000 + 네이티브 400. MCP 20개 도구, 251개 테스트, 116개 opcode, 포맷 1.2. |
+| 1.0.21 | 선형 스캔 레지스터 할당(네이티브 x86_64): 스칼라 값을 r8–r11에 배치, frame slot 스필, slot 저장 제거, `PMD_REGALLOC=off` 폴백; AArch64 그대로. 스칼라 커널 중앙값 11.19 → 10.25 ms(약 8%), 코드 크기 −2.3%(2,000 frame), 컴파일 +0.8 ms; difftest 10,000 + 네이티브 400. MCP 20개 도구, 251개 테스트, 116개 opcode, 포맷 1.2. |
 | 1.0.19 | 확장 SIMD 연산자 융합(네이티브 x86_64): 최대 3개 f64 binop 융합 체인, filter-reduce와 map-reduce, 독립 AVX2 cmp/select; 전부 필터된 합 -0 수정. MCP 20개 도구, 246개 테스트. |
 | 1.0.18 | 메인 코드 `vec<f64>` 버퍼의 버전 관리 메모리 소유권(`own`/`own_snapshot`/`own_mutate`, generation token); `pmd ownership` CLI + MCP `ownership`. MCP 20개 도구, 241개 테스트. |
 | 1.0.17 | 하드웨어 스케줄 힌트 + 자동 하드웨어 튜닝(`pmd autotune`, oracle 검증 후보, CPU별 캐시). MCP 19개 도구, 229개 테스트. |
@@ -62,7 +62,7 @@
 
 ## 설치
 
-[GitHub Releases](https://github.com/PMD-Lang/pmd/releases)에서 Pmd 1.0.20을 내려받으세요. Linux x86_64·AArch64 tarball과 Debian 패키지가 있으며 `SHA256SUMS`로 검증할 수 있습니다.
+[GitHub Releases](https://github.com/PMD-Lang/pmd/releases)에서 Pmd 1.0.21을 내려받으세요. Linux x86_64·AArch64 tarball과 Debian 패키지가 있으며 `SHA256SUMS`로 검증할 수 있습니다.
 
 ```sh
 ./install.sh
@@ -72,6 +72,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-현재 안정 버전은 1.0.20입니다. 전체 사양은 [SPEC.md](SPEC.md)(영어)를 참고하세요. 이 페이지는 요약입니다.
+현재 안정 버전은 1.0.21입니다. 전체 사양은 [SPEC.md](SPEC.md)(영어)를 참고하세요. 이 페이지는 요약입니다.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

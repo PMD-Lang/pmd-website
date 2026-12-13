@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Render the English Pmd site + shared machine-readable files.
-DEPRECATED (2026-12-13, Pmd 1.0.20): the page bodies in the
+DEPRECATED (2026-12-13, Pmd 1.0.21): the page bodies in the
 build_en* templates predate the current live design/content.
 Do not run them to regenerate the live site without first
 re-syncing the bodies from the live HTML; layout/content would
-regress. Version/current strings below are kept at 1.0.20 /
-20 MCP tools / 251 tests so an accidental run does not
+regress. Version/current strings below are kept at 1.0.21 /
+20 MCP tools / 258 tests so an accidental run does not
 reintroduce old version numbers.
 """
 import json, os, sys
@@ -48,7 +48,7 @@ def opcode_table():
 def main():
     isa = ISA.replace("<!--OPCODES-->", opcode_table())
     B.add("en", "index", "Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents",
-          "Pmd (.pd) 1.0.20: fixed 16-byte SSA binary instructions, typed lanes, declared capabilities, static verification, interpreter and native Linux AOT, MCP server with 20 tools.",
+          "Pmd (.pd) 1.0.21: fixed 16-byte SSA binary instructions, typed lanes, declared capabilities, static verification, interpreter and native Linux AOT, MCP server with 20 tools.",
           HOME, "pmd binary language ai agents 128-bit opcode verifier")
     B.add("en", "spec", 'Pmd Binary Specification — .pd Format v1.2',
           'Summary of the current Pmd specification: PMDC magic, 64-byte header, 16-byte SSA frames, typed lanes, capabilities, verifier, limits, MCP 20 tools, proof certificates and deterministic replay.',
@@ -66,17 +66,17 @@ def main():
           'The Pmd standard library as built into the 116-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.',
           STDLIB, 'stdlib json strings arrays file io')
     B.add("en", "install", "Install Pmd",
-          "Install Pmd 1.0.20 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
+          "Install Pmd 1.0.21 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
           INSTALL, "install download pmd install.sh")
     B.add("en", "benchmark", "Benchmarks",
-          "Pmd 1.0.20 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
-          BENCHMARK, "benchmark performance cross-language http 1.0.20 1.0.19 1.0.11 agent harness fair vector")
+          "Pmd 1.0.21 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
+          BENCHMARK, "benchmark performance cross-language http 1.0.21 1.0.19 1.0.11 agent harness fair vector")
     B.add("en", "roadmap", "Roadmap",
-          'Pmd 1.0.20 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.',
+          'Pmd 1.0.21 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.',
           ROADMAP, "roadmap milestones phases")
     B.add("en", "changelog", "Changelog",
-          "Pmd changelog: 1.0.20; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
-          CHANGELOG, "changelog release history 1.0.20 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11")
+          "Pmd changelog: 1.0.21; 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
+          CHANGELOG, "changelog release history 1.0.21 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11")
     B.add("en", "whitepaper", "Whitepaper — First Principles of a Binary Language for AI Agents",
           'First principles of Pmd (.pd): fixed 16-byte SSA frames, static verification, declared capabilities, bounded deterministic execution, proof certificates and replay, with measured 1.0.6 results and honest limits.',
           WHITEPAPER, "whitepaper first principles citation")
