@@ -40,7 +40,7 @@ def opcode_table():
 def main():
     isa = ISA.replace("<!--OPCODES-->", opcode_table())
     B.add("en", "index", "Pmd (.pd) — A 128-Bit Binary Programming Language for AI Agents",
-          "Pmd (.pd) 1.0.18: fixed 16-byte SSA binary instructions, typed lanes, declared capabilities, static verification, interpreter and native Linux AOT, MCP server with 20 tools.",
+          "Pmd (.pd) 1.0.19: fixed 16-byte SSA binary instructions, typed lanes, declared capabilities, static verification, interpreter and native Linux AOT, MCP server with 20 tools.",
           HOME, "pmd binary language ai agents 128-bit opcode verifier")
     B.add("en", "spec", 'Pmd Binary Specification — .pd Format v1.2',
           'Summary of the current Pmd specification: PMDC magic, 64-byte header, 16-byte SSA frames, typed lanes, capabilities, verifier, limits, MCP 20 tools, proof certificates and deterministic replay.',
@@ -61,14 +61,14 @@ def main():
           "Install the Pmd (.pd) toolchain: build from source today, or the one-line installer after the first release.",
           INSTALL, "install download pmd install.sh")
     B.add("en", "benchmark", "Benchmarks",
-          "Pmd 1.0.18 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
-          BENCHMARK, "benchmark performance cross-language http 1.0.18 1.0.11 agent harness fair vector")
+          "Pmd 1.0.19 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",
+          BENCHMARK, "benchmark performance cross-language http 1.0.19 1.0.11 agent harness fair vector")
     B.add("en", "roadmap", "Roadmap",
-          'Pmd 1.0.18 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.',
+          'Pmd 1.0.19 ships the feature set below. The work ahead is depth and reach, in that order — nothing here is claimed before it is measured.',
           ROADMAP, "roadmap milestones phases")
     B.add("en", "changelog", "Changelog",
-          "Pmd changelog: 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
-          CHANGELOG, "changelog release history 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11")
+          "Pmd changelog: 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11-language benchmarks + optimizations; 1.0.4 proof certificates + deterministic replay (certify, verify-cert, record, replay; MCP 16 tools); 1.0.3 agent analysis tools; 1.0.2 benchmarks + AI support.",
+          CHANGELOG, "changelog release history 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11")
     B.add("en", "whitepaper", "Whitepaper — First Principles of a Binary Language for AI Agents",
           'First principles of Pmd (.pd): fixed 16-byte SSA frames, static verification, declared capabilities, bounded deterministic execution, proof certificates and replay, with measured 1.0.6 results and honest limits.',
           WHITEPAPER, "whitepaper first principles citation")

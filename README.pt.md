@@ -13,7 +13,9 @@
 **Pmd é uma linguagem de programação binária projetada para agentes de IA escreverem, verificarem e executarem.** Os programas são grafos de quadros de instruções fixos de 16 bytes. Um verificador estático confere estrutura, limites, tipos, limites de chamadas e permissões de capacidade antes da execução, e a forma de montagem simbólica (`.pds`) mantém os programas legíveis para humanos e agentes.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.19:** Fusão de operadores SIMD expandida (nativo x86_64): cadeias fundidas de até três binop f64 consecutivos (operando externo à esquerda ou à direita) com filtro cmp+select_zero opcional, terminadas em reduce_sum ou resultado vetorial, mais filter-reduce nu e map-reduce de um binop — antes só fundia binop/binop/cmp/select_zero/reduce_sum. Os vec cmp/select/select_zero autónomos agora emitem AVX2 (era um ciclo SSE2 por pares); recuos SSE2/escalar sem mudanças, width=2 força SSE2, fusion=off dá resultados idênticos. Correção: uma soma fundida com todas as vias filtradas podia dar -0 em vez de +0. Sem opcode novo (116), formato binário continua 1.2, MCP continua 20 ferramentas, testes 241 → 246. Difftest seed 20261213: 10,000/10,000 programas mais 200 nativos aprovados (756 ms). Medianas nativas da mesma sessão com tamanho 1M: chain3+filter-reduce 14.6 ms contra 35.0 ms no 1.0.18, map-reduce 13.2 contra 31.4, filter-reduce 13.4 contra 50.0, cmp/select autónomo 72.2 contra 85.9; a cadeia antiga já fundida está quase empatada (14.3 contra 14.7) e fusion=off é mais lento em parte porque os intermédios alocam e não libertam. Âmbito só x86_64 nativo; AArch64 NEON mantém o padrão anterior e o interpretador não muda.
 
 **Pmd 1.0.18:** Propriedade de memória versionada: buffers `vec<f64>` próprios no código principal (`own NAME vec_f64 COUNT gen KIND`), snapshots imutáveis com generation token (`%s = own_snapshot NAME`) e mutation que consome o token (`%n = own_mutate %token %vec`, devolve o token da próxima geração). O verificador rejeita token obsoletos, conflitos de alias, dupla mutation, snapshots após mutation, mutation em loops e mutation condicional seguida de mais mutation; as verificações de geração em tempo de execução estão sempre ativas e a API anfitriã `OwnedVec` é segura entre threads (duas threads por um token: só uma ganha). Âmbito só buffers `vec<f64>`, não todo o heap. Nova CLI `pmd ownership <file> [--json]` e ferramenta MCP `ownership`: o MCP cresce de 19 para 20 ferramentas e a suite de testes de 229 para 241 testes. Sem opcode novo (116), formato binário continua 1.2 (arena kind=1 mais byte flags; verificadores antigos fail-closed). Difftest seed 20261213: 10,000/10,000 programas mais 200 nativos aprovados; os benchmarks da mesma sessão contra 1.0.17 não mostram regressão além do ruído, enquanto a cadeia mutate do interpretador é honestamente mais lenta do que uma simples cadeia de soma (~2,1x, clonagem).
 
@@ -61,7 +63,7 @@
 
 ## Instalação
 
-Baixe o Pmd 1.0.18 em [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): pacotes tar para Linux x86_64 e AArch64 ou o pacote Debian, verificáveis com `SHA256SUMS`.
+Baixe o Pmd 1.0.19 em [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): pacotes tar para Linux x86_64 e AArch64 ou o pacote Debian, verificáveis com `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -71,6 +73,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-A versão estável atual é 1.0.18. A especificação completa está em [SPEC.md](SPEC.md) (em inglês); esta página é um resumo.
+A versão estável atual é 1.0.19. A especificação completa está em [SPEC.md](SPEC.md) (em inglês); esta página é um resumo.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

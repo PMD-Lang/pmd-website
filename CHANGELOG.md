@@ -34,6 +34,41 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 - **Pill header + footer**: brand tile with official logo, `.pd` chip, v1.0.12 version pill, pill nav container, `/llms-full.txt` pill, language dropdown, theme toggle and gradient GitHub button; footer with brand/magic line (`magic = b"PMDC"` · binary format 1.2 · 128-bit frames), Specification & Docs column and AI Agent & LLM Discovery pills (llms.txt, llms-full.txt, /.well-known/mcp.json, sitemap.xml, robots.txt) in 12 languages, all 169 pages.
 - **Layout standardization**: fixed 73 pages whose appended section sat outside the content container (full-bleed width); one consistent 1140px container for nav, content and footer, docs-style font/card polish, byte-box frame diagram and synced assembly/tracer panels on the homepage in 12 languages.
 
+## [1.0.19] - 2026-12-13
+
+- **Expanded SIMD operator fusion** (toolchain 1.0.19, native x86_64):
+  fused chains of up to three consecutive f64 binops (external operand
+  left or right) with an optional cmp+select_zero filter, ending in
+  reduce_sum or a vector result, plus bare filter-reduce
+  (cmp/select_zero/reduce_sum, no binop) and one-binop map-reduce;
+  previously only binop/binop/cmp/select_zero/reduce_sum fused.
+  Standalone AVX2 emission for vec cmp/select/select_zero (was an SSE2
+  pair loop); SSE2/scalar fallbacks unchanged, width=2 cap still
+  forces SSE2, fusion=off disables chain fusion with identical
+  results. Fix: the fused scalar tail skipped filtered lanes, turning
+  an all-filtered sum into -0 instead of +0; it now adds +0.0. No new
+  opcode (116), binary format stays 1.2, MCP stays 20 tools, tests
+  241 → 246. Difftest seed 20261213: 10,000/10,000 programs plus 200
+  native passing (756 ms). Same-session native benchmarks (shared VM,
+  AMD EPYC 9D25, 4 vCPU, AVX2; interleaved best/median of 15,
+  identical output; medians at size 1M): chain3+filter-reduce 14.6 ms
+  vs 35.0 ms on 1.0.18 and 122.3 ms with fusion=off, map-reduce 13.2
+  vs 31.4/31.4, filter-reduce 13.4 vs 50.0/43.7, chain2 vector result
+  43.5 vs 61.3/66.3, standalone cmp/select 72.2 vs 85.9 (level with
+  fusion=off — standalone AVX2 is not fusion), old chain2+filter 14.3
+  vs 14.7 (already fused). fusion=off is slower partly because
+  intermediates allocate and are not freed. Regression gate
+  fib/strings/JSON/vector/arrays/startup vs 1.0.18: no regression
+  beyond noise. Scope: native x86_64 only — AArch64 NEON keeps the
+  previous pattern and ordinary emission, Windows/macOS the core
+  subset, interpreter unchanged; packed reduce_sum still
+  reassociates; NaN lanes are dropped by the filter as unfused.
+  Website: all 169 pages synced to 1.0.19 in 12 languages (What's
+  new, changelog, benchmark table, roadmap, spec/MCP fusion sections,
+  search indexes, llms.txt/llms-full.txt, .well-known/mcp.json,
+  READMEs); historical 1.0.18 entries kept. CSS unchanged
+  (`style.css?v=20261213b`), keeping the full-width prose fix.
+
 ## [1.0.18] - 2026-12-13
 
 - **Versioned memory ownership** (toolchain 1.0.18): owned `vec<f64>`

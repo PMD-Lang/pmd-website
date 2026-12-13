@@ -13,7 +13,9 @@
 **Pmd is een binaire programmeertaal die is ontworpen zodat AI-agenten er software in schrijven, verifiëren en uitvoeren.** Programma's zijn grafen van vaste instructieframes van 16 bytes. Een statische verificator controleert vóór uitvoering de structuur, grenzen, typen, aanroeplimieten en capaciteitsrechten, en de symbolische assemblervorm (`.pds`) houdt programma's leesbaar voor mensen en agenten.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.19:** Uitgebreide SIMD-operatorfusie (native x86_64): gefuseerde ketens tot drie opeenvolgende f64-binops (externe operand links of rechts) met optioneel cmp+select_zero-filter, eindigend in reduce_sum of vectorresultaat, plus kale filter-reduce en map-reduce met één binop — voorheen fuseerde alleen binop/binop/cmp/select_zero/reduce_sum. Zelfstandige vec cmp/select/select_zero emitteren nu AVX2 (was een SSE2-paarlus); SSE2-/scalaire fallbacks ongewijzigd, width=2 dwingt SSE2 af, fusion=off geeft identieke resultaten. Fix: een gefuseerde som met alle lanes gefilterd kon -0 in plaats van +0 geven. Geen nieuwe opcode (116), binair formaat blijft 1.2, MCP blijft 20 tools, tests 241 → 246. Difftest seed 20261213: 10,000/10,000 programma's plus 200 native geslaagd (756 ms). Native medianen van dezelfde sessie bij grootte 1M: chain3+filter-reduce 14.6 ms tegen 35.0 ms op 1.0.18, map-reduce 13.2 tegen 31.4, filter-reduce 13.4 tegen 50.0, zelfstandige cmp/select 72.2 tegen 85.9; de al fuserende oude keten is bijna gelijk (14.3 tegen 14.7) en fusion=off is deels trager omdat tussenresultaten alloceren en niet vrijgeven. Reikwijdte alleen native x86_64; AArch64 NEON behoudt het vorige patroon en de interpreter is ongewijzigd.
 
 **Pmd 1.0.18:** Geversioneerd geheugeneigendom: eigen `vec<f64>`-buffers in hoofdcode (`own NAME vec_f64 COUNT gen KIND`), onveranderlijke snapshots met generation token (`%s = own_snapshot NAME`) en token verbruikende mutation (`%n = own_mutate %token %vec`, geeft het token van de volgende generatie terug). De verifier weigert verouderde token, aliasconflicten, dubbele mutation, snapshots na mutation, mutation in lussen en voorwaardelijke mutation gevolgd door verdere mutation; generation-controles tijdens uitvoering staan altijd aan en de host-API `OwnedVec` is thread-safe (twee threads om één token: slechts één wint). Reikwijdte alleen `vec<f64>`-buffers, niet de hele heap. Nieuwe CLI `pmd ownership <file> [--json]` en MCP-tool `ownership`: MCP groeit van 19 naar 20 tools en de testsuite van 229 naar 241 tests. Geen nieuwe opcode (116), binair formaat blijft 1.2 (arena kind=1 plus flags-byte; oudere verifiers fail-closed). Difftest seed 20261213: 10,000/10,000 programma's plus 200 native geslaagd; benchmarks in dezelfde sessie tegen 1.0.17 tonen geen terugval boven de ruis, terwijl de interpreter-mutateketen eerlijk trager is dan een eenvoudige optelketen (~2,1x, klonen).
 
@@ -61,7 +63,7 @@
 
 ## Installatie
 
-Download Pmd 1.0.18 van [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): tarballs voor Linux x86_64 en AArch64 of het Debian-pakket, te verifiëren met `SHA256SUMS`.
+Download Pmd 1.0.19 van [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): tarballs voor Linux x86_64 en AArch64 of het Debian-pakket, te verifiëren met `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -71,6 +73,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-De huidige stabiele versie is 1.0.18. De volledige specificatie staat in [SPEC.md](SPEC.md) (Engels); deze pagina is een samenvatting.
+De huidige stabiele versie is 1.0.19. De volledige specificatie staat in [SPEC.md](SPEC.md) (Engels); deze pagina is een samenvatting.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

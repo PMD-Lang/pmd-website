@@ -13,7 +13,9 @@
 **Pmd es un lenguaje de programación binario diseñado para que los agentes de IA lo escriban, lo verifiquen y lo ejecuten.** Los programas son grafos de marcos de instrucciones fijos de 16 bytes. Un verificador estático comprueba la estructura, los límites, los tipos, los límites de llamadas y los permisos de capacidad antes de ejecutar, y la forma de ensamblador simbólico (`.pds`) mantiene los programas legibles para humanos y agentes.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.19:** Fusión de operadores SIMD ampliada (nativo x86_64): cadenas fusionadas de hasta tres binop f64 consecutivos (operando externo a izquierda o derecha) con filtro cmp+select_zero opcional, terminadas en reduce_sum o resultado vectorial, más filter-reduce desnudo y map-reduce de un binop — antes solo fusionaba binop/binop/cmp/select_zero/reduce_sum. Los vec cmp/select/select_zero independientes ahora emiten AVX2 (era un bucle SSE2 por pares); repliegues SSE2/escalar sin cambios, width=2 fuerza SSE2, fusion=off da resultados idénticos. Corrección: una suma fusionada con todos los carriles filtrados podía dar -0 en lugar de +0. Sin opcode nuevo (116), formato binario sigue 1.2, MCP sigue 20 herramientas, pruebas 241 → 246. Difftest seed 20261213: 10,000/10,000 programas más 200 nativos superados (756 ms). Medianas nativas de la misma sesión con tamaño 1M: chain3+filter-reduce 14.6 ms frente a 35.0 ms en 1.0.18, map-reduce 13.2 frente a 31.4, filter-reduce 13.4 frente a 50.0, cmp/select independiente 72.2 frente a 85.9; la cadena antigua ya fusionada está casi igualada (14.3 frente a 14.7) y fusion=off es más lento en parte porque los intermedios asignan y no liberan. Alcance solo x86_64 nativo; AArch64 NEON mantiene el patrón anterior y el intérprete no cambia.
 
 **Pmd 1.0.18:** Propiedad de memoria versionada: búferes `vec<f64>` propios en el código principal (`own NAME vec_f64 COUNT gen KIND`), instantáneas inmutables con generation token (`%s = own_snapshot NAME`) y mutation que consume el token (`%n = own_mutate %token %vec`, devuelve el token de la siguiente generación). El verificador rechaza token obsoletos, conflictos de alias, doble mutation, instantáneas tras mutation, mutation en bucles y mutation condicional seguida de más mutation; las comprobaciones de generación en tiempo de ejecución están siempre activas y la API anfitriona `OwnedVec` es segura entre hilos (dos hilos por un token: solo uno gana). Alcance solo búferes `vec<f64>`, no todo el heap. Nueva CLI `pmd ownership <file> [--json]` y herramienta MCP `ownership`: MCP crece de 19 a 20 herramientas y la suite de pruebas de 229 a 241 pruebas. Sin opcode nuevo (116), formato binario sigue en 1.2 (arena kind=1 más byte flags; verificadores antiguos fail-closed). Difftest seed 20261213: 10,000/10,000 programas más 200 nativos superados; los benchmarks de la misma sesión contra 1.0.17 no muestran regresión más allá del ruido, mientras que la cadena mutate del intérprete es honestamente más lenta que una simple cadena de suma (~2,1x, clonación).
 
@@ -61,7 +63,7 @@
 
 ## Instalación
 
-Descarga Pmd 1.0.18 desde [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): paquetes tar para Linux x86_64 y AArch64 o el paquete Debian, verificables con `SHA256SUMS`.
+Descarga Pmd 1.0.19 desde [GitHub Releases](https://github.com/PMD-Lang/pmd/releases): paquetes tar para Linux x86_64 y AArch64 o el paquete Debian, verificables con `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -71,6 +73,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-La versión estable actual es 1.0.18. La especificación completa está en [SPEC.md](SPEC.md) (en inglés); esta página es un resumen.
+La versión estable actual es 1.0.19. La especificación completa está en [SPEC.md](SPEC.md) (en inglés); esta página es un resumen.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

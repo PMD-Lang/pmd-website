@@ -13,7 +13,9 @@
 **Pmd 是为 AI 智能体编写、验证和运行而设计的二进制编程语言。** 程序是由固定 16 字节指令帧组成的图。静态验证器在运行前检查结构、边界、类型、调用限制和能力授权；符号汇编形式（`.pds`）使程序对人类和智能体都易于阅读。
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.19：** 扩展 SIMD 算子融合（原生 x86_64）：最多三个连续 f64 binop（外部操作数在左或右）的融合链加可选 cmp+select_zero 过滤，以 reduce_sum 或向量结果结束，另有裸 filter-reduce 与单 binop map-reduce——此前只有 binop/binop/cmp/select_zero/reduce_sum 可融合。独立 vec cmp/select/select_zero 现在发射 AVX2（此前为 SSE2 成对循环）；SSE2/标量回退不变，width=2 仍强制 SSE2，fusion=off 结果完全相同。修复：全部被过滤的融合和可能得到 -0 而非 +0。无新 opcode（116），二进制格式仍为 1.2，MCP 仍为 20 个工具，测试 241 → 246。种子 20261213 的 difftest：10,000/10,000 个程序加 200 个原生程序通过（756 ms）。大小 1M 的同会话原生中位数：chain3+filter-reduce 14.6 ms 对 1.0.18 的 35.0 ms，map-reduce 13.2 对 31.4，filter-reduce 13.4 对 50.0，独立 cmp/select 72.2 对 85.9；此前已融合的旧链近乎持平（14.3 对 14.7），fusion=off 较慢部分因中间结果分配后不释放。范围仅限原生 x86_64；AArch64 NEON 保持旧模式，解释器不变。
 
 **Pmd 1.0.18：** 版本化内存所有权：主代码中的自有 `vec<f64>` 缓冲区（`own NAME vec_f64 COUNT gen KIND`）、带 generation token 的不可变快照（`%s = own_snapshot NAME`）与消费 token 的 mutation（`%n = own_mutate %token %vec`，返回下一代 token）。验证器拒绝过期 token、别名冲突、双重 mutation、mutation 后的快照、循环内 mutation 与条件 mutation 后再 mutation；运行时 generation 检查始终开启，宿主 `OwnedVec` API 线程安全（两个线程争一个 token：只有一个获胜）。范围仅 `vec<f64>` 缓冲区，不是整个堆。新增 `pmd ownership <file> [--json]` CLI 与 MCP `ownership` 工具：MCP 从 19 增至 20 个工具，测试套件从 229 增至 241 个测试。无新 opcode（116），二进制格式仍为 1.2（arena kind=1 加 flags 字节；旧验证器 fail-closed）。种子 20261213 的 difftest：10,000/10,000 个程序加 200 个原生程序通过；与 1.0.17 的同会话基准显示没有工作负载超出噪声回退，而解释器 mutate 链如实慢于普通加法链（约 2.1 倍，克隆所致）。
 
@@ -61,7 +63,7 @@
 
 ## 安装
 
-从 [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) 下载 Pmd 1.0.18：Linux x86_64 与 AArch64 的 tar 包，或 Debian 软件包，并用 `SHA256SUMS` 校验。
+从 [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) 下载 Pmd 1.0.19：Linux x86_64 与 AArch64 的 tar 包，或 Debian 软件包，并用 `SHA256SUMS` 校验。
 
 ```sh
 ./install.sh
@@ -71,6 +73,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-当前稳定版本为 1.0.18。完整规范见 [SPEC.md](SPEC.md)（英文）；本页为摘要。
+当前稳定版本为 1.0.19。完整规范见 [SPEC.md](SPEC.md)（英文）；本页为摘要。
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

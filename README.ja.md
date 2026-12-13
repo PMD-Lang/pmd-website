@@ -13,7 +13,9 @@
 **Pmd は、AI エージェントが書き、検証し、実行するために設計されたバイナリプログラミング言語です。** プログラムは固定 16 バイトの命令フレームのグラフです。静的検証器が実行前に構造、境界、型、呼び出し制限、能力の許可を検査し、シンボリックアセンブリ形式（`.pds`）により人間にもエージェントにも読みやすくなっています。
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.19：** 拡張 SIMD 演算子融合（ネイティブ x86_64）：最大3つの連続 f64 binop（外部オペランドは左右どちらでも）の融合チェーンと任意の cmp+select_zero フィルタ、reduce_sum またはベクトル結果で終了。裸の filter-reduce と1 binop の map-reduce を追加——以前は binop/binop/cmp/select_zero/reduce_sum のみ融合しました。独立 vec cmp/select/select_zero は AVX2 を生成します（以前は SSE2 ペアループ）。SSE2/スカラーフォールバックは不変、width=2 は SSE2 を強制し、fusion=off の結果は同一です。修正：全レーンがフィルタされた融合合計が +0 ではなく -0 になる場合がありました。新 opcode なし（116）、バイナリ形式は 1.2 のまま、MCP は 20 ツールのまま、テスト 241 → 246。seed 20261213 の difftest：10,000/10,000 プログラムとネイティブ 200 が合格（756 ms）。サイズ 1M の同一セッション・ネイティブ中央値：chain3+filter-reduce 14.6 ms 対 1.0.18 の 35.0 ms、map-reduce 13.2 対 31.4、filter-reduce 13.4 対 50.0、独立 cmp/select 72.2 対 85.9。以前から融合していた旧チェーンはほぼ同等（14.3 対 14.7）で、fusion=off が遅いのは中間結果が割り当てられて解放されないためでもあります。範囲はネイティブ x86_64 のみ。AArch64 NEON は旧パターンを維持し、インタプリタは不変です。
 
 **Pmd 1.0.18：** バージョン付きメモリ所有権：メインコードの所有 `vec<f64>` バッファ（`own NAME vec_f64 COUNT gen KIND`）、generation token 付き不変スナップショット（`%s = own_snapshot NAME`）、token を消費する mutation（`%n = own_mutate %token %vec`、次世代 token を返す）。検証器は古い token、エイリアス競合、二重 mutation、mutation 後のスナップショット、ループ内 mutation、条件付き mutation の後のさらなる mutation を拒否します。実行時 generation チェックは常時有効で、ホスト `OwnedVec` API はスレッドセーフです（1つの token を争う2スレッドのうち勝つのは1つ）。範囲は `vec<f64>` バッファのみで、ヒープ全体ではありません。新しい `pmd ownership <file> [--json]` CLI と MCP `ownership` ツール：MCP は 19 から 20 ツール、テストスイートは 229 から 241 テストへ。新 opcode なし（116）、バイナリ形式は 1.2 のまま（arena kind=1 と flags バイト；旧検証器は fail-closed）。seed 20261213 の difftest：10,000/10,000 プログラムとネイティブ 200 が合格。1.0.17 との同一セッション・ベンチマークではノイズを超える後退はなく、インタプリタの mutate チェーンは正直に通常の加算チェーンより遅いです（約2.1倍、クローンのため）。
 
@@ -61,7 +63,7 @@
 
 ## インストール
 
-[GitHub Releases](https://github.com/PMD-Lang/pmd/releases) から Pmd 1.0.18 をダウンロードしてください。Linux x86_64 / AArch64 向け tarball と Debian パッケージがあり、`SHA256SUMS` で検証できます。
+[GitHub Releases](https://github.com/PMD-Lang/pmd/releases) から Pmd 1.0.19 をダウンロードしてください。Linux x86_64 / AArch64 向け tarball と Debian パッケージがあり、`SHA256SUMS` で検証できます。
 
 ```sh
 ./install.sh
@@ -71,6 +73,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-現在の安定版は 1.0.18 です。完全な仕様は [SPEC.md](SPEC.md)（英語）をご覧ください。本ページは要約です。
+現在の安定版は 1.0.19 です。完全な仕様は [SPEC.md](SPEC.md)（英語）をご覧ください。本ページは要約です。
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

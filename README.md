@@ -22,11 +22,13 @@ linker.
 - Website: <https://pmdlang.com>
 - Source repository: <https://github.com/PMD-Lang/pmd>
 - Contact: <thuong@pmdlang.com>
-- Current release: **Pmd 1.0.18**
+- Current release: **Pmd 1.0.19**
 - License: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.19:** Expanded SIMD operator fusion (native x86_64): fused chains of up to three consecutive f64 binops (external operand left or right) with an optional cmp+select_zero filter, ending in reduce_sum or a vector result, plus bare filter-reduce and one-binop map-reduce — previously only binop/binop/cmp/select_zero/reduce_sum fused. Standalone vec cmp/select/select_zero now emit AVX2 (was an SSE2 pair loop); SSE2/scalar fallbacks unchanged, width=2 still forces SSE2, fusion=off gives identical results. Fix: an all-filtered fused sum could come out as -0 instead of +0. No new opcode (116), binary format stays 1.2, MCP stays 20 tools, tests 241 → 246. Difftest seed 20261213: 10,000/10,000 programs plus 200 native passing (756 ms). Same-session native medians at size 1M: chain3+filter-reduce 14.6 ms vs 35.0 ms on 1.0.18, map-reduce 13.2 vs 31.4, filter-reduce 13.4 vs 50.0, standalone cmp/select 72.2 vs 85.9; the previously fused old chain is near level (14.3 vs 14.7) and fusion=off is slower partly because intermediates allocate and are not freed. Scope is native x86_64 only; AArch64 NEON keeps the previous pattern and the interpreter is unchanged.
 
 **Pmd 1.0.18:** Versioned memory ownership: owned `vec<f64>` buffers in main code (`own NAME vec_f64 COUNT gen KIND`), immutable snapshots with generation tokens (`%s = own_snapshot NAME`) and token-consuming mutation (`%n = own_mutate %token %vec`, returning the next-generation token). The verifier rejects stale tokens, alias conflicts, double mutation, snapshots after mutation, mutation in loops, and conditional mutation followed by further mutation; runtime generation checks are always on and the host `OwnedVec` API is thread-safe (two threads racing on one token: only one wins). Scope is `vec<f64>` buffers only, not the whole heap. New `pmd ownership <file> [--json]` CLI and MCP `ownership` tool: MCP grows from 19 to 20 tools and the test suite from 229 to 241 tests. No new opcode (116) and binary format stays 1.2 (arena kind=1 plus a flags byte; older verifiers fail closed). Difftest seed 20261213: 10,000/10,000 programs plus 200 native passing; same-session benchmarks vs 1.0.17 show no workload regressing beyond noise, while the interpreter mutate chain is honestly slower than a plain add chain (~2.1x, cloning).
 
@@ -295,7 +297,7 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ## Installation
 
-> **Status:** Pmd 1.0.18 is the current stable release. Pmd is **not yet in
+> **Status:** Pmd 1.0.19 is the current stable release. Pmd is **not yet in
 > the official Ubuntu package archive** — `sudo apt install pmd` does not
 > work today. The supported routes are the `.deb` package, the release
 > tarball, the install script, or building from source with Cargo. A
@@ -306,12 +308,12 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 
 ### Ubuntu / Debian (`.deb` package)
 
-Download `pmd_1.0.18_amd64.deb` from the release page at
+Download `pmd_1.0.19_amd64.deb` from the release page at
 <https://github.com/PMD-Lang/pmd/releases> (or from <https://pmdlang.com>),
 then install it with APT so dependencies are resolved automatically:
 
 ```bash
-sudo apt install ./pmd_1.0.18_amd64.deb
+sudo apt install ./pmd_1.0.19_amd64.deb
 pmd --version
 ```
 
@@ -321,14 +323,14 @@ or a VPS.
 ### Linux tarball
 
 Release tarballs are published for `x86_64` and `AArch64`
-(`pmd-1.0.18-linux-x86_64.tar.gz`, `pmd-1.0.18-linux-aarch64.tar.gz`),
+(`pmd-1.0.19-linux-x86_64.tar.gz`, `pmd-1.0.19-linux-aarch64.tar.gz`),
 together with `SHA256SUMS` for verification. The archive extracts into a
-`pmd-1.0.18-linux-x86_64/` subdirectory containing the `pmd` binary, the
+`pmd-1.0.19-linux-x86_64/` subdirectory containing the `pmd` binary, the
 license files, and an install script:
 
 ```bash
-tar -xzf pmd-1.0.18-linux-x86_64.tar.gz
-cd pmd-1.0.18-linux-x86_64
+tar -xzf pmd-1.0.19-linux-x86_64.tar.gz
+cd pmd-1.0.19-linux-x86_64
 ./install.sh            # installs to ~/.local by default
 pmd --version
 ```
@@ -341,8 +343,8 @@ Releases:
 
 ```bash
 ./install.sh                          # from this directory / tarball
-PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.18 from GitHub
-PMD_VERSION=1.0.18 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.19 from GitHub
+PMD_VERSION=1.0.19 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 The script is [`install.sh`](./install.sh) in this repository; read it
@@ -358,7 +360,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.18
+# pmd 1.0.19
 ```
 
 Building Pmd itself needs only Cargo — there are no external crates.
@@ -668,9 +670,9 @@ The cloud guide is on the website at <https://pmdlang.com/cloud/>.
 
 ## Project Status and Roadmap
 
-Pmd 1.0.18 is the current stable release: the language, verifier, native
+Pmd 1.0.19 is the current stable release: the language, verifier, native
 compiler, web framework, Lambda runtime, package manager, MCP/LSP servers,
-formatter, and debugger are complete and tested — 241 tests, with CI
+formatter, and debugger are complete and tested — 246 tests, with CI
 running format, clippy, the full test suite, and an AArch64 build check on
 every push. Release packages (`.deb`, `x86_64` and `AArch64` tarballs,
 `SHA256SUMS`) are published on GitHub Releases, and the official website,

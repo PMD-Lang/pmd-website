@@ -13,7 +13,9 @@
 **Pmd는 AI 에이전트가 작성하고, 검증하고, 실행하도록 설계된 바이너리 프로그래밍 언어입니다.** 프로그램은 고정 16바이트 명령 프레임의 그래프입니다. 정적 검증기가 실행 전에 구조, 경계, 타입, 호출 제한, 권한 부여를 검사하며, 기호 어셈블리 형식(`.pds`) 덕분에 사람과 에이전트 모두 읽기 쉽습니다.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.19:** 확장 SIMD 연산자 융합(네이티브 x86_64): 최대 3개의 연속 f64 binop(외부 피연산자는 왼쪽 또는 오른쪽) 융합 체인과 선택적 cmp+select_zero 필터, reduce_sum 또는 벡터 결과로 종료. 맨 filter-reduce와 binop 1개 map-reduce 추가 — 이전에는 binop/binop/cmp/select_zero/reduce_sum만 융합됐습니다. 독립 vec cmp/select/select_zero는 이제 AVX2를 생성합니다(이전에는 SSE2 쌍 루프). SSE2/스칼라 폴백은 그대로이고 width=2는 SSE2를 강제하며 fusion=off 결과는 동일합니다. 수정: 모든 레인이 필터된 융합 합이 +0이 아닌 -0이 될 수 있었습니다. 새 opcode 없음(116), 바이너리 형식 1.2 유지, MCP 20개 도구 유지, 테스트 241 → 246. seed 20261213 difftest: 10,000/10,000개 프로그램과 네이티브 200개 통과(756 ms). 크기 1M 동일 세션 네이티브 중앙값: chain3+filter-reduce 14.6 ms 대 1.0.18의 35.0 ms, map-reduce 13.2 대 31.4, filter-reduce 13.4 대 50.0, 독립 cmp/select 72.2 대 85.9. 이미 융합됐던 이전 체인은 거의 동등하고(14.3 대 14.7) fusion=off가 느린 것은 중간 결과가 할당 후 해제되지 않기 때문이기도 합니다. 범위는 네이티브 x86_64 전용이며 AArch64 NEON은 이전 패턴을 유지하고 인터프리터는 변하지 않았습니다.
 
 **Pmd 1.0.18:** 버전 관리 메모리 소유권: 메인 코드의 소유 `vec<f64>` 버퍼(`own NAME vec_f64 COUNT gen KIND`), generation token이 있는 불변 스냅샷(`%s = own_snapshot NAME`), token을 소비하는 mutation(`%n = own_mutate %token %vec`, 다음 세대 token 반환). 검증기는 오래된 token, 별칭 충돌, 이중 mutation, mutation 후 스냅샷, 루프 안 mutation, 조건부 mutation 후 추가 mutation을 거부합니다. 런타임 generation 검사는 항상 켜져 있으며 호스트 `OwnedVec` API는 스레드 안전합니다(하나의 token을 두고 경쟁하는 두 스레드 중 하나만 승리). 범위는 `vec<f64>` 버퍼만이며 전체 힙이 아닙니다. 새 `pmd ownership <file> [--json]` CLI와 MCP `ownership` 도구: MCP는 19개에서 20개 도구로, 테스트 스위트는 229개에서 241개 테스트로. 새 opcode 없음(116), 바이너리 형식 1.2 유지(arena kind=1과 flags 바이트; 이전 검증기는 fail-closed). seed 20261213 difftest: 10,000/10,000개 프로그램과 네이티브 200개 통과. 1.0.17과의 동일 세션 벤치마크에서는 노이즈를 넘는 후퇴가 없으며, 인터프리터 mutate 체인은 솔직히 일반 덧셈 체인보다 느립니다(약 2.1배, 복제 때문).
 
@@ -61,7 +63,7 @@
 
 ## 설치
 
-[GitHub Releases](https://github.com/PMD-Lang/pmd/releases)에서 Pmd 1.0.18을 내려받으세요. Linux x86_64·AArch64 tarball과 Debian 패키지가 있으며 `SHA256SUMS`로 검증할 수 있습니다.
+[GitHub Releases](https://github.com/PMD-Lang/pmd/releases)에서 Pmd 1.0.19을 내려받으세요. Linux x86_64·AArch64 tarball과 Debian 패키지가 있으며 `SHA256SUMS`로 검증할 수 있습니다.
 
 ```sh
 ./install.sh
@@ -71,6 +73,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-현재 안정 버전은 1.0.18입니다. 전체 사양은 [SPEC.md](SPEC.md)(영어)를 참고하세요. 이 페이지는 요약입니다.
+현재 안정 버전은 1.0.19입니다. 전체 사양은 [SPEC.md](SPEC.md)(영어)를 참고하세요. 이 페이지는 요약입니다.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

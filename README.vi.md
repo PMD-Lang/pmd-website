@@ -21,11 +21,13 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 - Website: <https://pmdlang.com>
 - Mã nguồn: <https://github.com/PMD-Lang/pmd>
 - Liên hệ: <thuong@pmdlang.com>
-- Bản phát hành hiện tại: **Pmd 1.0.18**
+- Bản phát hành hiện tại: **Pmd 1.0.19**
 - Giấy phép: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.19:** Mở rộng hợp nhất toán tử SIMD (native x86_64): chuỗi hợp nhất tối đa ba binop f64 liên tiếp (toán hạng ngoài trái hoặc phải) kèm filter cmp+select_zero tùy chọn, kết thúc reduce_sum hoặc vector result, thêm bare filter-reduce và map-reduce một binop — trước đây chỉ binop/binop/cmp/select_zero/reduce_sum được hợp nhất. Vec cmp/select/select_zero độc lập nay phát AVX2 (trước là vòng lặp cặp SSE2); fallback SSE2/scalar giữ nguyên, width=2 vẫn ép SSE2, fusion=off cho kết quả giống hệt. Sửa lỗi: tổng hợp nhất khi mọi lane bị lọc có thể ra -0 thay vì +0. Không opcode mới (116), binary format vẫn 1.2, MCP vẫn 20 tool, test 241 → 246. Difftest seed 20261213: 10,000/10,000 chương trình cộng 200 native đều pass (756 ms). Median native cùng phiên ở kích thước 1M: chain3+filter-reduce 14.6 ms so với 35.0 ms trên 1.0.18, map-reduce 13.2 so với 31.4, filter-reduce 13.4 so với 50.0, cmp/select độc lập 72.2 so với 85.9; chuỗi cũ đã hợp nhất gần như ngang (14.3 so với 14.7) và fusion=off chậm một phần vì kết quả trung gian cấp phát mà không giải phóng. Phạm vi chỉ native x86_64; AArch64 NEON giữ mẫu cũ và interpreter không đổi.
 
 **Pmd 1.0.18:** Quyền sở hữu bộ nhớ theo phiên bản: buffer `vec<f64>` sở hữu trong main code (`own NAME vec_f64 COUNT gen KIND`), snapshot bất biến kèm generation token (`%s = own_snapshot NAME`) và mutation tiêu thụ token (`%n = own_mutate %token %vec`, trả token generation kế tiếp). Verifier từ chối token cũ, xung đột alias, mutate hai lần, snapshot sau mutation, mutate trong vòng lặp, và mutate có điều kiện rồi mutate tiếp; kiểm tra generation lúc runtime luôn bật và host API `OwnedVec` an toàn đa luồng (hai thread tranh một token: chỉ một thắng). Phạm vi chỉ buffer `vec<f64>`, không phải toàn bộ heap. CLI mới `pmd ownership <file> [--json]` và MCP tool `ownership`: MCP tăng từ 19 lên 20 tool, bộ test từ 229 lên 241. Không opcode mới (116), binary format vẫn 1.2 (arena kind=1 kèm flags byte; verifier cũ fail-closed). Difftest seed 20261213: 10,000/10,000 chương trình cộng 200 native đều pass; benchmark cùng phiên so với 1.0.17 không workload nào hồi quy quá nhiễu, trong khi chuỗi mutate interpreter chậm hơn chuỗi cộng thường một cách trung thực (~2,1 lần, do clone).
 
@@ -290,7 +292,7 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ## Cài đặt
 
-> **Trạng thái:** Pmd 1.0.18 là bản phát hành ổn định hiện tại. Pmd **chưa
+> **Trạng thái:** Pmd 1.0.19 là bản phát hành ổn định hiện tại. Pmd **chưa
 > có trong kho gói Ubuntu chính thức** — `sudo apt install pmd` hiện chưa
 > dùng được. Các đường hỗ trợ là gói `.deb`, tarball phát hành, script cài
 > đặt, hoặc build từ mã nguồn bằng Cargo. Kho APT riêng và, dài hạn, đưa
@@ -300,12 +302,12 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ### Ubuntu / Debian (gói `.deb`)
 
-Tải `pmd_1.0.18_amd64.deb` từ trang phát hành tại
+Tải `pmd_1.0.19_amd64.deb` từ trang phát hành tại
 <https://github.com/PMD-Lang/pmd/releases> (hoặc từ <https://pmdlang.com>),
 rồi cài bằng APT để phụ thuộc được xử lý tự động:
 
 ```bash
-sudo apt install ./pmd_1.0.18_amd64.deb
+sudo apt install ./pmd_1.0.19_amd64.deb
 pmd --version
 ```
 
@@ -315,14 +317,14 @@ việc hoặc VPS.
 ### Tarball Linux
 
 Tarball phát hành có cho `x86_64` và `AArch64`
-(`pmd-1.0.18-linux-x86_64.tar.gz`, `pmd-1.0.18-linux-aarch64.tar.gz`), kèm
+(`pmd-1.0.19-linux-x86_64.tar.gz`, `pmd-1.0.19-linux-aarch64.tar.gz`), kèm
 `SHA256SUMS` để kiểm tra. Archive giải nén thành thư mục con
-`pmd-1.0.18-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
+`pmd-1.0.19-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
 cài đặt:
 
 ```bash
-tar -xzf pmd-1.0.18-linux-x86_64.tar.gz
-cd pmd-1.0.18-linux-x86_64
+tar -xzf pmd-1.0.19-linux-x86_64.tar.gz
+cd pmd-1.0.19-linux-x86_64
 ./install.sh            # mặc định cài vào ~/.local
 pmd --version
 ```
@@ -334,8 +336,8 @@ hoặc tải archive phát hành phù hợp từ GitHub Releases:
 
 ```bash
 ./install.sh                          # từ thư mục này / tarball
-PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.18 từ GitHub
-PMD_VERSION=1.0.18 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.19 từ GitHub
+PMD_VERSION=1.0.19 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 Script nằm ở [`install.sh`](./install.sh) trong repo; hãy đọc trước khi
@@ -351,7 +353,7 @@ git clone https://github.com/PMD-Lang/pmd.git
 cd pmd
 cargo build --release
 ./target/release/pmd --version
-# pmd 1.0.18
+# pmd 1.0.19
 ```
 
 Build chính Pmd chỉ cần Cargo — không có crate ngoài nào. Cài binary vào
@@ -655,10 +657,10 @@ Hướng dẫn cloud nằm trên website tại <https://pmdlang.com/cloud/>.
 
 ## Trạng thái dự án và lộ trình
 
-Pmd 1.0.18 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
+Pmd 1.0.19 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
 trình biên dịch native, framework web, runtime Lambda, quản lý gói, máy
 chủ MCP/LSP, trình định dạng và debugger đều hoàn chỉnh và đã kiểm tra —
-241 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build
+246 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build
 AArch64 ở mỗi lần push. Gói phát hành (`.deb`, tarball `x86_64` và
 `AArch64`, `SHA256SUMS`) được xuất bản trên GitHub Releases, và website
 chính thức <https://pmdlang.com> đang hoạt động. Các giới hạn đã biết được

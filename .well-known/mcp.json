@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "name": "pmd mcp",
-  "version": "1.0.18",
-  "description": "Pmd (.pd) 1.0.18 MCP server — 20 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record, replay, differential-test, collect per-instruction telemetry, autotune hardware schedules and report versioned memory ownership for .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget/ownership analysis tools never execute the analyzed program; ownership covers main-code vec<f64> buffers only, not the whole heap; a proof certificate is not a cryptographic signature (no key) and its boundsEvidence (proven_safe vs runtime_checked) is not a whole-program memory-safety proof; record/replay are interpreter-only and recordings contain sensitive effect data; telemetry is opt-in.",
+  "version": "1.0.19",
+  "description": "Pmd (.pd) 1.0.19 MCP server — 20 tools for AI agents to check, run, inspect, format, decompile, scaffold, benchmark, explain, repair, audit, diff, budget, certify, verify certificates, record, replay, differential-test, collect per-instruction telemetry, autotune hardware schedules and report versioned memory ownership for .pd/.pds programs, with structured diagnostics (stable code, frame/line, fix hint). The repair/audit/diff/budget/ownership analysis tools never execute the analyzed program; ownership covers main-code vec<f64> buffers only, not the whole heap; a proof certificate is not a cryptographic signature (no key) and its boundsEvidence (proven_safe vs runtime_checked) is not a whole-program memory-safety proof; record/replay are interpreter-only and recordings contain sensitive effect data; telemetry is opt-in; 1.0.19 expands native x86_64 SIMD operator fusion with no new MCP tool (still 20 tools, 246 tests).",
   "transport": {
     "type": "stdio",
     "command": "pmd mcp"

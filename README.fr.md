@@ -13,7 +13,9 @@
 **Pmd est un langage de programmation binaire conçu pour que les agents IA écrivent des logiciels avec, les vérifient et les exécutent.** Les programmes sont des graphes de trames d'instructions fixes de 16 octets. Un vérificateur statique contrôle la structure, les bornes, les types, les limites d'appel et les autorisations avant toute exécution, et la forme assembleur symbolique (`.pds`) garde les programmes lisibles pour les humains comme pour les agents.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.19 :** Fusion d'opérateurs SIMD étendue (natif x86_64) : chaînes fusionnées jusqu'à trois binop f64 consécutifs (opérande externe à gauche ou à droite) avec filtre cmp+select_zero optionnel, se terminant par reduce_sum ou un résultat vectoriel, plus filter-reduce nu et map-reduce à un binop — avant, seul binop/binop/cmp/select_zero/reduce_sum fusionnait. Les vec cmp/select/select_zero autonomes émettent désormais AVX2 (était une boucle SSE2 par paires) ; replis SSE2/scalaire inchangés, width=2 force SSE2, fusion=off donne des résultats identiques. Correction : une somme fusionnée toutes voies filtrées pouvait donner -0 au lieu de +0. Aucun nouvel opcode (116), format binaire toujours 1.2, MCP toujours 20 outils, tests 241 → 246. Difftest seed 20261213 : 10,000/10,000 programmes plus 200 natifs réussis (756 ms). Médianes natives de la même session à taille 1M : chain3+filter-reduce 14.6 ms contre 35.0 ms sur 1.0.18, map-reduce 13.2 contre 31.4, filter-reduce 13.4 contre 50.0, cmp/select autonome 72.2 contre 85.9 ; l'ancienne chaîne déjà fusionnée est presque à égalité (14.3 contre 14.7) et fusion=off est plus lent en partie car les intermédiaires allouent sans libérer. Portée x86_64 natif uniquement ; AArch64 NEON garde le motif précédent et l'interpréteur est inchangé.
 
 **Pmd 1.0.18 :** Propriété mémoire versionnée : tampons `vec<f64>` possédés dans le code principal (`own NAME vec_f64 COUNT gen KIND`), instantanés immuables avec generation token (`%s = own_snapshot NAME`) et mutation consommant le token (`%n = own_mutate %token %vec`, renvoie le token de la génération suivante). Le vérificateur rejette les token périmés, les conflits d'alias, la double mutation, les instantanés après mutation, la mutation dans les boucles et la mutation conditionnelle suivie d'une autre mutation ; les contrôles de génération à l'exécution sont toujours actifs et l'API hôte `OwnedVec` est thread-safe (deux threads sur un token : un seul gagne). Portée : tampons `vec<f64>` uniquement, pas tout le tas. Nouvelle CLI `pmd ownership <file> [--json]` et outil MCP `ownership` : MCP passe de 19 à 20 outils et la suite de tests de 229 à 241 tests. Aucun nouvel opcode (116), format binaire toujours 1.2 (arena kind=1 plus octet flags ; anciens vérificateurs fail-closed). Difftest seed 20261213 : 10,000/10,000 programmes plus 200 natifs réussis ; les benchmarks de la même session contre 1.0.17 ne montrent aucune régression au-delà du bruit, tandis que la chaîne mutate de l'interpréteur est honnêtement plus lente qu'une simple chaîne d'addition (~2,1x, clonage).
 
@@ -61,7 +63,7 @@
 
 ## Installation
 
-Téléchargez Pmd 1.0.18 depuis les [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) : archives pour Linux x86_64 et AArch64 ou paquet Debian, vérifiables avec `SHA256SUMS`.
+Téléchargez Pmd 1.0.19 depuis les [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) : archives pour Linux x86_64 et AArch64 ou paquet Debian, vérifiables avec `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -71,6 +73,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-La version stable actuelle est 1.0.18. La spécification complète se trouve dans [SPEC.md](SPEC.md) (en anglais) ; cette page est un résumé.
+La version stable actuelle est 1.0.19. La spécification complète se trouve dans [SPEC.md](SPEC.md) (en anglais) ; cette page est un résumé.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

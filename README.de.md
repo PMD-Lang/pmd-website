@@ -13,7 +13,9 @@
 **Pmd ist eine binäre Programmiersprache, die dafür entworfen wurde, dass KI-Agenten in ihr Software schreiben, verifizieren und ausführen.** Programme sind Graphen aus festen 16-Byte-Befehlsrahmen. Ein statischer Verifizierer prüft vor jeder Ausführung Struktur, Grenzen, Typen, Aufruflimits und Fähigkeitsrechte, und die symbolische Assemblerform (`.pds`) hält Programme für Menschen und Agenten gleichermaßen lesbar.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.18](https://img.shields.io/badge/Version-1.0.18-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.19](https://img.shields.io/badge/Version-1.0.19-informational.svg)](./CHANGELOG.md)
+
+**Pmd 1.0.19:** Erweiterte SIMD-Operator-Fusion (nativ x86_64): fusionierte Ketten aus bis zu drei aufeinanderfolgenden f64-Binops (externer Operand links oder rechts) mit optionalem cmp+select_zero-Filter, endend in reduce_sum oder Vektorergebnis, plus nacktes Filter-Reduce und Map-Reduce mit einem Binop — vorher fusionierte nur binop/binop/cmp/select_zero/reduce_sum. Eigenständige vec cmp/select/select_zero emittieren jetzt AVX2 (war eine SSE2-Paarschleife); SSE2-/Skalar-Fallbacks unverändert, width=2 erzwingt SSE2, fusion=off ergibt identische Ergebnisse. Fix: Eine fusionierte Summe mit allen Lanes gefiltert konnte -0 statt +0 ergeben. Kein neuer Opcode (116), Binärformat bleibt 1.2, MCP bleibt 20 Tools, Tests 241 → 246. Difftest Seed 20261213: 10,000/10,000 Programme plus 200 native bestanden (756 ms). Native Mediane derselben Sitzung bei Größe 1M: chain3+filter-reduce 14.6 ms gegen 35.0 ms auf 1.0.18, map-reduce 13.2 gegen 31.4, filter-reduce 13.4 gegen 50.0, eigenständiges cmp/select 72.2 gegen 85.9; die schon fusionierende alte Kette ist nahezu gleichauf (14.3 gegen 14.7) und fusion=off ist teilweise langsamer, weil Zwischenergebnisse allokiert und nicht freigegeben werden. Umfang nur nativ x86_64; AArch64 NEON behält das bisherige Muster und der Interpreter ist unverändert.
 
 **Pmd 1.0.18:** Versioniertes Speicher-Eigentum: eigene `vec<f64>`-Puffer im Hauptcode (`own NAME vec_f64 COUNT gen KIND`), unveränderliche Snapshots mit Generation-Token (`%s = own_snapshot NAME`) und Token verbrauchende Mutation (`%n = own_mutate %token %vec`, gibt das Token der nächsten Generation zurück). Der Verifier lehnt veraltete Token, Alias-Konflikte, doppelte Mutation, Snapshots nach Mutation, Mutation in Schleifen und bedingte Mutation mit weiterer Mutation ab; Generation-Prüfungen zur Laufzeit sind immer aktiv und die Host-API `OwnedVec` ist thread-sicher (zwei Threads um ein Token: nur einer gewinnt). Umfang nur `vec<f64>`-Puffer, nicht der gesamte Heap. Neue `pmd ownership <file> [--json]` CLI und MCP-Tool `ownership`: MCP wächst von 19 auf 20 Tools und die Testsuite von 229 auf 241 Tests. Kein neuer Opcode (116), Binärformat bleibt 1.2 (Arena kind=1 plus Flags-Byte; ältere Verifier fail-closed). Difftest Seed 20261213: 10,000/10,000 Programme plus 200 native bestanden; Benchmarks in derselben Sitzung gegen 1.0.17 zeigen keinen Rückschritt über das Rauschen hinaus, während die Interpreter-Mutate-Kette ehrlich langsamer ist als eine einfache Add-Kette (~2,1x, Klonen).
 
@@ -61,7 +63,7 @@
 
 ## Installation
 
-Laden Sie Pmd 1.0.18 von den [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) herunter: Tarballs für Linux x86_64 und AArch64 oder das Debian-Paket, prüfbar über `SHA256SUMS`.
+Laden Sie Pmd 1.0.19 von den [GitHub Releases](https://github.com/PMD-Lang/pmd/releases) herunter: Tarballs für Linux x86_64 und AArch64 oder das Debian-Paket, prüfbar über `SHA256SUMS`.
 
 ```sh
 ./install.sh
@@ -71,6 +73,6 @@ pmd new --web myweb
 pmd serve myweb
 ```
 
-Die aktuelle stabile Version ist 1.0.18. Die vollständige Spezifikation steht in [SPEC.md](SPEC.md) (Englisch); diese Seite ist eine Zusammenfassung.
+Die aktuelle stabile Version ist 1.0.19. Die vollständige Spezifikation steht in [SPEC.md](SPEC.md) (Englisch); diese Seite ist eine Zusammenfassung.
 
 Copyright (c) 2026 Pham Van Thuong <thuong@pmdlang.com> · https://pmdlang.com

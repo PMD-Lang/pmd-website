@@ -3,7 +3,7 @@
   "t": "Pmd (.pd) — 面向 AI 智能体的 128 位二进制编程语言",
   "d": "AI 智能体发出固定 16 字节的 SSA 二进制指令——类型通道、声明的能力、有界递归——执行前静态验证，然后在解释器中运行或编译为独立的 Linux 可执行文件。",
   "u": "/zh/",
-  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.18 whats new agent harness difftest telemetry autotune schedule 241 tests ownership"
+  "k": "pmd binary language ai agents 128-bit opcode verifier faq questions 1.0.19 whats new agent harness difftest telemetry autotune schedule 246 tests ownership simd fusion avx2"
  },
  {
   "t": "Pmd 二进制规范 — 二进制格式版本 1.2",
@@ -21,13 +21,13 @@
   "t": "CLI 参考 — pmd",
   "d": "独立的 pmd 工具链安装后不需要 Cargo 或 rustc。执行程序的命令先验证；失败带稳定诊断代码、帧/行位置与修复提示，支持处有 --json。",
   "u": "/zh/cli/",
-  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership"
+  "k": "cli pmd new check run build serve mcp lsp certify replay difftest telemetry autotune schedule ownership simd fusion avx2"
  },
  {
   "t": "MCP 服务器 — pmd mcp",
   "d": "pmd mcp：一个 stdio JSON-RPC 2.0 MCP 服务器，面向 AI 智能体提供 20 个工具与 14 个内嵌资源。",
   "u": "/zh/mcp/",
-  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership"
+  "k": "mcp server pmd mcp tools json-rpc certify verify_cert record replay proof certificate difftest telemetry autotune schedule boundsEvidence ownership simd fusion avx2"
  },
  {
   "t": "标准库 — 内置操作码",
@@ -37,13 +37,13 @@
  },
  {
   "t": "安装 Pmd",
-  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.18——附 Web 服务器示例和 apt 仓库路线图。",
+  "d": "在 Ubuntu/Debian 上用 .deb 包、Linux tarball、install.sh 或 cargo 安装 Pmd 1.0.19——附 Web 服务器示例和 apt 仓库路线图。",
   "u": "/zh/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },
  {
   "t": "Pmd Web — 用 Pmd 构建和部署网站",
-  "d": "Pmd 1.0.18 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。",
+  "d": "Pmd 1.0.19 的 Pmd Web：pmd new --web 生成网站项目，pmd serve/dev 运行 .pds 小型框架，提供静态文件、/health 与 JSON API——附 VPS 部署与如实说明的限制。",
   "u": "/zh/web/",
   "k": "web website server pmd new --web serve dev static api health deploy vps nginx systemd"
  },
@@ -55,21 +55,21 @@
  },
  {
   "t": "基准测试",
-  "d": "Pmd 1.0.18 基准测试：与 Rust、Go、C、C++、Java、Zig、Node、Deno、Bun 和 Python 的跨语言表格、HTTP Pmd 与 Go 对比、方法与注意事项。",
+  "d": "Pmd 1.0.19 基准测试：与 Rust、Go、C、C++、Java、Zig、Node、Deno、Bun 和 Python 的跨语言表格、HTTP Pmd 与 Go 对比、方法与注意事项。",
   "u": "/zh/benchmark/",
-  "k": "benchmark performance cross-language http 1.0.18 1.0.11 agent harness fair vector fib strings json small arrays ownership"
+  "k": "benchmark performance cross-language http 1.0.19 1.0.11 agent harness fair vector fib strings json small arrays ownership simd fusion avx2"
  },
  {
   "t": "路线图",
-  "d": "Pmd 1.0.18 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。",
+  "d": "Pmd 1.0.19 具备以下功能集。接下来的工作是深度与广度，按此顺序——未测量前不宣称。",
   "u": "/zh/roadmap/",
   "k": "roadmap milestones"
  },
  {
   "t": "更新日志",
-  "d": "Pmd 更新日志： 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。",
+  "d": "Pmd 更新日志： 1.0.19; 1.0.18; 1.0.17; 1.0.16; 1.0.15; 1.0.14; 1.0.13; 1.0.12; 1.0.11; 1.0.10; 1.0.9; 1.0.8; 1.0.7; 1.0.6 11 语言基准测试与优化；1.0.4 证明证书 + 确定性重放（certify、verify-cert、record、replay；MCP 16 个工具）；1.0.3 智能体分析工具；1.0.2 基准测试 + AI 支持。",
   "u": "/zh/changelog/",
-  "k": "changelog release history 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership"
+  "k": "changelog release history 1.0.19 1.0.18 1.0.17 1.0.16 1.0.15 1.0.14 1.0.13 1.0.12 1.0.11 ownership simd fusion avx2"
  },
  {
   "t": "白皮书——面向 AI 智能体的二进制语言的第一性原理",

@@ -10,7 +10,7 @@ blocked), so keep that file served by LiteSpeed, or fix the dotfile rule
 in Pmd Web before switching all traffic. Cache-Control is `no-cache`.
 
 Plan (do not run without an explicit decision to switch traffic):
-1. Install the musl-static pmd 1.0.18 binary at `/home/pmdlang.com/pmd`.
+1. Install the musl-static pmd 1.0.19 binary at `/home/pmdlang.com/pmd`.
 2. Install `pmd-website.service.example` as a systemd unit (port 18080,
    localhost only, user pmdla3003, read-only docroot).
 3. Reverse-proxy only the pmdlang.com vhost to 127.0.0.1:18080, keeping
