@@ -37,7 +37,7 @@
  },
  {
   "t": "Install Pmd",
-  "d": "Install Pmd 1.0.24 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
+  "d": "Install Pmd 1.0.25 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
   "u": "/install/",
   "k": "install download pmd install.sh deb apt ubuntu debian tarball cargo web server"
  },

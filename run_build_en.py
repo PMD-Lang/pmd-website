@@ -5,7 +5,7 @@ build_en* templates predate the current live design/content.
 Do not run them to regenerate the live site without first
 re-syncing the bodies from the live HTML; layout/content would
 regress. Version/current strings below are kept at 1.0.24 /
-22 MCP tools / 279 tests so an accidental run does not
+22 MCP tools / 285 tests so an accidental run does not
 reintroduce old version numbers.
 """
 import json, os, sys
@@ -67,7 +67,7 @@ def main():
           'The Pmd standard library as built into the 116-opcode ISA: JSON, strings and bytes, arrays, time, random, file I/O and routing helpers, gated by capabilities.',
           STDLIB, 'stdlib json strings arrays file io')
     B.add("en", "install", "Install Pmd",
-          "Install Pmd 1.0.24 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
+          "Install Pmd 1.0.25 on Ubuntu/Debian with the .deb package, the Linux tarball, install.sh, or cargo — plus a web server example and the apt repository roadmap.",
           INSTALL, "install download pmd install.sh")
     B.add("en", "benchmark", "Benchmarks",
           "Pmd 1.0.24 benchmarks: cross-language table vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun and Python, HTTP Pmd vs Go, method and caveats.",

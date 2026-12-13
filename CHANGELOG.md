@@ -9,6 +9,10 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
+## [1.0.25] — 2026-12-13
+
+- Repair-loop hardening measured on a 48-program broken-code corpus (oracle-judged, 54/54 with MCP parity): lane fixes apply when downstream lanes disambiguate, opcode typos apply with a clear edit-distance margin, function/label/global/arena name typos repair like value typos, and bounds diagnostics classify as <code>PMD_BOUNDS</code>. SQLite is linked statically (vendored public-domain amalgamation 3.55.0), so <code>cap db</code> works in musl builds; an AArch64 glibc asset is added. New example apps <code>kv_store</code> and <code>repair_lab</code>; version-consistency audit gate. FFI/TLS still need dlopen (glibc build). MCP 22 tools, 285 tests, 116 opcodes, binary format 1.2.
+
 ## [1.0.24] - 2026-12-13
 
 - **Application hardening and example applications**: Application-hardening fixes and example applications: native x86_64 host-effect opcodes inside functions no longer segfault (segment stack alignment), interpreter stdout streams as lines print (survives runtime errors and FFI exit, ordered against FFI write), ZoneMap site detection no longer drops prunable sites after derived-vector filter-reduce, and examples/apps adds a REST+SQLite web app, CLI/JSON/FFI tools, and a data pipeline with independent acceptance suites; no new opcodes (116), binary format 1.2 unchanged, MCP still 22 tools, 279 tests.
