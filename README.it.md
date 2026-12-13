@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pmd-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pmd-banner-light.svg">
-    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/pmd-banner-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/banner-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 **Pmd 1.0.15:** Release da revisione tecnica (PMD-001..013): repair non amplia più le capability per impostazione predefinita — serve approvazione esplicita, deny vince sempre, con audit trail; il verifier rifiuta indici di array staticamente provati fuori limite; repair consapevole dei tipi; ambito e controllo di manomissione dei proof certificate; diagnostica del loader SQLite; test differenziali/fuzz; limiti documentati onestamente, nessun risparmio di token dichiarato.
 
 **Pmd 1.0.12 / 1.0.11:** Ottimizzazioni delle prestazioni in 1.0.12, prima/dopo nella stessa sessione: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 ha aggiunto un agent harness; in valutazione simulata ha completato 50/50 attività (simulazione, non una garanzia nel mondo reale). Confronto vector equo di 1.0.11: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. Avvertenza: best-of-9 nella stessa sessione su una VM condivisa rumorosa — considerate le piccole differenze come pareggi e rieseguite sul vostro hardware.
-[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
+[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
 

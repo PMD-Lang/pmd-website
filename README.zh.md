@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pmd-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pmd-banner-light.svg">
-    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/pmd-banner-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/banner-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 **Pmd 1.0.15:** 技术审查修复版（PMD-001..013）：repair 默认不再扩大 capability——须明确批准，deny 始终优先，并记录审计轨迹；verifier 拒绝可静态证明越界的数组索引；类型感知 repair；proof certificate 范围与防篡改检查；SQLite 加载器诊断；differential/fuzz 测试；如实记录限制，不宣称 token 节省数字。
 
 **Pmd 1.0.12 / 1.0.11:** 1.0.12 性能优化，同一会话前后对比：fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 新增 agent harness；在模拟评估中完成 50/50 个任务（模拟结果，并非真实世界保证）. 1.0.11 公平 vector 对比：Pmd 7.7 ms，Rust 9.2 ms，C 17.5 ms. 注意：同一会话在嘈杂的共享 VM 上取 best-of-9——小差异应视为持平，请在自己的硬件上重跑.
-[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
+[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
 

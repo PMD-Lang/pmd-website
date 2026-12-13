@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pmd-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pmd-banner-light.svg">
-    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/pmd-banner-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/banner-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -39,7 +39,7 @@ linker.
 **Pmd 1.0.15:** Technical-review release (PMD-001..013): repair no longer widens capabilities by default — explicit approval required, deny always wins, with an audit trail; the verifier rejects statically proven out-of-bounds array indices; type-aware repair; proof-certificate scope and tamper checks; SQLite loader diagnostics; differential/fuzz tests; honest limitations documented, no token-saving figure claimed.
 
 **Pmd 1.0.12 / 1.0.11:** Performance optimizations in 1.0.12, same-session before/after: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 added an agent harness; in simulated evaluation it completed 50/50 tasks (simulated, not a real-world guarantee). 1.0.11 fair vector comparison: Pmd 7.7 ms vs Rust 9.2 ms vs C 17.5 ms. Caveat: best-of-9 in the same session on a noisy shared VM — treat small differences as ties and re-run on your own hardware.
-[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
+[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
 ## Pmd at a Glance
@@ -122,7 +122,7 @@ Pmd removes that text layer from the machine-facing side of programming:
   11 languages (Pmd interpreter/native, Rust, Go, C, C++, Java, Zig,
   Node, Deno, Bun, Python; best of five runs, process startup
   included; full tables, method, and caveats in
-  [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md), summarized in
+  [`benchmarks/RESULTS.md`](https://github.com/PMD-Lang/pmd/blob/main/benchmarks/RESULTS.md), summarized in
   [Benchmarks](#benchmarks) below). This run was on a different,
   busier shared host (AMD EPYC 9D64) than the 1.0.5 record, so
   absolute numbers are not comparable across releases; RESULTS.md
@@ -229,7 +229,7 @@ optimization evidence. Versions:
 rustc 1.100.1 (`-O`), Go 1.27.5, gcc/g++ 13.3.0 (`-O2`), OpenJDK
 25.0.5.1, Zig 0.17.1 (ReleaseFast), Node v24.22.1, Deno 2.9.9,
 Bun 1.4.4, Python 3.12.3. Full method, HTTP/verifier/compile
-tables, and limitations: [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md).
+tables, and limitations: [`benchmarks/RESULTS.md`](https://github.com/PMD-Lang/pmd/blob/main/benchmarks/RESULTS.md).
 Reproduce with `python3 benchmarks/bench.py`.
 
 Milliseconds, lower is better:
@@ -303,7 +303,7 @@ toolchain binary is 3,131,864 B; a clean toolchain build takes
 > tarball, the install script, or building from source with Cargo. A
 > dedicated APT repository and, longer term, inclusion in the official
 > Ubuntu archive are on the roadmap. See
-> [`INSTALL_UBUNTU.md`](./INSTALL_UBUNTU.md) for the full Ubuntu guide in
+> [`INSTALL_UBUNTU.md`](https://github.com/PMD-Lang/pmd/blob/main/INSTALL_UBUNTU.md) for the full Ubuntu guide in
 > 12 languages.
 
 ### Ubuntu / Debian (`.deb` package)
@@ -347,7 +347,7 @@ PMD_DOWNLOAD=1 ./install.sh           # download Pmd 1.0.19 from GitHub
 PMD_VERSION=1.0.19 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
-The script is [`install.sh`](./install.sh) in this repository; read it
+The script is [`install.sh`](https://github.com/PMD-Lang/pmd/blob/main/install.sh) in this repository; read it
 before running it, as with any installer.
 
 ### From source (Cargo)
@@ -383,7 +383,7 @@ pmd build src/main.pds --target x86_64 -o my-ai-pipeline
 ./my-ai-pipeline          # standalone native binary
 ```
 
-The checked-in example [`examples/hello.pds`](./examples/hello.pds) sums the
+The checked-in example [`examples/hello.pds`](https://github.com/PMD-Lang/pmd/blob/main/examples/hello.pds) sums the
 squares of arena values above `100.0`:
 
 ```text
@@ -410,7 +410,7 @@ pmd trace examples/hello.pds      # every frame, as it executes
 
 The same program runs identically under the interpreter and as a native
 executable on both architectures. More examples live in
-[`examples/`](./examples/): functions and recursion, closures, strings,
+[`examples/`](https://github.com/PMD-Lang/pmd/tree/main/examples/): functions and recursion, closures, strings,
 arrays, JSON, file I/O, FFI, packages, a web server, and a Lambda function.
 
 ### Web quickstart (Pmd Web)
@@ -438,7 +438,7 @@ and handler logic are written in Pmd (`.pds`), scaffolded by
 `pmd new --web <dir>` and run with `pmd serve` (alias `pmd dev`). The host
 runtime owns sockets, request parsing, and static files; the handler
 program owns the routes. A minimal checked-in example lives in
-[`examples/web_server/`](./examples/web_server/).
+[`examples/web_server/`](https://github.com/PMD-Lang/pmd/tree/main/examples/web_server/).
 
 | Route | Result |
 | :--- | :--- |
@@ -475,10 +475,10 @@ path-traversal, dotfile, and symlink-escape attempts are blocked.
 package or tarball above), and run `pmd serve` under systemd, typically
 behind Nginx, Caddy, or LiteSpeed as a reverse proxy, or terminate TLS directly with `pmd serve --tls-cert PEM --tls-key PEM` (system OpenSSL); a WebSocket echo endpoint is reserved at `/ws`. TLS can also terminate at
 the proxy, with ready-made samples in
-[`examples/tls-proxy/`](./examples/tls-proxy/). By default the server binds
+[`examples/tls-proxy/`](https://github.com/PMD-Lang/pmd/tree/main/examples/tls-proxy/). By default the server binds
 loopback only (`127.0.0.1:8080`); pass `--host 0.0.0.0` to expose it
-directly. A [`Dockerfile`](./Dockerfile) and
-[`docker-compose.yml`](./docker-compose.yml) are included for container
+directly. A [`Dockerfile`](https://github.com/PMD-Lang/pmd/blob/main/Dockerfile) and
+[`docker-compose.yml`](https://github.com/PMD-Lang/pmd/blob/main/docker-compose.yml) are included for container
 deployments.
 
 ## Command-Line Interface
@@ -532,7 +532,7 @@ format is a lossless, human-readable view of the same program: assemble it
 with the toolchain, or decompile any `.pd` back to `.pds` for review.
 Decoders accept format 1.0, 1.1, and 1.2; there is no breaking change for
 earlier programs. The complete layout is specified in
-[`SPEC.md`](./SPEC.md).
+[`SPEC.md`](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md).
 
 ### Verifier
 
@@ -583,7 +583,7 @@ grant where it touches the outside world:
 | FFI | Capability-gated C-ABI calls (`ffi`) into shared libraries |
 | SQLite | `sqlite_open`/`sqlite_exec`/`sqlite_query`/`sqlite_close` (`db`), system `libsqlite3` via dlopen |
 
-Example projects in [`examples/`](./examples/) exercise each area: hello,
+Example projects in [`examples/`](https://github.com/PMD-Lang/pmd/tree/main/examples/) exercise each area: hello,
 functions, closures, strings, arrays, JSON, file I/O, FFI, packages, a
 registry, a web server, TLS proxy samples, and a Lambda function.
 
@@ -620,27 +620,27 @@ completion, hover, and go-to-definition.
 
 ## Documentation and Languages
 
-- [Specification](./SPEC.md) — binary layout, the 116-opcode instruction
+- [Specification](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md) — binary layout, the 116-opcode instruction
   set, verifier rules, HTTP/Lambda contracts, and compatibility guarantees.
-- [Changelog](./CHANGELOG.md) and [roadmap](./ROADMAP.md) — what shipped
+- [Changelog](./CHANGELOG.md) and [roadmap](https://github.com/PMD-Lang/pmd/blob/main/ROADMAP.md) — what shipped
   and what is planned.
-- [Ubuntu install guide](./INSTALL_UBUNTU.md) — `.deb`, tarball, install
+- [Ubuntu install guide](https://github.com/PMD-Lang/pmd/blob/main/INSTALL_UBUNTU.md) — `.deb`, tarball, install
   script, and source builds, in 12 languages.
-- [Examples](./examples/) — runnable programs for every part of the
-  language, including [`examples/web_server/`](./examples/web_server/) and
-  [`examples/lambda/`](./examples/lambda/).
+- [Examples](https://github.com/PMD-Lang/pmd/tree/main/examples/) — runnable programs for every part of the
+  language, including [`examples/web_server/`](https://github.com/PMD-Lang/pmd/tree/main/examples/web_server/) and
+  [`examples/lambda/`](https://github.com/PMD-Lang/pmd/tree/main/examples/lambda/).
 - Website: <https://pmdlang.com> — specification, ISA, CLI, MCP, standard
   library, install guide, benchmarks, cloud, and changelog in all
   12 languages.
 
 Documentation summaries are available in the same 12 languages as this
-README, under [`docs/i18n/`](./docs/i18n/):
-[English](./docs/i18n/en.md), [Tiếng Việt](./docs/i18n/vi.md),
-[中文](./docs/i18n/zh.md), [日本語](./docs/i18n/ja.md),
-[한국어](./docs/i18n/ko.md), [Русский](./docs/i18n/ru.md),
-[Deutsch](./docs/i18n/de.md), [Français](./docs/i18n/fr.md),
-[Español](./docs/i18n/es.md), [Português](./docs/i18n/pt.md),
-[Italiano](./docs/i18n/it.md), [Nederlands](./docs/i18n/nl.md). Where a
+README, under [`docs/i18n/`](https://github.com/PMD-Lang/pmd/tree/main/docs/i18n/):
+[English](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/en.md), [Tiếng Việt](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/vi.md),
+[中文](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/zh.md), [日本語](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/ja.md),
+[한국어](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/ko.md), [Русский](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/ru.md),
+[Deutsch](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/de.md), [Français](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/fr.md),
+[Español](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/es.md), [Português](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/pt.md),
+[Italiano](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/it.md), [Nederlands](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/nl.md). Where a
 translation and the English text disagree, the English text is
 authoritative.
 
@@ -651,20 +651,20 @@ Pmd ships with the pieces needed to run AI-generated software in the cloud:
 - **AWS Lambda custom runtime** — `pmd new --lambda my-fn` scaffolds a
   Lambda function (bootstrap + handler written in Pmd) that speaks the
   Lambda Runtime API, with the event and context delivered as JSON; see
-  [`examples/lambda/`](./examples/lambda/).
+  [`examples/lambda/`](https://github.com/PMD-Lang/pmd/tree/main/examples/lambda/).
 - **Graviton / ARM64** — programs cross-compile to AArch64 with full
   116-opcode coverage, and an `aarch64` Linux toolchain tarball is
   published alongside the `x86_64` packages, ready for Graviton instances
   and ARM Lambda functions.
-- **Containers** — a multi-stage [`Dockerfile`](./Dockerfile) and
-  [`docker-compose.yml`](./docker-compose.yml) run the Pmd web server as a
+- **Containers** — a multi-stage [`Dockerfile`](https://github.com/PMD-Lang/pmd/blob/main/Dockerfile) and
+  [`docker-compose.yml`](https://github.com/PMD-Lang/pmd/blob/main/docker-compose.yml) run the Pmd web server as a
   non-root container with a `/health` healthcheck, ready for ECS Fargate
   or App Runner.
 - **Observability** — the web framework serves `GET /health` and
   Prometheus `GET /metrics` out of the box.
 - **Program applications** — draft AWS Activate and NVIDIA Inception
-  application packs live in [`AWS_ACTIVATE.md`](./AWS_ACTIVATE.md) and
-  [`NVIDIA_INCEPTION.md`](./NVIDIA_INCEPTION.md) (with Vietnamese versions).
+  application packs live in [`AWS_ACTIVATE.md`](https://github.com/PMD-Lang/pmd/blob/main/AWS_ACTIVATE.md) and
+  [`NVIDIA_INCEPTION.md`](https://github.com/PMD-Lang/pmd/blob/main/NVIDIA_INCEPTION.md) (with Vietnamese versions).
 
 The cloud guide is on the website at <https://pmdlang.com/cloud/>.
 
@@ -677,7 +677,7 @@ running format, clippy, the full test suite, and an AArch64 build check on
 every push. Release packages (`.deb`, `x86_64` and `AArch64` tarballs,
 `SHA256SUMS`) are published on GitHub Releases, and the official website,
 <https://pmdlang.com>, is live. Known limits are documented honestly in
-[`SPEC.md`](./SPEC.md).
+[`SPEC.md`](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md).
 
 Planned next steps, in broad order:
 
@@ -694,7 +694,7 @@ Planned next steps, in broad order:
 5. **Cloud depth** — Lambda streaming/binary payloads verified on real
    AWS, HTTP/2, programmable WebSocket handlers, and full Windows/macOS host-runtime parity.
 
-See [`ROADMAP.md`](./ROADMAP.md) for the detailed technical roadmap.
+See [`ROADMAP.md`](https://github.com/PMD-Lang/pmd/blob/main/ROADMAP.md) for the detailed technical roadmap.
 
 ## Contributing
 

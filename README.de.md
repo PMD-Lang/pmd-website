@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pmd-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pmd-banner-light.svg">
-    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/pmd-banner-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/banner-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 **Pmd 1.0.15:** Technical-Review-Release (PMD-001..013): repair erweitert Capabilities nicht mehr standardmäßig — ausdrückliche Freigabe nötig, deny gewinnt immer, mit Audit-Trail; der Verifier lehnt statisch beweisbar außerhalb liegende Array-Indizes ab; typbewusste repair; Scope und Manipulationsprüfung der Proof Certificates; SQLite-Loader-Diagnostik; Differential-/Fuzz-Tests; Grenzen ehrlich dokumentiert, keine Token-Ersparnis behauptet.
 
 **Pmd 1.0.12 / 1.0.11:** Performance-Optimierungen in 1.0.12, Vorher/Nachher in derselben Sitzung: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 brachte eine Agent-Harness; in simulierter Auswertung 50/50 Aufgaben abgeschlossen (Simulation, keine Garantie für die reale Welt). Fairer Vector-Vergleich in 1.0.11: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. Hinweis: Best-of-9 in derselben Sitzung auf einer lauten, geteilten VM — kleine Unterschiede als Gleichstand werten und auf eigener Hardware erneut messen.
-[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
+[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
 

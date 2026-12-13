@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pmd-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pmd-banner-light.svg">
-    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/pmd-banner-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/banner-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 **Pmd 1.0.15:** Versión de revisión técnica (PMD-001..013): repair ya no amplía capabilities por defecto — se requiere aprobación explícita, deny siempre gana, con registro de auditoría; el verifier rechaza índices de arreglo probados estáticamente fuera de rango; repair consciente de tipos; alcance y control de manipulación de proof certificates; diagnóstico del cargador SQLite; pruebas diferenciales/fuzz; limitaciones documentadas con honestidad, sin afirmar ahorro de tokens.
 
 **Pmd 1.0.12 / 1.0.11:** Optimizaciones de rendimiento en 1.0.12, antes/después en la misma sesión: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 añadió un agent harness; en evaluación simulada completó 50/50 tareas (simulación, no una garantía en el mundo real). Comparación vector justa de 1.0.11: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. Advertencia: best-of-9 en la misma sesión en una VM compartida ruidosa — trate las diferencias pequeñas como empates y vuelva a ejecutar en su hardware.
-[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
+[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
 

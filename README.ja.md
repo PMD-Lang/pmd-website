@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pmd-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pmd-banner-light.svg">
-    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/pmd-banner-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/banner-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 **Pmd 1.0.15:** 技術レビュー対応版（PMD-001..013）：repair はデフォルトで capability を拡大しません——明示的な承認が必要で、deny が常に優先され、監査証跡が残ります。verifier は静的に証明できる配列の範囲外インデックスを拒否し、型を意識した repair、proof certificate の範囲と改ざんチェック、SQLite ローダー診断、differential/fuzz テストを追加。制限を正直に明記し、token 節約の数値は主張しません。
 
 **Pmd 1.0.12 / 1.0.11:** 1.0.12 の性能最適化（同一セッションの前後比較）：fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 で agent harness を追加。シミュレーション評価で 50/50 タスクを完了（シミュレーションであり、実世界の保証ではない）. 1.0.11 の公平な vector 比較：Pmd 7.7 ms、Rust 9.2 ms、C 17.5 ms. 注意：ノイズの多い共有 VM 上で同一セッションの best-of-9。小さな差は同等とみなし、自分のハードウェアで再実行してください.
-[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
+[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
 

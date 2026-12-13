@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pmd-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pmd-banner-light.svg">
-    <img alt="Pmd (.pd) — Ngôn ngữ lập trình nhị phân 128 bit cho AI agent" src="./assets/pmd-banner-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img alt="Pmd (.pd) — Ngôn ngữ lập trình nhị phân 128 bit cho AI agent" src="./assets/banner-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -38,7 +38,7 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 **Pmd 1.0.15:** Bản sửa theo đánh giá kỹ thuật (PMD-001..013): repair không còn tự mở rộng capability — phải phê duyệt rõ ràng, deny luôn thắng, có audit trail; verifier từ chối index mảng chứng minh được là ngoài giới hạn; repair nhận biết kiểu; phạm vi và kiểm tra chống sửa đổi proof certificate; chẩn đoán loader SQLite; test differential/fuzz; giới hạn ghi trung thực, không tuyên bố số tiết kiệm token.
 
 **Pmd 1.0.12 / 1.0.11:** Tối ưu hiệu năng trong 1.0.12, đo trước/sau cùng phiên: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 thêm agent harness; trong đánh giá mô phỏng hoàn thành 50/50 tác vụ (mô phỏng, không phải bảo đảm ngoài thực tế). So sánh vector công bằng của 1.0.11: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. Lưu ý: best-of-9 trong cùng phiên trên VM dùng chung nhiều nhiễu — chênh lệch nhỏ coi như hòa, hãy chạy lại trên phần cứng của bạn.
-[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
+[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
 ## Pmd trong một cái nhìn
@@ -120,7 +120,7 @@ Pmd loại bỏ lớp văn bản đó ở phía máy của lập trình:
   (Pmd interpreter/native, Rust, Go, C, C++, Java, Zig, Node, Deno,
   Bun, Python; tốt nhất trong năm lần chạy, tính cả khởi động tiến
   trình; bảng đầy đủ, phương pháp và giới hạn ở
-  [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md), tóm tắt ở mục
+  [`benchmarks/RESULTS.md`](https://github.com/PMD-Lang/pmd/blob/main/benchmarks/RESULTS.md), tóm tắt ở mục
   [Benchmark](#benchmark) bên dưới). Đợt đo này chạy trên host dùng
   chung khác và bận hơn (AMD EPYC 9D64) so với bản ghi 1.0.6, nên
   số tuyệt đối không so trực tiếp giữa hai bản; RESULTS.md có thêm
@@ -225,7 +225,7 @@ chứng tối ưu của 1.0.6. Phiên bản: rustc 1.100.1 (`-O`), Go
 1.27.5, gcc/g++ 13.3.0 (`-O2`), OpenJDK 25.0.5.1, Zig 0.17.1
 (ReleaseFast), Node v24.22.1, Deno 2.9.9, Bun 1.4.4, Python
 3.12.3. Phương pháp đầy đủ, bảng HTTP/verifier/biên dịch và giới
-hạn: [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md). Tái tạo
+hạn: [`benchmarks/RESULTS.md`](https://github.com/PMD-Lang/pmd/blob/main/benchmarks/RESULTS.md). Tái tạo
 bằng `python3 benchmarks/bench.py`.
 
 Mili-giây, thấp hơn là tốt hơn:
@@ -297,7 +297,7 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 > dùng được. Các đường hỗ trợ là gói `.deb`, tarball phát hành, script cài
 > đặt, hoặc build từ mã nguồn bằng Cargo. Kho APT riêng và, dài hạn, đưa
 > vào kho Ubuntu chính thức nằm trong lộ trình. Xem
-> [`INSTALL_UBUNTU.vi.md`](./INSTALL_UBUNTU.vi.md) để đọc hướng dẫn Ubuntu
+> [`INSTALL_UBUNTU.vi.md`](https://github.com/PMD-Lang/pmd/blob/main/INSTALL_UBUNTU.vi.md) để đọc hướng dẫn Ubuntu
 > đầy đủ bằng 12 ngôn ngữ.
 
 ### Ubuntu / Debian (gói `.deb`)
@@ -340,7 +340,7 @@ PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.19 từ GitHub
 PMD_VERSION=1.0.19 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
-Script nằm ở [`install.sh`](./install.sh) trong repo; hãy đọc trước khi
+Script nằm ở [`install.sh`](https://github.com/PMD-Lang/pmd/blob/main/install.sh) trong repo; hãy đọc trước khi
 chạy, như với mọi trình cài đặt.
 
 ### Từ mã nguồn (Cargo)
@@ -376,7 +376,7 @@ pmd build src/main.pds --target x86_64 -o my-ai-pipeline
 ./my-ai-pipeline          # binary native độc lập
 ```
 
-Ví dụ có sẵn [`examples/hello.pds`](./examples/hello.pds) tính tổng bình
+Ví dụ có sẵn [`examples/hello.pds`](https://github.com/PMD-Lang/pmd/blob/main/examples/hello.pds) tính tổng bình
 phương các giá trị arena lớn hơn `100.0`:
 
 ```text
@@ -403,7 +403,7 @@ pmd trace examples/hello.pds      # từng frame, khi nó chạy
 
 Cùng một chương trình chạy giống hệt nhau dưới interpreter và dưới dạng
 file thực thi native trên cả hai kiến trúc. Thêm ví dụ nằm trong
-[`examples/`](./examples/): hàm và đệ quy, closure, chuỗi, mảng, JSON,
+[`examples/`](https://github.com/PMD-Lang/pmd/tree/main/examples/): hàm và đệ quy, closure, chuỗi, mảng, JSON,
 file I/O, FFI, gói, web server và một hàm Lambda.
 
 ### Bắt đầu nhanh với web (Pmd Web)
@@ -431,7 +431,7 @@ JSON bằng `curl -i http://127.0.0.1:8080/health` và
 `pmd new --web <dir>` và chạy bằng `pmd serve` (bí danh `pmd dev`). Runtime
 chủ sở hữu socket, phân tích yêu cầu và file tĩnh; chương trình handler sở
 hữu các route. Một ví dụ tối thiểu có sẵn nằm trong
-[`examples/web_server/`](./examples/web_server/).
+[`examples/web_server/`](https://github.com/PMD-Lang/pmd/tree/main/examples/web_server/).
 
 | Route | Kết quả |
 | :--- | :--- |
@@ -466,10 +466,10 @@ mục, dotfile, thoát qua symlink đều bị chặn.
 **Triển khai trên VPS:** sao chép dự án lên máy chủ, cài Pmd (gói `.deb`
 hoặc tarball ở trên), và chạy `pmd serve` dưới systemd, thường đứng sau
 Nginx, Caddy hoặc LiteSpeed làm reverse proxy — TLS kết thúc ở proxy, với
-mẫu sẵn trong [`examples/tls-proxy/`](./examples/tls-proxy/). Mặc định máy
+mẫu sẵn trong [`examples/tls-proxy/`](https://github.com/PMD-Lang/pmd/tree/main/examples/tls-proxy/). Mặc định máy
 chủ chỉ bind loopback (`127.0.0.1:8080`); truyền `--host 0.0.0.0` để mở ra
-trực tiếp. [`Dockerfile`](./Dockerfile) và
-[`docker-compose.yml`](./docker-compose.yml) đi kèm cho triển khai
+trực tiếp. [`Dockerfile`](https://github.com/PMD-Lang/pmd/blob/main/Dockerfile) và
+[`docker-compose.yml`](https://github.com/PMD-Lang/pmd/blob/main/docker-compose.yml) đi kèm cho triển khai
 container.
 
 ## Giao diện dòng lệnh
@@ -522,7 +522,7 @@ trình ở dạng SSA. Định dạng văn bản `.pds` là hình ảnh dễ đ�
 thông tin của cùng chương trình: lắp ráp nó bằng toolchain, hoặc dịch
 ngược bất kỳ `.pd` nào về `.pds` để xem xét. Bộ giải mã chấp nhận định
 dạng 1.0, 1.1 và 1.2; không có thay đổi phá vỡ với chương trình cũ hơn.
-Bố cục đầy đủ được đặc tả trong [`SPEC.md`](./SPEC.md).
+Bố cục đầy đủ được đặc tả trong [`SPEC.md`](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md).
 
 ### Bộ kiểm chứng
 
@@ -573,7 +573,7 @@ giới bên ngoài đều đứng sau quyền capability của nó:
 | FFI | Gọi C-ABI theo capability (`ffi`) vào thư viện dùng chung |
 | SQLite | `sqlite_open`/`sqlite_exec`/`sqlite_query`/`sqlite_close` (`db`), `libsqlite3` hệ thống qua dlopen |
 
-Các dự án ví dụ trong [`examples/`](./examples/) luyện từng lĩnh vực:
+Các dự án ví dụ trong [`examples/`](https://github.com/PMD-Lang/pmd/tree/main/examples/) luyện từng lĩnh vực:
 hello, hàm, closure, chuỗi, mảng, JSON, file I/O, FFI, gói, registry, web
 server, mẫu TLS proxy và một hàm Lambda.
 
@@ -609,27 +609,27 @@ nghĩa.
 
 ## Tài liệu và ngôn ngữ
 
-- [Đặc tả](./SPEC.md) — bố cục nhị phân, tập lệnh 116 opcode, quy tắc kiểm
+- [Đặc tả](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md) — bố cục nhị phân, tập lệnh 116 opcode, quy tắc kiểm
   chứng, hợp đồng HTTP/Lambda và bảo đảm tương thích.
-- [Nhật ký thay đổi](./CHANGELOG.md) và [lộ trình](./ROADMAP.md) — đã phát
+- [Nhật ký thay đổi](./CHANGELOG.md) và [lộ trình](https://github.com/PMD-Lang/pmd/blob/main/ROADMAP.md) — đã phát
   hành gì và dự định gì.
-- [Hướng dẫn cài Ubuntu](./INSTALL_UBUNTU.vi.md) — `.deb`, tarball, script
+- [Hướng dẫn cài Ubuntu](https://github.com/PMD-Lang/pmd/blob/main/INSTALL_UBUNTU.vi.md) — `.deb`, tarball, script
   cài đặt và build từ mã nguồn, bằng 12 ngôn ngữ.
-- [Ví dụ](./examples/) — chương trình chạy được cho mọi phần của ngôn ngữ,
-  gồm [`examples/web_server/`](./examples/web_server/) và
-  [`examples/lambda/`](./examples/lambda/).
+- [Ví dụ](https://github.com/PMD-Lang/pmd/tree/main/examples/) — chương trình chạy được cho mọi phần của ngôn ngữ,
+  gồm [`examples/web_server/`](https://github.com/PMD-Lang/pmd/tree/main/examples/web_server/) và
+  [`examples/lambda/`](https://github.com/PMD-Lang/pmd/tree/main/examples/lambda/).
 - Website: <https://pmdlang.com> — đặc tả, ISA, CLI, MCP, thư viện chuẩn,
   hướng dẫn cài đặt, benchmark, cloud và nhật ký thay đổi bằng đủ
   12 ngôn ngữ.
 
 Tóm tắt tài liệu có bằng cùng 12 ngôn ngữ như README này, dưới
-[`docs/i18n/`](./docs/i18n/):
-[English](./docs/i18n/en.md), [Tiếng Việt](./docs/i18n/vi.md),
-[中文](./docs/i18n/zh.md), [日本語](./docs/i18n/ja.md),
-[한국어](./docs/i18n/ko.md), [Русский](./docs/i18n/ru.md),
-[Deutsch](./docs/i18n/de.md), [Français](./docs/i18n/fr.md),
-[Español](./docs/i18n/es.md), [Português](./docs/i18n/pt.md),
-[Italiano](./docs/i18n/it.md), [Nederlands](./docs/i18n/nl.md). Khi bản
+[`docs/i18n/`](https://github.com/PMD-Lang/pmd/tree/main/docs/i18n/):
+[English](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/en.md), [Tiếng Việt](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/vi.md),
+[中文](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/zh.md), [日本語](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/ja.md),
+[한국어](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/ko.md), [Русский](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/ru.md),
+[Deutsch](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/de.md), [Français](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/fr.md),
+[Español](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/es.md), [Português](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/pt.md),
+[Italiano](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/it.md), [Nederlands](https://github.com/PMD-Lang/pmd/blob/main/docs/i18n/nl.md). Khi bản
 dịch và văn bản tiếng Anh không thống nhất, văn bản tiếng Anh là chuẩn.
 
 ## Pmd Cloud
@@ -639,19 +639,19 @@ Pmd đi kèm các mảnh cần thiết để chạy phần mềm do AI sinh ra t
 - **Runtime AWS Lambda** — `pmd new --lambda my-fn` tạo sẵn một hàm Lambda
   (bootstrap + handler viết bằng Pmd) nói chuyện với Lambda Runtime API,
   với event và context được giao dưới dạng JSON; xem
-  [`examples/lambda/`](./examples/lambda/).
+  [`examples/lambda/`](https://github.com/PMD-Lang/pmd/tree/main/examples/lambda/).
 - **Graviton / ARM64** — chương trình biên dịch chéo sang AArch64 với độ
   phủ đủ 116 opcode, và tarball toolchain `aarch64` Linux được xuất bản
   cùng các gói `x86_64`, sẵn sàng cho instance Graviton và hàm Lambda ARM.
-- **Container** — [`Dockerfile`](./Dockerfile) đa giai đoạn và
-  [`docker-compose.yml`](./docker-compose.yml) chạy web server Pmd dưới
+- **Container** — [`Dockerfile`](https://github.com/PMD-Lang/pmd/blob/main/Dockerfile) đa giai đoạn và
+  [`docker-compose.yml`](https://github.com/PMD-Lang/pmd/blob/main/docker-compose.yml) chạy web server Pmd dưới
   dạng container non-root với healthcheck `/health`, sẵn sàng cho ECS
   Fargate hoặc App Runner.
 - **Quan sát** — framework web phục vụ `GET /health` và `GET /metrics`
   Prometheus ngay từ đầu.
 - **Hồ sơ chương trình** — bản thảo hồ sơ AWS Activate và NVIDIA Inception
-  nằm trong [`AWS_ACTIVATE.vi.md`](./AWS_ACTIVATE.vi.md) và
-  [`NVIDIA_INCEPTION.vi.md`](./NVIDIA_INCEPTION.vi.md) (kèm bản tiếng Anh).
+  nằm trong [`AWS_ACTIVATE.vi.md`](https://github.com/PMD-Lang/pmd/blob/main/AWS_ACTIVATE.vi.md) và
+  [`NVIDIA_INCEPTION.vi.md`](https://github.com/PMD-Lang/pmd/blob/main/NVIDIA_INCEPTION.vi.md) (kèm bản tiếng Anh).
 
 Hướng dẫn cloud nằm trên website tại <https://pmdlang.com/cloud/>.
 
@@ -664,7 +664,7 @@ chủ MCP/LSP, trình định dạng và debugger đều hoàn chỉnh và đã 
 AArch64 ở mỗi lần push. Gói phát hành (`.deb`, tarball `x86_64` và
 `AArch64`, `SHA256SUMS`) được xuất bản trên GitHub Releases, và website
 chính thức <https://pmdlang.com> đang hoạt động. Các giới hạn đã biết được
-ghi trung thực trong [`SPEC.md`](./SPEC.md).
+ghi trung thực trong [`SPEC.md`](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md).
 
 Các bước tiếp theo dự định, theo thứ tự rộng:
 
@@ -680,7 +680,7 @@ Các bước tiếp theo dự định, theo thứ tự rộng:
 5. **Chiều sâu cloud** — payload streaming/binary của Lambda kiểm chứng
    trên AWS thật, HTTP/2, handler WebSocket lập trình được và parity host-runtime đầy đủ cho Windows/macOS.
 
-Xem [`ROADMAP.md`](./ROADMAP.md) để đọc lộ trình kỹ thuật chi tiết.
+Xem [`ROADMAP.md`](https://github.com/PMD-Lang/pmd/blob/main/ROADMAP.md) để đọc lộ trình kỹ thuật chi tiết.
 
 ## Đóng góp
 

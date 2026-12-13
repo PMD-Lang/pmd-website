@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pmd-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pmd-banner-light.svg">
-    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/pmd-banner-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img alt="Pmd (.pd) — AI-Native 128-Bit Binary Programming Language" src="./assets/banner-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 **Pmd 1.0.15:** Technical-review-release (PMD-001..013): repair breidt capabilities niet meer standaard uit — expliciete goedkeuring vereist, deny wint altijd, met audit trail; de verifier wijst statisch bewijsbaar buiten bereik liggende array-indexen af; typebewuste repair; scope en manipulatiecontrole van proof certificates; SQLite-loaderdiagnostiek; differentiële/fuzz-tests; beperkingen eerlijk gedocumenteerd, geen tokenbesparing geclaimd.
 
 **Pmd 1.0.12 / 1.0.11:** Prestatie-optimalisaties in 1.0.12, voor/na in dezelfde sessie: fib 5.14 → 3.57 ms, strings 10.41 → 6.32 ms, JSON 130.03 → 74.24 ms, small arrays 7.34 → 1.75 ms. 1.0.11 voegde een agent harness toe; in gesimuleerde evaluatie 50/50 taken voltooid (simulatie, geen garantie in de echte wereld). Eerlijke vectorvergelijking van 1.0.11: Pmd 7.7 ms, Rust 9.2 ms, C 17.5 ms. Kanttekening: best-of-9 in dezelfde sessie op een lawaaierige gedeelde VM — beschouw kleine verschillen als gelijkspel en draai opnieuw op je eigen hardware.
-[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](./SPEC.md)
+[![Spec: 116 opcodes](https://img.shields.io/badge/Spec-116%20opcodes-success.svg)](https://github.com/PMD-Lang/pmd/blob/main/SPEC.md)
 [![Website: pmdlang.com](https://img.shields.io/badge/Website-pmdlang.com-blue.svg)](https://pmdlang.com)
 
 
