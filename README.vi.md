@@ -21,18 +21,19 @@ binary native độc lập, nhỏ gọn — không cần LLVM, không cần link
 - Website: <https://pmdlang.com>
 - Mã nguồn: <https://github.com/PMD-Lang/pmd>
 - Liên hệ: <thuong@pmdlang.com>
-- Bản phát hành hiện tại: **Pmd 1.0.27**
+- Bản phát hành hiện tại: **Pmd 1.0.28**
 - Giấy phép: **MIT OR Apache-2.0**
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-APACHE)
-[![Version: 1.0.27](https://img.shields.io/badge/Version-1.0.27-informational.svg)](./CHANGELOG.md)
+[![Version: 1.0.28](https://img.shields.io/badge/Version-1.0.28-informational.svg)](./CHANGELOG.md)
 
 ## Lịch sử phiên bản
 
-Bản phát hành hiện tại: **Pmd 1.0.27**. Chi tiết đầy đủ trong [CHANGELOG.md](./CHANGELOG.md).
+Bản phát hành hiện tại: **Pmd 1.0.28**. Chi tiết đầy đủ trong [CHANGELOG.md](./CHANGELOG.md).
 
 | Phiên bản | Tóm tắt |
 |---|---|
+| 1.0.28 | Cross-platform distribution: Windows x86_64 zip + macOS arm64/x86_64 tarballs in every release, Homebrew tap, Scoop bucket, install.ps1 with checksum verification, prepared winget/Chocolatey/AUR/Snap/nixpkgs manifests; 301 tests, MCP 22 tools, 116 opcodes, binary format 1.2. |
 | 1.0.27 | AI agent extensions: portable skill, Claude Code plugin + self-hosted marketplace, Codex plugin/skill, Cursor rules, VS Code extension (.vsix with LSP client + MCP provider), Gemini CLI extension, Cline rules; MCP tool annotations (read-only analysis vs destructive/open-world execution), pmd new scaffolds AGENTS.md + .mcp.json, MCP config samples fixed to command "pmd" + args ["mcp"]; 301 tests, MCP 22 tools, 116 opcodes, binary format 1.2. |
 | 1.0.26 | Correctness fixes: repair capability policy reads declared caps from the assembled program (cap whitespace variants cannot bypass --deny), native frame stack sized from declared call depth, MCP run keeps partial stdout, JSON -0 keeps its sign, arena seq_mod validation, suggest-only number-to-path/SQL conversions, packaged-asset audit; 293 tests, MCP 22 tools, 116 opcodes, binary format 1.2. |
 | 1.0.25 | Repair-loop hardening measured on a 48-program broken-code corpus (oracle-judged, 54/54 with MCP parity); SQLite linked statically (vendored public-domain amalgamation 3.55.0) so cap db works in musl builds, AArch64 glibc asset, kv_store/repair_lab example apps, version-consistency audit gate; 285 tests, MCP 22 tools, 116 opcodes, binary format 1.2. |
@@ -307,7 +308,7 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ## Cài đặt
 
-> **Trạng thái:** Pmd 1.0.27 là bản phát hành ổn định hiện tại. Pmd **chưa
+> **Trạng thái:** Pmd 1.0.28 là bản phát hành ổn định hiện tại. Pmd **chưa
 > có trong kho gói Ubuntu chính thức** — `sudo apt install pmd` hiện chưa
 > dùng được. Các đường hỗ trợ là gói `.deb`, tarball phát hành, script cài
 > đặt, hoặc build từ mã nguồn bằng Cargo. Kho APT riêng và, dài hạn, đưa
@@ -317,12 +318,12 @@ binary toolchain `pmd` là 3,131,864 B; build sạch toolchain
 
 ### Ubuntu / Debian (gói `.deb`)
 
-Tải `pmd_1.0.27_amd64.deb` từ trang phát hành tại
+Tải `pmd_1.0.28_amd64.deb` từ trang phát hành tại
 <https://github.com/PMD-Lang/pmd/releases> (hoặc từ <https://pmdlang.com>),
 rồi cài bằng APT để phụ thuộc được xử lý tự động:
 
 ```bash
-sudo apt install ./pmd_1.0.27_amd64.deb
+sudo apt install ./pmd_1.0.28_amd64.deb
 pmd --version
 ```
 
@@ -332,14 +333,14 @@ việc hoặc VPS.
 ### Tarball Linux
 
 Tarball phát hành có cho `x86_64` và `AArch64`
-(`pmd-1.0.27-linux-x86_64.tar.gz`, `pmd-1.0.27-linux-aarch64.tar.gz`), kèm
+(`pmd-1.0.28-linux-x86_64.tar.gz`, `pmd-1.0.28-linux-aarch64.tar.gz`), kèm
 `SHA256SUMS` để kiểm tra. Archive giải nén thành thư mục con
-`pmd-1.0.27-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
+`pmd-1.0.28-linux-x86_64/` chứa binary `pmd`, các file giấy phép và script
 cài đặt:
 
 ```bash
-tar -xzf pmd-1.0.27-linux-x86_64.tar.gz
-cd pmd-1.0.27-linux-x86_64
+tar -xzf pmd-1.0.28-linux-x86_64.tar.gz
+cd pmd-1.0.28-linux-x86_64
 ./install.sh            # mặc định cài vào ~/.local
 pmd --version
 ```
@@ -351,8 +352,8 @@ hoặc tải archive phát hành phù hợp từ GitHub Releases:
 
 ```bash
 ./install.sh                          # từ thư mục này / tarball
-PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.27 từ GitHub
-PMD_VERSION=1.0.27 PMD_DOWNLOAD=1 ./install.sh ~/.local
+PMD_DOWNLOAD=1 ./install.sh           # tải Pmd 1.0.28 từ GitHub
+PMD_VERSION=1.0.28 PMD_DOWNLOAD=1 ./install.sh ~/.local
 ```
 
 Script nằm ở [`install.sh`](https://github.com/PMD-Lang/pmd/blob/main/install.sh) trong repo; hãy đọc trước khi
@@ -672,7 +673,7 @@ Hướng dẫn cloud nằm trên website tại <https://pmdlang.com/cloud/>.
 
 ## Trạng thái dự án và lộ trình
 
-Pmd 1.0.27 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
+Pmd 1.0.28 là bản phát hành ổn định hiện tại: ngôn ngữ, bộ kiểm chứng,
 trình biên dịch native, framework web, runtime Lambda, quản lý gói, máy
 chủ MCP/LSP, trình định dạng và debugger đều hoàn chỉnh và đã kiểm tra —
 258 test, với CI chạy định dạng, clippy, toàn bộ bộ test và kiểm tra build

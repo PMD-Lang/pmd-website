@@ -9,6 +9,10 @@ for the toolchain. The `.pd` binary format is versioned separately; see
 
 ## [Unreleased]
 
+## [1.0.28] - 2026-12-14
+
+Cross-platform distribution: Windows x86_64 zip and macOS arm64/x86_64 tarballs join the Linux assets; Homebrew tap, Scoop bucket, install.ps1 with checksum verification, prepared winget/Chocolatey/AUR/Snap/nixpkgs manifests; 301 tests, MCP 22 tools, 116 opcodes, binary format 1.2.
+
 ## [1.0.27] - 2026-12-14
 
 AI agent extensions: portable skill, Claude Code plugin + self-hosted marketplace, Codex plugin/skill, Cursor rules, VS Code extension (.vsix with LSP client + MCP provider), Gemini CLI extension, Cline rules; MCP tool annotations (read-only analysis vs destructive/open-world execution), pmd new scaffolds AGENTS.md + .mcp.json, MCP config samples fixed to command "pmd" + args ["mcp"]; 301 tests, MCP 22 tools, 116 opcodes, binary format 1.2.
