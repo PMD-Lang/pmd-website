@@ -9,7 +9,7 @@
 > `.pds`; the binary form is `.pd` (binary format version 1.2, magic `PMDC`).
 >
 > Website: https://pmdlang.com · Source: https://github.com/PMD-Lang/pmd
-> Contact: thuong@pmdlang.com · License: MIT OR Apache-2.0
+> Contact: thuong@pmdlang.com (https://pmdlang.com/contact/) · Privacy: https://pmdlang.com/privacy/ · License: MIT OR Apache-2.0
 > Short version: llms.txt · Writing rules: AGENTS.md · Spec: SPEC.md
 
 ## Mental model

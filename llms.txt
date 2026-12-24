@@ -12,7 +12,8 @@
 
 - Website: https://pmdlang.com
 - Source: https://github.com/PMD-Lang/pmd
-- Contact: thuong@pmdlang.com
+- Contact: thuong@pmdlang.com (https://pmdlang.com/contact/)
+- Privacy: https://pmdlang.com/privacy/
 - License: MIT OR Apache-2.0
 - Current release: Pmd 1.0.28
 
