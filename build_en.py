@@ -134,6 +134,8 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <noscript><link rel="stylesheet" href="/assets/style.css?v=20261213e"></noscript>
 <script src="/assets/site.js?v=20261213a" defer></script>
 {json_ld(lang, slug, title, desc, body)}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5310660814776195"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
