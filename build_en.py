@@ -130,8 +130,8 @@ def page(lang, slug, title, desc, body, search_kw=""):
 <meta property="og:image" content="{SITE}/assets/og-image.png?v=20261212d">
 <meta name="twitter:card" content="summary_large_image">
 <style>{CRITICAL_CSS}</style>
-<link rel="preload" href="/assets/style.css?v=20261213e" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="/assets/style.css?v=20261213e"></noscript>
+<link rel="preload" href="/assets/style.css?v=20261225a" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/style.css?v=20261225a"></noscript>
 <script src="/assets/site.js?v=20261213a" defer></script>
 {json_ld(lang, slug, title, desc, body)}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5310660814776195"
