@@ -120,9 +120,9 @@ scoop install pmd
 </ul>
 <h2>Chạy lần đầu (30 giây)</h2>
 <pre><code>pmd new hello_pmd &amp;&amp; cd hello_pmd
-pmd check
-pmd build
-pmd run        # Output=77999800.000000</code></pre>
+pmd check main.pds
+pmd build main.pds -o main.pd
+pmd run main.pds        # hello, Pmd / 46167000</code></pre>
 <h2>Build web server bằng Pmd</h2>
 <p>Cây source kèm sẵn một ví dụ web server HTTP/1.1 hoàn chỉnh tại <code>examples/web_server</code> (một file <code>main.pds</code> duy nhất). <code>pmd build</code> biên dịch nó thành binary native độc lập — không cần runtime ngoài, không cần bước link thư viện:</p>
 <pre><code>cd examples/web_server

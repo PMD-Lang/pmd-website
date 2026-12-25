@@ -120,9 +120,9 @@ scoop install pmd
 </ul>
 <h2>初回実行（30 秒）</h2>
 <pre><code>pmd new hello_pmd &amp;&amp; cd hello_pmd
-pmd check
-pmd build
-pmd run        # Output=77999800.000000</code></pre>
+pmd check main.pds
+pmd build main.pds -o main.pd
+pmd run main.pds        # hello, Pmd / 46167000</code></pre>
 <h2>Pmd で Web サーバーをビルド</h2>
 <p>ソースツリーには <code>examples/web_server</code> に完全な HTTP/1.1 Web サーバーの例（単一の <code>main.pds</code> ファイル）が含まれています。<code>pmd build</code> はこれを独立したネイティブバイナリにコンパイルします — 外部ランタイムもライブラリのリンク工程もありません：</p>
 <pre><code>cd examples/web_server

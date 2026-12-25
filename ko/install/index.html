@@ -120,9 +120,9 @@ scoop install pmd
 </ul>
 <h2>첫 실행 (30초)</h2>
 <pre><code>pmd new hello_pmd &amp;&amp; cd hello_pmd
-pmd check
-pmd build
-pmd run        # Output=77999800.000000</code></pre>
+pmd check main.pds
+pmd build main.pds -o main.pd
+pmd run main.pds        # hello, Pmd / 46167000</code></pre>
 <h2>Pmd로 웹 서버 빌드하기</h2>
 <p>소스 트리에는 <code>examples/web_server</code>에 완전한 HTTP/1.1 웹 서버 예제(단일 <code>main.pds</code> 파일)가 들어 있습니다. <code>pmd build</code>는 이를 독립적인 네이티브 바이너리로 컴파일합니다 — 외부 런타임도, 라이브러리 링크 단계도 없습니다:</p>
 <pre><code>cd examples/web_server

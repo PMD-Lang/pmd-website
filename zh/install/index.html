@@ -120,9 +120,9 @@ scoop install pmd
 </ul>
 <h2>首次运行（30 秒）</h2>
 <pre><code>pmd new hello_pmd &amp;&amp; cd hello_pmd
-pmd check
-pmd build
-pmd run        # Output=77999800.000000</code></pre>
+pmd check main.pds
+pmd build main.pds -o main.pd
+pmd run main.pds        # hello, Pmd / 46167000</code></pre>
 <h2>用 Pmd 构建 Web 服务器</h2>
 <p>源码树在 <code>examples/web_server</code> 中附带一个完整的 HTTP/1.1 Web 服务器示例（单个 <code>main.pds</code> 文件）。<code>pmd build</code> 会把它编译成独立的原生二进制——不需要外部运行时，也没有链接库的步骤：</p>
 <pre><code>cd examples/web_server

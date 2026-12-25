@@ -120,9 +120,9 @@ scoop install pmd
 </ul>
 <h2>Eerste run (30 seconden)</h2>
 <pre><code>pmd new hello_pmd &amp;&amp; cd hello_pmd
-pmd check
-pmd build
-pmd run        # Output=77999800.000000</code></pre>
+pmd check main.pds
+pmd build main.pds -o main.pd
+pmd run main.pds        # hello, Pmd / 46167000</code></pre>
 <h2>Bouw een webserver met Pmd</h2>
 <p>De bronboom bevat in <code>examples/web_server</code> een volledig HTTP/1.1-webservervoorbeeld (één enkel <code>main.pds</code>-bestand). <code>pmd build</code> compileert het tot een zelfstandige native binary — geen externe runtime, geen linkstap voor bibliotheken:</p>
 <pre><code>cd examples/web_server

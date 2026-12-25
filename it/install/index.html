@@ -120,9 +120,9 @@ scoop install pmd
 </ul>
 <h2>Prima esecuzione (30 secondi)</h2>
 <pre><code>pmd new hello_pmd &amp;&amp; cd hello_pmd
-pmd check
-pmd build
-pmd run        # Output=77999800.000000</code></pre>
+pmd check main.pds
+pmd build main.pds -o main.pd
+pmd run main.pds        # hello, Pmd / 46167000</code></pre>
 <h2>Compila un server web con Pmd</h2>
 <p>L'albero dei sorgenti contiene un esempio completo di server web HTTP/1.1 in <code>examples/web_server</code> (un singolo file <code>main.pds</code>). <code>pmd build</code> lo compila in un binario nativo indipendente — nessun runtime esterno, nessuno step di linking delle librerie:</p>
 <pre><code>cd examples/web_server

@@ -120,9 +120,9 @@ scoop install pmd
 </ul>
 <h2>Первый запуск (30 секунд)</h2>
 <pre><code>pmd new hello_pmd &amp;&amp; cd hello_pmd
-pmd check
-pmd build
-pmd run        # Output=77999800.000000</code></pre>
+pmd check main.pds
+pmd build main.pds -o main.pd
+pmd run main.pds        # hello, Pmd / 46167000</code></pre>
 <h2>Соберите веб-сервер на Pmd</h2>
 <p>В дереве исходников есть полноценный пример веб-сервера HTTP/1.1 в <code>examples/web_server</code> (один файл <code>main.pds</code>). <code>pmd build</code> компилирует его в самостоятельный нативный бинарник — без внешнего рантайма и без шага линковки библиотек:</p>
 <pre><code>cd examples/web_server
